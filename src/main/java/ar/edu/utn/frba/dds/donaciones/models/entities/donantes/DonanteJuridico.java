@@ -1,11 +1,12 @@
 package ar.edu.utn.frba.dds.donaciones.models.entities.donantes;
 
 import ar.edu.utn.frba.dds.donaciones.models.entities.contactos.PerfilDeContacto;
+import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.models.entities.enums.Organizacion;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DonanteJuridico {
+public class DonanteJuridico extends Donante {
 
   private String razonSocial;
   private Organizacion tipo;
