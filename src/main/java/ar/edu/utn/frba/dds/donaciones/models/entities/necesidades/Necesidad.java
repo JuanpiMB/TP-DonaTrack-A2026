@@ -1,6 +1,7 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.donaciones;
+package ar.edu.utn.frba.dds.donaciones.models.entities.necesidades;
 
 import ar.edu.utn.frba.dds.donaciones.models.entities.categoriaDonacion.Subcategoria;
+import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
 
 import java.util.List;
 

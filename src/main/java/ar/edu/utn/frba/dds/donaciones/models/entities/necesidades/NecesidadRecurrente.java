@@ -1,9 +1,10 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.donaciones;
+package ar.edu.utn.frba.dds.donaciones.models.entities.necesidades;
+import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
 import ar.edu.utn.frba.dds.donaciones.models.entities.enums.Periodo;
 
 import java.util.List;
 
-public class NecesidadRecurrente extends Necesidad{
+public class NecesidadRecurrente extends Necesidad {
     private Periodo periodoASatisfacer;
 
     public NecesidadRecurrente(List<itemDonacion> bienesPedidos) {

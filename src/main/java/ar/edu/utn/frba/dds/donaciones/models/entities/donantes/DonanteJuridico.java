@@ -12,14 +12,13 @@ public class DonanteJuridico extends Donante {
   private Organizacion tipo;
   private String rubro;
   private List <Persona> representantes;
-  private PerfilDeContacto perfilDeContacto;
 
-  public DonanteJuridico(String razonSocial, Organizacion tipo, String rubro, PerfilDeContacto perfilDeContacto){
+  public DonanteJuridico(String razonSocial, Organizacion tipo, String rubro, PerfilDeContacto contacto){
+    super(contacto);
     this.razonSocial = razonSocial;
     this.tipo = tipo;
     this.rubro = rubro;
     this.representantes =  new ArrayList<>();
-    this.perfilDeContacto = perfilDeContacto;
   }
 
   public void añadirRepresentante(Persona representante){

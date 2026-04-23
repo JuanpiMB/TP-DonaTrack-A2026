@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.contactos;
+package ar.edu.utn.frba.dds.donaciones.models.entities.entidades;
 
 import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
 
