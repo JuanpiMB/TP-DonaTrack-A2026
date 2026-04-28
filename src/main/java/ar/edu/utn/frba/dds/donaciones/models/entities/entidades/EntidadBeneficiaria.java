@@ -2,16 +2,14 @@ package ar.edu.utn.frba.dds.donaciones.models.entities.entidades;
 
 import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
 
+import ar.edu.utn.frba.dds.donaciones.models.entities.donantes.Representante;
 import java.util.List;
 
 public class EntidadBeneficiaria {
+    
     private String razonSocial;
-    private List<itemDonacion> itemsADonar;
+    private List<Representante> representantes;
     private String descripcionGeneral;
-
-    public EntidadBeneficiaria(List<itemDonacion> itemsADonar) {
-        this.itemsADonar = itemsADonar;
-    }
 
     public String getRazonSocial() {
         return razonSocial;
@@ -19,14 +17,6 @@ public class EntidadBeneficiaria {
 
     public void setRazonSocial(String razonSocial) {
         this.razonSocial = razonSocial;
-    }
-
-    public List<itemDonacion> getItemsADonar() {
-        return itemsADonar;
-    }
-
-    public void setItemsADonar(List<itemDonacion> itemsADonar) {
-        this.itemsADonar = itemsADonar;
     }
 
     public String getDescripcionGeneral() {

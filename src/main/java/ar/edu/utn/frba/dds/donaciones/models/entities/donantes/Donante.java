@@ -10,12 +10,12 @@ public abstract class Donante {
         this.contacto = contacto;
     }
 
-    public PerfilDeContacto obtenerContacto() {
+    public PerfilDeContacto getContacto() {
         return contacto;
     }
 
     public void recibirNotificacion(String mensaje) {
-        MedioDeContacto contactoPredeterminado = this.contacto.obtenerMedioDeContactoPredeterminado();
+        MedioDeContacto contactoPredeterminado = this.contacto.getContactoPredeterminado();
         contactoPredeterminado.notificar(mensaje);
     }
 };

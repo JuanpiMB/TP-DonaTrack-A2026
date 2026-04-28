@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
 import java.util.List;
 
 public abstract class Necesidad {
+    
     private String descripcion;
     private Subcategoria subcategoria;
     private List<itemDonacion> bienesPedidos;

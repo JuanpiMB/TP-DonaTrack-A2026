@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.donaciones.models.entities.donantes.Donante;
 import java.util.List;
 
 public class Donacion {
+
     private Donante donanteAsociado;
     private List<itemDonacion> itemsAdonar;
     private String descripcionGeneralM;

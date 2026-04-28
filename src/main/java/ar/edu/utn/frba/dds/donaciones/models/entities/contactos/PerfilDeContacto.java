@@ -17,10 +17,10 @@ public class PerfilDeContacto {
     contactos.add(contacto);
   }
 
-  public void establecerMedioDeContactoPredeterminado (MedioDeContacto contacto) {
+  public void setContactoPredeterminado (MedioDeContacto contacto) {
     this.contactoPredeterminado = contacto;
   }
-  public MedioDeContacto obtenerMedioDeContactoPredeterminado(){
+  public MedioDeContacto getContactoPredeterminado(){
     if(this.contactos.size() == 0 || this.contactoPredeterminado == null){
       // En este caso, el service deberia encargarse la lanzar una exception especifica, para mejorar
       // y mantenerlo simple, lanzo una exception en runtime.
