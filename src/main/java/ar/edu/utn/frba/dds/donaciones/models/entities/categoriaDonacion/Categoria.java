@@ -4,8 +4,8 @@ public class Categoria {
 
     private String nombre;
 
-
     //--------------------------------- GETTERS Y SETTERS ----------------------------------
+
     public String getNombre() {
         return nombre;
     }

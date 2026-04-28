@@ -8,18 +8,19 @@ public class PerfilDeContacto {
   private List<MedioDeContacto> contactos = new ArrayList<MedioDeContacto>();
   private MedioDeContacto contactoPredeterminado;
 
+  //---------------------- CONSTRUCTOR ------------------------
+
   public PerfilDeContacto(MedioDeContacto contactoPredeterminado, List<MedioDeContacto> contactos) {
     this.contactoPredeterminado = contactoPredeterminado;
     this.contactos = contactos;
   }
 
-  public void agregarMedioDeContacto(MedioDeContacto contacto) {
-    contactos.add(contacto);
-  }
+  //--------------------- GETTERS Y SETTERS -----------------------------
 
   public void setContactoPredeterminado (MedioDeContacto contacto) {
     this.contactoPredeterminado = contacto;
   }
+
   public MedioDeContacto getContactoPredeterminado(){
     if(this.contactos.size() == 0 || this.contactoPredeterminado == null){
       // En este caso, el service deberia encargarse la lanzar una exception especifica, para mejorar
@@ -27,6 +28,12 @@ public class PerfilDeContacto {
       throw new RuntimeException("El metodo de contacto");
     }
     return this.contactoPredeterminado;
+  }
+
+  //----------------------------- METODOS ------------------------------
+
+  public void agregarMedioDeContacto(MedioDeContacto contacto) {
+    contactos.add(contacto);
   }
 
 }

@@ -6,10 +6,12 @@ import ar.edu.utn.frba.dds.donaciones.models.entities.donantes.Representante;
 import java.util.List;
 
 public class EntidadBeneficiaria {
-    
+
     private String razonSocial;
     private List<Representante> representantes;
     private String descripcionGeneral;
+
+    //------------------------------------- GETTERS Y SETTERS ---------------------------
 
     public String getRazonSocial() {
         return razonSocial;

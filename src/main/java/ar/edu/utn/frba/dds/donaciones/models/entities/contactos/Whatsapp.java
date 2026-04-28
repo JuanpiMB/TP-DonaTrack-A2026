@@ -4,6 +4,8 @@ public class Whatsapp implements MedioDeContacto {
 
   private String numero;
 
+  //----------------------------- METODOS ------------------------------
+
   @Override
   public void notificar(String mensaje) {
     //TODO

@@ -6,7 +6,7 @@ import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
 import java.util.List;
 
 public abstract class Necesidad {
-    
+
     private String descripcion;
     private Subcategoria subcategoria;
     private List<itemDonacion> bienesPedidos;
@@ -14,12 +14,14 @@ public abstract class Necesidad {
 
 
     //----------------------------- CONSTRUCTOR ------------------------------
+
     public Necesidad(List<itemDonacion> bienesPedidos) {
         this.bienesPedidos = bienesPedidos;
     }
 
 
     //------------------------- GETTERS Y SETTERS --------------------------------
+
     public String getDescripcion() {
         return descripcion;
     }
@@ -52,10 +54,12 @@ public abstract class Necesidad {
         this.bienesPedidos = bienesPedidos;
     }
 
+    //----------------------------- METODOS ------------------------------
+
     //PUEDE SER UN METODO QUE LO RESUELVE LA PROPIA NECESIDAD, O HACER estaSatisfecha COMO ATRIBUTO Y QUE OTRA CLASE
     //LO EVALÚE Y LA MODIFIQUE.
-    private boolean estaSatisfecha(){
-        return bienesPedidos.size() == cantidadSolicitada;
+    public boolean estaSatisfecha(){
+        return bienesPedidos.size() >= cantidadSolicitada;
     }
 
 }

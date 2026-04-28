@@ -13,6 +13,8 @@ public class DonanteJuridico extends Donante {
   private String rubro;
   private List <Persona> representantes;
 
+  //---------------------- CONSTRUCTOR ------------------------
+
   public DonanteJuridico(String razonSocial, Organizacion tipo, String rubro, PerfilDeContacto contacto){
     super(contacto);
     this.razonSocial = razonSocial;
@@ -21,12 +23,16 @@ public class DonanteJuridico extends Donante {
     this.representantes =  new ArrayList<>();
   }
 
-  public void añadirRepresentante(Persona representante){
-    this.representantes.add(representante);
-  }
+  //------------------------------------- GETTERS Y SETTERS ---------------------------
 
   public String getRazonSocial() {
     return razonSocial;
+  }
+
+  //----------------------------- METODOS ------------------------------
+
+  public void añadirRepresentante(Persona representante){
+    this.representantes.add(representante);
   }
 
 }
