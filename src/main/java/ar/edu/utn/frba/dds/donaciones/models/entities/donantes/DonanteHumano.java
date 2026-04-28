@@ -8,12 +8,16 @@ public class DonanteHumano extends Donante {
 
   private Persona datosPersonales;
 
-  public void setDatosPersonales(Persona datosPersonales) {
-    this.datosPersonales = datosPersonales;
-  }
-  
+  //---------------------- CONSTRUCTOR ------------------------
+
   public DonanteHumano(Persona datosPersonales, PerfilDeContacto contacto){
     super(contacto);
+    this.datosPersonales = datosPersonales;
+  }
+
+  //------------------------------------- GETTERS Y SETTERS ---------------------------
+
+  public void setDatosPersonales(Persona datosPersonales) {
     this.datosPersonales = datosPersonales;
   }
 

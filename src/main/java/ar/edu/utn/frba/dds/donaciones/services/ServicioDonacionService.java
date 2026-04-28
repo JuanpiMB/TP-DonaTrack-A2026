@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.services;
+package ar.edu.utn.frba.dds.donaciones.services;
 
 import org.springframework.stereotype.Service;
 
