@@ -4,15 +4,15 @@ import ar.edu.utn.frba.dds.incentivos.models.entities.Insignia;
 import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@RequiredArgsConstructor
 public class InsigniasService {
 
   private final N8nDifusionService difusionService;
+  @Getter
   private final List<InsigniaObtenida> historial = new ArrayList<>();
-
-  public InsigniasService(N8nDifusionService difusionService) {
-    this.difusionService = difusionService;
-  }
 
   public InsigniaObtenida otorgarInsignia(String donanteId, String donanteNombre,
       String handleBluesky, Insignia insignia) {
@@ -26,7 +26,4 @@ public class InsigniasService {
     return insigniaObtenida;
   }
 
-  public List<InsigniaObtenida> getHistorial() {
-    return historial;
-  }
 }
