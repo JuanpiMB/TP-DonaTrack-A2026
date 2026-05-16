@@ -10,11 +10,16 @@ public class InsigniaObtenida {
   private Insignia insignia;
   private LocalDateTime fechaObtencion;
 
-  public InsigniaObtenida(String donanteId, String donanteNombre,  String handleBluesky, Insignia insignia) {
+  public InsigniaObtenida(String donanteId, String donanteNombre, String handleBluesky, Insignia insignia) {
     this.donanteId = donanteId;
     this.donanteNombre = donanteNombre;
     this.insignia = insignia;
     this.handleBluesky = handleBluesky;
     this.fechaObtencion = LocalDateTime.now();
   }
+
+  public String getDonanteId() { return donanteId; }
+  public String getDonanteNombre() { return donanteNombre; }
+  public String getHandleBluesky() { return handleBluesky; }
+  public Insignia getInsignia() { return insignia; }
 }
