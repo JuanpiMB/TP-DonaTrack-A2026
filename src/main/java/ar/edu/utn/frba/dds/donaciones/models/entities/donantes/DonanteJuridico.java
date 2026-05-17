@@ -6,7 +6,7 @@ import ar.edu.utn.frba.dds.donaciones.models.entities.enums.Organizacion;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DonanteJuridico extends Donante {
+public class DonanteJuridico{
 
   private String razonSocial;
   private Organizacion tipo;
@@ -16,7 +16,6 @@ public class DonanteJuridico extends Donante {
   //---------------------- CONSTRUCTOR ------------------------
 
   public DonanteJuridico(String razonSocial, Organizacion tipo, String rubro, PerfilDeContacto contacto){
-    super(contacto);
     this.razonSocial = razonSocial;
     this.tipo = tipo;
     this.rubro = rubro;
