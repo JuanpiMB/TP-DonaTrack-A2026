@@ -1,8 +1,10 @@
 package ar.edu.utn.frba.dds.donaciones.models.entities.contactos;
 
+import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class PerfilDeContacto {
 
   private List<MedioDeContacto> mediosDeContactos = new ArrayList<MedioDeContacto>();

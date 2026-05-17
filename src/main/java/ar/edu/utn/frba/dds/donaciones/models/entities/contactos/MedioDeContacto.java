@@ -4,6 +4,6 @@ public interface MedioDeContacto {
 
   //----------------------------- METODOS ------------------------------
 
-  public void notificar(String mensaje);
+  void notificar(String mensaje);
     //TODO
 }

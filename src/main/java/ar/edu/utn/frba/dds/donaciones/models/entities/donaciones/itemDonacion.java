@@ -13,40 +13,6 @@ public class itemDonacion {
     private Boolean esUsado;
     private LocalDate fechaDeVencimiento;
 
-//--------------------- GETTERS Y SETTERS -----------------------------
-
-    public Bien getBienADonar() {
-        return bienADonar;
-    }
-
-    public void setBienADonar(Bien bienADonar) {
-        this.bienADonar = bienADonar;
-    }
-
-    public Integer getCantidad() {
-        return cantidad;
-    }
-
-    public void setCantidad(Integer cantidad) {
-        this.cantidad = cantidad;
-    }
-
-    public Boolean getEsUsado() {
-        return esUsado;
-    }
-
-    public void setEsUsado(Boolean esUsado) {
-        this.esUsado = esUsado;
-    }
-
-    public LocalDate getFechaDeVencimiento() {
-        return fechaDeVencimiento;
-    }
-
-    public void setFechaDeVencimiento(LocalDate fechaDeVencimiento) {
-        this.fechaDeVencimiento = fechaDeVencimiento;
-    }
-
     //----------------------------- METODOS ------------------------------
 
     public boolean estaVencido(){

@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.donaciones.models.entities.donantes;
 
 import ar.edu.utn.frba.dds.donaciones.models.entities.contactos.MedioDeContacto;
 import ar.edu.utn.frba.dds.donaciones.models.entities.contactos.PerfilDeContacto;
+import lombok.Getter;
 
 import java.util.List;
 
