@@ -1,6 +1,6 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.donaciones;
+package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
-import ar.edu.utn.frba.dds.donaciones.models.entities.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,14 +10,15 @@ import lombok.Setter;
 public class Donacion {
 
     private Long id;
-    private Donante donanteAsociado;
+    private String donante;
     private List<itemDonacion> itemsAdonar;
     private String descripcionGeneralM;
 
 
     //---------------------- CONSTRUCTOR ------------------------
-    public Donacion(List<itemDonacion> itemsAdonar) {
+    public Donacion(List<itemDonacion> itemsAdonar, String idDonante){
         this.itemsAdonar = itemsAdonar;
+        this.donante = idDonante;
     }
 
 }

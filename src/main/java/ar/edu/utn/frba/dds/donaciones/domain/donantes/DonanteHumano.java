@@ -1,8 +1,6 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.donantes;
+package ar.edu.utn.frba.dds.donaciones.domain.donantes;
 
-import ar.edu.utn.frba.dds.donaciones.models.entities.contactos.MedioDeContacto;
-import ar.edu.utn.frba.dds.donaciones.models.entities.contactos.PerfilDeContacto;
-import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 
 public class DonanteHumano{
 

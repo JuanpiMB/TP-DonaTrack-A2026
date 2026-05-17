@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.categoriaDonacion;
+package ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.enums;
+package ar.edu.utn.frba.dds.donaciones.domain.enums;
 
 public enum Organizacion {
   GUBERNAMENTAL,

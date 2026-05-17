@@ -1,8 +1,6 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.entidades;
+package ar.edu.utn.frba.dds.donaciones.domain.entidades;
 
-import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
-
-import ar.edu.utn.frba.dds.donaciones.models.entities.donantes.Representante;
+import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import java.util.List;
 
 public class EntidadBeneficiaria {

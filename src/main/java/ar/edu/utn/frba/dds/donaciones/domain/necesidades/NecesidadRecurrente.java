@@ -1,6 +1,6 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.necesidades;
-import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.itemDonacion;
-import ar.edu.utn.frba.dds.donaciones.models.entities.enums.Periodo;
+package ar.edu.utn.frba.dds.donaciones.domain.necesidades;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.itemDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.Periodo;
 
 import java.util.List;
 

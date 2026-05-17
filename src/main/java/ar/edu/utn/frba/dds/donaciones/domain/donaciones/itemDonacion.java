@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.donaciones;
+package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
 import java.time.LocalDate;
 import lombok.Getter;

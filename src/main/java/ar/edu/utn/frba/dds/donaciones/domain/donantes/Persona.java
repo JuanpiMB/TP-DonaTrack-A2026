@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.models.entities.donantes;
+package ar.edu.utn.frba.dds.donaciones.domain.donantes;
 
 import java.util.Date;
 
