@@ -1,56 +1,65 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donantes;
 
-import ar.edu.utn.frba.dds.donaciones.domain.contactos.MedioDeContacto;
+import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
-import lombok.Getter;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
+import lombok.Data;
 
+import java.util.Date;
 import java.util.List;
 
-@Getter
+@Data
 public class Donante {
 
-    private Long id;
-    private DonanteHumano donanteHumano;
-    private DonanteJuridico donanteJuridico;
+    private TipoDonante tipo;
     private PerfilDeContacto perfilDeContacto;
+    private Long id;
+    private String nombre;
+    private String genero;
+    private Date fechaDeNacimiento;
+    private String direccion;
+    private String DNI;
+    private String razonSocial;
+    private Organizacion tipoOrganizacion;
+    private String rubro;
+    private List<Representante> representantes;
 
-    //---------------------- CONSTRUCTOR ------------------------
-
-    public Donante(PerfilDeContacto contacto, DonanteHumano donanteHumano, DonanteJuridico donanteJuridico){
+    public Donante(String nombre, PerfilDeContacto contacto){
+        this.tipo = TipoDonante.HUMANO;
+        this.nombre = nombre;
         this.perfilDeContacto = contacto;
-        this.donanteJuridico = donanteJuridico;
-        this.donanteHumano = donanteHumano;
     }
 
-    //------------------------------------- GETTERS Y SETTERS ---------------------------
-
-    public PerfilDeContacto getPerfilContacto() {
-        return perfilDeContacto;
-    }
-
-    public MedioDeContacto getMedioDeContactoPredeterminado(){
-        return perfilDeContacto.getContactoPredeterminado();
-    }
-
-    public List<MedioDeContacto> getMediosDeContacto(){
-        return perfilDeContacto.getMediosDeContacto();
+    public Donante(String razonSocial, Organizacion organizacion, String rubro, PerfilDeContacto contacto, List<Representante> representantes){
+        this.tipo = TipoDonante.JURIDICO;
+        this.razonSocial = razonSocial;
+        this.tipoOrganizacion = organizacion;
+        this.rubro = rubro;
+        this.perfilDeContacto = contacto;
+        this.representantes = representantes;
     }
 
     //----------------------------- METODOS --------------------------------------------
 
-    public void agregarMediosDeContacto(MedioDeContacto[] mediosDeContactos){
-        perfilDeContacto.agregarMediosDeContacto(mediosDeContactos);
+    public void agregarContacto(Contacto contacto){
+        perfilDeContacto.agregarContacto(contacto);
     }
 
-    public void eliminarMedioDeContacto(MedioDeContacto medioDeContacto){
-        perfilDeContacto.eliminarMedioDeContacto(medioDeContacto);
+    public void establecerMetodoPredeterminado(Contacto contacto){
+        perfilDeContacto.setContactoPredeterminado(contacto);
     }
 
-    public void sustituirMediosDeContacto(MedioDeContacto[] nuevosMediosDeContacto){
-        perfilDeContacto.sustituirMediosDeContacto(nuevosMediosDeContacto);
+    public void agregarRepresante(Representante representante){
+        if(this.tipo == TipoDonante.JURIDICO) {
+            representantes.add(representante);
+        }
     }
 
-    public void establecerMetodoPredeterminado(MedioDeContacto medioDeContacto){
-        perfilDeContacto.setContactoPredeterminado(medioDeContacto);
+    public void eliminarRepresante(Representante representante){
+        if(this.tipo == TipoDonante.JURIDICO) {
+            representantes.remove(representante);
+        }
     }
+
 };

@@ -1,24 +1,23 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import java.util.List;
+
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.EstadoDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+@AllArgsConstructor
 public class Donacion {
+    private Donante donanteAsociado;
+    private String descripcionGeneral;
+    private List<ItemDonacion> bienesDonados;
+    private EstadoDonacion estado;
+    private List<HistorialEstados> historialEstados;
 
-    private Long id;
-    private String donante;
-    private List<itemDonacion> itemsAdonar;
-    private String descripcionGeneralM;
 
-
-    //---------------------- CONSTRUCTOR ------------------------
-    public Donacion(List<itemDonacion> itemsAdonar, String idDonante){
-        this.itemsAdonar = itemsAdonar;
-        this.donante = idDonante;
-    }
 
 }

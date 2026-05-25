@@ -1,17 +1,17 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
 import java.time.LocalDate;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
-public class itemDonacion {
+import lombok.*;
 
+@Data
+@AllArgsConstructor
+public class ItemDonacion {
     private Bien bienADonar;
     private Integer cantidad;
     private Boolean esUsado;
     private LocalDate fechaDeVencimiento;
+    private Donacion donacionOrigen;
 
     //----------------------------- METODOS ------------------------------
 

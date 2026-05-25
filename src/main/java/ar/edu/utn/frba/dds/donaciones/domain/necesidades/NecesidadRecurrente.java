@@ -1,5 +1,5 @@
 package ar.edu.utn.frba.dds.donaciones.domain.necesidades;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.itemDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Periodo;
 
 import java.util.List;
@@ -10,7 +10,7 @@ public class NecesidadRecurrente extends Necesidad {
 
     //---------------------- CONSTRUCTOR ------------------------
 
-    public NecesidadRecurrente(List<itemDonacion> bienesPedidos) {
+    public NecesidadRecurrente(List<ItemDonacion> bienesPedidos) {
         super(bienesPedidos);
     }
 

@@ -1,30 +1,34 @@
 package ar.edu.utn.frba.dds.donaciones.domain.entidades;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
+import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NonNull;
+
 import java.util.List;
 
+@Data
 public class EntidadBeneficiaria {
 
     private String razonSocial;
+    private String direccion;
+    private List<Necesidad> necesidades;
     private List<Representante> representantes;
-    private String descripcionGeneral;
 
-    //------------------------------------- GETTERS Y SETTERS ---------------------------
-
-    public String getRazonSocial() {
-        return razonSocial;
+    public void agregarNecesidad(Necesidad necesidad){
+        necesidades.add(necesidad);
+    }
+    public void eliminarNecesidad(Necesidad necesidad){
+        necesidades.remove(necesidad);
     }
 
-    public void setRazonSocial(String razonSocial) {
-        this.razonSocial = razonSocial;
+    public void agregarRepresentate(Representante representante){
+        representantes.add(representante);
     }
 
-    public String getDescripcionGeneral() {
-        return descripcionGeneral;
-    }
-
-    public void setDescripcionGeneral(String descripcionGeneral) {
-        this.descripcionGeneral = descripcionGeneral;
+    public void eliminarRepresentante(Representante representante){
+        representantes.remove(representante);
     }
 }
 

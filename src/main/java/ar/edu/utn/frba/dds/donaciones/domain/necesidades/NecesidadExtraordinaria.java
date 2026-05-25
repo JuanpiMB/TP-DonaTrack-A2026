@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.necesidades;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.itemDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ public class NecesidadExtraordinaria extends Necesidad {
 
     //---------------------- CONSTRUCTOR ------------------------
 
-    public NecesidadExtraordinaria(List<itemDonacion> bienesPedidos) {
+    public NecesidadExtraordinaria(List<ItemDonacion> bienesPedidos) {
         super(bienesPedidos);
     }
 

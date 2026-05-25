@@ -1,53 +1,29 @@
 package ar.edu.utn.frba.dds.donaciones.domain.contactos;
 
+import lombok.Data;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter
+@Data
 public class PerfilDeContacto {
 
-  private List<MedioDeContacto> mediosDeContactos = new ArrayList<MedioDeContacto>();
-  private MedioDeContacto contactoPredeterminado;
+  private List<Contacto> contactos;
+  private Contacto contactoPredeterminado;
 
-  //---------------------- CONSTRUCTOR ------------------------
-
-  public PerfilDeContacto(MedioDeContacto contactoPredeterminado, List<MedioDeContacto> contactos) {
-    this.contactoPredeterminado = contactoPredeterminado;
-    this.mediosDeContactos = contactos;
-  }
-
-  //--------------------- GETTERS Y SETTERS -----------------------------
-
-  public void setContactoPredeterminado (MedioDeContacto contacto) {
-    this.contactoPredeterminado = contacto;
-  }
-
-  public List<MedioDeContacto> getMediosDeContacto(){
-    return mediosDeContactos;
-  }
-
-  public MedioDeContacto getContactoPredeterminado(){
-    if(this.mediosDeContactos.size() == 0 || this.contactoPredeterminado == null){
-      // En este caso, el service deberia encargarse la lanzar una exception especifica, para mejorar
-      // y mantenerlo simple, lanzo una exception en runtime.
-      throw new RuntimeException("El metodo de contacto");
-    }
-    return this.contactoPredeterminado;
-  }
 
   //----------------------------- METODOS ------------------------------
 
-  public void agregarMediosDeContacto(MedioDeContacto[] mediosDeContacto){
-    mediosDeContactos.addAll(List.of(mediosDeContacto));
+  public void agregarContacto(Contacto medioDeContacto){
+    contactos.add(medioDeContacto);
   }
 
-  public void eliminarMedioDeContacto(MedioDeContacto medioDeContacto){
-    mediosDeContactos.remove(medioDeContacto);
+  public void eliminarMedioDeContacto(Contacto medioDeContacto){
+    contactos.remove(medioDeContacto);
   }
 
-  public void sustituirMediosDeContacto(MedioDeContacto[] nuevosMediosDeContacto){
-    mediosDeContactos = List.of(nuevosMediosDeContacto);
-  }
 
 }

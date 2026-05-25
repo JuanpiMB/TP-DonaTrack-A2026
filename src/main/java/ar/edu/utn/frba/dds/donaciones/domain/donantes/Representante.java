@@ -1,29 +1,20 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donantes;
 
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
+import lombok.Data;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
+import java.util.Date;
+
+@Data
 public class Representante {
-
-    private Persona datos;
+    @NonNull private String nombre;
+    private String genero;
+    @NonNull private Date fechaDeNacimiento;
+    @NonNull private String DNI;
+    private String direccion;
     private PerfilDeContacto medioContacto;
-
-    //------------------------------------- GETTERS Y SETTERS ---------------------------
-
-    public Persona getDatos() {
-        return datos;
-    }
-
-    public void setDatos(Persona datos) {
-        this.datos = datos;
-    }
-
-    public PerfilDeContacto getMedioContacto() {
-        return medioContacto;
-    }
-
-    public void setMedioContacto(PerfilDeContacto medioContacto) {
-        this.medioContacto = medioContacto;
-    }
 }
 
 

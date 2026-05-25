@@ -12,5 +12,13 @@ public record DonacionRequest(
         @NotEmpty(message = "La donación debe tener al menos un item") List<ItemDonacionRequest> items
         ){
 
+        public Long getDonanteId(){
+                return this.donanteId;
+        }
+
+        public List<ItemDonacionRequest> getItems(){
+                return this.items;
+        }
+
 }
 
