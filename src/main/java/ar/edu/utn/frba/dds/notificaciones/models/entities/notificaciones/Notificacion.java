@@ -1,42 +1,41 @@
 package ar.edu.utn.frba.dds.notificaciones.models.entities.notificaciones;
 
-
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.EstadoNotificacion;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.TipoEventoNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.medios.MedioDeNotificacion;
+import lombok.Data;
 
+@Data
 public class Notificacion {
     private Destinatario destinatario;
     private String mensaje;
-    private Boolean completada;
+    private EstadoNotificacion estado;
     private MedioDeNotificacion medioElegido;
+    private TipoEventoNotificacion tipoEvento;
 
-    //CONSTRUCTOR
-    public Notificacion(Destinatario destinatario, String mensaje, MedioDeNotificacion medioElegido){
+    public Notificacion(
+            Destinatario destinatario,
+            String mensaje,
+            MedioDeNotificacion medioElegido,
+            TipoEventoNotificacion tipoEvento
+    ) {
         this.destinatario = destinatario;
         this.mensaje = mensaje;
         this.medioElegido = medioElegido;
-        this.completada = false;
-    }
-
-    public void marcarComoCompletada(){
-        this.completada = true;
-    }
-
-    // HAGO LOS SETTERS PARA PODER ACCEDER A ESTOS CAMPOS DESDE ServiceNotificator
-    public Destinatario getDestinatario() {
-        return destinatario;
-    }
-
-    public String getMensaje() {
-        return mensaje;
-    }
-
-    public MedioDeNotificacion getMedioElegido() {
-        return medioElegido;
+        this.tipoEvento = tipoEvento;
+        this.estado = EstadoNotificacion.PENDIENTE;
     }
 
     public Boolean estaCompletada() {
-        return completada;
+        return this.estado == EstadoNotificacion.ENVIADA;
     }
 
+    public void marcarComoEnviada() {
+        this.estado = EstadoNotificacion.ENVIADA;
+    }
+
+    public void marcarComoFallida() {
+        this.estado = EstadoNotificacion.FALLIDA;
+    }
 }

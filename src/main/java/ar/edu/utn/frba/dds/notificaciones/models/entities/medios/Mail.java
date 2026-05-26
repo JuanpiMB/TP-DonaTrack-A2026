@@ -1,13 +1,22 @@
 package ar.edu.utn.frba.dds.notificaciones.models.entities.medios;
 
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.providers.ProveedorDeNotificacion;
+import ar.edu.utn.frba.dds.notificaciones.providers.ProveedorMailSimulado;
 
 public class Mail implements MedioDeNotificacion {
+    private ProveedorDeNotificacion proveedor;
+
+    public Mail() {
+        this.proveedor = new ProveedorMailSimulado();
+    }
+
+    public Mail(ProveedorDeNotificacion proveedor) {
+        this.proveedor = proveedor;
+    }
+
     @Override
     public void notificar(Destinatario destinatario, String mensaje) {
-        System.out.println("=== SIMULACIÓN DE ENVÍO POR MAIL ===");
-        System.out.println("Destinatario: " + destinatario.getNombre());
-        System.out.println("Email: " + destinatario.getEmail());
-        System.out.println("Mensaje: " + mensaje);
+        this.proveedor.enviar(destinatario, mensaje);
     }
 }

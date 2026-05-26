@@ -1,37 +1,31 @@
 package ar.edu.utn.frba.dds;
 
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.medios.Mail;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.medios.MedioDeNotificacion;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.medios.WhatsApp;
+import ar.edu.utn.frba.dds.notificaciones.dtos.SolicitudNotificacionDTO;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.TipoEventoNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.notificaciones.Notificacion;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.notificaciones.ServiceNotificator;
+import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
 
 public class TestSimulacionNotificaciones {
     public static void main(String[] args) {
 
-        MedioDeNotificacion medioPreferido = new Mail();
-        MedioDeNotificacion medioElegido = new WhatsApp();
-
-        Destinatario destinatario = new Destinatario(
+        SolicitudNotificacionDTO solicitud = new SolicitudNotificacionDTO(
                 "Franco Colapinto",
                 "fran.colapa@mail.com",
                 "1133445566",
-                medioPreferido
-        );
-
-        Notificacion notificacion = new Notificacion(
-                destinatario,
                 "Tu donación fue asignada correctamente.",
-                medioElegido
+                "WHATSAPP",
+                TipoEventoNotificacion.DONACION_ASIGNADA_A_DONANTE
         );
 
-        ServiceNotificator serviceNotificator = new ServiceNotificator();
+        NotificacionService notificacionService = new NotificacionService();
 
-        System.out.println("¿La notificación estaba completada antes del envío? " + notificacion.estaCompletada());
+        Notificacion notificacion = notificacionService.enviarSolicitud(solicitud);
 
-        serviceNotificator.enviarNotificacion(notificacion);
-
-        System.out.println("¿La notificación quedó completada después del envío? " + notificacion.estaCompletada());
+        System.out.println("Destinatario: " + notificacion.getDestinatario().getNombre());
+        System.out.println("Mensaje: " + notificacion.getMensaje());
+        System.out.println("Medio elegido: " + notificacion.getMedioElegido().getClass().getSimpleName());
+        System.out.println("Tipo de evento: " + notificacion.getTipoEvento());
+        System.out.println("Estado final: " + notificacion.getEstado());
+        System.out.println("¿La notificación quedó completada? " + notificacion.estaCompletada());
     }
 }
