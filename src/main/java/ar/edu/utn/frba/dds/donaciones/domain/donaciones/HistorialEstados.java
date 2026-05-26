@@ -12,6 +12,6 @@ public class HistorialEstados {
     private final EstadoDonacion estadoAnterior;
     private final EstadoDonacion estadoCambiado;
     private final Date fechaCambio;
-    private final String idUsuarioQueLoCambio;
-    private String motivo;
+    private String idUsuarioQueLoCambio;
+    private final String motivo;
 }

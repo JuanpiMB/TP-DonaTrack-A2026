@@ -9,16 +9,18 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
-public class ListaParaEntregar {
+public class ListaParaEntregar extends EstadoDonacion {
     private final String nombre;
 
-    public HistorialEstados iniciarTraslado(Donacion donacion){
-        // Implementar logica para volver a deposito
-
-        return new HistorialEstados(
+    public void iniciarTraslado(Donacion donacion){
+        // Implementar logica para iniciarTraslado
+        donacion.setEstado(new EnTraslado("En traslado"));
+        var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new EnTraslado("En traslado"),
-                new Date()
+                new Date(),
+                "El traslado se asigno correctamente"
         );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

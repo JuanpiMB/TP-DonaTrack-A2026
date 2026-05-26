@@ -9,13 +9,15 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
-public class Entregada {
+public class Entregada extends EstadoDonacion {
     private String nombre;
 
-    public HistorialEstados marcarComoEntregada (Donacion donacion){
+    public HistorialEstados marcarComoEntregada(Donacion donacion){
         return new HistorialEstados(
                 donacion.getEstado(),
                 new Entregada("Entregada"),
-                new Date());
+                new Date(),
+                "Entregada correctamente"
+        );
     };
 }

@@ -8,7 +8,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public abstract class Necesidad {
+public class Necesidad {
 
     private String descripcion;
     private Subcategoria subcategoria;
@@ -17,17 +17,8 @@ public abstract class Necesidad {
     private Periodo periodo;
     private boolean esExtraordinaria;
 
-
-    //----------------------------- CONSTRUCTOR ------------------------------
-
-    public Necesidad(List<ItemDonacion> bienesPedidos) {
-        this.bienesPedidos = bienesPedidos;
-    }
-
     //----------------------------- METODOS ------------------------------
 
-    //PUEDE SER UN METODO QUE LO RESUELVE LA PROPIA NECESIDAD, O HACER estaSatisfecha COMO ATRIBUTO Y QUE OTRA CLASE
-    //LO EVALÚE Y LA MODIFIQUE.
     public boolean estaSatisfecha(){
         return bienesPedidos.size() >= cantidadSolicitada;
     }

@@ -10,15 +10,18 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
-public class EnDeposito implements EstadoDonacion {
+public class EnDeposito extends EstadoDonacion {
     private final String nombre;
 
-    public EstadoDonacion asignar(Donacion donacion, EntidadBeneficiaria entidadBeneficiaria){
-        //Implementar logica de asignacion
-        return new HistorialEstados(
+    public void asignar(Donacion donacion){
+        //Implementar logica de asignacion de una donacion a una entidad
+        donacion.setEstado(new AsignacionRealizada("Asignada"));
+        var historialNuevo =  new HistorialEstados(
                 donacion.getEstado(),
                 new AsignacionRealizada("Asignada"),
-                new Date()
+                new Date(),
+                "Asignacion realizada correctamente"
         );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

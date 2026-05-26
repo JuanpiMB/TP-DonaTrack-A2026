@@ -9,16 +9,18 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
-public class AsignacionRealizada {
+public class AsignacionRealizada extends EstadoDonacion {
     private final String nombre;
 
-    public HistorialEstados planificarRuta(Donacion donacion){
-        // Implementar logica para planificar una ruta
-
-        return new HistorialEstados(
+    public void planificarRuta(Donacion donacion){
+        //Implementar logica de planificar una ruta
+        donacion.setEstado(new ListaParaEntregar("Lista para Entregar"));
+        var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
-                new AsignacionRealizada("Asignacion Realizada"),
-                new Date()
+                new ListaParaEntregar("Lista para Entregar"),
+                new Date(),
+                "Ruta planificada correctamente"
         );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

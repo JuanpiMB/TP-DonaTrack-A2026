@@ -7,14 +7,17 @@ import lombok.Data;
 import java.util.Date;
 
 @Data
-public class Vencida {
+public class Vencida extends EstadoDonacion {
     private final String nombre;
 
-    public HistorialEstados marcarComoVencida(Donacion donacion){
-        return new HistorialEstados(
+    public void marcarComoVencida(Donacion donacion, String motivo){
+        donacion.setEstado(new Vencida("Vencida"));
+        var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new Vencida("Vencida"),
-                new Date()
+                new Date(),
+                "La entrega no se realizo en el plazo adecuado"
         );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

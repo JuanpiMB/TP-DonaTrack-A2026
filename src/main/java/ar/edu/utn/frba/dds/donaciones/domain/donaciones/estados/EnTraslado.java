@@ -9,14 +9,31 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
-public class EnTraslado {
+public class EnTraslado extends EstadoDonacion{
     private final String nombre;
 
-    public HistorialEstados confirmarEntrega(Donacion donacion){
-        return ((new Entregada("Entregada")).marcarComoEntregada(donacion));
+    @Override
+    public void entregar(Donacion donacion){
+        // logica de entregar donacion
+        donacion.setEstado(new Entregada("Entregada"));
+        var historialNuevo = new HistorialEstados(
+                donacion.getEstado(),
+                new Entregada("Entregada"),
+                new Date(),
+                "Entregada Correctamente"
+        );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 
-    public HistorialEstados marcarComoFallida(Donacion donacion, String motivo){
-        return ((new EntregaFallida("Fallida")).volverADeposito(donacion));
+    public void marcarComoFallida(Donacion donacion, String motivo){
+        // logica de marcar como fallida
+        donacion.setEstado(new EntregaFallida("Entregada"));
+        var historialNuevo = new HistorialEstados(
+                donacion.getEstado(),
+                new EntregaFallida("Entregada"),
+                new Date(),
+                "Entrega fallida"
+        );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

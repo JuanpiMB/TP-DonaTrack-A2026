@@ -9,16 +9,19 @@ import java.util.Date;
 
 @Data
 @AllArgsConstructor
-public class EntregaFallida {
+public class EntregaFallida extends EstadoDonacion {
     private final String nombre;
 
-    public HistorialEstados volverADeposito(Donacion donacion){
+    public void volverADeposito(Donacion donacion){
         // Implementar logica para volver a deposito
-
-        return new HistorialEstados(
+        donacion.setEstado(new EnDeposito("En deposito"));
+        var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
-                new EntregaFallida("Fallida"),
-                new Date()
+                new EnDeposito("En Deposito"),
+                new Date(),
+                "La entrega fallo, vuelve al deposito"
         );
+        donacion.agregarEstadoAlHistorial(historialNuevo);
+
     }
 }
