@@ -11,10 +11,11 @@ import java.util.List;
 @Data
 public class EntidadBeneficiaria {
 
-    private String razonSocial;
-    private String direccion;
-    private List<Necesidad> necesidades;
-    private List<Representante> representantes;
+    @NonNull private String razonSocial;
+    @NonNull private String direccion;
+    @NonNull private List<Necesidad> necesidades;
+    @NonNull private List<Representante> representantes;
+    private Integer cantidadDonacionesTrimestre;
 
     public void agregarNecesidad(Necesidad necesidad){
         necesidades.add(necesidad);
