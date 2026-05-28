@@ -1,22 +1,19 @@
 package ar.edu.utn.frba.dds.notificaciones.services;
 
-import ar.edu.utn.frba.dds.notificaciones.models.entities.medios.MedioDeNotificacion;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.notificaciones.Notificacion;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.notificacion.Notificacion;
+import org.springframework.stereotype.Service;
 
+@Service
 public class EnviadorDeNotificaciones {
 
     public void enviarNotificacion(Notificacion notificacion) {
         try {
-            MedioDeNotificacion medio = notificacion.getMedioElegido();
-
-            medio.notificar(
-                    notificacion.getDestinatario(),
-                    notificacion.getMensaje()
-            );
-
-            notificacion.marcarComoEnviada();
-
+            notificacion.enviar();
         } catch (Exception e) {
+            System.err.println("Error enviando la notificación.");
+            System.err.println("Medio: " + notificacion.getMedioElegido().getClass().getSimpleName());
+            System.err.println("Detalle: " + e.getMessage());
+
             notificacion.marcarComoFallida();
         }
     }
