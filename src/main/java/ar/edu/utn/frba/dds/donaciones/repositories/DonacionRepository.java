@@ -21,14 +21,12 @@ public class DonacionRepository {
     }
 
     public Donacion guardarDonacion (Donacion donacion){
-        validarDonacion(donacion);
         donacionesHechas.add(donacion);
         return donacion;
     }
 
     public Donacion modificarDonacion (Donacion donacion){
-        validarDonacion(donacion);
-        Donacion donacionAModificar = buscarPorIdYEliminar(donacion.getIdDonacion());
+        Donacion donacionAModificar = eliminarDonacion(donacion.getIdDonacion());
 
         if(donacionAModificar == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La donación no fue encontrada");
@@ -42,35 +40,20 @@ public class DonacionRepository {
     }
 
     public Donacion eliminarDonacion(Long idDonacion){
-        if(!(idDonacion instanceof Long)){
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "El id de la donacion es invalido");
+        Donacion donacionAEliminar = buscarDonacionPorId(idDonacion);
+
+        if (donacionAEliminar != null) {
+            donacionesHechas.remove(donacionAEliminar);
         }
-        Donacion donacion = buscarPorIdYEliminar(idDonacion);
-        return donacion;
+
+        return donacionAEliminar;
     }
 
-    public void validarDonacion(Donacion donacion) {
-        if (!(donacion instanceof Donacion)) {
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "La donación es inválida");
-        }
-    }
-
-    public Donacion buscarPorId(Long idDonacion){
-        for(int i = 0; i < donacionesHechas.size(); i++){
-            var donacionAModificar = donacionesHechas.get(i);
-            if(donacionAModificar.getIdDonacion() == idDonacion)
-                return donacionAModificar;
-        }
-        return null;
-    }
-
-    public Donacion buscarPorIdYEliminar(Long idDonacion){
-        for(int i = 0; i < donacionesHechas.size(); i++){
-            var donacionAModificar = donacionesHechas.get(i);
-            if(donacionAModificar.getIdDonacion() == idDonacion)
-                return donacionAModificar;
-        }
-        return null;
+    public Donacion buscarDonacionPorId(Long idDonacion) {
+        return donacionesHechas.stream()
+                .filter(donacion -> donacion.getIdDonacion().equals(idDonacion))
+                .findFirst()
+                .orElse(null);
     }
 
 }

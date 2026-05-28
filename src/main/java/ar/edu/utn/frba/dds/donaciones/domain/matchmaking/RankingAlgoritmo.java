@@ -12,7 +12,4 @@ public class RankingAlgoritmo {
 
     private Algoritmo algoritmo;
     private List<EntidadPuntuada> entidades;
-
-
-
 }

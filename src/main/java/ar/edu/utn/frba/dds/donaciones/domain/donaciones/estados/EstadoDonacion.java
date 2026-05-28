@@ -10,7 +10,7 @@ public abstract class EstadoDonacion {
     protected void operacionNoPermitida() {
         throw new IllegalStateException("No se puede realizar la operacion en este estado");
     }
-    public void asignar(Donacion donacion){ operacionNoPermitida();};
+    public void asignar(Donacion donacion, EntidadBeneficiaria entidadBeneficiaria){ operacionNoPermitida();};
     public void planificarRuta(Donacion donacion){operacionNoPermitida();}
     public void iniciarTraslado(Donacion donacion){operacionNoPermitida();}
     public void entregar(Donacion donacion){operacionNoPermitida();}
