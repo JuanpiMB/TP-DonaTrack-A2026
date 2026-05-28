@@ -1,7 +1,9 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import lombok.Data;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnNotWarDeployment;
 
 import java.util.List;
@@ -9,14 +11,19 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record DonacionRequest(
         @NotNull(message = "El id del donante es obligatorio") Long donanteId,
-        @NotEmpty(message = "La donación debe tener al menos un item") List<ItemDonacionRequest> items
+        @NotEmpty(message = "La donación debe tener al menos un item") List<ItemDonacion> items,
+        @NotNull (message = "La donacion debe tener un id asociado") Long donacionId
         ){
 
         public Long getDonanteId(){
                 return this.donanteId;
         }
 
-        public List<ItemDonacionRequest> getItems(){
+        public Long getDonacionId(){
+                return this.donacionId;
+        }
+
+        public List<ItemDonacion> getItems(){
                 return this.items;
         }
 

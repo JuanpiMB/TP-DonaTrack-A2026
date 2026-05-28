@@ -21,9 +21,13 @@ public class DonacionController {
 		this.donacionService = donacionService;
 	}
 
-	@GetMapping("/")
-	public ResponseEntity<List<Donacion>> obtenerDonaciones() {
-		return ResponseEntity.ok(donacionService.obtenerDonaciones());
+	@GetMapping
+	public ResponseEntity<?> obtenerDonaciones() {
+		List<Donacion> donaciones = donacionService.obtenerDonaciones();
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", donaciones
+		));
 	}
 
 	@PostMapping
@@ -32,17 +36,25 @@ public class DonacionController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
 						"status", "success",
 						"data", donacionCreada
-				));
+		));
 	}
 
 	@PatchMapping("/")
-	public ResponseEntity<Donacion> modificarDonacion(){
-		return ResponseEntity.status(204).build(DonacionService.modificarDonacion());
+	public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonacionRequest request){
+		Donacion donacionModificada = donacionService.modificarDonacion(request);
+		return ResponseEntity.status(HttpStatus.OK).body(Map.of(
+				"status", "success",
+				"data", donacionModificada
+		));
 	}
 
 	@DeleteMapping("/")
-	public ResponseEntity<Donacion> eliminarDonacion(){
-		return ResponseEntity.status(204).build(DonacionService.eliminarDonacion());
+	public ResponseEntity<?> eliminarDonacion(@Valid Long idDonacion){
+		Donacion donacionEliminada = donacionService.eliminarDonacion(idDonacion);
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(Map.of(
+				"status", "success",
+				"data", donacionEliminada
+		));
 	}
 
 

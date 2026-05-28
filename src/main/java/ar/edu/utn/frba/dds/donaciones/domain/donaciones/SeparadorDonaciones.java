@@ -8,5 +8,6 @@ import lombok.NoArgsConstructor;
 public class SeparadorDonaciones {
     public ItemDonacion separarDonacion(Donacion donacion){
         //TODO
+        return null;
     };
 }
