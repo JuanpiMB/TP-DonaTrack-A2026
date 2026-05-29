@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.notificaciones.strategies.implementacion;
 
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
 import com.sendgrid.Method;
 import com.sendgrid.Request;
@@ -8,10 +9,9 @@ import com.sendgrid.Response;
 import com.sendgrid.SendGrid;
 import com.sendgrid.helpers.mail.objects.Content;
 import com.sendgrid.helpers.mail.objects.Email;
+import java.io.IOException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
-import java.io.IOException;
 
 @Component("MAIL")
 public class SendGridMailAdapter implements MedioDeNotificacion {
@@ -27,6 +27,11 @@ public class SendGridMailAdapter implements MedioDeNotificacion {
         this.apiKey = apiKey;
         this.emailOrigen = emailOrigen;
         this.nombreOrigen = nombreOrigen;
+    }
+
+    @Override
+    public MedioNotificacion medio() {
+        return MedioNotificacion.MAIL;
     }
 
     @Override

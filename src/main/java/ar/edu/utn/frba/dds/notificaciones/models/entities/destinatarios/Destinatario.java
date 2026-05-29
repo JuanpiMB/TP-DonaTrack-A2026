@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios;
 
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,6 +14,5 @@ public class Destinatario {
     private String email;
     private String telefono;
     private String whatsapp;
-    private String medioPreferido;
-
+    private MedioNotificacion medioPreferido;
 }

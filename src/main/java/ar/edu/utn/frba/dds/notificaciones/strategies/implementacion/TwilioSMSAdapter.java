@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.notificaciones.strategies.implementacion;
 
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
 import com.twilio.rest.api.v2010.account.Message;
 import com.twilio.type.PhoneNumber;
@@ -15,6 +16,11 @@ public class TwilioSMSAdapter implements MedioDeNotificacion {
             @Value("${twilio.sms.from}") String smsOrigen
     ) {
         this.smsOrigen = smsOrigen;
+    }
+
+    @Override
+    public MedioNotificacion medio() {
+        return MedioNotificacion.SMS;
     }
 
     @Override
