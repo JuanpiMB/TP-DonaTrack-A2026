@@ -13,6 +13,6 @@ public class Destinatario {
     private String email;
     private String telefono;
     private String whatsapp;
-    private MedioDeNotificacion medioPreferido;
+    private String medioPreferido;
 
 }

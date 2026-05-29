@@ -12,17 +12,12 @@ public class Notificacion {
     private Destinatario destinatario;
     private String mensaje;
     private EstadoNotificacion estado;
-    private MedioDeNotificacion medioElegido;
+    private String medioElegido;
     private LocalDateTime fechaCreacion;
     private LocalDateTime fechaEnvio;
     private String claveEvento;
 
-    public Notificacion(
-            Destinatario destinatario,
-            String mensaje,
-            MedioDeNotificacion medioElegido,
-            String claveEvento
-    ) {
+    public Notificacion(Destinatario destinatario,String mensaje, String medioElegido, String claveEvento) {
         this.destinatario = destinatario;
         this.mensaje = mensaje;
         this.medioElegido = medioElegido;
@@ -31,10 +26,6 @@ public class Notificacion {
         this.fechaCreacion = LocalDateTime.now();
     }
 
-    public void enviar() {
-        this.medioElegido.notificar(this.destinatario, this.mensaje);
-        this.marcarComoEnviada();
-    }
 
     public Boolean estaCompletada() {
         return this.estado == EstadoNotificacion.ENVIADA;
