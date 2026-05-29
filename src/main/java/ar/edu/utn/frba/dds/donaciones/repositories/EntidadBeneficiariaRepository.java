@@ -30,11 +30,11 @@ public class EntidadBeneficiariaRepository {
         return entidades.stream()
                 .filter(donacion -> donacion.getIdEntidadBeneficiaria().equals(idDonacion))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
     }
 
     public EntidadBeneficiaria modificarEntidad (EntidadBeneficiaria entidad){
-        EntidadBeneficiaria entidadAModificar = eliminarEntidad(entidad.getIdEntidadBeneficiaria())
+        EntidadBeneficiaria entidadAModificar = eliminarEntidad(entidad.getIdEntidadBeneficiaria());
 
         if (entidadAModificar == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad no fue encontrada");
