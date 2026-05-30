@@ -9,14 +9,12 @@ public class InsigniaObtenidaResponse {
 
   private String nombre;
   private String descripcion;
-  private String imagen;
   private LocalDateTime fechaObtencion;
 
-  private InsigniaObtenidaResponse(String nombre, String descripcion, String imagen, LocalDateTime fechaObtencion) {
+  private InsigniaObtenidaResponse(String nombre, String descripcion, LocalDateTime fechaObtencion) {
 
     this.nombre = nombre;
     this.descripcion = descripcion;
-    this.imagen = imagen;
     this.fechaObtencion = fechaObtencion;
 
   }
@@ -26,7 +24,6 @@ public class InsigniaObtenidaResponse {
     return new InsigniaObtenidaResponse(
         insigniaObtenida.getInsignia().getNombre(),
         insigniaObtenida.getInsignia().getDescripcion(),
-        insigniaObtenida.getInsignia().getImagen(),
         insigniaObtenida.getFechaObtencion()
     );
   }

@@ -6,16 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import java.util.stream.Collectors;
-import lombok.Data;
-import lombok.Getter;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
 public class InsigniasService {
-  
+
   private final N8nDifusionService difusionService;
   private final List<InsigniaObtenida> historial = new ArrayList<>();
 

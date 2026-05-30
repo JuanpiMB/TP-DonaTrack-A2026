@@ -12,9 +12,8 @@ public class MisionCumplidaResponse {
   private String descripcion;
   private LocalDateTime fechaCumplimiento;
 
-  private MisionCumplidaResponse(String misionId, String titulo, String descripcion, LocalDateTime fechaCumplimiento) {
-
-    this.misionId = misionId;
+  private MisionCumplidaResponse(String titulo, String descripcion, LocalDateTime fechaCumplimiento) {
+    
     this.titulo = titulo;
     this.descripcion = descripcion;
     this.fechaCumplimiento = fechaCumplimiento;
@@ -24,7 +23,6 @@ public class MisionCumplidaResponse {
   public static MisionCumplidaResponse from(MisionCumplida misionCumplida) {
 
     return new MisionCumplidaResponse(
-        misionCumplida.getMision().getNombre(),
         misionCumplida.getMision().getTitulo(),
         misionCumplida.getMision().getDescripcion(),
         misionCumplida.getFechaCumplimiento()

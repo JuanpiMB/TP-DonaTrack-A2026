@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import io.micrometer.common.lang.NonNull;
+import lombok.NonNull;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
