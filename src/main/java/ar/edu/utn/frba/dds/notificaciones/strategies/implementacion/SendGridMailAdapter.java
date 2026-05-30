@@ -37,7 +37,6 @@ public class SendGridMailAdapter implements MedioDeNotificacion {
     @Override
     public void notificar(Destinatario destinatario, String mensaje) {
         validarEmailDestinatario(destinatario);
-
         Email from = new Email(this.emailOrigen, this.nombreOrigen);
         Email to = new Email(destinatario.getEmail());
         Content content = new Content("text/plain", mensaje);
