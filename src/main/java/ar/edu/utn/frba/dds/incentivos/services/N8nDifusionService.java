@@ -6,7 +6,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import org.springframework.stereotype.Service;
 
+@Service
 public class N8nDifusionService {
 
   private static final String WEBHOOK_URL = "http://127.0.0.1:5678/webhook/insignia-obtenida";
@@ -16,7 +18,7 @@ public class N8nDifusionService {
       .build();
 
   public void difundirInsignia(InsigniaObtenida insigniaObtenida) {
-    if (!insigniaObtenida.getInsignia().isVisible()) {
+    if (!insigniaObtenida.isEsVisible()) {
       return;
     }
 
