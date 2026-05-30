@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
+import ar.edu.utn.frba.dds.donaciones.models.entities.donantes.Donante;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -8,9 +9,7 @@ import lombok.Getter;
 public class EntradaRanking {
 
   private int posicion;
-  private String mes;
-  private String donanteId;
-  private String donanteNombre;
-  private int cantidadMisiones;
+  private Donante donante;
+  private int cantidadMisionesCumplidas;
   private boolean destacado;
 }

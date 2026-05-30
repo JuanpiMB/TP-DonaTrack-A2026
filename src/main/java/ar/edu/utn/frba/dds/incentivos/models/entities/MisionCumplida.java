@@ -1,14 +1,19 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import lombok.AllArgsConstructor;
+import java.time.LocalDateTime;
 import lombok.Getter;
 
 @Getter
-@AllArgsConstructor
 public class MisionCumplida {
 
-  private String donanteId;
-  private String donanteNombre;
-  private int cantidadMisiones;
-  private String mes;
+  private final Mision mision;
+  private final String donanteId;
+  private final LocalDateTime fechaCumplimiento;
+
+  public MisionCumplida(Mision mision, String donanteId) {
+    this.mision = mision;
+    this.donanteId = donanteId;
+    this.fechaCumplimiento = LocalDateTime.now();
+  }
+
 }
