@@ -1,55 +1,46 @@
 package ar.edu.utn.frba.dds.donaciones.domain.matchmaking;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.Algoritmo;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-
-import java.util.ArrayList;
+import lombok.NonNull;
 import java.util.List;
-import java.util.Random;
-import java.util.stream.Collectors;
 
 @Data
-@AllArgsConstructor
-public class MatchmakingDonaciones {
+public class MatchmakingDonaciones{
+    @NonNull private List<Algoritmo> algoritmosAUtilizar;
+    @NonNull private List<EntidadBeneficiaria> todasEntidades;
 
-    private List<Algoritmo> algoritmosAUtilizar;
-    private List<Donacion> donaciones;
-    private Donacion donacionElegida;
-    private List<EntidadBeneficiaria> todasEntidades;
-
-    public void seleccionarDonacionAleatoria() {
-        List<Donacion> donacionesEnDeposito = donaciones.stream()
-                .filter(d -> d.getEstado() == EstadoDonacion.EN_DEPOSITO)
-                .toList();
-
-        if (!donacionesEnDeposito.isEmpty()) {
-            Random random = new Random();
-
-            int indiceAleatorio = random.nextInt(donacionesEnDeposito.size());
-
-            Donacion donacionElegida = donacionesEnDeposito.get(indiceAleatorio);
-
-            correrAlgoritmos(donacionElegida);
-        }
-    }
-
-    public ProcesoMatchmaking correrAlgoritmos(Donacion donacion){
+    public PropuestaAsignacion procesarDonacion(Donacion donacion) {
         ProcesoMatchmaking proceso = new ProcesoMatchmaking(donacion);
 
-        for(Algoritmo algoritmo : algoritmosAUtilizar){
+        for (Algoritmo algoritmo : algoritmosAUtilizar) {
             List<EntidadPuntuada> resultados = algoritmo.evaluarDonacion(donacion, todasEntidades);
-            proceso.getRankings().add(new RankingAlgoritmo(algoritmo, resultados));
+            proceso.getRankingsGenerados().add(new RankingAlgoritmo(algoritmo, resultados));
         }
 
-        List<EntidadBeneficiaria> coincidencias = proceso.detectarCoincidencias();
+        List<EntidadPuntuada> entidadesSugeridas = proceso.detectarCoincidencias();
 
-        proceso.generarPropuesta();
+        PropuestaAsignacion propuesta = new PropuestaAsignacion();
+        propuesta.setDonacion(donacion);
+        propuesta.setPosiblesEntidades(entidadesSugeridas);
+        propuesta.setEstado(EstadoPropuesta.PENDIENTE);
 
-        return proceso;
+        return propuesta;
     }
 
+
+    public ProcesoMatchmaking correrAlgoritmos(Donacion donacion) {
+        ProcesoMatchmaking proceso = new ProcesoMatchmaking(donacion);
+
+        for (Algoritmo algoritmo : algoritmosAUtilizar) {
+            List<EntidadPuntuada> resultados = algoritmo.evaluarDonacion(donacion, todasEntidades);
+            proceso.getRankingsGenerados().add(new RankingAlgoritmo(algoritmo, resultados));
+        }
+        List<EntidadPuntuada> coincidencias = proceso.detectarCoincidencias();
+        proceso.generarPropuesta();
+        return proceso;
+    }
 }

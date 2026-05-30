@@ -4,13 +4,13 @@ import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NonNull;
 
 import java.util.Date;
 
 @Data
-@AllArgsConstructor
 public class EntregaFallida extends EstadoDonacion {
-    private final String nombre;
+    @NonNull final String nombre;
 
     public void volverADeposito(Donacion donacion){
         // Implementar logica para volver a deposito

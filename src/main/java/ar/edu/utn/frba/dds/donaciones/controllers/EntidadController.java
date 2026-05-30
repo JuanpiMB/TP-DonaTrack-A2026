@@ -43,6 +43,7 @@ public class EntidadController {
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarEntidad(@PathVariable Long id, @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.modificarEntidad(id, entidad);
+        return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
     }
 
     @DeleteMapping("/{id}")

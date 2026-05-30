@@ -5,56 +5,75 @@ import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NonNull;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
-
 @Data
-@AllArgsConstructor
 public class ProcesoMatchmaking {
+    @NonNull private Donacion donacionAsociada;
+    private List<RankingAlgoritmo> rankingsGenerados;
+    private List<EntidadBeneficiaria> coincidenciasMutuas;
+    private boolean requiereRevisionManual;
 
-    private Donacion donacion;
-    private List<EntidadBeneficiaria> coincidencias;
-    private List<RankingAlgoritmo> rankings;
-    private PropuestaAsginacion propuestaFinal;
-
-    public ProcesoMatchmaking(Donacion donacion) {
-    }
-
-    public List<EntidadBeneficiaria> detectarCoincidencias(){
-
-        if(rankings.size() < 2){
-            return Collections.emptyList();
+    public List<EntidadPuntuada> detectarCoincidencias() {
+        if (rankingsGenerados.isEmpty()) {
+            return new ArrayList<>();
         }
 
-        Set<EntidadBeneficiaria> primerConjunto =
-                rankings.get(0).getEntidades().stream().
-                        map(EntidadPuntuada::entidad).
-                        collect(Collectors.toSet());
-
-
-        List<EntidadBeneficiaria> interseccion =
-                rankings.get(1).getEntidades().stream()
+        Set<EntidadBeneficiaria> interseccion = rankingsGenerados.get(0).getEntidades().stream()
                 .map(EntidadPuntuada::entidad)
-                .filter(primerConjunto::contains)
-                .toList();
+                .collect(Collectors.toSet());
 
-        this.coincidencias = interseccion;
+        for (int i = 1; i < rankingsGenerados.size(); i++) {
+            Set<EntidadBeneficiaria> actuales = rankingsGenerados.get(i).getEntidades().stream()
+                    .map(EntidadPuntuada::entidad)
+                    .collect(Collectors.toSet());
+            interseccion.retainAll(actuales);
+        }
 
-        return interseccion;
+        if (!interseccion.isEmpty()) {
+            List<EntidadPuntuada> coincidenciasPuntuadas = new ArrayList<>();
+
+            for (EntidadBeneficiaria entidad : interseccion) {
+                double sumaScores = 0.0;
+
+                for (RankingAlgoritmo ranking : rankingsGenerados) {
+                    sumaScores += ranking.getEntidades().stream()
+                            .filter(ep -> ep.entidad().equals(entidad))
+                            .mapToDouble(EntidadPuntuada::score)
+                            .findFirst()
+                            .orElse(0.0); // Si por algún motivo no está, suma 0
+                }
+
+                double scorePromedio = sumaScores / rankingsGenerados.size();
+                coincidenciasPuntuadas.add(new EntidadPuntuada(entidad, scorePromedio));
+            }
+
+            coincidenciasPuntuadas.sort(Comparator.comparingDouble(EntidadPuntuada::score).reversed());
+            return coincidenciasPuntuadas;
+        }
+
+        List<EntidadPuntuada> todasLasEntidadesPuntuadas = new ArrayList<>();
+
+        for (RankingAlgoritmo ranking : rankingsGenerados) {
+            todasLasEntidadesPuntuadas.addAll(ranking.getEntidades());
+        }
+
+        todasLasEntidadesPuntuadas.sort(Comparator.comparingDouble(EntidadPuntuada::score).reversed());
+
+        return todasLasEntidadesPuntuadas;
     }
 
-    public void generarPropuesta(){
-
-        this.propuestaFinal = new PropuestaAsginacion(
-                this.donacion,
-                this.coincidencias,
-                EstadoPropuesta.PENDIENTE
-        );
-
+    public void generarPropuesta() {
+        // Si hay coincidencias en todos los algoritmos, sugerimos la primera de ellas.
+        // Si no, el administrador tendrá que mirar los rankings por separado.
+        if (!coincidenciasMutuas.isEmpty()) {
+            this.requiereRevisionManual = true; // El admin debe confirmar la coincidencia
+        } else {
+            this.requiereRevisionManual = true; // El admin debe elegir manualmente viendo ambos rankings
+        }
     }
 
 }
