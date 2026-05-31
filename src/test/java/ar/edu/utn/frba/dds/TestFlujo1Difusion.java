@@ -11,8 +11,7 @@ public class TestFlujo1Difusion {
     Insignia insignia = new Insignia(
         "insignia-001",
         "Donante Frecuente",
-        "Completó 10 donaciones en DonaTrack",
-        true
+        "Completó 10 donaciones en DonaTrack"
     );
 
     N8nDifusionService difusionService = new N8nDifusionService();
@@ -22,7 +21,8 @@ public class TestFlujo1Difusion {
         "donante-042",
         "María Gómez",
         "mariagomez.bsky.social",
-        insignia
+        insignia,
+        true
     );
 
     System.out.println("Insignia otorgada: " + resultado.getInsignia().getNombre());

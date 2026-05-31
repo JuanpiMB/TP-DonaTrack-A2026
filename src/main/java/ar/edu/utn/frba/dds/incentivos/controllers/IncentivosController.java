@@ -1,0 +1,62 @@
+package ar.edu.utn.frba.dds.incentivos.controllers;
+
+import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
+import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.responses.InsigniaObtenidaResponse;
+import ar.edu.utn.frba.dds.incentivos.responses.MisionCumplidaResponse;
+import ar.edu.utn.frba.dds.incentivos.responses.ProgresoMisionResponse;
+import ar.edu.utn.frba.dds.incentivos.services.InsigniasService;
+import ar.edu.utn.frba.dds.incentivos.services.MisionesService;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/incentivos")
+@RequiredArgsConstructor
+
+public class IncentivosController {
+
+  private final InsigniasService insigniasService;
+  private final MisionesService misionesService;
+
+  @GetMapping("/donantes/{donanteId}/insignias")
+  public ResponseEntity<?> obtenerInsignias(@PathVariable String donanteId) {
+    List<InsigniaObtenida> insignias = insigniasService.getInsigniasByDonanteId(donanteId);
+    List<InsigniaObtenidaResponse> data = insignias.stream()
+        .map(InsigniaObtenidaResponse::from)
+        .collect(Collectors.toList());
+    return ResponseEntity.ok(Map.of("status", "success", "data", data));
+  }
+
+  @GetMapping("/donantes/{donanteId}/misiones-completadas")
+  public ResponseEntity<?> obtenerMisionesCompletadas(@PathVariable String donanteId) {
+    List<MisionCumplida> misiones = misionesService.obtenerMisionesCompletadas(donanteId);
+    List<MisionCumplidaResponse> data = misiones.stream()
+        .map(MisionCumplidaResponse::from)
+        .collect(Collectors.toList());
+    return ResponseEntity.ok(Map.of("status", "success", "data", data));
+  }
+
+  @GetMapping("/donantes/{donanteId}/mision-activa")
+  public ResponseEntity<?> obtenerMisionActiva(@PathVariable String donanteId) {
+    return misionesService.obtenerMisionActiva(donanteId)
+        .map(progreso -> ResponseEntity.ok(
+            Map.of("status", "success", "data", ProgresoMisionResponse.from(progreso))))
+        .orElse(ResponseEntity.notFound().build());
+  }
+
+  @GetMapping("/donantes/{donanteId}/metricas")
+  public ResponseEntity<?> obtenerMetricas(@PathVariable String donanteId) {
+    return misionesService.obtenerMetricas(donanteId)
+        .map(metricas -> ResponseEntity.ok(
+            Map.of("status", "success", "data", metricas)))
+        .orElse(ResponseEntity.notFound().build());
+  }
+}

@@ -8,10 +8,22 @@ import lombok.NonNull;
 @Data
 public class InsigniaObtenida {
 
-  @NonNull String donanteId;
-  @NonNull private String donanteNombre;
-  @NonNull private String handleBluesky;
-  @NonNull private Insignia insignia;
-  @NonNull private LocalDateTime fechaObtencion;
+  private String donanteId;
+  private String donanteNombre;
+  private String handleBluesky;
+  private Insignia insignia;
+  private LocalDateTime fechaObtencion;
+  private boolean esVisible;
+  @Setter private boolean publicada;
+
+  public InsigniaObtenida(String donanteId, String donanteNombre, String handleBluesky, Insignia insignia, boolean esVisible) {
+    this.donanteId = donanteId;
+    this.donanteNombre = donanteNombre;
+    this.handleBluesky = handleBluesky;
+    this.insignia = insignia;
+    this.fechaObtencion = LocalDateTime.now();
+    this.esVisible = esVisible;
+    this.publicada = false;
+  }
 
 }

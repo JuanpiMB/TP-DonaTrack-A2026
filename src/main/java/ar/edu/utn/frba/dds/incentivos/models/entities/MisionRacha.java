@@ -1,0 +1,32 @@
+package ar.edu.utn.frba.dds.incentivos.models.entities;
+
+import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.Donacion;
+import java.time.LocalDateTime;
+import lombok.Getter;
+
+@Getter
+public class MisionRacha extends Mision {
+
+  private int mesesRequeridos;
+
+  public MisionRacha(String titulo, String nombre, String descripcion, Categoria categoria, int objetivoMision, int mesesRequeridos) {
+    super(titulo, nombre, descripcion, categoria, objetivoMision);
+    this.mesesRequeridos = mesesRequeridos;
+  }
+
+  @Override
+  public void evaluarConDonacion(Donacion donacion, ProgresoMision progreso) {
+    // TODO
+  }
+
+  @Override
+  public boolean puedePerderProgreso() {
+    return true;
+  }
+
+  @Override
+  public void recalcularSiPierde(ProgresoMision progreso, LocalDateTime ahora) {
+    // TODO
+  }
+
+}
