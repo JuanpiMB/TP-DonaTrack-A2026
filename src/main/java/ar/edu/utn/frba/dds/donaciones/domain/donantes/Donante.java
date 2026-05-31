@@ -11,7 +11,6 @@ import java.util.List;
 
 @Data
 public class Donante {
-
     private TipoDonante tipo;
     private PerfilDeContacto perfilDeContacto;
     private Long id;
@@ -25,17 +24,19 @@ public class Donante {
     private String rubro;
     private List<Representante> representantes;
 
-    public Donante(String nombre, PerfilDeContacto contacto){
+    public Donante(String nombre, PerfilDeContacto contacto, Long id){
         this.tipo = TipoDonante.HUMANO;
+        this.id = id;
         this.nombre = nombre;
         this.perfilDeContacto = contacto;
     }
 
-    public Donante(String razonSocial, Organizacion organizacion, String rubro, PerfilDeContacto contacto, List<Representante> representantes){
+    public Donante(String razonSocial, Organizacion organizacion, String rubro, Long id, PerfilDeContacto contacto, List<Representante> representantes){
         this.tipo = TipoDonante.JURIDICO;
         this.razonSocial = razonSocial;
         this.tipoOrganizacion = organizacion;
         this.rubro = rubro;
+        this.id = id;
         this.perfilDeContacto = contacto;
         this.representantes = representantes;
     }
