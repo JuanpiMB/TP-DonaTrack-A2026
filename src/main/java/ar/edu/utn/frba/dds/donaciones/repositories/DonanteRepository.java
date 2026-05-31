@@ -1,6 +1,8 @@
 package ar.edu.utn.frba.dds.donaciones.repositories;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import io.micrometer.common.lang.NonNull;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,9 +32,17 @@ public class DonanteRepository {
     return donante;
   }
 
-  public void eliminarDonante(Long id) {
+  public Donante modificarDonante(Donante donante){
+    Donante donanteAModificar = buscarDonantePorId(donante.getId());
+    donantes.remove(donanteAModificar);
+    donantes.add(donante);
+    return donante;
+  }
+
+  public Donante eliminarDonante(Long id) {
     Donante donante = buscarDonantePorId(id);
     donantes.remove(donante);
+    return donante;
   }
 
 }

@@ -1,7 +1,8 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.Donacion;
 import java.time.LocalDateTime;
+
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

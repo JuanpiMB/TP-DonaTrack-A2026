@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import ar.edu.utn.frba.dds.donaciones.models.entities.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import java.util.Set;
 import lombok.Getter;
 

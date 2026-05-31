@@ -1,17 +1,17 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
+import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
 import java.util.List;
 import java.util.Map;
+
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/donantes")
@@ -28,5 +28,34 @@ public class DonanteController {
     List<Donante> donantes = donanteService.obtenerDonantes();
     return ResponseEntity.ok(Map.of("status", "success", "data", donantes));
   }
+
+  @PostMapping
+  public ResponseEntity<?> crearDonante(@Valid @RequestBody DonanteRequest request) {
+    Donante donanteCreado = donanteService.crearDonante(request);
+    return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+            "status", "success",
+            "data", donanteCreado
+    ));
+  }
+
+  @PatchMapping
+  public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonanteRequest request){
+    Donante donanteModificado = donanteService.modificarDonante(request);
+    return ResponseEntity.status(HttpStatus.OK).body(Map.of(
+            "status", "success",
+            "data", donanteModificado
+    ));
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<?> eliminarDonante(@PathVariable Long id){
+    Donante donanteEliminado = donanteService.eliminarDonante(id);
+
+    return ResponseEntity.ok(Map.of(
+            "status", "success",
+            "data", donanteEliminado
+    ));
+  }
+
 
 }

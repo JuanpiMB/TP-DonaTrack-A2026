@@ -14,7 +14,7 @@ public class InsigniaObtenida {
   private Insignia insignia;
   private LocalDateTime fechaObtencion;
   private boolean esVisible;
-  @Setter private boolean publicada;
+  private boolean publicada;
 
   public InsigniaObtenida(String donanteId, String donanteNombre, String handleBluesky, Insignia insignia, boolean esVisible) {
     this.donanteId = donanteId;
