@@ -34,6 +34,7 @@ public class EntidadBeneficiariaService {
     public EntidadBeneficiaria modificarEntidad(Long id, EntidadBeneficiariaRequest request){
         this.validarId(id);
         EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
+        entidad.setIdEntidadBeneficiaria(id);
         return entidadBeneficiariaRepository.modificarEntidad(entidad);
     }
 

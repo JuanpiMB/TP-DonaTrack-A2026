@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.EntidadBeneficiariaRequest;
 import ar.edu.utn.frba.dds.donaciones.services.EntidadBeneficiariaService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,19 +30,19 @@ public class EntidadController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> buscarEntidadPorId(@PathVariable Long idEntidadBeneficiaria){
-        EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(idEntidadBeneficiaria);
+    public ResponseEntity<?> buscarEntidadPorId(@PathVariable Long id){
+        EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(id);
         return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
     }
 
     @PostMapping
-    public ResponseEntity<?> crearEntidad(@RequestBody EntidadBeneficiariaRequest entidad){
+    public ResponseEntity<?> crearEntidad(@Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.crearEntidad(entidad);
         return ResponseEntity.status(201).body(Map.of("status", "succes", "data", entidad));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizarEntidad(@PathVariable Long id, @RequestBody EntidadBeneficiariaRequest entidad){
+    public ResponseEntity<?> actualizarEntidad(@PathVariable Long id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.modificarEntidad(id, entidad);
         return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
     }
