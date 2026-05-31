@@ -1,10 +1,11 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
+import lombok.Data;
+import lombok.NonNull;
+
+@Data
 public class InsigniaObtenida {
 
   private String donanteId;

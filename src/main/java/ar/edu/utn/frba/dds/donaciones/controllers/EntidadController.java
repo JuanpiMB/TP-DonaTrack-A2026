@@ -1,0 +1,55 @@
+package ar.edu.utn.frba.dds.donaciones.controllers;
+
+import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
+import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
+import ar.edu.utn.frba.dds.donaciones.requests.EntidadBeneficiariaRequest;
+import ar.edu.utn.frba.dds.donaciones.services.EntidadBeneficiariaService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/entidades")
+
+
+public class EntidadController {
+
+    private final EntidadBeneficiariaService entidadBeneficiariaService;
+
+    public EntidadController(EntidadBeneficiariaService entidadBeneficiariaService) {
+        this.entidadBeneficiariaService = entidadBeneficiariaService;
+    }
+
+    @GetMapping
+    public ResponseEntity<?> obtenerEntidades(){
+        List<EntidadBeneficiaria> entidadesBeneficiarias = entidadBeneficiariaService.obtenerEntidades();
+        return ResponseEntity.ok(Map.of("status", "succes", "data", entidadesBeneficiarias));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> buscarEntidadPorId(@PathVariable Long idEntidadBeneficiaria){
+        EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(idEntidadBeneficiaria);
+        return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
+    }
+
+    @PostMapping
+    public ResponseEntity<?> crearEntidad(@RequestBody EntidadBeneficiariaRequest entidad){
+        entidadBeneficiariaService.crearEntidad(entidad);
+        return ResponseEntity.status(201).body(Map.of("status", "succes", "data", entidad));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> actualizarEntidad(@PathVariable Long id, @RequestBody EntidadBeneficiariaRequest entidad){
+        entidadBeneficiariaService.modificarEntidad(id, entidad);
+        return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminarEntidad(@PathVariable Long id){
+        entidadBeneficiariaService.eliminarEntidad(id);
+        return ResponseEntity.ok(Map.of("status", "succes", "message", "Entidad eliminada"));
+    }
+
+}
