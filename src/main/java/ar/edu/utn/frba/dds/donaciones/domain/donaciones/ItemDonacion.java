@@ -11,7 +11,6 @@ public class ItemDonacion {
     private Integer cantidad;
     private Boolean esUsado;
     private LocalDate fechaDeVencimiento;
-    private Donacion donacionOrigen;
 
     //----------------------------- METODOS ------------------------------
 

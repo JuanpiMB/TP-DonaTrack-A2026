@@ -45,7 +45,6 @@ public class DonacionRepository {
         if (donacionAEliminar != null) {
             donacionesHechas.remove(donacionAEliminar);
         }
-
         return donacionAEliminar;
     }
 

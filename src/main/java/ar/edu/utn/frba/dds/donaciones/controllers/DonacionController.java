@@ -39,7 +39,7 @@ public class DonacionController {
 		));
 	}
 
-	@PatchMapping("/")
+	@PatchMapping
 	public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonacionRequest request){
 		Donacion donacionModificada = donacionService.modificarDonacion(request);
 		return ResponseEntity.status(HttpStatus.OK).body(Map.of(
@@ -48,15 +48,15 @@ public class DonacionController {
 		));
 	}
 
-	@DeleteMapping("/")
-	public ResponseEntity<?> eliminarDonacion(@Valid Long idDonacion){
-		Donacion donacionEliminada = donacionService.eliminarDonacion(idDonacion);
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(Map.of(
+	@DeleteMapping("/{id}")
+	public ResponseEntity<?> eliminarDonacion(@PathVariable Long id){
+		Donacion donacionEliminada = donacionService.eliminarDonacion(id);
+
+		return ResponseEntity.ok(Map.of(
 				"status", "success",
 				"data", donacionEliminada
 		));
 	}
-
 
 
 	@GetMapping("/mensaje")
