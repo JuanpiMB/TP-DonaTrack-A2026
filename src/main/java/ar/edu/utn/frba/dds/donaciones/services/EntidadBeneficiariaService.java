@@ -27,13 +27,13 @@ public class EntidadBeneficiariaService {
     }
 
     public EntidadBeneficiaria crearEntidad(EntidadBeneficiariaRequest request) {
-        EntidadBeneficiaria entidad = new EntidadBeneficiaria( request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
+        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.idEntidadBeneficiaria(), request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
         return entidadBeneficiariaRepository.guardarEntidad(entidad);
     }
 
     public EntidadBeneficiaria modificarEntidad(Long id, EntidadBeneficiariaRequest request){
         this.validarId(id);
-        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
+        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.idEntidadBeneficiaria(), request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
         entidad.setIdEntidadBeneficiaria(id);
         return entidadBeneficiariaRepository.modificarEntidad(entidad);
     }
