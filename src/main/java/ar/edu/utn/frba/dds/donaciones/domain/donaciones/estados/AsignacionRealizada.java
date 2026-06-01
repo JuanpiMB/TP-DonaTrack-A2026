@@ -15,13 +15,13 @@ public class AsignacionRealizada extends EstadoDonacion {
 
     public void planificarRuta(DonacionResultante donacion){
         //Implementar logica de planificar una ruta
-        donacion.setEstado(new ListaParaEntregar("Lista para Entregar"));
         var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new ListaParaEntregar("Lista para Entregar"),
                 new Date(),
                 "Ruta planificada correctamente"
         );
+        donacion.setEstado(new ListaParaEntregar("Lista para Entregar"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

@@ -23,6 +23,7 @@ public class EnDeposito extends EstadoDonacion {
                 new Date(),
                 "Asignacion realizada correctamente"
         );
+        donacion.setEstado(new AsignacionRealizada("Asignada"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

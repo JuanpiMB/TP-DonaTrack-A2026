@@ -15,13 +15,13 @@ public class EntregaFallida extends EstadoDonacion {
 
     public void volverADeposito(DonacionResultante donacion){
         // Implementar logica para volver a deposito
-        donacion.setEstado(new EnDeposito("En deposito"));
         var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new EnDeposito("En Deposito"),
                 new Date(),
                 "La entrega fallo, vuelve al deposito"
         );
+        donacion.setEstado(new EnDeposito("En deposito"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
 
     }

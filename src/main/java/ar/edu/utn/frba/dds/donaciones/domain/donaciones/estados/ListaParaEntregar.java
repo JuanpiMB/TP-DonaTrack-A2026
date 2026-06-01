@@ -15,13 +15,13 @@ public class ListaParaEntregar extends EstadoDonacion {
 
     public void iniciarTraslado(DonacionResultante donacion){
         // Implementar logica para iniciarTraslado
-        donacion.setEstado(new EnTraslado("En traslado"));
         var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new EnTraslado("En traslado"),
                 new Date(),
                 "El traslado se asigno correctamente"
         );
+        donacion.setEstado(new EnTraslado("En traslado"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

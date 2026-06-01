@@ -13,12 +13,14 @@ import java.util.Date;
 public class Entregada extends EstadoDonacion {
     private String nombre;
 
-    public HistorialEstados marcarComoEntregada(DonacionResultante donacion){
-        return new HistorialEstados(
+    public void marcarComoEntregada(DonacionResultante donacion){
+        var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new Entregada("Entregada"),
                 new Date(),
-                "Entregada correctamente"
+                "La entrega se realizo correctamente"
         );
-    };
+        donacion.setEstado(new Entregada("Entregada"));
+        donacion.agregarEstadoAlHistorial(historialNuevo);
+    }
 }

@@ -16,13 +16,13 @@ public class EnTraslado extends EstadoDonacion{
     @Override
     public void entregar(DonacionResultante donacion){
         // logica de entregar donacion
-        donacion.setEstado(new Entregada("Entregada"));
         var historialNuevo = new HistorialEstados(
                 donacion.getEstado(),
                 new Entregada("Entregada"),
                 new Date(),
                 "Entregada Correctamente"
         );
+        donacion.setEstado(new Entregada("Entregada"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 
