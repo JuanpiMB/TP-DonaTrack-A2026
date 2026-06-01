@@ -33,20 +33,10 @@ public class EntidadBeneficiariaRepository {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
     }
 
-    public EntidadBeneficiaria modificarEntidad (EntidadBeneficiaria entidad){
-        EntidadBeneficiaria entidadAModificar = eliminarEntidad(entidad.getIdEntidadBeneficiaria());
-
-        if (entidadAModificar == null){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad no fue encontrada");
-        }
-
-        entidad.setIdEntidadBeneficiaria(entidadAModificar.getIdEntidadBeneficiaria());
-        entidad.setDireccion(entidadAModificar.getDireccion());
-        entidad.setNecesidades(entidadAModificar.getNecesidades());
-        entidad.setRepresentantes(entidadAModificar.getRepresentantes());
-        entidad.setRazonSocial(entidadAModificar.getRazonSocial());
-        entidad.setCantidadDonacionesTrimestre(entidadAModificar.getCantidadDonacionesTrimestre());
-        entidades.add(entidad);
+    public EntidadBeneficiaria modificarEntidad(EntidadBeneficiaria datos) {
+        EntidadBeneficiaria entidad = buscarEntidadPorId(datos.getIdEntidadBeneficiaria());
+        entidad.setRazonSocial(datos.getRazonSocial());
+        entidad.setDireccion(datos.getDireccion());
         return entidad;
     }
 
