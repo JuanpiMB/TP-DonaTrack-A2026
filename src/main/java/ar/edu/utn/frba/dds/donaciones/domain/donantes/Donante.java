@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -22,13 +23,16 @@ public class Donante {
     private String razonSocial;
     private Organizacion tipoOrganizacion;
     private String rubro;
+    private String usuarioBluesky;
     private List<Representante> representantes;
+    private LocalDate ultimaDonacion;
 
     public Donante(String nombre, PerfilDeContacto contacto, Long id){
         this.tipo = TipoDonante.HUMANO;
         this.id = id;
         this.nombre = nombre;
         this.perfilDeContacto = contacto;
+        this.ultimaDonacion = LocalDate.of(2018, 2, 28);
     }
 
     public Donante(String razonSocial, Organizacion organizacion, String rubro, Long id, PerfilDeContacto contacto, List<Representante> representantes){

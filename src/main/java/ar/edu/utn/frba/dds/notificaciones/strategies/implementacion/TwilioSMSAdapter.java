@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.notificaciones.strategies.implementacion;
 
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
@@ -19,17 +20,18 @@ public class TwilioSMSAdapter implements MedioDeNotificacion {
     }
 
     @Override
-    public MedioNotificacion medio() {
-        return MedioNotificacion.SMS;
+    public TipoContacto medio() {
+        return TipoContacto.SMS;
     }
 
     @Override
     public void notificar(Destinatario destinatario, String mensaje) {
         Message message = Message.creator(
-                new PhoneNumber(formatearTelefono(destinatario.getTelefono())),
+                new PhoneNumber(formatearTelefono(destinatario.getContactoPreferido().getContacto())),
                 new PhoneNumber(this.smsOrigen),
                 mensaje
         ).create();
+
 
         System.out.println("SMS enviado correctamente. SID: " + message.getSid());
     }

@@ -1,9 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.contactos;
 
-import lombok.Data;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,8 +8,8 @@ import java.util.List;
 @Data
 public class PerfilDeContacto {
 
-  private List<Contacto> contactos;
-  private Contacto contactoPredeterminado;
+  @NonNull private List<Contacto> contactos;
+  @NonNull private Contacto contactoPredeterminado;
 
 
   //----------------------------- METODOS ------------------------------

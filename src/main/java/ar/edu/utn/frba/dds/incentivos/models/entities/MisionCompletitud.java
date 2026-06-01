@@ -9,8 +9,8 @@ public class MisionCompletitud extends Mision {
 
   private Set<Categoria> categoriasObjetivo;
 
-  public MisionCompletitud(String titulo, String nombre, String descripcion, Categoria categoria, int objetivoMision, Set<Categoria> categoriasObjetivo) {
-    super(titulo, nombre, descripcion, categoria, objetivoMision);
+  public MisionCompletitud(String titulo, String nombre, String descripcion, Categoria categoria, Insignia insignia, int objetivoMision, Set<Categoria> categoriasObjetivo) {
+    super(titulo, nombre, descripcion, categoria, insignia, objetivoMision);
     this.categoriasObjetivo = categoriasObjetivo;
   }
 

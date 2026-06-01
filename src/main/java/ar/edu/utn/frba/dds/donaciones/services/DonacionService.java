@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
+import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
 import org.apache.coyote.BadRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,10 @@ import java.util.List;
 @Service
 public class DonacionService {
 	private final DonacionRepository donacionRepository;
+	private final NotificacionService notificacionService;
 
-	public DonacionService(DonacionRepository donacionRepository){
+	public DonacionService(DonacionRepository donacionRepository, NotificacionService notificacionService){
+		this.notificacionService = notificacionService;
 		this.donacionRepository = donacionRepository;
 	}
 
@@ -33,6 +36,7 @@ public class DonacionService {
 		donacion.setEstado(null);
 		donacion.setHistorialEstados(historial);
 		donacion.setDescripcionGeneral(null);
+
 		return donacionRepository.guardarDonacion(donacion);
 	}
 

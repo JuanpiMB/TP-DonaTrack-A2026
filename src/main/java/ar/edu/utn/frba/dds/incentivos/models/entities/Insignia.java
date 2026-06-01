@@ -9,7 +9,6 @@ public class Insignia {
   private String id;
   private String nombre;
   private String descripcion;
-  @Setter private Mision misionDondeSeObtuvo;
 
   public Insignia(String id, String nombre, String descripcion) {
     this.id = id;

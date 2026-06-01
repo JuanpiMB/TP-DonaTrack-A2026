@@ -3,6 +3,10 @@ package ar.edu.utn.frba.dds.donaciones.services;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.Temporal;
 import java.util.List;
 
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
@@ -41,6 +45,24 @@ public class DonanteService {
       validarId(id);
       return donanteRepository.eliminarDonante(id);
     }
+
+  public List<Donante> obtenerDonantesInactivos() {
+
+    LocalDate hoy = LocalDate.now();
+
+    return donanteRepository.obtenerDonantes()
+            .stream()
+            .filter(donante -> donante.getUltimaDonacion() != null)
+            .filter(donante -> {
+              long dias = ChronoUnit.DAYS.between(
+                      (Temporal) donante.getUltimaDonacion(),
+                      hoy
+              );
+
+              return dias >= 20;
+            })
+            .toList();
+  }
 
   private void validarDonanteBody(DonanteRequest request) {
     if (request == null) {

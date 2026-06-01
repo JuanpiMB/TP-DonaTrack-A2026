@@ -9,8 +9,8 @@ public class MisionRacha extends Mision {
 
   private int mesesRequeridos;
 
-  public MisionRacha(String titulo, String nombre, String descripcion, Categoria categoria, int objetivoMision, int mesesRequeridos) {
-    super(titulo, nombre, descripcion, categoria, objetivoMision);
+  public MisionRacha(String titulo, String nombre, String descripcion, Categoria categoria, Insignia insignia, int objetivoMision, int mesesRequeridos) {
+    super(titulo, nombre, descripcion, categoria, insignia, objetivoMision);
     this.mesesRequeridos = mesesRequeridos;
   }
 
