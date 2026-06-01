@@ -9,6 +9,8 @@ import java.util.List;
 
 @Data
 public class Necesidad {
+    private Long id;
+    private Long idEntidad;
 
     private String descripcion;
     private Subcategoria subcategoria;
