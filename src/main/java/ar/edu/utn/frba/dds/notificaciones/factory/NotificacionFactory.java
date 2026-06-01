@@ -10,7 +10,7 @@ public class NotificacionFactory {
 	static {
 		templates.put(
 				"donante.inactivo",
-				"¡Hola {{nombre}}! Notamos que no registraste interacciones en los últimos 20 días. ¡Tu colaboración es el motor de la ONG! Sumate con una nueva donación hoy."
+				"Hola {{nombre}}, volve a donar vida"
 		);
 		templates.put(
 				"donacion.asignada.entidad",
