@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.donaciones.domain.matchmaking;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
+import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
@@ -55,6 +56,7 @@ public class ProcesoMatchmaking {
             return coincidenciasPuntuadas;
         }
 
+
         List<EntidadPuntuada> todasLasEntidadesPuntuadas = new ArrayList<>();
 
         for (RankingAlgoritmo ranking : rankingsGenerados) {
@@ -65,6 +67,7 @@ public class ProcesoMatchmaking {
 
         return todasLasEntidadesPuntuadas;
     }
+
 
     public void generarPropuesta() {
         // Si hay coincidencias en todos los algoritmos, sugerimos la primera de ellas.

@@ -4,7 +4,10 @@ import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.EntidadPuntuada;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
+import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
+import ar.edu.utn.frba.dds.donaciones.services.EntidadBeneficiariaService;
 
 import java.util.List;
 import java.util.Objects;
@@ -16,41 +19,45 @@ public class PrioridadSubAtendidos implements Algoritmo {
 
     @Override
     public String getNombre() {
-        return "Prioridad a Organizaciones Sub-atendidos";
+        return "Prioridad a Organizaciones Sub-atendidas";
     }
 
     @Override
-    public List<EntidadPuntuada> evaluarDonacion(Donacion donacion, List<EntidadBeneficiaria> entidades) {
-        return entidades.stream()
-                .map(entidad -> calcularScoreSubAtendidos(donacion, entidad))
-                .filter(ep -> ep.score() > 0.0)
+    public List<NecesidadPuntuada> evaluarItemDonacion(ItemDonacion itemDonacion, List<Necesidad> necesidades, List<EntidadBeneficiaria> entidades) {
+        return necesidades.stream()
+                .map(necesidad -> new NecesidadPuntuada(necesidad, calcularScore(itemDonacion, necesidad, entidades)))
+                .filter(np -> np.score() > 0)
                 .sorted()
                 .limit(10)
-                .collect(Collectors.toList());
+                .toList();
     }
 
-    private EntidadPuntuada calcularScoreSubAtendidos(Donacion donacion, EntidadBeneficiaria entidad) {
-        boolean esCompatible = false;
-        for (ItemDonacion item : donacion.getBienesDonados()) {
-            if (item.estaVencido()) continue;
+    public List<EntidadPuntuada> transformarAEntidades(List<NecesidadPuntuada> necesidadesPuntuadas) {
+        EntidadBeneficiariaRepository entidadBeneficiariaRepository = new EntidadBeneficiariaRepository();
+        return necesidadesPuntuadas.stream()
+                .map(np -> {EntidadBeneficiaria entidad =
+                        entidadBeneficiariaRepository.buscarEntidadPorId(np.necesidad().getIdEntidad());
 
-            for (Necesidad necesidad : entidad.getNecesidades()) {
-                if (Objects.equals(necesidad.getSubcategoria(), item.getBienADonar().getSubcategoria())) {
-                    esCompatible = true;
-                    break;
-                }
-            }
-            if (esCompatible) break;
-        }
+                    return new EntidadPuntuada(entidad, np.score());})
+                .toList();
+    }
 
-        if (!esCompatible) {
-            return new EntidadPuntuada(entidad, 0.0);
+    private double calcularScore(
+            ItemDonacion itemDonacion,
+            Necesidad necesidad,
+            List<EntidadBeneficiaria> entidades) {
+
+        EntidadBeneficiaria entidad = entidades.stream()
+                .filter(e -> e.getIdEntidadBeneficiaria().equals(necesidad.getIdEntidad()))
+                .findFirst()
+                .orElse(null);
+
+        if (entidad == null) {
+            return 0;
         }
 
         int cantDonacionesTrimestre = entidad.getCantidadDonacionesTrimestre();
 
-        double score = 1.0 / (1.0 + (alpha * cantDonacionesTrimestre));
-
-        return new EntidadPuntuada(entidad, score);
+        return 1.0 / (1.0 + alpha * cantDonacionesTrimestre);
     }
 }
