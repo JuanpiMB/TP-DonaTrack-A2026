@@ -23,6 +23,5 @@ public class EntregaFallida extends EstadoDonacion {
         );
         donacion.setEstado(new EnDeposito("En deposito"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
-
     }
 }

@@ -16,7 +16,7 @@ public class EnDeposito extends EstadoDonacion {
 
     public void asignar(DonacionResultante donacion){
         //Implementar logica de asignacion de una donacion a una entidad
-        donacion.setEstado(new AsignacionRealizada("Asignada"));
+
         var historialNuevo =  new HistorialEstados(
                 donacion.getEstado(),
                 new AsignacionRealizada("Asignada"),

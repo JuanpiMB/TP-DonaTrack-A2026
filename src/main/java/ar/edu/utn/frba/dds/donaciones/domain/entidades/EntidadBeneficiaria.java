@@ -11,7 +11,7 @@ import java.util.List;
 @Data
 public class EntidadBeneficiaria {
 
-    private Long idEntidadBeneficiaria;
+    @NonNull private Long idEntidadBeneficiaria;
     @NonNull private String razonSocial;
     @NonNull private String direccion;
     @NonNull private List<Necesidad> necesidades;

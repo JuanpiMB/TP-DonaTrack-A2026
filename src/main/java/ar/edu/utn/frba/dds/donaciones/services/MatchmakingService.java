@@ -9,10 +9,12 @@ import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.Algoritmo;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class MatchmakingService{
     private EntidadBeneficiariaRepository entidadBeneficiariaRepository;
     private NecesidadRepository necesidadRepository;

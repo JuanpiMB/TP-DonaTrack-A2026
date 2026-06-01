@@ -16,10 +16,10 @@ public class PropuestaRepository {
     @NonNull List<PropuestaAsignacion> propuestas = new ArrayList<>();
 
     public List<PropuestaAsignacion> obtenerPropuestas(){
-        return propuestas;
+        return this.propuestas;
     }
 
     public void añadirPropuestas(List<PropuestaAsignacion> propuestas){
-        propuestas.addAll(propuestas);
+        this.propuestas.addAll(propuestas);
     }
 }
