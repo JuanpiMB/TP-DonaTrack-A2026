@@ -1,12 +1,32 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
+import ar.edu.utn.frba.dds.donaciones.services.PropuestaService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/administrador")
 public class AdministradorController {
-// Controller para poder hacer el test de rankings y seleccion entidad final
+    PropuestaService propuestaService;
+    public AdministradorController(PropuestaService propuestaService){
+        this.propuestaService = propuestaService;
+
+    }
+
+    @GetMapping("/propuestas")
+    public ResponseEntity<?> obtenerPropuestas() {
+        List<PropuestaAsignacion> propuestas = propuestaService.obtenerPropuestas();
+        return ResponseEntity.ok(Map.of(
+                "status", "success",
+                "data", propuestas
+        ));
+    }
+
 
 }

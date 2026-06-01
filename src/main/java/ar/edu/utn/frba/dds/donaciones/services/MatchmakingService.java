@@ -16,21 +16,24 @@ import java.util.List;
 public class MatchmakingService{
     private EntidadBeneficiariaRepository entidadBeneficiariaRepository;
     private NecesidadRepository necesidadRepository;
-    public MatchmakingService(EntidadBeneficiariaRepository entidadBeneficiariaRepository, NecesidadRepository necesidadRepository){
+    private PropuestaService propuestaService;
+    public MatchmakingService(EntidadBeneficiariaRepository entidadBeneficiariaRepository, NecesidadRepository necesidadRepository, PropuestaService propuestaService ){
         this.entidadBeneficiariaRepository = entidadBeneficiariaRepository;
+        this.propuestaService = propuestaService;
         this.necesidadRepository = necesidadRepository;
     }
 
-    public List<PropuestaAsignacion> ejecutarMatchmaking(List<Algoritmo> algoritmos, Donacion donacion){
+    public void ejecutarMatchmaking(List<Algoritmo> algoritmos, Donacion donacion){
         List<PropuestaAsignacion> propuestas = new ArrayList<>();
         List<EntidadBeneficiaria> entidades = entidadBeneficiariaRepository.getEntidades();
         List<Necesidad> necesidades = necesidadRepository.getNecesidades();
+
         MatchmakingDonaciones matchmaking = new MatchmakingDonaciones(algoritmos, necesidades, entidades);
 
         for(DonacionResultante donacionResultante: donacion.getBienesDonados()){
             PropuestaAsignacion propuesta = matchmaking.procesarDonacion(donacionResultante);
             propuestas.add(propuesta);
         }
-        return propuestas;
+        propuestaService.añadirPropuestas(propuestas);
     }
 }
