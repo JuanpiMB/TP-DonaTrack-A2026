@@ -2,6 +2,8 @@ package ar.edu.utn.frba.dds.incentivos.models.entities;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import java.time.LocalDateTime;
+
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import lombok.Getter;
 
 @Getter
@@ -15,7 +17,7 @@ public class MisionRacha extends Mision {
   }
 
   @Override
-  public void evaluarConDonacion(Donacion donacion, ProgresoMision progreso) {
+  public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
     // TODO
   }
 

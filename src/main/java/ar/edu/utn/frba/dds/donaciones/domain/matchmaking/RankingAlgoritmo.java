@@ -10,5 +10,5 @@ import java.util.List;
 @Data
 public class RankingAlgoritmo {
     @NonNull Algoritmo algoritmo;
-    @NonNull private List<EntidadPuntuada> entidades;
+    @NonNull private List<NecesidadPuntuada> necesidades;
 }

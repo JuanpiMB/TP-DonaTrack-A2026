@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.Entregada;
 import lombok.Getter;
 
@@ -15,7 +16,7 @@ public class MisionDonacionesExitosas extends Mision {
   }
 
   @Override
-  public void evaluarConDonacion(Donacion donacion, ProgresoMision progreso) {
+  public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
     if (donacion.getEstado() instanceof Entregada) {
       progreso.setObjetivosActuales(progreso.getObjetivosActuales() + 1);
     }

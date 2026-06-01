@@ -1,5 +1,5 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -11,7 +11,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record DonacionRequest(
         @NotNull(message = "El id del donante es obligatorio") Long donanteId,
-        @NotEmpty(message = "La donación debe tener al menos un item") List<ItemDonacion> items,
+        @NotEmpty(message = "La donación debe tener al menos un item") List<DonacionResultante> items,
         @NotNull (message = "La donacion debe tener un id asociado") Long donacionId
         ){
 
@@ -23,7 +23,7 @@ public record DonacionRequest(
                 return this.donacionId;
         }
 
-        public List<ItemDonacion> getItems(){
+        public List<DonacionResultante> getItems(){
                 return this.items;
         }
 

@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +13,7 @@ import java.util.Date;
 public class EntregaFallida extends EstadoDonacion {
     @NonNull final String nombre;
 
-    public void volverADeposito(Donacion donacion){
+    public void volverADeposito(DonacionResultante donacion){
         // Implementar logica para volver a deposito
         donacion.setEstado(new EnDeposito("En deposito"));
         var historialNuevo = new HistorialEstados(

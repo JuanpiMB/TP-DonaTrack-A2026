@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.incentivos.models.entities;
 import java.time.LocalDateTime;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -17,7 +18,7 @@ public abstract class Mision {
   private Insignia insignia;
   private int objetivoMision;
 
-  public abstract void evaluarConDonacion(Donacion donacion, ProgresoMision progreso);
+  public abstract void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso);
 
   public boolean puedePerderProgreso() {
     return false;
