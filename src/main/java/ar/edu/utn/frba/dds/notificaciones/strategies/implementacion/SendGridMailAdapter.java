@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.notificaciones.strategies.implementacion;
 
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
@@ -30,15 +31,14 @@ public class SendGridMailAdapter implements MedioDeNotificacion {
     }
 
     @Override
-    public MedioNotificacion medio() {
-        return MedioNotificacion.MAIL;
+    public TipoContacto medio() {
+        return TipoContacto.EMAIL;
     }
 
     @Override
     public void notificar(Destinatario destinatario, String mensaje) {
-        validarEmailDestinatario(destinatario);
         Email from = new Email(this.emailOrigen, this.nombreOrigen);
-        Email to = new Email(destinatario.getEmail());
+        Email to = new Email(destinatario.getContactoPreferido().getContacto());
         Content content = new Content("text/plain", mensaje);
 
         com.sendgrid.helpers.mail.Mail mail = new com.sendgrid.helpers.mail.Mail(
@@ -71,12 +71,6 @@ public class SendGridMailAdapter implements MedioDeNotificacion {
 
         } catch (IOException e) {
             throw new RuntimeException("Error de comunicación con SendGrid", e);
-        }
-    }
-
-    private void validarEmailDestinatario(Destinatario destinatario) {
-        if (destinatario.getEmail() == null || destinatario.getEmail().isBlank()) {
-            throw new RuntimeException("El destinatario no tiene email configurado");
         }
     }
 }

@@ -14,6 +14,7 @@ public abstract class Mision {
   private String nombre;
   private String descripcion;
   private Categoria categoria;
+  private Insignia insignia;
   private int objetivoMision;
 
   public abstract void evaluarConDonacion(Donacion donacion, ProgresoMision progreso);

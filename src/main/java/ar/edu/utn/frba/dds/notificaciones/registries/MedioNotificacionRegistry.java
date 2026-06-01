@@ -1,16 +1,18 @@
 package ar.edu.utn.frba.dds.notificaciones.registries;
 
-import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
+import org.springframework.stereotype.Component;
+
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import org.springframework.stereotype.Component;
 
 @Component
 public class MedioNotificacionRegistry {
-    private final Map<MedioNotificacion, MedioDeNotificacion> mediosDisponibles;
+
+    private final Map<TipoContacto, MedioDeNotificacion> mediosDisponibles;
 
     public MedioNotificacionRegistry(List<MedioDeNotificacion> mediosDisponibles) {
         this.mediosDisponibles = mediosDisponibles.stream()
@@ -20,13 +22,14 @@ public class MedioNotificacionRegistry {
                 ));
     }
 
-    public MedioDeNotificacion obtenerMedio(MedioNotificacion medio) {
-        MedioDeNotificacion medioDeNotificacion = this.mediosDisponibles.get(medio);
+    public MedioDeNotificacion obtenerMedio(TipoContacto tipoContacto) {
 
-        if (medioDeNotificacion == null) {
-            throw new RuntimeException("No existe un medio de notificación registrado para: " + medio);
+        MedioDeNotificacion medio = mediosDisponibles.get(tipoContacto);
+
+        if (medio == null) {
+            throw new RuntimeException("No existe un medio de notificación registrado para: " + tipoContacto);
         }
 
-        return medioDeNotificacion;
+        return medio;
     }
 }

@@ -1,20 +1,35 @@
 package ar.edu.utn.frba.dds.donaciones.repositories;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
+import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
-import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
+import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
 import io.micrometer.common.lang.NonNull;
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Repository
 public class DonanteRepository {
 
-  @NonNull
-  private List<Donante> donantes = new ArrayList<>();
+  @NonNull private List<Donante> donantes = new ArrayList<>(List.of(
+          new Donante(
+                  "Maximiliano Salas",
+                  new PerfilDeContacto(List.of(
+                            new Contacto("fernandocab912@gmail.com", TipoContacto.EMAIL),
+                            new Contacto("+5491124943277", TipoContacto.WHATSAPP),
+                            new Contacto("+541124943277", TipoContacto.SMS)
+                          ),
+                          new Contacto("+541124943277", TipoContacto.SMS)
+                  ),
+                  31L
+            ))
+          );
+
 
   public List<Donante> obtenerDonantes() {
     return donantes;

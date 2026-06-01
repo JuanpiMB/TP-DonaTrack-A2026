@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.notificaciones.services;
 
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
 import ar.edu.utn.frba.dds.notificaciones.factory.NotificacionFactory;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
@@ -19,11 +20,11 @@ public class NotificacionService {
 
     public Notificacion procesarYEnviar(
             Destinatario destinatario,
-            MedioNotificacion medioRequerido,
+            TipoContacto medioRequerido,
             String claveEvento,
             Map<String, String> datosEvento
     ) {
-        MedioNotificacion medioAUsar = this.resolverMedio(destinatario, medioRequerido);
+        TipoContacto medioAUsar = this.resolverMedio(destinatario, medioRequerido);
 
         String mensajeRenderizado = NotificacionFactory.crearMensaje(
                 claveEvento,
@@ -38,28 +39,32 @@ public class NotificacionService {
                 claveEvento
         );
 
-        MedioDeNotificacion adaptador = this.medioNotificacionRegistry.obtenerMedio(medioAUsar);
+        MedioDeNotificacion adaptador =
+                this.medioNotificacionRegistry.obtenerMedio(medioAUsar);
 
         try {
             adaptador.notificar(destinatario, mensajeRenderizado);
             notificacion.marcarComoEnviada();
         } catch (Exception e) {
-            System.err.println("Error enviando notificación por " + medioAUsar + ": " + e.getMessage());
+            System.err.println(
+                    "Error enviando notificación por "
+                            + medioAUsar + ": " + e.getMessage()
+            );
             notificacion.marcarComoFallida();
         }
 
         return notificacion;
     }
 
-    private MedioNotificacion resolverMedio(Destinatario destinatario, MedioNotificacion medioRequerido) {
+    private TipoContacto resolverMedio(Destinatario destinatario, TipoContacto medioRequerido) {
         if (medioRequerido != null) {
             return medioRequerido;
         }
 
-        if (destinatario == null || destinatario.getMedioPreferido() == null) {
+        if (destinatario == null || destinatario.getContactoPreferido() == null) {
             throw new RuntimeException("No se indicó medio requerido y el destinatario no tiene medio preferido");
         }
 
-        return destinatario.getMedioPreferido();
+        return destinatario.getContactoPreferido().getTipo();
     }
 }

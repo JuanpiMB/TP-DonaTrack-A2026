@@ -41,10 +41,15 @@ public class NotificacionFactory {
 			variables.putAll(datosEvento);
 		}
 		if (destinatario != null) {
-			variables.put("nombre", destinatario.getNombre() != null ? destinatario.getNombre() : "Usuario");
-			variables.put("email", destinatario.getEmail());
-			variables.put("telefono", destinatario.getTelefono());
-			variables.put("whatsapp", destinatario.getWhatsapp());
+			variables.put("nombre",
+					destinatario.getNombre() != null
+							? destinatario.getNombre()
+							: "Usuario"
+			);
+
+			variables.put("contacto",
+					destinatario.getContactoPreferido().getContacto()
+			);
 		}
 		return reemplazarVariables(template, variables);
 	}
