@@ -5,8 +5,10 @@ import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import lombok.NonNull;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +26,7 @@ public class PropuestaRepository {
         return this.propuestas.stream()
                 .filter(p -> p.getIdPropuesta().equals(idPropuesta))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La propuesta de asignación no fue encontrada"));
     }
 
     public void añadirPropuestas(List<PropuestaAsignacion> nuevas){

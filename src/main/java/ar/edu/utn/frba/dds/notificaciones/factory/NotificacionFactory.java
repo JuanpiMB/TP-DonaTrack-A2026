@@ -37,9 +37,6 @@ public class NotificacionFactory {
 				"Tenés una nueva notificación de DonaTrack."
 		);
 		Map<String, String> variables = new HashMap<>();
-		if (datosEvento != null) {
-			variables.putAll(datosEvento);
-		}
 		if (destinatario != null) {
 			variables.put("nombre",
 					destinatario.getNombre() != null
@@ -50,6 +47,9 @@ public class NotificacionFactory {
 			variables.put("contacto",
 					destinatario.getContactoPreferido().getContacto()
 			);
+		}
+		if (datosEvento != null) {
+			variables.putAll(datosEvento);
 		}
 		return reemplazarVariables(template, variables);
 	}
