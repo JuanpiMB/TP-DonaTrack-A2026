@@ -14,19 +14,19 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class AsignacionJob {
+public class GeneracionPropuestasJob {
 
     private final DonacionRepository donacionRepository;
     private final MatchmakingService matchmakingService;
 
-    public AsignacionJob(DonacionRepository donacionRepository, MatchmakingService matchmakingService) {
+    public GeneracionPropuestasJob(DonacionRepository donacionRepository, MatchmakingService matchmakingService) {
         this.donacionRepository = donacionRepository;
         this.matchmakingService = matchmakingService;
     }
 
     @Scheduled(cron = "${asignacion.job.cron:0 0 3 * * *}")
     public void ejecutarAsignacion() {
-        System.out.println("⏰ [ASIGNACION JOB] Iniciando generación de propuestas de asignación...");
+        System.out.println("⏰ [GENERACION PROPUESTAS JOB] Iniciando generación de propuestas de asignación...");
 
         List<Algoritmo> algoritmos = List.of(new CompatibilidadSemantica(), new PrioridadSubAtendidos());
 
@@ -35,17 +35,17 @@ public class AsignacionJob {
                 .toList();
 
         if (pendientes.isEmpty()) {
-            System.out.println("✅ [ASIGNACION JOB] No hay donaciones en depósito para asignar.");
+            System.out.println("✅ [GENERACION PROPUESTAS JOB] No hay donaciones en depósito para asignar.");
             return;
         }
 
-        System.out.println("🔍 [ASIGNACION JOB] Se procesarán " + pendientes.size() + " donaciones.");
+        System.out.println("🔍 [GENERACION PROPUESTAS JOB] Se procesarán " + pendientes.size() + " donaciones.");
         for (Donacion donacion : pendientes) {
             matchmakingService.ejecutarMatchmaking(algoritmos, donacion);
             System.out.println("📦 Propuestas generadas para la donación " + donacion.getIdDonacion());
         }
 
-        System.out.println("🏁 [ASIGNACION JOB] Tarea finalizada con éxito.");
+        System.out.println("🏁 [GENERACION PROPUESTAS JOB] Tarea finalizada con éxito.");
     }
 
     private boolean tieneBienesEnDeposito(Donacion donacion) {

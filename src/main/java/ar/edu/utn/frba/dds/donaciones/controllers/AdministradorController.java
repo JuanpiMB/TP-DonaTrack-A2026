@@ -28,5 +28,12 @@ public class AdministradorController {
         ));
     }
 
-
+    @PostMapping("/propuestas")
+    public ResponseEntity<?> seleccionarEntidad(@RequestParam Long idPropuesta, @RequestParam Long idEntidad) {
+        propuestaService.asignarEntidad(idPropuesta, idEntidad);
+        return ResponseEntity.ok(Map.of(
+                "status",
+                "success"
+        ));
+    }
 }

@@ -9,6 +9,7 @@ import lombok.*;
 @Data
 @AllArgsConstructor
 public class DonacionResultante {
+    private Long idDonacion;
     private Bien bienADonar;
     private Integer cantidad;
     private Boolean esUsado;

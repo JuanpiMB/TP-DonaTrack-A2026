@@ -14,9 +14,7 @@ import java.util.Date;
 public class EnDeposito extends EstadoDonacion {
     private final String nombre;
 
-    public void asignar(DonacionResultante donacion){
-        //Implementar logica de asignacion de una donacion a una entidad
-
+    public void asignar(DonacionResultante donacion, EntidadBeneficiaria entidad){
         var historialNuevo =  new HistorialEstados(
                 donacion.getEstado(),
                 new AsignacionRealizada("Asignada"),

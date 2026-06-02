@@ -10,6 +10,7 @@ import lombok.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Data
 public class MatchmakingDonaciones{
@@ -31,10 +32,7 @@ public class MatchmakingDonaciones{
             rankings.add(new RankingAlgoritmo(algoritmo, resultados));
         }
 
-        PropuestaAsignacion propuesta = new PropuestaAsignacion();
-        propuesta.setDonacion(donacion);
-        propuesta.setPosiblesRankings(rankings);
-        propuesta.setEstado(EstadoPropuesta.PENDIENTE);
+        PropuestaAsignacion propuesta = new PropuestaAsignacion(donacion,rankings, EstadoPropuesta.PENDIENTE);
 
         return propuesta;
     }
