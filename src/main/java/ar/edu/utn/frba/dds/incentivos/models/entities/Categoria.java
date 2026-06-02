@@ -2,12 +2,11 @@ package ar.edu.utn.frba.dds.incentivos.models.entities;
 
 import java.util.ArrayList;
 import java.util.List;
-import lombok.Getter;
-import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 
-@Getter
-@RequiredArgsConstructor
+import lombok.Data;
+import lombok.NonNull;
+
+@Data
 public class Categoria {
 
   @NonNull private String nombre;

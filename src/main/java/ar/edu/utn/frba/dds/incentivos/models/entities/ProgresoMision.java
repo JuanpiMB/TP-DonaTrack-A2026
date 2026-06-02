@@ -1,18 +1,12 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import lombok.NonNull;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
-@Getter
-@Setter
-@RequiredArgsConstructor
+@Data
 public class ProgresoMision {
 
   @NonNull private Mision mision;
-  @NonNull
-  private Long donanteId;
+  @NonNull private Long donanteId;
   private Double progresoActual = 0.0;
   private int objetivosActuales = 0;
 
