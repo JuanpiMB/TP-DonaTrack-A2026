@@ -1,7 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
@@ -11,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -30,15 +28,13 @@ public class DonacionService {
 
 	public Donacion crearDonacion(DonacionRequest request){
 		this.validarDonacionBody(request);
-		Donacion donacion = new Donacion(request.getDonanteId(), request.getDonacionId(), request.getItems());
-		List<HistorialEstados> historial = new ArrayList<>();
-
+		Donacion donacion = new Donacion(request.getDonacionId(), request.getDonanteId(), request.getItems());
 		return donacionRepository.guardarDonacion(donacion);
 	}
 
 	public Donacion modificarDonacion(DonacionRequest request){
 		this.validarDonacionBody(request);
-		Donacion donacion = new Donacion(request.getDonanteId(), request.getDonacionId(), request.getItems());
+		Donacion donacion = new Donacion(request.getDonacionId(), request.getDonanteId(), request.getItems());
 		return donacionRepository.modificarDonacion(donacion);
 	}
 

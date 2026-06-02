@@ -12,7 +12,7 @@ public class ProgresoMision {
 
   @NonNull private Mision mision;
   @NonNull
-  private String donanteId;
+  private Long donanteId;
   private Double progresoActual = 0.0;
   private int objetivosActuales = 0;
 
