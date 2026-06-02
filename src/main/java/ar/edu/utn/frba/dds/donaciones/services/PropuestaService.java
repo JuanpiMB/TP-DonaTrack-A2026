@@ -49,7 +49,7 @@ public class PropuestaService {
         propuestaRepository.añadirPropuestas(propuestas);
     }
 
-    public void asignarEntidad(Long idPropuesta, Long idEntidad){
+    public AsignacionResultado asignarEntidad(Long idPropuesta, Long idEntidad){
         PropuestaAsignacion propuestaAsignacion = propuestaRepository.obtenerPropuestaPorId(idPropuesta);
         validarPropuestaNoAsignada(propuestaAsignacion);
         validarEntidadEsCandidata(propuestaAsignacion, idEntidad);
@@ -58,7 +58,8 @@ public class PropuestaService {
         Donacion donacion = donacionRepository.buscarDonacionPorId(propuestaAsignacion.getDonacion().getIdDonacion());
         Donante donante = donanteRepository.buscarDonantePorId(donacion.getIdDonanteAsociado());
         notificarEntidad(entidad, propuestaAsignacion);
-        notificarDonante(donante, propuestaAsignacion);
+        Destinatario destinatarioDonante = notificarDonante(donante, propuestaAsignacion);
+        return new AsignacionResultado(donante.getId(), destinatarioDonante, propuestaAsignacion.getDonacion());
     }
 
     private void validarPropuestaNoAsignada(PropuestaAsignacion propuesta){
@@ -85,10 +86,11 @@ public class PropuestaService {
         notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.entidad" , Map.of("donacion", descripcionDonacion));
     }
 
-    private void notificarDonante(Donante donante, PropuestaAsignacion propuesta){
+    private Destinatario notificarDonante(Donante donante, PropuestaAsignacion propuesta){
         Contacto contacto = donante.getPerfilDeContacto().getContactoPredeterminado();
         Destinatario destinatario = new Destinatario(donante.getNombre(), contacto);
         notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.donante", Map.of("entidad", propuesta.getEntidadFinal().getRazonSocial()));
+        return destinatario;
     }
 
 }

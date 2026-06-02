@@ -1,9 +1,12 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoMision;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -48,6 +51,20 @@ public class MisionesService {
             "mision.cumplida",
             Map.of("mision", misionCumplida.getMision().getTitulo())
     );
+  }
+
+  public List<MisionCumplida> evaluarMisiones(Long donanteId, Destinatario destinatario, DonacionResultante donacion) {
+    List<MisionCumplida> cumplidas = new ArrayList<>();
+    for (ProgresoMision progreso : misionRepository.obtenerProgresosActivosDeDonante(donanteId)) {
+      progreso.getMision().evaluarConDonacion(donacion, progreso);
+      if (progreso.estaCompletada()) {
+        MisionCumplida cumplida = new MisionCumplida(progreso.getMision(), donanteId);
+        registrarMisionCumplida(cumplida, destinatario);
+        misionRepository.removerProgreso(progreso);
+        cumplidas.add(cumplida);
+      }
+    }
+    return cumplidas;
   }
 
   public Optional<MetricasDonante> obtenerMetricas(Long donanteId) {

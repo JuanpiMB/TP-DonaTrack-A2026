@@ -1,9 +1,9 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
-
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
+import ar.edu.utn.frba.dds.donaciones.services.AsignacionResultado;
 import ar.edu.utn.frba.dds.donaciones.services.PropuestaService;
+import ar.edu.utn.frba.dds.incentivos.services.MisionesService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,12 +11,14 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/administrador")
+@RequestMapping("/administrador") 
 public class AdministradorController {
-    PropuestaService propuestaService;
-    public AdministradorController(PropuestaService propuestaService){
-        this.propuestaService = propuestaService;
+    private final PropuestaService propuestaService;
+    private final MisionesService misionesService;
 
+    public AdministradorController(PropuestaService propuestaService, MisionesService misionesService){
+        this.propuestaService = propuestaService;
+        this.misionesService = misionesService;
     }
 
     @GetMapping("/propuestas")
@@ -30,7 +32,12 @@ public class AdministradorController {
 
     @PostMapping("/propuestas")
     public ResponseEntity<?> seleccionarEntidad(@RequestParam Long idPropuesta, @RequestParam Long idEntidad) {
-        propuestaService.asignarEntidad(idPropuesta, idEntidad);
+        AsignacionResultado resultado = propuestaService.asignarEntidad(idPropuesta, idEntidad);
+        misionesService.evaluarMisiones(
+                resultado.donanteId(),
+                resultado.destinatarioDonante(),
+                resultado.donacion()
+        );
         return ResponseEntity.ok(Map.of(
                 "status",
                 "success"
