@@ -2,9 +2,11 @@ package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
@@ -12,7 +14,9 @@ import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository
 import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
 import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Map;
@@ -47,6 +51,8 @@ public class PropuestaService {
 
     public void asignarEntidad(Long idPropuesta, Long idEntidad){
         PropuestaAsignacion propuestaAsignacion = propuestaRepository.obtenerPropuestaPorId(idPropuesta);
+        validarPropuestaNoAsignada(propuestaAsignacion);
+        validarEntidadEsCandidata(propuestaAsignacion, idEntidad);
         EntidadBeneficiaria entidad = entidadBeneficiariaRepository.buscarEntidadPorId(idEntidad);
         propuestaAsignacion.propuestaResuelta(entidad);
         Donacion donacion = donacionRepository.buscarDonacionPorId(propuestaAsignacion.getDonacion().getIdDonacion());
@@ -55,17 +61,34 @@ public class PropuestaService {
         notificarDonante(donante, propuestaAsignacion);
     }
 
+    private void validarPropuestaNoAsignada(PropuestaAsignacion propuesta){
+        if (propuesta.getEstado() == EstadoPropuesta.CONFIRMADA) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La propuesta ya fue asignada");
+        }
+    }
+
+    private void validarEntidadEsCandidata(PropuestaAsignacion propuesta, Long idEntidad){
+        boolean esCandidata = propuesta.getPosiblesRankings().stream()
+                .flatMap(ranking -> ranking.getNecesidades().stream())
+                .anyMatch(necesidadPuntuada -> idEntidad.equals(necesidadPuntuada.necesidad().getIdEntidad()));
+        if (!esCandidata) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La entidad elegida no está entre las propuestas para esta donación");
+        }
+    }
+
     private void notificarEntidad(EntidadBeneficiaria entidad, PropuestaAsignacion propuesta){
         Representante representante = entidad.getRepresentantes().get(0);
         Contacto contacto = representante.getMedioContacto().getContactoPredeterminado();
         Destinatario destinatario = new Destinatario(representante.getNombre(), contacto);
-        notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.entidad" , Map.of("nombre", entidad.getRazonSocial())); // donacion.asignada.entidad
+        DonacionResultante donacion = propuesta.getDonacion();
+        String descripcionDonacion = donacion.getCantidad() + " x " + donacion.getBienADonar().getDescripcion();
+        notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.entidad" , Map.of("donacion", descripcionDonacion));
     }
 
     private void notificarDonante(Donante donante, PropuestaAsignacion propuesta){
         Contacto contacto = donante.getPerfilDeContacto().getContactoPredeterminado();
         Destinatario destinatario = new Destinatario(donante.getNombre(), contacto);
-        notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.donante", Map.of("nombre", donante.getNombre())); // donacion.asignada.entidad
+        notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.donante", Map.of("entidad", propuesta.getEntidadFinal().getRazonSocial()));
     }
 
 }
