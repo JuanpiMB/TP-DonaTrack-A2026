@@ -27,11 +27,6 @@ public class DonacionRepository {
 
     public Donacion modificarDonacion (Donacion donacion){
         Donacion donacionAModificar = eliminarDonacion(donacion.getIdDonacion());
-
-        if(donacionAModificar == null){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La donación no fue encontrada");
-        }
-
         donacion.setDescripcionGeneral(donacionAModificar.getDescripcionGeneral());
         donacionesHechas.add(donacion);
         return donacion;
@@ -39,10 +34,7 @@ public class DonacionRepository {
 
     public Donacion eliminarDonacion(Long idDonacion){
         Donacion donacionAEliminar = buscarDonacionPorId(idDonacion);
-
-        if (donacionAEliminar != null) {
-            donacionesHechas.remove(donacionAEliminar);
-        }
+        donacionesHechas.remove(donacionAEliminar);
         return donacionAEliminar;
     }
 
@@ -50,7 +42,7 @@ public class DonacionRepository {
         return donacionesHechas.stream()
                 .filter(donacion -> donacion.getIdDonacion().equals(idDonacion))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La donación no fue encontrada"));
     }
 
 }

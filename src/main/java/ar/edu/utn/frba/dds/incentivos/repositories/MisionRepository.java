@@ -20,7 +20,7 @@ public class MisionRepository {
     misionesCumplidas.add(misionCumplida);
   }
 
-  public List<MisionCumplida> obtenerMisionesCompletadasDeDonante(String donanteId) {
+  public List<MisionCumplida> obtenerMisionesCompletadasDeDonante(Long donanteId) {
     return misionesCumplidas.stream()
         .filter(mc -> mc.getDonanteId().equals(donanteId))
         .collect(Collectors.toList());
@@ -30,7 +30,7 @@ public class MisionRepository {
     progresos.add(progreso);
   }
 
-  public Optional<ProgresoMision> obtenerProgresoDeDonante(String donanteId) {
+  public Optional<ProgresoMision> obtenerProgresoDeDonante(Long donanteId) {
     return progresos.stream()
         .filter(p -> p.getDonanteId().equals(donanteId))
         .findFirst();
@@ -40,9 +40,20 @@ public class MisionRepository {
     metricas.add(metricasDonante);
   }
 
-  public Optional<MetricasDonante> obtenerMetricasDeDonante(String donanteId) {
+  public Optional<MetricasDonante> obtenerMetricasDeDonante(Long donanteId) {
     return metricas.stream()
         .filter(m -> m.getDonanteId().equals(donanteId))
         .findFirst();
   }
+
+  public List<ProgresoMision> obtenerProgresosActivosDeDonante(Long donanteId) {
+    return progresos.stream()
+            .filter(p -> p.getDonanteId().equals(donanteId))
+            .collect(Collectors.toList());
+  }
+
+  public void removerProgreso(ProgresoMision progreso) {
+    progresos.remove(progreso);
+  }
+
 }

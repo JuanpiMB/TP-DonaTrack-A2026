@@ -36,7 +36,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/misiones-completadas")
-  public ResponseEntity<?> obtenerMisionesCompletadas(@PathVariable String donanteId) {
+  public ResponseEntity<?> obtenerMisionesCompletadas(@PathVariable Long donanteId) {
     List<MisionCumplida> misiones = misionesService.obtenerMisionesCompletadas(donanteId);
     List<MisionCumplidaResponse> data = misiones.stream()
         .map(MisionCumplidaResponse::from)
@@ -45,7 +45,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/mision-activa")
-  public ResponseEntity<?> obtenerMisionActiva(@PathVariable String donanteId) {
+  public ResponseEntity<?> obtenerMisionActiva(@PathVariable Long donanteId) {
     return misionesService.obtenerMisionActiva(donanteId)
         .map(progreso -> ResponseEntity.ok(
             Map.of("status", "success", "data", ProgresoMisionResponse.from(progreso))))
@@ -53,7 +53,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/metricas")
-  public ResponseEntity<?> obtenerMetricas(@PathVariable String donanteId) {
+  public ResponseEntity<?> obtenerMetricas(@PathVariable Long donanteId) {
     return misionesService.obtenerMetricas(donanteId)
         .map(metricas -> ResponseEntity.ok(
             Map.of("status", "success", "data", metricas)))

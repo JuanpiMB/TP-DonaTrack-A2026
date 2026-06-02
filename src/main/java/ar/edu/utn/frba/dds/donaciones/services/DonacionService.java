@@ -31,7 +31,6 @@ public class DonacionService {
 	public Donacion crearDonacion(DonacionRequest request){
 		this.validarDonacionBody(request);
 		Donacion donacion = new Donacion(request.getDonanteId(), request.getDonacionId(), request.getItems());
-		List<HistorialEstados> historial = new ArrayList<>();
 
 		return donacionRepository.guardarDonacion(donacion);
 	}

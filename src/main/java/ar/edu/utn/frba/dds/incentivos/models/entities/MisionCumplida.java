@@ -7,10 +7,10 @@ import lombok.Getter;
 public class MisionCumplida {
 
   private final Mision mision;
-  private final String donanteId;
+  private final Long donanteId;
   private final LocalDateTime fechaCumplimiento;
 
-  public MisionCumplida(Mision mision, String donanteId) {
+  public MisionCumplida(Mision mision, Long donanteId) {
     this.mision = mision;
     this.donanteId = donanteId;
     this.fechaCumplimiento = LocalDateTime.now();

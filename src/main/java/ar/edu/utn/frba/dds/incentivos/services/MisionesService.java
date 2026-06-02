@@ -5,7 +5,11 @@ import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoMision;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+
+import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -16,13 +20,14 @@ import org.springframework.web.server.ResponseStatusException;
 public class MisionesService {
 
   private final MisionRepository misionRepository;
+  private final NotificacionService notificacionService;
 
-  public List<MisionCumplida> obtenerMisionesCompletadas(String donanteId) {
+  public List<MisionCumplida> obtenerMisionesCompletadas(Long donanteId) {
     validarDonanteId(donanteId);
     return misionRepository.obtenerMisionesCompletadasDeDonante(donanteId);
   }
 
-  public Optional<ProgresoMision> obtenerMisionActiva(String donanteId) {
+  public Optional<ProgresoMision> obtenerMisionActiva(Long donanteId) {
     validarDonanteId(donanteId);
     return misionRepository.obtenerProgresoDeDonante(donanteId);
   }
@@ -35,13 +40,23 @@ public class MisionesService {
     misionRepository.guardarProgreso(progreso);
   }
 
-  public Optional<MetricasDonante> obtenerMetricas(String donanteId) {
+  public void registrarMisionCumplida(MisionCumplida misionCumplida, Destinatario destinatario) {
+    misionRepository.guardarMisionCumplida(misionCumplida);
+    notificacionService.procesarYEnviar(
+            destinatario,
+            destinatario.getContactoPreferido().getTipo(),
+            "mision.cumplida",
+            Map.of("mision", misionCumplida.getMision().getTitulo())
+    );
+  }
+
+  public Optional<MetricasDonante> obtenerMetricas(Long donanteId) {
     validarDonanteId(donanteId);
     return misionRepository.obtenerMetricasDeDonante(donanteId);
   }
 
-  private void validarDonanteId(String donanteId) {
-    if (donanteId == null || donanteId.isBlank()) {
+  private void validarDonanteId(Long donanteId) {
+    if (donanteId == null || donanteId <= 0) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante no puede estar vacío");
     }
   }

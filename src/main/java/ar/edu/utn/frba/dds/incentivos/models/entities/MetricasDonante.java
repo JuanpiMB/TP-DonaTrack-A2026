@@ -8,7 +8,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public class MetricasDonante {
 
-  private String donanteId;
+  private Long donanteId;
   private int totalHistorico;
   private int totalPeriodoActual;
   private int organizacionesAyudadas;
