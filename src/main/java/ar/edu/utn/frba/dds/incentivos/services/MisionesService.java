@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
+import ar.edu.utn.frba.dds.incentivos.models.entities.Categoria;
 import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoMision;
@@ -68,7 +69,28 @@ public class MisionesService {
         cumplidas.add(cumplida);
       }
     }
+    if (!cumplidas.isEmpty()) {
+      verificarAscensoDeCategoria(donanteId, destinatario);
+    }
     return cumplidas;
+  }
+
+  // Si el donante completó todas las misiones de su categoría actual, asciende y se le notifica.
+  private void verificarAscensoDeCategoria(Long donanteId, Destinatario destinatario) {
+    misionRepository.obtenerProgresoCategoria(donanteId).ifPresent(progresoCategoria -> {
+      Categoria actual = progresoCategoria.getCategoriaActual();
+      long cumplidasEnCategoria = misionRepository.obtenerMisionesCompletadasDeDonante(donanteId).stream()
+          .filter(mc -> mc.getMision().getCategoria().getNivel().equals(actual.getNivel()))
+          .count();
+      if (cumplidasEnCategoria >= actual.getListaMisiones().size()) {
+        misionRepository.obtenerCategoriaSiguiente(actual).ifPresent(siguiente -> {
+          progresoCategoria.setCategoriaActual(siguiente);
+          notificacionService.procesarYEnviar(
+              destinatario, destinatario.getContactoPreferido().getTipo(),
+              "categoria.cambiada", Map.of("categoria", siguiente.getNombre()));
+        });
+      }
+    });
   }
 
   public Optional<MetricasDonante> obtenerMetricas(Long donanteId) {
