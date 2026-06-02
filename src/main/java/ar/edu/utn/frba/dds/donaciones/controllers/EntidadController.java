@@ -26,31 +26,31 @@ public class EntidadController {
     @GetMapping
     public ResponseEntity<?> obtenerEntidades(){
         List<EntidadBeneficiaria> entidadesBeneficiarias = entidadBeneficiariaService.obtenerEntidades();
-        return ResponseEntity.ok(Map.of("status", "succes", "data", entidadesBeneficiarias));
+        return ResponseEntity.ok(Map.of("status", "success", "data", entidadesBeneficiarias));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> buscarEntidadPorId(@PathVariable Long id){
         EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(id);
-        return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
+        return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
     }
 
     @PostMapping
     public ResponseEntity<?> crearEntidad(@Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.crearEntidad(entidad);
-        return ResponseEntity.status(201).body(Map.of("status", "succes", "data", entidad));
+        return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidad));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarEntidad(@PathVariable Long id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.modificarEntidad(id, entidad);
-        return ResponseEntity.ok(Map.of("status", "succes", "data", entidad));
+        return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarEntidad(@PathVariable Long id){
         entidadBeneficiariaService.eliminarEntidad(id);
-        return ResponseEntity.ok(Map.of("status", "succes", "message", "Entidad eliminada"));
+        return ResponseEntity.ok(Map.of("status", "success", "message", "Entidad eliminada"));
     }
 
 }

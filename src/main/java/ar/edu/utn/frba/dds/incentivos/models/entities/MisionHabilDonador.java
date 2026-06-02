@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import lombok.Getter;
 
 @Getter
@@ -14,10 +15,8 @@ public class MisionHabilDonador extends Mision {
   }
 
   @Override
-  public void evaluarConDonacion(Donacion donacion, ProgresoMision progreso) {
-    int totalBienes = donacion.getBienesDonados().stream()
-            .mapToInt(item -> item.getCantidad())
-            .sum();
+  public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
+    int totalBienes = donacion.getCantidad();
 
     if (totalBienes > bienesRequeridosPorDonacion) {
       progreso.setObjetivosActuales(progreso.getObjetivosActuales() + 1);

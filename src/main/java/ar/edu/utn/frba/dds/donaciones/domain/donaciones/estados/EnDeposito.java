@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import lombok.AllArgsConstructor;
@@ -13,15 +14,14 @@ import java.util.Date;
 public class EnDeposito extends EstadoDonacion {
     private final String nombre;
 
-    public void asignar(Donacion donacion){
-        //Implementar logica de asignacion de una donacion a una entidad
-        donacion.setEstado(new AsignacionRealizada("Asignada"));
+    public void asignar(DonacionResultante donacion, EntidadBeneficiaria entidad){
         var historialNuevo =  new HistorialEstados(
                 donacion.getEstado(),
                 new AsignacionRealizada("Asignada"),
                 new Date(),
                 "Asignacion realizada correctamente"
         );
+        donacion.setEstado(new AsignacionRealizada("Asignada"));
         donacion.agregarEstadoAlHistorial(historialNuevo);
     }
 }

@@ -32,8 +32,6 @@ public class DonacionRepository {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La donación no fue encontrada");
         }
 
-        donacion.setHistorialEstados(donacionAModificar.getHistorialEstados());
-        donacion.setEstado(donacionAModificar.getEstado());
         donacion.setDescripcionGeneral(donacionAModificar.getDescripcionGeneral());
         donacionesHechas.add(donacion);
         return donacion;

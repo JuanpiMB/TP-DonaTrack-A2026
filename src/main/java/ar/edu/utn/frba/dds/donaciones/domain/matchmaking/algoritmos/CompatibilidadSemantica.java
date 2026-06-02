@@ -1,16 +1,14 @@
 package ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienPedido;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.EntidadPuntuada;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import lombok.Data;
 import lombok.NonNull;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Data
 public class CompatibilidadSemantica implements Algoritmo {
@@ -24,48 +22,34 @@ public class CompatibilidadSemantica implements Algoritmo {
         }
 
         @Override
-        public List<EntidadPuntuada> evaluarDonacion(Donacion donacion, List<EntidadBeneficiaria> entidades) {
-            return entidades.stream()
-                    .map(entidad -> calcularScoreParaEntidad(donacion, entidad))
-                    .filter(entidadPuntuada -> entidadPuntuada.score() > 0.0)
+        public List<NecesidadPuntuada> evaluarDonacion(DonacionResultante donacionResultante, List<Necesidad> necesidades, List<EntidadBeneficiaria> entidades) {
+            return necesidades.stream()
+                    .filter(n -> n.getSubcategoria()
+                            .equals(donacionResultante.getBienADonar().getSubcategoria()))
+                    .map(necesidad -> new NecesidadPuntuada(necesidad, calcularScore(donacionResultante, necesidad)))
                     .sorted()
                     .limit(10)
-                    .collect(Collectors.toList());
+                    .toList();
         }
 
-    private EntidadPuntuada calcularScoreParaEntidad(Donacion donacion, EntidadBeneficiaria entidad) {
-        double sumaScoresBienes = 0.0;
-        int itemsValidosContados = 0;
+        private BienPedido buscarBienCompatible(DonacionResultante donacionResultante, Necesidad necesidad) {
+            return necesidad.getBienesPedidos()
+                .stream()
+                .filter(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getSubcategoria()))
+                .findFirst()
+                .orElse(null);
+    }
 
-        for (ItemDonacion item : donacion.getBienesDonados()) {
-
-            if (item.estaVencido()) {
-                continue;
-            }
-
-            itemsValidosContados++;
-            double maxScoreParaEsteItem = 0.0;
-
-            for (Necesidad necesidad : entidad.getNecesidades()) {
-
-                if (Objects.equals(necesidad.getSubcategoria(), item.getBienADonar().getSubcategoria())) {
-
-                    double v1 = calcularSimilitudTextual(item.getBienADonar().getSubcategoria().getNombre(), necesidad.getDescripcion());
-                    double v2 = calcularCoberturaVolumen(item.getCantidad(), necesidad.getCantidadSolicitada());
-                    double v3 = necesidad.isEsExtraordinaria() ? 1.0 : 0.5;
-
-                    double scoreNecesidad = (pesoTextual * v1) + (pesoVolumen * v2) + (pesoTipo * v3);
-
-                    if (scoreNecesidad > maxScoreParaEsteItem) {
-                        maxScoreParaEsteItem = scoreNecesidad;
-                    }
-                }
-            }
-            sumaScoresBienes += maxScoreParaEsteItem;
+    private double calcularScore(DonacionResultante donacionResultante, Necesidad necesidad){
+        BienPedido bienCompatible = buscarBienCompatible(donacionResultante, necesidad);
+        if (bienCompatible == null) {
+            return 0;
         }
+        double v1 = calcularSimilitudTextual(donacionResultante.getBienADonar().getDescripcion(), necesidad.getDescripcion());
+        double v2 = calcularCoberturaVolumen(donacionResultante.getCantidad(), bienCompatible.getCantidadSolicitada());
+        double v3 = necesidad.isEsExtraordinaria() ? 1.0 : 0.5;
 
-        double scoreFinalEntidad = (itemsValidosContados > 0) ? (sumaScoresBienes / itemsValidosContados) : 0.0;
-        return new EntidadPuntuada(entidad, scoreFinalEntidad);
+        return pesoTextual * v1 + pesoVolumen * v2 + pesoTipo * v3;
     }
 
 

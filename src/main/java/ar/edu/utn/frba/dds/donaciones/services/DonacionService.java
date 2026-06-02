@@ -2,7 +2,6 @@ package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
@@ -33,9 +32,6 @@ public class DonacionService {
 		this.validarDonacionBody(request);
 		Donacion donacion = new Donacion(request.getDonanteId(), request.getDonacionId(), request.getItems());
 		List<HistorialEstados> historial = new ArrayList<>();
-		donacion.setEstado(null);
-		donacion.setHistorialEstados(historial);
-		donacion.setDescripcionGeneral(null);
 
 		return donacionRepository.guardarDonacion(donacion);
 	}

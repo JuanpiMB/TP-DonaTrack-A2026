@@ -11,12 +11,6 @@ public class Donacion {
     @NonNull private Long idDonacion;
     @NonNull private Long idDonanteAsociado;
     private String descripcionGeneral;
-    @NonNull private List<ItemDonacion> bienesDonados;
-    private EstadoDonacion estado;
-    private List<HistorialEstados> historialEstados;
-
-    public void agregarEstadoAlHistorial(HistorialEstados nuevo){
-        historialEstados.add(nuevo);
-    }
+    @NonNull private List<DonacionResultante> bienesDonados;
 
 }

@@ -1,56 +1,52 @@
 package ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos;
-
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.ItemDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.EntidadPuntuada;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
+import lombok.Data;
+import lombok.NonNull;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
+@Data
 public class PrioridadSubAtendidos implements Algoritmo {
 
-    private final double alpha = 0.1;
+    @NonNull private final double alpha = 0.1;
 
     @Override
     public String getNombre() {
-        return "Prioridad a Organizaciones Sub-atendidos";
+        return "Prioridad a Organizaciones Sub-atendidas";
     }
 
     @Override
-    public List<EntidadPuntuada> evaluarDonacion(Donacion donacion, List<EntidadBeneficiaria> entidades) {
-        return entidades.stream()
-                .map(entidad -> calcularScoreSubAtendidos(donacion, entidad))
-                .filter(ep -> ep.score() > 0.0)
+    public List<NecesidadPuntuada> evaluarDonacion(DonacionResultante donacionResultante, List<Necesidad> necesidades, List<EntidadBeneficiaria> entidades) {
+        return necesidades.stream()
+                .map(necesidad -> new NecesidadPuntuada(necesidad, calcularScore(donacionResultante, necesidad, entidades)))
+                .filter(np -> np.score() > 0)
                 .sorted()
                 .limit(10)
-                .collect(Collectors.toList());
+                .toList();
     }
 
-    private EntidadPuntuada calcularScoreSubAtendidos(Donacion donacion, EntidadBeneficiaria entidad) {
-        boolean esCompatible = false;
-        for (ItemDonacion item : donacion.getBienesDonados()) {
-            if (item.estaVencido()) continue;
+    private double calcularScore(DonacionResultante donacionResultante, Necesidad necesidad, List<EntidadBeneficiaria> entidades) {
+        boolean compatible = necesidad.getBienesPedidos()
+                .stream()
+                .anyMatch(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getSubcategoria()));
 
-            for (Necesidad necesidad : entidad.getNecesidades()) {
-                if (Objects.equals(necesidad.getSubcategoria(), item.getBienADonar().getSubcategoria())) {
-                    esCompatible = true;
-                    break;
-                }
-            }
-            if (esCompatible) break;
+        if (!compatible) {
+            return 0;
         }
 
-        if (!esCompatible) {
-            return new EntidadPuntuada(entidad, 0.0);
+        EntidadBeneficiaria entidad = entidades.stream()
+                .filter(e -> e.getIdEntidadBeneficiaria().equals(necesidad.getIdEntidad()))
+                .findFirst()
+                .orElse(null);
+
+        if (entidad == null) {
+            return 0;
         }
 
         int cantDonacionesTrimestre = entidad.getCantidadDonacionesTrimestre();
-
-        double score = 1.0 / (1.0 + (alpha * cantDonacionesTrimestre));
-
-        return new EntidadPuntuada(entidad, score);
+        return 1.0 / (1.0 + alpha * cantDonacionesTrimestre);
     }
 }

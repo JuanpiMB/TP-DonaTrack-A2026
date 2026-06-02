@@ -37,7 +37,7 @@ public class NecesidadService {
 		necesidad.setId(request.id());
 		necesidad.setIdEntidad(idEntidad);
 		necesidad.setDescripcion(request.descripcion());
-		necesidad.setCantidadSolicitada(request.cantidadSolicitada());
+		necesidad.setBienesPedidos(new ArrayList<>());
 		necesidad.setPeriodo(request.periodo());
 		necesidad.setEsExtraordinaria((request.esExtraordinaria()));
 		necesidad.setBienesPedidos(new ArrayList<>());
@@ -56,8 +56,9 @@ public class NecesidadService {
 
 		Necesidad necesidadAModificar = new Necesidad();
 		necesidadAModificar.setId(request.id());
+		necesidadAModificar.setIdEntidad(idEntidad);
 		necesidadAModificar.setDescripcion(request.descripcion());
-		necesidadAModificar.setCantidadSolicitada(request.cantidadSolicitada());
+		necesidadAModificar.setBienesPedidos(necesidadExistente.getBienesPedidos());
 		necesidadAModificar.setPeriodo(request.periodo());
 		necesidadAModificar.setEsExtraordinaria(request.esExtraordinaria());
 
@@ -88,9 +89,6 @@ public class NecesidadService {
 		}
 		if (request.descripcion() == null || request.descripcion().trim().isEmpty()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La descripción no puede estar vacía");
-		}
-		if (request.cantidadSolicitada() == null || request.cantidadSolicitada() <= 0) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La cantidad solicitada debe ser mayor a cero");
 		}
 		if (!request.esExtraordinaria() && request.periodo() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Las necesidades recurrentes deben tener un periodo");
