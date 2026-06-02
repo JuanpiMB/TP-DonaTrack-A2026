@@ -36,7 +36,8 @@ public class AdministradorController {
         misionesService.evaluarMisiones(
                 resultado.donanteId(),
                 resultado.destinatarioDonante(),
-                resultado.donacion()
+                resultado.donacion(),
+                resultado.handleBluesky()
         );
         return ResponseEntity.ok(Map.of(
                 "status",

@@ -24,6 +24,7 @@ public class MisionesService {
 
   private final MisionRepository misionRepository;
   private final NotificacionService notificacionService;
+  private final InsigniasService insigniasService;
 
   public List<MisionCumplida> obtenerMisionesCompletadas(Long donanteId) {
     validarDonanteId(donanteId);
@@ -53,13 +54,16 @@ public class MisionesService {
     );
   }
 
-  public List<MisionCumplida> evaluarMisiones(Long donanteId, Destinatario destinatario, DonacionResultante donacion) {
+  public List<MisionCumplida> evaluarMisiones(Long donanteId, Destinatario destinatario, DonacionResultante donacion, String handleBluesky) {
     List<MisionCumplida> cumplidas = new ArrayList<>();
     for (ProgresoMision progreso : misionRepository.obtenerProgresosActivosDeDonante(donanteId)) {
       progreso.getMision().evaluarConDonacion(donacion, progreso);
       if (progreso.estaCompletada()) {
         MisionCumplida cumplida = new MisionCumplida(progreso.getMision(), donanteId);
         registrarMisionCumplida(cumplida, destinatario);
+        insigniasService.otorgarInsignia(
+                String.valueOf(donanteId), destinatario.getNombre(), handleBluesky,
+                progreso.getMision().getInsignia(), true);
         misionRepository.removerProgreso(progreso);
         cumplidas.add(cumplida);
       }

@@ -59,7 +59,7 @@ public class PropuestaService {
         Donante donante = donanteRepository.buscarDonantePorId(donacion.getIdDonanteAsociado());
         notificarEntidad(entidad, propuestaAsignacion);
         Destinatario destinatarioDonante = notificarDonante(donante, propuestaAsignacion);
-        return new AsignacionResultado(donante.getId(), destinatarioDonante, propuestaAsignacion.getDonacion());
+        return new AsignacionResultado(donante.getId(), destinatarioDonante, propuestaAsignacion.getDonacion(), donante.getUsuarioBluesky());
     }
 
     private void validarPropuestaNoAsignada(PropuestaAsignacion propuesta){

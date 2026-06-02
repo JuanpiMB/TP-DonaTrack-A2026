@@ -20,8 +20,8 @@ public class DonantesInactivosJob {
         this.donanteService = donanteService;
         this.notificacionService = notificacionService;
     }
-
-    @Scheduled(fixedRate = 60000)
+    /*@Scheduled(fixedRate = 60000) */
+    @Scheduled(cron = "${asignacion.job.cron:0 0 14 * * *}")
     public void procesarDonantesInactivos() {
         System.out.println("⏰ [CRON JOB] Iniciando búsqueda de donantes inactivos...");
         try {
