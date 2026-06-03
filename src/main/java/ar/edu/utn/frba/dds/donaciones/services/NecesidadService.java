@@ -36,11 +36,11 @@ public class NecesidadService {
 		Necesidad necesidad = new Necesidad();
 		necesidad.setId(request.id());
 		necesidad.setIdEntidad(idEntidad);
+		necesidad.setBienesPedidos(request.bienesPedidos());
+		necesidad.setSubcategoria(request.subcategoria());
 		necesidad.setDescripcion(request.descripcion());
-		necesidad.setBienesPedidos(new ArrayList<>());
 		necesidad.setPeriodo(request.periodo());
 		necesidad.setEsExtraordinaria((request.esExtraordinaria()));
-		necesidad.setBienesPedidos(new ArrayList<>());
 
 		return necesidadRepository.guardarNecesidad(necesidad);
 	}
