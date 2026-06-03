@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.EstadoDonacion;
@@ -12,5 +13,6 @@ public class Donacion {
     @NonNull private Long idDonanteAsociado;
     private String descripcionGeneral;
     @NonNull private List<DonacionResultante> bienesDonados;
+    private LocalDate fechaDonacion = LocalDate.now();
 
 }

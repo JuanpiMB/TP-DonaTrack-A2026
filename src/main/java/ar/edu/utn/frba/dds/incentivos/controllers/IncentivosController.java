@@ -5,7 +5,9 @@ import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.responses.InsigniaObtenidaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.MisionCumplidaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.ProgresoMisionResponse;
+import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.services.InsigniasService;
+import ar.edu.utn.frba.dds.incentivos.services.MetricasService;
 import ar.edu.utn.frba.dds.incentivos.services.MisionesService;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +27,7 @@ public class IncentivosController {
 
   private final InsigniasService insigniasService;
   private final MisionesService misionesService;
+  private final MetricasService metricasService;
 
   @GetMapping("/donantes/{donanteId}/insignias")
   public ResponseEntity<?> obtenerInsignias(@PathVariable String donanteId) {
@@ -54,9 +57,7 @@ public class IncentivosController {
 
   @GetMapping("/donantes/{donanteId}/metricas")
   public ResponseEntity<?> obtenerMetricas(@PathVariable Long donanteId) {
-    return misionesService.obtenerMetricas(donanteId)
-        .map(metricas -> ResponseEntity.ok(
-            Map.of("status", "success", "data", metricas)))
-        .orElse(ResponseEntity.notFound().build());
+    MetricasDonante metricas = metricasService.calcular(donanteId);
+    return ResponseEntity.ok(Map.of("status", "success", "data", metricas));
   }
 }
