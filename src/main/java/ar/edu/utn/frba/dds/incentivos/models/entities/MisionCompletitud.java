@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
 import java.util.Set;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
@@ -18,6 +18,12 @@ public class MisionCompletitud extends Mision {
 
   @Override
   public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
-    // TODO
+    Bien bien = donacion.getBienADonar();
+    if (bien == null || bien.getSubcategoria() == null || bien.getSubcategoria().getCategoria() == null) {
+      return;
+    }
+    progreso.getCategoriasDonadas().add(bien.getSubcategoria().getCategoria());
+    progreso.setObjetivosActuales(progreso.getCategoriasDonadas().size());
   }
+
 }

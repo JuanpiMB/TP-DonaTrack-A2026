@@ -1,9 +1,11 @@
 package ar.edu.utn.frba.dds.incentivos.models.entities;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import java.time.LocalDateTime;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
+import java.time.YearMonth;
+import java.time.ZoneId;
 import lombok.Getter;
 
 @Getter
@@ -18,7 +20,19 @@ public class MisionRacha extends Mision {
 
   @Override
   public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
-    // TODO
+    YearMonth mesDonacion = mesDeLaDonacion(donacion);
+    YearMonth ultimo = progreso.getUltimoMesRacha();
+
+    if (ultimo == null) {
+      progreso.setObjetivosActuales(1);
+    } else if (mesDonacion.equals(ultimo)) {
+      return;
+    } else if (mesDonacion.equals(ultimo.plusMonths(1))) {
+      progreso.setObjetivosActuales(progreso.getObjetivosActuales() + 1);
+    } else {
+      progreso.setObjetivosActuales(1);
+    }
+    progreso.setUltimoMesRacha(mesDonacion);
   }
 
   @Override
@@ -28,7 +42,24 @@ public class MisionRacha extends Mision {
 
   @Override
   public void recalcularSiPierde(ProgresoMision progreso, LocalDateTime ahora) {
-    // TODO
+    YearMonth ultimo = progreso.getUltimoMesRacha();
+    if (ultimo == null) {
+      return;
+    }
+    YearMonth mesActual = YearMonth.from(ahora);
+    if (mesActual.isAfter(ultimo.plusMonths(1))) {
+      progreso.setObjetivosActuales(0);
+      progreso.setUltimoMesRacha(null);
+    }
+  }
+
+  private YearMonth mesDeLaDonacion(DonacionResultante donacion) {
+    if (donacion.getHistorialEstados() == null || donacion.getHistorialEstados().isEmpty()) {
+      return YearMonth.now();
+    }
+    HistorialEstados primero = donacion.getHistorialEstados().get(0);
+    return YearMonth.from(
+        primero.getFechaCambio().toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
   }
 
 }
