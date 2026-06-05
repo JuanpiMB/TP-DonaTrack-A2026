@@ -45,25 +45,35 @@ public class NecesidadService {
 		return necesidadRepository.guardarNecesidad(necesidad);
 	}
 
-	public Necesidad modificarNecesidad(Long idEntidad, NecesidadRequest request){
+	public Necesidad modificarNecesidad(Long idEntidad,Long idNecesidad, NecesidadRequest request){
 		this.validarNecesidadBody(request);
 
-		Necesidad necesidadExistente = necesidadRepository.buscarNecesidadPorId(request.id());
+		Necesidad necesidadExistente = necesidadRepository.buscarNecesidadPorId(idNecesidad);
 
 		if(!necesidadExistente.getIdEntidad().equals(idEntidad)){
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La necesidad no pertenece a esta entidad");
 		}
 
 		Necesidad necesidadAModificar = new Necesidad();
-		necesidadAModificar.setId(request.id());
+		necesidadAModificar.setId(idNecesidad);
 		necesidadAModificar.setIdEntidad(idEntidad);
 		necesidadAModificar.setDescripcion(request.descripcion());
-		necesidadAModificar.setBienesPedidos(necesidadExistente.getBienesPedidos());
 		necesidadAModificar.setPeriodo(request.periodo());
 		necesidadAModificar.setEsExtraordinaria(request.esExtraordinaria());
 
-		necesidadAModificar.setBienesPedidos(necesidadExistente.getBienesPedidos());
+		if (request.subcategoria() != null) {
+			necesidadAModificar.setSubcategoria(request.subcategoria());
+		} else {
+			necesidadAModificar.setSubcategoria(necesidadExistente.getSubcategoria());
+		}
 
+
+		if(request.bienesPedidos() != null && !request.bienesPedidos().isEmpty()){
+			necesidadAModificar.setBienesPedidos(request.bienesPedidos());
+		} else {
+			necesidadAModificar.setBienesPedidos(necesidadExistente.getBienesPedidos());
+		}
+		
 		return necesidadRepository.modificarNecesidad(necesidadAModificar);
 	}
 

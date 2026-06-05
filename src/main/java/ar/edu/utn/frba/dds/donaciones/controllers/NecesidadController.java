@@ -43,21 +43,22 @@ public class NecesidadController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("status", "success", "data", necesidadCreada));
 	}
 
-	@PatchMapping("/")
+	@PatchMapping("/{idNecesidad}")
 	public ResponseEntity<?> modificarNecesidad(
 			@PathVariable Long idEntidad,
+			@PathVariable Long idNecesidad,
 			@Valid @RequestBody NecesidadRequest request){
-		Necesidad necesidadModificada = necesidadService.modificarNecesidad(idEntidad, request);
+		Necesidad necesidadModificada = necesidadService.modificarNecesidad(idEntidad, idNecesidad, request);
 		return ResponseEntity.status(HttpStatus.OK).body(Map.of("status", "success", "data", necesidadModificada));
 	}
 
-	@DeleteMapping("/")
+	@DeleteMapping("/{idNecesidad}")
 	public ResponseEntity<?> eliminarNecesidad(
 			@PathVariable Long idEntidad,
-			@RequestParam Long idNecesidad) {
+			@PathVariable Long idNecesidad) {
 
 		Necesidad necesidadEliminada = necesidadService.eliminarNecesidad(idEntidad, idNecesidad);
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(Map.of("status", "success", "data", necesidadEliminada));
+		return ResponseEntity.status(HttpStatus.OK).body(Map.of("status", "success", "data", necesidadEliminada));
 	}
 
 }
