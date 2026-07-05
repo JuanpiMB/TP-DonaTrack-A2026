@@ -1,13 +1,15 @@
 package ar.edu.utn.frba.dds.logistica.domain.camion;
 
-import lombok.Data;
-import lombok.NonNull;
-
 import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class PosicionCamion {
-    @NonNull Double latitud;
-    @NonNull Double longitud;
-    LocalDateTime timestamp;
+    private Double latitud;
+    private Double longitud;
+    private LocalDateTime timestamp;
 }

@@ -1,0 +1,168 @@
+package ar.edu.utn.frba.dds.logistica.services;
+
+import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
+import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
+import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
+import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
+import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class EntregaService {
+
+	private final EntregaRepository entregaRepository;
+
+	public EntregaService(EntregaRepository entregaRepository) {
+		this.entregaRepository = entregaRepository;
+	}
+
+	public List<Entrega> obtenerEntregas() {
+		return entregaRepository.obtenerEntregas();
+	}
+
+	public Entrega obtenerEntrega(Long idEntrega) {
+		validarId(idEntrega);
+		return entregaRepository.buscarEntregaPorId(idEntrega);
+	}
+
+	public Entrega crearEntrega(EntregaRequest request) {
+		validarRequestCreacion(request);
+
+		if (entregaRepository.existeEntregaConId(request.idEntrega())) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"Ya existe una entrega con ese id"
+			);
+		}
+
+		Entrega entrega = construirEntregaDesdeRequest(request, request.idEntrega());
+		entrega.setHistorial(generarHistorialInicial(request.estadoEntrega()));
+
+		return entregaRepository.guardarEntrega(entrega);
+	}
+
+	public Entrega modificarEntrega(Long idEntrega, EntregaRequest request) {
+		validarId(idEntrega);
+		validarRequestModificacion(request);
+
+		Entrega entregaExistente = entregaRepository.buscarEntregaPorId(idEntrega);
+		Entrega entregaModificada = construirEntregaDesdeRequest(request, idEntrega);
+
+		if (entregaExistente.getHistorial() == null) {
+			entregaModificada.setHistorial(new ArrayList<>());
+		} else {
+			entregaModificada.setHistorial(entregaExistente.getHistorial());
+		}
+
+		if (!entregaExistente.getEstadoEntrega().equals(request.estadoEntrega())) {
+			entregaModificada.getHistorial().add(
+					new HistorialEstadoEntrega(request.estadoEntrega(), LocalDateTime.now())
+			);
+		}
+
+		return entregaRepository.modificarEntrega(entregaModificada);
+	}
+
+	public Entrega eliminarEntrega(Long idEntrega) {
+		validarId(idEntrega);
+		return entregaRepository.eliminarEntrega(idEntrega);
+	}
+
+	private Entrega construirEntregaDesdeRequest(EntregaRequest request, Long idEntrega) {
+		return new Entrega(
+				idEntrega,
+				request.estadoEntrega(),
+				request.direccionEntrega(),
+				request.fechaEntrega(),
+				request.justificacion(),
+				request.fotos(),
+				request.orden(),
+				request.idsDonacionesResultantes(),
+				request.idCamion(),
+				request.idEntidadBeneficiaria(),
+				new ArrayList<>()
+		);
+	}
+
+	private List<HistorialEstadoEntrega> generarHistorialInicial(EstadoEntrega estadoEntrega) {
+		List<HistorialEstadoEntrega> historial = new ArrayList<>();
+		historial.add(new HistorialEstadoEntrega(estadoEntrega, LocalDateTime.now()));
+		return historial;
+	}
+
+	private void validarRequestCreacion(EntregaRequest request) {
+		if (request.idEntrega() == null || request.idEntrega() <= 0) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El id de la entrega debe ser mayor a cero"
+			);
+		}
+
+		validarRequestModificacion(request);
+	}
+
+	private void validarRequestModificacion(EntregaRequest request) {
+		if (request.estadoEntrega() == null) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El estado de la entrega es obligatorio"
+			);
+		}
+
+		if (request.direccionEntrega() == null || request.direccionEntrega().isBlank()) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"La dirección de entrega es obligatoria"
+			);
+		}
+
+		if (request.fechaEntrega() == null) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"La fecha de entrega es obligatoria"
+			);
+		}
+
+		if (request.orden() == null || request.orden() <= 0) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El orden de la entrega debe ser mayor a cero"
+			);
+		}
+
+		if (request.idsDonacionesResultantes() == null || request.idsDonacionesResultantes().isEmpty()) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"La entrega debe tener al menos una donación resultante asociada"
+			);
+		}
+
+		if (request.idCamion() == null || request.idCamion() <= 0) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El id del camión debe ser mayor a cero"
+			);
+		}
+
+		if (request.idEntidadBeneficiaria() == null || request.idEntidadBeneficiaria() <= 0) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El id de la entidad beneficiaria debe ser mayor a cero"
+			);
+		}
+	}
+
+	private void validarId(Long idEntrega) {
+		if (idEntrega == null || idEntrega <= 0) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El id de la entrega debe ser mayor a cero"
+			);
+		}
+	}
+}

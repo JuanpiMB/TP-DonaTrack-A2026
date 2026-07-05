@@ -11,6 +11,7 @@ public class Camion {
     Double alturaM;
     Double capacidadCargaKG;
     Boolean activo;
+    Long idCamion;
 
     public boolean estaDisponible(){
         return true;

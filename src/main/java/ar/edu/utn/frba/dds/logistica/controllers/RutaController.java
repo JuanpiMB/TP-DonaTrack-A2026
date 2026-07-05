@@ -1,0 +1,75 @@
+package ar.edu.utn.frba.dds.logistica.controllers;
+
+import ar.edu.utn.frba.dds.logistica.domain.Ruta;
+import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
+import ar.edu.utn.frba.dds.logistica.services.RutaService;
+import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/rutas")
+public class RutaController {
+
+	private final RutaService rutaService;
+
+	public RutaController(RutaService rutaService) {
+		this.rutaService = rutaService;
+	}
+
+	@GetMapping
+	public ResponseEntity<?> obtenerRutas() {
+		List<Ruta> rutas = rutaService.obtenerRutas();
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", rutas
+		));
+	}
+
+	@GetMapping("/{idRuta}")
+	public ResponseEntity<?> obtenerRuta(@PathVariable Long idRuta) {
+		Ruta ruta = rutaService.obtenerRuta(idRuta);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", ruta
+		));
+	}
+
+	@PostMapping
+	public ResponseEntity<?> crearRuta(@Valid @RequestBody RutaRequest request) {
+		Ruta rutaCreada = rutaService.crearRuta(request);
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+				"status", "success",
+				"data", rutaCreada
+		));
+	}
+
+	@PutMapping("/{idRuta}")
+	public ResponseEntity<?> modificarRuta(
+			@PathVariable Long idRuta,
+			@Valid @RequestBody RutaRequest request
+	) {
+		Ruta rutaModificada = rutaService.modificarRuta(idRuta, request);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", rutaModificada
+		));
+	}
+
+	@DeleteMapping("/{idRuta}")
+	public ResponseEntity<?> eliminarRuta(@PathVariable Long idRuta) {
+		Ruta rutaEliminada = rutaService.eliminarRuta(idRuta);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", rutaEliminada
+		));
+	}
+}
