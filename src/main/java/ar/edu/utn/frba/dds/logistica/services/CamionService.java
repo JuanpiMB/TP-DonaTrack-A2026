@@ -58,7 +58,7 @@ public class CamionService {
 				id
 		);
 
-		return camionRepository.ModificarCamion(camion);
+		return camionRepository.modificarCamion(camion);
 	}
 
 	public Camion eliminarCamion(Long idCamion){

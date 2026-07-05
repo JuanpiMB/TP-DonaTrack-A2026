@@ -29,7 +29,7 @@ public class CamionRepository {
 		return camion;
 	}
 
-	public Camion ModificarCamion (Camion camion){
+	public Camion modificarCamion (Camion camion){
 		Camion camionAModificar = buscarCamionPorId(camion.getIdCamion());
 		camiones.remove(camionAModificar);
 		camiones.add(camion);
