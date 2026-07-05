@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.MetricaPorPeriodo;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricaPorPeriodo;
+import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import java.time.YearMonth;
 import java.util.Comparator;
 import java.util.List;

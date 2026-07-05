@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.EstadoDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 

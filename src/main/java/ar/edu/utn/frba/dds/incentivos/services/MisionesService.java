@@ -1,10 +1,10 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
-import ar.edu.utn.frba.dds.incentivos.models.entities.Categoria;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
-import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoMision;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
+import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
 
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

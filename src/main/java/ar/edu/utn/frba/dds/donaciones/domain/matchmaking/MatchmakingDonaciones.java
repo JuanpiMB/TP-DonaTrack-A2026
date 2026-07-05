@@ -24,7 +24,7 @@ public class MatchmakingDonaciones{
 
         List<Necesidad> necesidadesCompatibles =
                 necesidades.stream()
-                        .filter(n -> n.getSubcategoria().equals(donacion.getBienADonar().getSubcategoria()))
+                        .filter(n -> n.getSubcategoria().equals(donacion.getBienADonar().getBien().getSubcategoria()))
                         .toList();
 
         for (Algoritmo algoritmo : algoritmosAUtilizar) {

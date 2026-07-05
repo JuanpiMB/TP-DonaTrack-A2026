@@ -12,7 +12,7 @@ import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -82,7 +82,7 @@ public class PropuestaService {
         Contacto contacto = representante.getMedioContacto().getContactoPredeterminado();
         Destinatario destinatario = new Destinatario(representante.getNombre(), contacto);
         DonacionResultante donacion = propuesta.getDonacion();
-        String descripcionDonacion = donacion.getCantidad() + " x " + donacion.getBienADonar().getDescripcion();
+        String descripcionDonacion = donacion.getBienADonar().getCantidad() + " x " + donacion.getBienADonar().getBien().getDescripcion();
         notificacionService.procesarYEnviar(destinatario, contacto.getTipo(),"donacion.asignada.entidad" , Map.of("donacion", descripcionDonacion));
     }
 

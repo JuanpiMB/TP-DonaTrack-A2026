@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.responses;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
 import java.time.LocalDateTime;
 import lombok.Getter;
 

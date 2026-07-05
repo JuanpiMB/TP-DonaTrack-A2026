@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.notificaciones.factory;
 
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import java.util.HashMap;
 import java.util.Map;
 

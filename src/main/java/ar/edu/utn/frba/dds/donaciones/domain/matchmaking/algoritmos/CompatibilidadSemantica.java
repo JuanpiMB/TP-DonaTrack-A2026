@@ -25,7 +25,7 @@ public class CompatibilidadSemantica implements Algoritmo {
         public List<NecesidadPuntuada> evaluarDonacion(DonacionResultante donacionResultante, List<Necesidad> necesidades, List<EntidadBeneficiaria> entidades) {
             return necesidades.stream()
                     .filter(n -> n.getSubcategoria()
-                            .equals(donacionResultante.getBienADonar().getSubcategoria()))
+                            .equals(donacionResultante.getBienADonar().getBien().getSubcategoria()))
                     .map(necesidad -> new NecesidadPuntuada(necesidad, calcularScore(donacionResultante, necesidad)))
                     .sorted()
                     .limit(10)
@@ -35,7 +35,7 @@ public class CompatibilidadSemantica implements Algoritmo {
         private BienPedido buscarBienCompatible(DonacionResultante donacionResultante, Necesidad necesidad) {
             return necesidad.getBienesPedidos()
                 .stream()
-                .filter(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getSubcategoria()))
+                .filter(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getBien().getSubcategoria()))
                 .findFirst()
                 .orElse(null);
     }
@@ -45,8 +45,8 @@ public class CompatibilidadSemantica implements Algoritmo {
         if (bienCompatible == null) {
             return 0;
         }
-        double v1 = calcularSimilitudTextual(donacionResultante.getBienADonar().getDescripcion(), necesidad.getDescripcion());
-        double v2 = calcularCoberturaVolumen(donacionResultante.getCantidad(), bienCompatible.getCantidadSolicitada());
+        double v1 = calcularSimilitudTextual(donacionResultante.getBienADonar().getBien().getDescripcion(), necesidad.getDescripcion());
+        double v2 = calcularCoberturaVolumen(donacionResultante.getBienADonar().getCantidad(), bienCompatible.getCantidadSolicitada());
         double v3 = necesidad.isEsExtraordinaria() ? 1.0 : 0.5;
 
         return pesoTextual * v1 + pesoVolumen * v2 + pesoTipo * v3;

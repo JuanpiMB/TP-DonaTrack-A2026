@@ -32,7 +32,7 @@ public class MatchmakingService{
 
         MatchmakingDonaciones matchmaking = new MatchmakingDonaciones(algoritmos, necesidades, entidades);
 
-        for(DonacionResultante donacionResultante: donacion.getBienesDonados()){
+        for(DonacionResultante donacionResultante: donacion.getDonacionesResultantes()){
             PropuestaAsignacion propuesta = matchmaking.procesarDonacion(donacionResultante);
             propuestas.add(propuesta);
         }

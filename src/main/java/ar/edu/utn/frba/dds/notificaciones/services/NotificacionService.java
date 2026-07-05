@@ -2,9 +2,8 @@ package ar.edu.utn.frba.dds.notificaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
 import ar.edu.utn.frba.dds.notificaciones.factory.NotificacionFactory;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.notificacion.Notificacion;
+import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
+import ar.edu.utn.frba.dds.notificaciones.domain.notificacion.Notificacion;
 import ar.edu.utn.frba.dds.notificaciones.registries.MedioNotificacionRegistry;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
 import java.util.Map;

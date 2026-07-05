@@ -1,11 +1,9 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.Insignia;
-import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import java.util.stream.Collectors;

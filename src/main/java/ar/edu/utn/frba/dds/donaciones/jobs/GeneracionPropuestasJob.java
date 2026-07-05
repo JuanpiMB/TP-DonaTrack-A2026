@@ -2,7 +2,7 @@ package ar.edu.utn.frba.dds.donaciones.jobs;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.EnDeposito;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.Algoritmo;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.CompatibilidadSemantica;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.PrioridadSubAtendidos;
@@ -24,8 +24,8 @@ public class GeneracionPropuestasJob {
         this.matchmakingService = matchmakingService;
     }
 
-    @Scheduled(fixedRate = 60000)
-   /*@Scheduled(cron = "${asignacion.job.cron:0 0 3 * * *}")*/
+   @Scheduled(fixedRate = 60000)
+   //@Scheduled(cron = "${asignacion.job.cron:0 0 3 * * *}")
     public void ejecutarAsignacion() {
         System.out.println("⏰ [GENERACION PROPUESTAS JOB] Iniciando generación de propuestas de asignación...");
 
@@ -50,8 +50,8 @@ public class GeneracionPropuestasJob {
     }
 
     private boolean tieneBienesEnDeposito(Donacion donacion) {
-        return donacion.getBienesDonados().stream()
+        return donacion.getDonacionesResultantes().stream()
                 .map(DonacionResultante::getEstado)
-                .anyMatch(estado -> estado instanceof EnDeposito);
+                .anyMatch(estado -> estado == EstadoDonacion.EN_DEPOSITO);
     }
 }

@@ -39,10 +39,8 @@ public class DonacionService {
 	}
 
 	public Donacion eliminarDonacion(Long idDonacion){
-
 		if(idDonacion == null || idDonacion <= 0)
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la donacion debe ser mayor a 0");
-
 		return donacionRepository.eliminarDonacion(idDonacion);
 	}
 

@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.responses;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoMision;
+import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import lombok.Getter;
 
 @Getter

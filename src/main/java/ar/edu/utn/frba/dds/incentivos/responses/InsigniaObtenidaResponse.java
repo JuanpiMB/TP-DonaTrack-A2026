@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.responses;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 import java.time.LocalDateTime;
 import lombok.Getter;
 

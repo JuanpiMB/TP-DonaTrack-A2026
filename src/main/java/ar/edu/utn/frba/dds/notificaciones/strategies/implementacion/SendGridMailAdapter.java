@@ -1,8 +1,7 @@
 package ar.edu.utn.frba.dds.notificaciones.strategies.implementacion;
 
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoContacto;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
+import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
 import com.sendgrid.Method;
 import com.sendgrid.Request;

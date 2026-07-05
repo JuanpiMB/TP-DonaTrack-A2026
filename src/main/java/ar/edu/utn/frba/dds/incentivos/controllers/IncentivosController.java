@@ -1,11 +1,11 @@
 package ar.edu.utn.frba.dds.incentivos.controllers;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.responses.InsigniaObtenidaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.MisionCumplidaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.ProgresoMisionResponse;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.services.InsigniasService;
 import ar.edu.utn.frba.dds.incentivos.services.MetricasService;
 import ar.edu.utn.frba.dds.incentivos.services.MisionesService;

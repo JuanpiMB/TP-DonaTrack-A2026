@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.Insignia;
-import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 import ar.edu.utn.frba.dds.incentivos.services.InsigniasService;
 import ar.edu.utn.frba.dds.incentivos.services.N8nDifusionService;
 

@@ -1,8 +1,7 @@
 package ar.edu.utn.frba.dds.notificaciones.jobs;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.destinatarios.Destinatario;
-import ar.edu.utn.frba.dds.notificaciones.models.entities.enums.MedioNotificacion;
+import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.services.NotificacionService;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -20,7 +19,7 @@ public class DonantesInactivosJob {
         this.donanteService = donanteService;
         this.notificacionService = notificacionService;
     }
-    /*@Scheduled(fixedRate = 60000) */
+    //@Scheduled(fixedRate = 60000)
     @Scheduled(cron = "${asignacion.job.cron:0 0 14 * * *}")
     public void procesarDonantesInactivos() {
         System.out.println("⏰ [CRON JOB] Iniciando búsqueda de donantes inactivos...");

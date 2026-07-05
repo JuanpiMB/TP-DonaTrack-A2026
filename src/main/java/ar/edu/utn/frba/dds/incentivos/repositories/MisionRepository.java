@@ -1,10 +1,10 @@
 package ar.edu.utn.frba.dds.incentivos.repositories;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.Categoria;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MetricasDonante;
-import ar.edu.utn.frba.dds.incentivos.models.entities.MisionCumplida;
-import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoCategoria;
-import ar.edu.utn.frba.dds.incentivos.models.entities.ProgresoMision;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
+import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoCategoria;
+import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

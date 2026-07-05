@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
-import ar.edu.utn.frba.dds.incentivos.models.entities.InsigniaObtenida;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

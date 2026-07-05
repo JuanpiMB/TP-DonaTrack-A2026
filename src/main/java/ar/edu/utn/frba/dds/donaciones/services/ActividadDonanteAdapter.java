@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
@@ -30,7 +31,7 @@ public class ActividadDonanteAdapter implements ProveedorActividadDonante {
         .filter(donacion -> donanteId.equals(donacion.getIdDonanteAsociado()))
         .map(donacion -> new ActividadDonacion(
             donacion.getFechaDonacion(),
-            donacion.getBienesDonados().stream().mapToInt(DonacionResultante::getCantidad).sum(),
+            donacion.getBienesDonados().stream().mapToInt(BienADonar::getCantidad).sum(),
             entidadesAsignadasDe(donacion)))
         .toList();
   }
