@@ -32,4 +32,7 @@ public class DispositivoGPS {
         return this.timestamp != null;
     }
 
+    public boolean estaAsociadoACamion(){
+        return this.idCamion != null;
+    }
 }

@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.logistica.repositories;
 
+import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
 import ar.edu.utn.frba.dds.logistica.domain.camion.DispositivoGPS;
 import lombok.Data;
 import lombok.NonNull;
@@ -19,6 +20,13 @@ public class DispositivoGPSRepository {
 
     public List<DispositivoGPS> obtenerDispositivosGPS() {
         return dispositivosGPS;
+    }
+
+    public List<Long> obtenerIDsCamionesConGPS(){
+        return dispositivosGPS.stream()
+                .filter(dispositivoGPS -> dispositivoGPS.estaAsociadoACamion())
+                .map(dispositivoGPS -> dispositivoGPS.getIdCamion())
+                .toList();
     }
 
     public DispositivoGPS buscarDispositivoGPSPorId (Long idDispositivo){
@@ -55,5 +63,12 @@ public class DispositivoGPSRepository {
 
     public boolean existeDispositivoConId (Long idDispositivo){
         return dispositivosGPS.stream().anyMatch(dispositivoGPS -> dispositivoGPS.getIdDispositivo().equals(idDispositivo));
+    }
+
+    public boolean existeDispositivoAsignadoACamion(Long idCamion, Long idDispositivoAIgnorar) {
+        return dispositivosGPS.stream()
+                .anyMatch(dispositivo -> idCamion.equals(dispositivo.getIdCamion())
+                        && (idDispositivoAIgnorar == null
+                        || !dispositivo.getIdDispositivo().equals(idDispositivoAIgnorar)));
     }
 }
