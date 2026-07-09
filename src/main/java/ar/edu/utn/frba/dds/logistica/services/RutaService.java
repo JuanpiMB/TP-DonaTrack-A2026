@@ -1,7 +1,11 @@
 package ar.edu.utn.frba.dds.logistica.services;
 
 import ar.edu.utn.frba.dds.logistica.domain.Ruta;
+import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoRuta;
+import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.RutaRepository;
+import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
+import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -12,9 +16,11 @@ import org.springframework.web.server.ResponseStatusException;
 public class RutaService {
 
 	private final RutaRepository rutaRepository;
+	private final EntregaRepository entregaRepository;
 
-	public RutaService(RutaRepository rutaRepository) {
+	public RutaService(RutaRepository rutaRepository, EntregaRepository entregaRepository) {
 		this.rutaRepository = rutaRepository;
+		this.entregaRepository = entregaRepository;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -67,6 +73,52 @@ public class RutaService {
 	public Ruta eliminarRuta(Long idRuta) {
 		validarId(idRuta);
 		return rutaRepository.eliminarRuta(idRuta);
+	}
+
+	public Ruta cambiarEstado(Long idRuta, CambioEstadoRutaRequest request) {
+		if (request.estadoRuta() == EstadoRuta.EN_CURSO) {
+			return iniciarRuta(idRuta);
+		}
+
+		throw new ResponseStatusException(
+				HttpStatus.BAD_REQUEST,
+				"Transición de estado no soportada"
+		);
+	}
+
+	private Ruta iniciarRuta(Long idRuta) {
+		validarId(idRuta);
+		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
+
+		if (ruta.getEstadoRuta() != EstadoRuta.PLANIFICADA) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"La ruta ya fue iniciada o finalizada"
+			);
+		}
+
+		ruta.iniciar();
+
+		entregaRepository.obtenerEntregas().stream()
+				.filter(entrega -> idRuta.equals(entrega.getIdRuta()))
+				.forEach(entrega -> entrega.iniciarTraslado());
+
+		return ruta;
+	}
+
+	public Ruta actualizarPosicion(Long idRuta, PosicionRequest request) {
+		validarId(idRuta);
+		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
+
+		if (ruta.getEstadoRuta() != EstadoRuta.EN_CURSO) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"Solo se puede actualizar la posición de una ruta en curso"
+			);
+		}
+
+		ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
+		return ruta;
 	}
 
 	private void validarRequestCreacion(RutaRequest request) {

@@ -11,5 +11,6 @@ import lombok.NoArgsConstructor;
 public class PosicionCamion {
     private Double latitud;
     private Double longitud;
+    private Double velocidadKmh;
     private LocalDateTime timestamp;
 }
