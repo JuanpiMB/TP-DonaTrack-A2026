@@ -69,7 +69,7 @@ public class PlanificacionRutasService {
       solicitudRepository.guardar(solicitud);
 
       String requestId = planificadorPort.solicitarPlanificacion(
-          new LotePlanificacion(lote, camionesDisponibles));
+          new LotePlanificacion(fechaJornada, lote, camionesDisponibles));
       solicitud.setRequestId(requestId);
       solicitudes.add(solicitud);
     }
