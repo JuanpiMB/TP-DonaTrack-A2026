@@ -6,9 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class PlanificacionRutasJob {
-
   private final PlanificacionRutasService planificacionRutasService;
-
   public PlanificacionRutasJob(PlanificacionRutasService planificacionRutasService) {
     this.planificacionRutasService = planificacionRutasService;
   }
