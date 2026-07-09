@@ -31,7 +31,7 @@ public class PrioridadSubAtendidos implements Algoritmo {
     private double calcularScore(DonacionResultante donacionResultante, Necesidad necesidad, List<EntidadBeneficiaria> entidades) {
         boolean compatible = necesidad.getBienesPedidos()
                 .stream()
-                .anyMatch(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getSubcategoria()));
+                .anyMatch(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getBien().getSubcategoria()));
 
         if (!compatible) {
             return 0;

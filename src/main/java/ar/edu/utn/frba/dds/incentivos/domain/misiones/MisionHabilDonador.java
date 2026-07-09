@@ -17,7 +17,7 @@ public class MisionHabilDonador extends Mision {
 
   @Override
   public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
-    int totalBienes = donacion.getCantidad();
+    int totalBienes = donacion.getBienADonar().getCantidad();
 
     if (totalBienes > bienesRequeridosPorDonacion) {
       progreso.setObjetivosActuales(progreso.getObjetivosActuales() + 1);

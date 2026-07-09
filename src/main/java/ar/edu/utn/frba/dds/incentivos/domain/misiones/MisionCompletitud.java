@@ -20,7 +20,7 @@ public class MisionCompletitud extends Mision {
 
   @Override
   public void evaluarConDonacion(DonacionResultante donacion, ProgresoMision progreso) {
-    Bien bien = donacion.getBienADonar();
+    Bien bien = donacion.getBienADonar().getBien();
     if (bien == null || bien.getSubcategoria() == null || bien.getSubcategoria().getCategoria() == null) {
       return;
     }
