@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
+import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -73,14 +74,41 @@ public class EntregaService {
 		return entregaRepository.eliminarEntrega(idEntrega);
 	}
 
-	public Entrega confirmarRecepcion(Long idEntrega, List<String> fotos) {
+	public Entrega cambiarEstado(Long idEntrega, CambioEstadoEntregaRequest request) {
+		if (request.estadoEntrega() == EstadoEntrega.RECIBIDA) {
+			if (request.fotos() == null || request.fotos().isEmpty()) {
+				throw new ResponseStatusException(
+						HttpStatus.BAD_REQUEST,
+						"Debe adjuntar al menos una foto de la donación recibida"
+				);
+			}
+			return confirmarRecepcion(idEntrega, request.fotos());
+		}
+
+		if (request.estadoEntrega() == EstadoEntrega.NO_RECIBIDA) {
+			if (request.justificacion() == null || request.justificacion().isBlank()) {
+				throw new ResponseStatusException(
+						HttpStatus.BAD_REQUEST,
+						"La justificación es obligatoria"
+				);
+			}
+			return marcarNoRecibida(idEntrega, request.justificacion());
+		}
+
+		throw new ResponseStatusException(
+				HttpStatus.BAD_REQUEST,
+				"Transición de estado no soportada"
+		);
+	}
+
+	private Entrega confirmarRecepcion(Long idEntrega, List<String> fotos) {
 		validarId(idEntrega);
 		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
 		entrega.confirmarRecepcion(fotos);
 		return entrega;
 	}
 
-	public Entrega marcarNoRecibida(Long idEntrega, String justificacion) {
+	private Entrega marcarNoRecibida(Long idEntrega, String justificacion) {
 		validarId(idEntrega);
 		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
 		entrega.marcarNoRecibida(justificacion);
