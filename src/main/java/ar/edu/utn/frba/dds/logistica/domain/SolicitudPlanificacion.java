@@ -14,13 +14,13 @@ public class SolicitudPlanificacion {
   private Long id;
   private String requestId;
   private LocalDate fechaJornada;
-  private List<Long> idsDonaciones;
+  private List<EntregaPlanificable> entregas;
   private EstadoSolicitud estado;
   private LocalDateTime enviadaEn;
 
-  public SolicitudPlanificacion(LocalDate fechaJornada, List<Long> idsDonaciones) {
+  public SolicitudPlanificacion(LocalDate fechaJornada, List<EntregaPlanificable> entregas) {
     this.fechaJornada = fechaJornada;
-    this.idsDonaciones = idsDonaciones;
+    this.entregas = entregas;
     this.estado = EstadoSolicitud.ENVIADA;
     this.enviadaEn = LocalDateTime.now();
   }
