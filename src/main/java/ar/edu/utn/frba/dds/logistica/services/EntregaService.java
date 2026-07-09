@@ -73,6 +73,20 @@ public class EntregaService {
 		return entregaRepository.eliminarEntrega(idEntrega);
 	}
 
+	public Entrega confirmarRecepcion(Long idEntrega, List<String> fotos) {
+		validarId(idEntrega);
+		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
+		entrega.confirmarRecepcion(fotos);
+		return entrega;
+	}
+
+	public Entrega marcarNoRecibida(Long idEntrega, String justificacion) {
+		validarId(idEntrega);
+		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
+		entrega.marcarNoRecibida(justificacion);
+		return entrega;
+	}
+
 	private Entrega construirEntregaDesdeRequest(EntregaRequest request, Long idEntrega) {
 		return new Entrega(
 				idEntrega,
@@ -84,6 +98,7 @@ public class EntregaService {
 				request.orden(),
 				request.idsDonacionesResultantes(),
 				request.idCamion(),
+				request.idRuta(),
 				request.idEntidadBeneficiaria(),
 				new ArrayList<>()
 		);

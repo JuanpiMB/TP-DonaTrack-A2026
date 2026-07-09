@@ -127,12 +127,12 @@ public class PlanificacionRutasService {
     rutaRepository.guardarRuta(ruta);
 
     for (CallbackPlanificacionRequest.Stop stop : stopsOrdenados) {
-      registrarEntrega(solicitud, stop, idCamion);
+      registrarEntrega(solicitud, stop, idCamion, ruta.getIdRuta());
     }
   }
 
   private void registrarEntrega(SolicitudPlanificacion solicitud,
-                                CallbackPlanificacionRequest.Stop stop, Long idCamion) {
+                                CallbackPlanificacionRequest.Stop stop, Long idCamion, Long idRuta) {
     Long idDonacion = Long.parseLong(stop.deliveryCode());
     EntregaPlanificable entregaPlanificable = buscarEntregaPlanificable(solicitud, idDonacion);
     if (entregaPlanificable == null) {
@@ -146,7 +146,7 @@ public class PlanificacionRutasService {
 
     Entrega entrega = new Entrega(siguienteIdEntrega(), EstadoEntrega.PENDIENTE,
         entregaPlanificable.direccionDestino(), null, null, null, stop.stopNumber(),
-        List.of(idDonacion), idCamion, entregaPlanificable.idEntidadBeneficiaria(), historial);
+        List.of(idDonacion), idCamion, idRuta, entregaPlanificable.idEntidadBeneficiaria(), historial);
     entregaRepository.guardarEntrega(entrega);
 
     integracionDonaciones.marcarListaParaEntregar(idDonacion);
