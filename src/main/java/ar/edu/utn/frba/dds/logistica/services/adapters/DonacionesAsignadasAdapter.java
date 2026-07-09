@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.logistica.services.adapters;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
@@ -49,10 +50,13 @@ public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
   }
 
   private EntregaPlanificable aEntregaPlanificable(DonacionResultante resultante, EntidadBeneficiaria entidad) {
-    String descripcion = resultante.getBienADonar().getBien().getDescripcion();
+    Bien bien = resultante.getBienADonar().getBien();
     Integer cantidad = resultante.getBienADonar().getCantidad();
-    return new EntregaPlanificable(resultante.getIdDonacion(), entidad.getDireccion(), descripcion,
-        cantidad, entidad.getIdEntidadBeneficiaria(), null, null, null, null);
+    Double pesoTotal = bien.getPesoKg() != null ? bien.getPesoKg() * cantidad : null;
+    Double volumenTotal = bien.getVolumenM3() != null ? bien.getVolumenM3() * cantidad : null;
+    return new EntregaPlanificable(resultante.getIdDonacion(), entidad.getDireccion(), bien.getDescripcion(),
+        cantidad, entidad.getIdEntidadBeneficiaria(),
+        entidad.getLatitud(), entidad.getLongitud(), pesoTotal, volumenTotal);
   }
 
   @Override

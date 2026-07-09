@@ -10,4 +10,6 @@ public class Bien {
     private Subcategoria subcategoria;
     private String foto;
     private Boolean esPerecedero;
+    private Double pesoKg;
+    private Double volumenM3;
 }
