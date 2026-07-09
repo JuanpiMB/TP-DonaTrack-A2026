@@ -6,9 +6,9 @@ import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class GeneradorDeRutasAdapter implements PlanificadorDeRutasPort {
 
   @Value("${route-generator.base-url}")
