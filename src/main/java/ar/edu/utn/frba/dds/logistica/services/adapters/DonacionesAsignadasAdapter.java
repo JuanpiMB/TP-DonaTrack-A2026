@@ -52,7 +52,7 @@ public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
     String descripcion = resultante.getBienADonar().getBien().getDescripcion();
     Integer cantidad = resultante.getBienADonar().getCantidad();
     return new EntregaPlanificable(resultante.getIdDonacion(), entidad.getDireccion(), descripcion,
-        cantidad, entidad.getIdEntidadBeneficiaria());
+        cantidad, entidad.getIdEntidadBeneficiaria(), null, null, null, null);
   }
 
   @Override
