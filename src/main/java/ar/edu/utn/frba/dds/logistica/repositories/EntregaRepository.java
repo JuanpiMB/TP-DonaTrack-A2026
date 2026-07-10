@@ -46,6 +46,7 @@ public class EntregaRepository {
 		entrega.setOrden(datos.getOrden());
 		entrega.setIdsDonacionesResultantes(datos.getIdsDonacionesResultantes());
 		entrega.setIdCamion(datos.getIdCamion());
+		entrega.setIdRuta(datos.getIdRuta());
 		entrega.setIdEntidadBeneficiaria(datos.getIdEntidadBeneficiaria());
 		entrega.setHistorial(datos.getHistorial());
 

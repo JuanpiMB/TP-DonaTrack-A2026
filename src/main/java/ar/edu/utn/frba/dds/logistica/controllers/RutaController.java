@@ -1,6 +1,8 @@
 package ar.edu.utn.frba.dds.logistica.controllers;
 
 import ar.edu.utn.frba.dds.logistica.domain.Ruta;
+import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
+import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
 import ar.edu.utn.frba.dds.logistica.services.RutaService;
 import jakarta.validation.Valid;
@@ -92,6 +94,32 @@ public class RutaController {
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
 				"data", rutaEliminada
+		));
+	}
+
+	@PatchMapping("/{idRuta}")
+	public ResponseEntity<?> cambiarEstado(
+			@PathVariable Long idRuta,
+			@Valid @RequestBody CambioEstadoRutaRequest request
+	) {
+		Ruta ruta = rutaService.cambiarEstado(idRuta, request);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", ruta
+		));
+	}
+
+	@PostMapping("/{idRuta}/posicion")
+	public ResponseEntity<?> actualizarPosicion(
+			@PathVariable Long idRuta,
+			@Valid @RequestBody PosicionRequest request
+	) {
+		Ruta ruta = rutaService.actualizarPosicion(idRuta, request);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", ruta
 		));
 	}
 }

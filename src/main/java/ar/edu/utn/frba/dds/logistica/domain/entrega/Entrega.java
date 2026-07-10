@@ -21,6 +21,7 @@ public class Entrega {
     private Integer orden;
     private List<Long> idsDonacionesResultantes;
     private Long idCamion;
+    private Long idRuta;
     private Long idEntidadBeneficiaria;
     private List<HistorialEstadoEntrega> historial;
 

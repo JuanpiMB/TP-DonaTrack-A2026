@@ -108,4 +108,17 @@ public class EntregaController {
 				"data", entregaEliminada
 		));
 	}
+
+	@PatchMapping("/{idEntrega}")
+	public ResponseEntity<?> cambiarEstado(
+			@PathVariable Long idEntrega,
+			@Valid @RequestBody CambioEstadoEntregaRequest request
+	) {
+		Entrega entrega = entregaService.cambiarEstado(idEntrega, request);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", entrega
+		));
+	}
 }

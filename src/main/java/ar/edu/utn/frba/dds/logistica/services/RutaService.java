@@ -19,6 +19,8 @@ import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoRuta;
 import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.RutaRepository;
+import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
+import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
 import ar.edu.utn.frba.dds.notificaciones.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.notificaciones.eventos.EventoNotificacionDTO;
@@ -27,6 +29,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -35,6 +38,7 @@ public class RutaService {
 
 	private final RutaRepository rutaRepository;
 	private final EntregaRepository entregaRepository;
+	private final SimpMessagingTemplate messagingTemplate;
 	private final CamionRepository camionRepository;
 	private final EntidadBeneficiariaRepository entidadRepository;
 	private final DonacionRepository donacionRepository;
@@ -48,7 +52,8 @@ public class RutaService {
 			EntidadBeneficiariaRepository entidadRepository,
 			DonacionRepository donacionRepository,
 			DonanteRepository donanteRepository,
-			PublicadorEventosDeNotificacion publicadorEventos
+			PublicadorEventosDeNotificacion publicadorEventos,
+      SimpMessagingTemplate messagingTemplate
 	) {
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
@@ -57,6 +62,7 @@ public class RutaService {
 		this.donacionRepository = donacionRepository;
 		this.donanteRepository = donanteRepository;
 		this.publicadorEventos = publicadorEventos;
+    this.messagingTemplate = messagingTemplate;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -111,25 +117,55 @@ public class RutaService {
 		return rutaRepository.eliminarRuta(idRuta);
 	}
 
-	public Ruta iniciarRuta(Long idRuta) {
-		validarId(idRuta);
-
-		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
-		ruta.setEstadoRuta(EstadoRuta.EN_CURSO);
-		rutaRepository.modificarRuta(ruta);
-
-		List<Entrega> entregasDeLaRuta = obtenerEntregasPendientesDeLaRuta(ruta);
-
-		for (Entrega entrega : entregasDeLaRuta) {
-			entrega.iniciarTraslado();
-			entregaRepository.modificarEntrega(entrega);
-
-			publicarNotificacionInicioRutaParaEntidad(ruta, entrega);
-			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega);
+	public Ruta cambiarEstado(Long idRuta, CambioEstadoRutaRequest request) {
+		if (request.estadoRuta() == EstadoRuta.EN_CURSO) {
+			return iniciarRuta(idRuta);
 		}
 
+		throw new ResponseStatusException(
+				HttpStatus.BAD_REQUEST,
+				"Transición de estado no soportada"
+		);
+	}
+
+	private Ruta iniciarRuta(Long idRuta) {
+		validarId(idRuta);
+		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
+
+		if (ruta.getEstadoRuta() != EstadoRuta.PLANIFICADA) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"La ruta ya fue iniciada o finalizada"
+			);
+		}
+
+		ruta.iniciar();
+    rutaRepository.modificarRuta(ruta);
+    
+   for (Entrega entrega : entregaRepository.obtenerEntregas().stream().filter(entrega -> idRuta.equals(entrega.getIdRuta()))){
+	
+		  entrega.iniciarTraslado());
+			publicarNotificacionInicioRutaParaEntidad(ruta, entrega);
+			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega);
+   }
+    
 		return ruta;
 	}
+
+	public Ruta actualizarPosicion(Long idRuta, PosicionRequest request) {
+		validarId(idRuta);
+		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
+
+		if (ruta.getEstadoRuta() != EstadoRuta.EN_CURSO) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"Solo se puede actualizar la posición de una ruta en curso"
+			);
+		}
+
+		ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
+		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", ruta.getPosicionCamion());
+		return ruta;
 
 	private List<Entrega> obtenerEntregasPendientesDeLaRuta(Ruta ruta) {
 		return entregaRepository.obtenerEntregas()

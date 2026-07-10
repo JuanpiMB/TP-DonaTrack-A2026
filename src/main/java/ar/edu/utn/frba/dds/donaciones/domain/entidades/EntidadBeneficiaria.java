@@ -17,6 +17,8 @@ public class EntidadBeneficiaria {
     @NonNull private List<Necesidad> necesidades;
     @NonNull private List<Representante> representantes;
     private Integer cantidadDonacionesTrimestre;
+    private Double latitud;
+    private Double longitud;
 
     public void agregarNecesidad(Necesidad necesidad){
         necesidades.add(necesidad);

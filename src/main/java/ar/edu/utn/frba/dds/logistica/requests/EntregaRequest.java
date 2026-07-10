@@ -34,6 +34,8 @@ public record EntregaRequest(
 		@NotNull(message = "El id del camión es obligatorio")
 		Long idCamion,
 
+		Long idRuta,
+
 		@NotNull(message = "El id de la entidad beneficiaria es obligatorio")
 		Long idEntidadBeneficiaria
 ) {

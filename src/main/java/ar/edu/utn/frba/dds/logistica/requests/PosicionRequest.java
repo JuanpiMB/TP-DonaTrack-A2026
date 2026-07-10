@@ -10,8 +10,6 @@ import java.time.LocalDateTime;
 
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record PosicionRequest (
-    Long idDispositivoGPS,
-
     @NotNull (message = "La latitud no debe ser nula")
     @DecimalMin(value = "-90.0", message = "La latitud debe ser mayor o igual a -90")
     @DecimalMax(value = "90.0", message = "La latitud debe ser menor o igual a 90")
