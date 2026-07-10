@@ -94,15 +94,18 @@ public class PlanificacionRutasService {
     if (solicitud.getEstado() != EstadoSolicitud.ENVIADA) {
       return false;
     }
+
     if (callback.esFallo()) {
       solicitud.setEstado(EstadoSolicitud.FALLIDA);
       return true;
     }
+
     if (callback.data() != null) {
       for (CallbackPlanificacionRequest.Route route : callback.data().routes()) {
         registrarRuta(solicitud, route);
       }
     }
+
     solicitud.setEstado(callback.tieneNoAsignadas() ? EstadoSolicitud.PARCIAL : EstadoSolicitud.COMPLETADA);
     return true;
   }

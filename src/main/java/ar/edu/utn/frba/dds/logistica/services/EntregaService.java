@@ -168,6 +168,7 @@ public class EntregaService {
 			DonacionResultante donacionResultante = buscarDonacionResultantePorId(idDonacionResultante);
 			EstadoDonacion estadoAnterior = donacionResultante.getEstado();
 
+			//llamar al transicionador de estados, consultar si estaria bien esta decision
 			donacionResultante.setEstado(EstadoDonacion.ENTREGADA);
 			agregarHistorialDonacion(
 					donacionResultante,
@@ -183,6 +184,7 @@ public class EntregaService {
 			DonacionResultante donacionResultante = buscarDonacionResultantePorId(idDonacionResultante);
 			EstadoDonacion estadoAnterior = donacionResultante.getEstado();
 
+			//llamar al transicionador de estados, consultar si estaria bien esta decision
 			donacionResultante.setEstado(EstadoDonacion.ENTREGA_FALLIDA);
 			agregarHistorialDonacion(
 					donacionResultante,
