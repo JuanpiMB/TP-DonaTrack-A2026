@@ -1,7 +1,8 @@
 package ar.edu.utn.frba.dds.logistica.controllers;
 
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
-import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
+import ar.edu.utn.frba.dds.logistica.requests.ConfirmarEntregaRequest;
+import ar.edu.utn.frba.dds.logistica.requests.EntregaNoSatisfactoriaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
 import ar.edu.utn.frba.dds.logistica.services.EntregaService;
 import jakarta.validation.Valid;
@@ -9,15 +10,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/entregas")
@@ -56,6 +49,40 @@ public class EntregaController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
 				"status", "success",
 				"data", entregaCreada
+		));
+	}
+
+	@PostMapping("/{idEntrega}/confirmada")
+	public ResponseEntity<?> confirmarRecepcion(
+			@PathVariable Long idEntrega,
+			@RequestBody(required = false) ConfirmarEntregaRequest request
+	) {
+		List<String> fotos = request != null ? request.fotos() : List.of();
+
+		Entrega entregaConfirmada = entregaService.confirmarRecepcion(idEntrega, fotos);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"message", "Entrega confirmada. Se publicaron las notificaciones correspondientes.",
+				"data", entregaConfirmada
+		));
+	}
+
+	@PostMapping("/{idEntrega}/no-satisfactoria")
+	public ResponseEntity<?> marcarNoSatisfactoria(
+			@PathVariable Long idEntrega,
+			@Valid @RequestBody EntregaNoSatisfactoriaRequest request
+	) {
+		Entrega entregaNoSatisfactoria = entregaService.marcarEntregaNoSatisfactoria(
+				idEntrega,
+				request.motivo(),
+				request.replanificable()
+		);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"message", "Entrega marcada como no satisfactoria. Se publicaron las notificaciones correspondientes.",
+				"data", entregaNoSatisfactoria
 		));
 	}
 
