@@ -9,6 +9,7 @@ import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -17,10 +18,13 @@ public class RutaService {
 
 	private final RutaRepository rutaRepository;
 	private final EntregaRepository entregaRepository;
+	private final SimpMessagingTemplate messagingTemplate;
 
-	public RutaService(RutaRepository rutaRepository, EntregaRepository entregaRepository) {
+	public RutaService(RutaRepository rutaRepository, EntregaRepository entregaRepository,
+						SimpMessagingTemplate messagingTemplate) {
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
+		this.messagingTemplate = messagingTemplate;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -118,6 +122,7 @@ public class RutaService {
 		}
 
 		ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
+		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", ruta.getPosicionCamion());
 		return ruta;
 	}
 
