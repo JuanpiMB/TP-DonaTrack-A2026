@@ -1,17 +1,17 @@
 package ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos;
+
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import lombok.Data;
-import lombok.NonNull;
 
 import java.util.List;
 
 @Data
 public class PrioridadSubAtendidos implements Algoritmo {
 
-    @NonNull private final double alpha = 0.1;
+    private static final double ALPHA = 0.1;
 
     @Override
     public String getNombre() {
@@ -19,19 +19,32 @@ public class PrioridadSubAtendidos implements Algoritmo {
     }
 
     @Override
-    public List<NecesidadPuntuada> evaluarDonacion(DonacionResultante donacionResultante, List<Necesidad> necesidades, List<EntidadBeneficiaria> entidades) {
+    public List<NecesidadPuntuada> evaluarDonacion(
+            DonacionResultante donacionResultante,
+            List<Necesidad> necesidades,
+            List<EntidadBeneficiaria> entidades
+    ) {
         return necesidades.stream()
-                .map(necesidad -> new NecesidadPuntuada(necesidad, calcularScore(donacionResultante, necesidad, entidades)))
+                .map(necesidad -> new NecesidadPuntuada(
+                        necesidad,
+                        calcularScore(donacionResultante, necesidad, entidades)
+                ))
                 .filter(np -> np.score() > 0)
                 .sorted()
                 .limit(10)
                 .toList();
     }
 
-    private double calcularScore(DonacionResultante donacionResultante, Necesidad necesidad, List<EntidadBeneficiaria> entidades) {
+    private double calcularScore(
+            DonacionResultante donacionResultante,
+            Necesidad necesidad,
+            List<EntidadBeneficiaria> entidades
+    ) {
         boolean compatible = necesidad.getBienesPedidos()
                 .stream()
-                .anyMatch(bp -> bp.getBienSolicitado().getSubcategoria().equals(donacionResultante.getBienADonar().getSubcategoria()));
+                .anyMatch(bp -> bp.getBienSolicitado()
+                        .getSubcategoria()
+                        .equals(donacionResultante.getBienADonar().getBien().getSubcategoria()));
 
         if (!compatible) {
             return 0;
@@ -46,7 +59,12 @@ public class PrioridadSubAtendidos implements Algoritmo {
             return 0;
         }
 
-        int cantDonacionesTrimestre = entidad.getCantidadDonacionesTrimestre();
-        return 1.0 / (1.0 + alpha * cantDonacionesTrimestre);
+        Integer cantDonacionesTrimestre = entidad.getCantidadDonacionesTrimestre();
+
+        if (cantDonacionesTrimestre == null) {
+            cantDonacionesTrimestre = 0;
+        }
+
+        return 1.0 / (1.0 + ALPHA * cantDonacionesTrimestre);
     }
 }

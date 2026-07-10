@@ -40,6 +40,17 @@ public class RutaController {
 		));
 	}
 
+	@GetMapping("/{idRuta}/mapa")
+	public ResponseEntity<?> obtenerMapaRuta(@PathVariable Long idRuta) {
+		Ruta ruta = rutaService.obtenerRuta(idRuta);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"message", "Mapa interactivo simulado para seguimiento en tiempo real",
+				"data", ruta
+		));
+	}
+
 	@PostMapping
 	public ResponseEntity<?> crearRuta(@Valid @RequestBody RutaRequest request) {
 		Ruta rutaCreada = rutaService.crearRuta(request);
@@ -47,6 +58,17 @@ public class RutaController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
 				"status", "success",
 				"data", rutaCreada
+		));
+	}
+
+	@PostMapping("/{idRuta}/iniciar")
+	public ResponseEntity<?> iniciarRuta(@PathVariable Long idRuta) {
+		Ruta rutaIniciada = rutaService.iniciarRuta(idRuta);
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"message", "Ruta iniciada. Se publicaron los eventos de notificación correspondientes.",
+				"data", rutaIniciada
 		));
 	}
 
