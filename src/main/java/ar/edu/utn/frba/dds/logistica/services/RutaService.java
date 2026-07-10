@@ -53,7 +53,7 @@ public class RutaService {
 			DonacionRepository donacionRepository,
 			DonanteRepository donanteRepository,
 			PublicadorEventosDeNotificacion publicadorEventos,
-      SimpMessagingTemplate messagingTemplate
+			SimpMessagingTemplate messagingTemplate
 	) {
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
@@ -62,7 +62,7 @@ public class RutaService {
 		this.donacionRepository = donacionRepository;
 		this.donanteRepository = donanteRepository;
 		this.publicadorEventos = publicadorEventos;
-    this.messagingTemplate = messagingTemplate;
+		this.messagingTemplate = messagingTemplate;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -121,14 +121,10 @@ public class RutaService {
 		if (request.estadoRuta() == EstadoRuta.EN_CURSO) {
 			return iniciarRuta(idRuta);
 		}
-
-		throw new ResponseStatusException(
-				HttpStatus.BAD_REQUEST,
-				"Transición de estado no soportada"
-		);
+		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Transición de estado no soportada");
 	}
 
-	private Ruta iniciarRuta(Long idRuta) {
+	public Ruta iniciarRuta(Long idRuta) {
 		validarId(idRuta);
 		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
 
@@ -138,17 +134,16 @@ public class RutaService {
 					"La ruta ya fue iniciada o finalizada"
 			);
 		}
-
 		ruta.iniciar();
-    rutaRepository.modificarRuta(ruta);
-    
-   for (Entrega entrega : entregaRepository.obtenerEntregas().stream().filter(entrega -> idRuta.equals(entrega.getIdRuta()))){
-	
-		  entrega.iniciarTraslado());
+		rutaRepository.modificarRuta(ruta);
+
+		for (Entrega entrega : entregaRepository.obtenerEntregas().stream()
+				.filter(e -> idRuta.equals(e.getIdRuta())).toList()) {
+			entrega.iniciarTraslado();
 			publicarNotificacionInicioRutaParaEntidad(ruta, entrega);
 			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega);
-   }
-    
+		}
+
 		return ruta;
 	}
 
@@ -166,52 +161,26 @@ public class RutaService {
 		ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
 		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", ruta.getPosicionCamion());
 		return ruta;
-
-	private List<Entrega> obtenerEntregasPendientesDeLaRuta(Ruta ruta) {
-		return entregaRepository.obtenerEntregas()
-				.stream()
-				.filter(entrega -> ruta.getIdCamion().equals(entrega.getIdCamion()))
-				.filter(entrega -> ruta.getDestinos() != null
-						&& ruta.getDestinos().contains(entrega.getDireccionEntrega()))
-				.filter(entrega -> EstadoEntrega.PENDIENTE.equals(entrega.getEstadoEntrega()))
-				.toList();
 	}
 
-	private void publicarNotificacionInicioRutaParaEntidad(Ruta ruta, Entrega entrega) {
-		EntidadBeneficiaria entidad = entidadRepository.buscarEntidadPorId(
-				entrega.getIdEntidadBeneficiaria()
-		);
+		private List<Entrega> obtenerEntregasPendientesDeLaRuta (Ruta ruta){
+			return entregaRepository.obtenerEntregas()
+					.stream()
+					.filter(entrega -> ruta.getIdCamion().equals(entrega.getIdCamion()))
+					.filter(entrega -> ruta.getDestinos() != null
+							&& ruta.getDestinos().contains(entrega.getDireccionEntrega()))
+					.filter(entrega -> EstadoEntrega.PENDIENTE.equals(entrega.getEstadoEntrega()))
+					.toList();
+		}
 
-		EventoNotificacionDTO evento = new EventoNotificacionDTO(
-				"ruta.iniciada.entidad",
-				destinatarioDeEntidad(entidad)
-		);
-
-		evento.agregarDato("idRuta", String.valueOf(ruta.getIdRuta()));
-		evento.agregarDato("entregaId", String.valueOf(entrega.getIdEntrega()));
-		evento.agregarDato("nroPatente", obtenerPatenteCamion(ruta.getIdCamion()));
-		evento.agregarDato("mapaUrl", generarMapaUrl(ruta.getIdRuta()));
-
-		publicadorEventos.publicarEventoDeLogistica("ruta.iniciada", evento);
-	}
-
-	private void publicarNotificacionesInicioRutaParaDonantes(Ruta ruta, Entrega entrega) {
-		Set<Long> idsDonantesNotificados = new HashSet<>();
-
-		for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
-			Donacion donacion = buscarDonacionPorIdDonacionResultante(idDonacionResultante);
-
-			if (idsDonantesNotificados.contains(donacion.getIdDonanteAsociado())) {
-				continue;
-			}
-
-			Donante donante = donanteRepository.buscarDonantePorId(
-					donacion.getIdDonanteAsociado()
+		private void publicarNotificacionInicioRutaParaEntidad (Ruta ruta, Entrega entrega){
+			EntidadBeneficiaria entidad = entidadRepository.buscarEntidadPorId(
+					entrega.getIdEntidadBeneficiaria()
 			);
 
 			EventoNotificacionDTO evento = new EventoNotificacionDTO(
-					"ruta.iniciada.donante",
-					destinatarioDeDonante(donante)
+					"ruta.iniciada.entidad",
+					destinatarioDeEntidad(entidad)
 			);
 
 			evento.agregarDato("idRuta", String.valueOf(ruta.getIdRuta()));
@@ -220,79 +189,106 @@ public class RutaService {
 			evento.agregarDato("mapaUrl", generarMapaUrl(ruta.getIdRuta()));
 
 			publicadorEventos.publicarEventoDeLogistica("ruta.iniciada", evento);
-			idsDonantesNotificados.add(donacion.getIdDonanteAsociado());
-		}
-	}
-
-	private Donacion buscarDonacionPorIdDonacionResultante(Long idDonacionResultante) {
-		return donacionRepository.obtenerDonaciones()
-				.stream()
-				.filter(donacion -> donacion.getDonacionesResultantes() != null)
-				.filter(donacion -> donacion.getDonacionesResultantes()
-						.stream()
-						.map(DonacionResultante::getIdDonacion)
-						.anyMatch(idDonacionResultante::equals))
-				.findFirst()
-				.orElseThrow(() -> new ResponseStatusException(
-						HttpStatus.NOT_FOUND,
-						"No se encontró la donación asociada a la donación resultante "
-								+ idDonacionResultante
-				));
-	}
-
-	private DestinatarioNotificacionDTO destinatarioDeDonante(Donante donante) {
-		PerfilDeContacto perfil = donante.getPerfilDeContacto();
-		Contacto contactoPreferido = perfil.getContactoPredeterminado();
-
-		return new DestinatarioNotificacionDTO(
-				nombreDonante(donante),
-				contactoPorTipo(perfil, TipoContacto.EMAIL),
-				contactoPorTipo(perfil, TipoContacto.SMS),
-				contactoPorTipo(perfil, TipoContacto.WHATSAPP),
-				contactoPreferido != null ? contactoPreferido.getTipo().name() : null
-		);
-	}
-
-	private DestinatarioNotificacionDTO destinatarioDeEntidad(EntidadBeneficiaria entidad) {
-		Representante representante = entidad.getRepresentantes().get(0);
-		PerfilDeContacto perfil = representante.getMedioContacto();
-		Contacto contactoPreferido = perfil.getContactoPredeterminado();
-
-		return new DestinatarioNotificacionDTO(
-				entidad.getRazonSocial(),
-				contactoPorTipo(perfil, TipoContacto.EMAIL),
-				contactoPorTipo(perfil, TipoContacto.SMS),
-				contactoPorTipo(perfil, TipoContacto.WHATSAPP),
-				contactoPreferido != null ? contactoPreferido.getTipo().name() : null
-		);
-	}
-
-	private String contactoPorTipo(PerfilDeContacto perfil, TipoContacto tipo) {
-		if (perfil == null || perfil.getContactos() == null) {
-			return null;
 		}
 
-		return perfil.getContactos()
-				.stream()
-				.filter(contacto -> tipo.equals(contacto.getTipo()))
-				.map(Contacto::getContacto)
-				.findFirst()
-				.orElse(null);
-	}
+		private void publicarNotificacionesInicioRutaParaDonantes (Ruta ruta, Entrega entrega){
+			Set<Long> idsDonantesNotificados = new HashSet<>();
 
-	private String nombreDonante(Donante donante) {
-		if (donante.getNombre() != null && !donante.getNombre().isBlank()) {
-			return donante.getNombre();
+			for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
+				Donacion donacion = buscarDonacionPorIdDonacionResultante(idDonacionResultante);
+
+				if (idsDonantesNotificados.contains(donacion.getIdDonanteAsociado())) {
+					continue;
+				}
+
+				Donante donante = donanteRepository.buscarDonantePorId(
+						donacion.getIdDonanteAsociado()
+				);
+
+				EventoNotificacionDTO evento = new EventoNotificacionDTO(
+						"ruta.iniciada.donante",
+						destinatarioDeDonante(donante)
+				);
+
+				evento.agregarDato("idRuta", String.valueOf(ruta.getIdRuta()));
+				evento.agregarDato("entregaId", String.valueOf(entrega.getIdEntrega()));
+				evento.agregarDato("nroPatente", obtenerPatenteCamion(ruta.getIdCamion()));
+				evento.agregarDato("mapaUrl", generarMapaUrl(ruta.getIdRuta()));
+
+				publicadorEventos.publicarEventoDeLogistica("ruta.iniciada", evento);
+				idsDonantesNotificados.add(donacion.getIdDonanteAsociado());
+			}
 		}
 
-		if (donante.getRazonSocial() != null && !donante.getRazonSocial().isBlank()) {
-			return donante.getRazonSocial();
+		private Donacion buscarDonacionPorIdDonacionResultante (Long idDonacionResultante){
+			return donacionRepository.obtenerDonaciones()
+					.stream()
+					.filter(donacion -> donacion.getDonacionesResultantes() != null)
+					.filter(donacion -> donacion.getDonacionesResultantes()
+							.stream()
+							.map(DonacionResultante::getIdDonacion)
+							.anyMatch(idDonacionResultante::equals))
+					.findFirst()
+					.orElseThrow(() -> new ResponseStatusException(
+							HttpStatus.NOT_FOUND,
+							"No se encontró la donación asociada a la donación resultante "
+									+ idDonacionResultante
+					));
 		}
 
-		return "Donante";
-	}
+		private DestinatarioNotificacionDTO destinatarioDeDonante (Donante donante){
+			PerfilDeContacto perfil = donante.getPerfilDeContacto();
+			Contacto contactoPreferido = perfil.getContactoPredeterminado();
 
-	private String obtenerPatenteCamion(Long idCamion) {
+			return new DestinatarioNotificacionDTO(
+					nombreDonante(donante),
+					contactoPorTipo(perfil, TipoContacto.EMAIL),
+					contactoPorTipo(perfil, TipoContacto.SMS),
+					contactoPorTipo(perfil, TipoContacto.WHATSAPP),
+					contactoPreferido != null ? contactoPreferido.getTipo().name() : null
+			);
+		}
+
+		private DestinatarioNotificacionDTO destinatarioDeEntidad (EntidadBeneficiaria entidad){
+			Representante representante = entidad.getRepresentantes().get(0);
+			PerfilDeContacto perfil = representante.getMedioContacto();
+			Contacto contactoPreferido = perfil.getContactoPredeterminado();
+
+			return new DestinatarioNotificacionDTO(
+					entidad.getRazonSocial(),
+					contactoPorTipo(perfil, TipoContacto.EMAIL),
+					contactoPorTipo(perfil, TipoContacto.SMS),
+					contactoPorTipo(perfil, TipoContacto.WHATSAPP),
+					contactoPreferido != null ? contactoPreferido.getTipo().name() : null
+			);
+		}
+
+		private String contactoPorTipo (PerfilDeContacto perfil, TipoContacto tipo){
+			if (perfil == null || perfil.getContactos() == null) {
+				return null;
+			}
+
+			return perfil.getContactos()
+					.stream()
+					.filter(contacto -> tipo.equals(contacto.getTipo()))
+					.map(Contacto::getContacto)
+					.findFirst()
+					.orElse(null);
+		}
+
+		private String nombreDonante (Donante donante){
+			if (donante.getNombre() != null && !donante.getNombre().isBlank()) {
+				return donante.getNombre();
+			}
+
+			if (donante.getRazonSocial() != null && !donante.getRazonSocial().isBlank()) {
+				return donante.getRazonSocial();
+			}
+
+			return "Donante";
+		}
+
+	public String obtenerPatenteCamion (Long idCamion){
 		try {
 			Camion camion = camionRepository.buscarCamionPorId(idCamion);
 			return camion.getPatente();
@@ -301,57 +297,44 @@ public class RutaService {
 		}
 	}
 
-	private String generarMapaUrl(Long idRuta) {
-		return "http://localhost:8080/rutas/" + idRuta + "/mapa";
-	}
-
-	private void validarRequestCreacion(RutaRequest request) {
-		if (request.idRuta() == null || request.idRuta() <= 0) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El id de la ruta debe ser mayor a cero"
-			);
-		}
-
-		validarRequestModificacion(request);
-	}
-
-	private void validarRequestModificacion(RutaRequest request) {
-		if (request.fecha() == null) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"La fecha de la ruta es obligatoria"
-			);
-		}
-
-		if (request.estadoRuta() == null) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El estado de la ruta es obligatorio"
-			);
-		}
-
-		if (request.idCamion() == null || request.idCamion() <= 0) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El id del camión debe ser mayor a cero"
-			);
-		}
-
-		if (request.destinos() == null || request.destinos().isEmpty()) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"La ruta debe tener al menos un destino"
-			);
-		}
-	}
-
-	private void validarId(Long idRuta) {
+	public void validarId (Long idRuta){
 		if (idRuta == null || idRuta <= 0) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
 					"El id de la ruta debe ser mayor a cero"
 			);
 		}
+	}
+	public void validarRequestModificacion (RutaRequest request){
+		if (request.fecha() == null) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"La fecha de la ruta es obligatoria"
+			);
+		}
+		if (request.estadoRuta() == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El estado de la ruta es obligatorio");
+		}
+
+		if (request.idCamion() == null || request.idCamion() <= 0) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del camión debe ser mayor a cero");
+		}
+
+		if (request.destinos() == null || request.destinos().isEmpty()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La ruta debe tener al menos un destino");
+		}
+	}
+	public void validarRequestCreacion (RutaRequest request){
+		if (request.idRuta() == null || request.idRuta() <= 0) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El id de la ruta debe ser mayor a cero"
+			);
+		}
+		validarRequestModificacion(request);
+	}
+
+	public String generarMapaUrl (Long idRuta){
+		return "http://localhost:8080/rutas/" + idRuta + "/mapa";
 	}
 }

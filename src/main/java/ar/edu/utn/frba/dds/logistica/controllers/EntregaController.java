@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.logistica.controllers;
 
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
+import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.ConfirmarEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaNoSatisfactoriaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
@@ -112,9 +113,9 @@ public class EntregaController {
 	@PatchMapping("/{idEntrega}")
 	public ResponseEntity<?> cambiarEstado(
 			@PathVariable Long idEntrega,
-			@Valid @RequestBody CambioEstadoEntregaRequest request
+			@Valid @RequestBody CambioEstadoEntregaRequest cambioEstadoEntregaRequest
 	) {
-		Entrega entrega = entregaService.cambiarEstado(idEntrega, request);
+		Entrega entrega = entregaService.cambiarEstado(idEntrega, cambioEstadoEntregaRequest);
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
