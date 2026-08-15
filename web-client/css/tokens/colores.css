@@ -1,97 +1,22 @@
-/* Paleta provisoria: opcion calida (verde/naranja). El equipo todavia no
-   cerro la identidad. Cambiar de identidad = tocar solo la paleta cruda. */
-
 :root {
 
   /* Paleta cruda. No usarla desde componentes: usar los semanticos de abajo. */
 
-  --verde-900: #14351B;
-  --verde-800: #1B5E20;
-  --verde-700: #2E7D32;
-  --verde-100: #C8E6C9;
-  --verde-50:  #E8F5E9;
-
-  /* El naranja 500 es para rellenos y el 700 para texto. Ver contraste al final. */
-  --naranja-700: #B35309;
-  --naranja-500: #E67E22;
-  --naranja-100: #F3D2AE;
-  --naranja-50:  #FDF0E2;
-
-  --blanco:   #FFFFFF;
-  --gris-50:  #F9FAFB;
-  --gris-100: #F0F2F1;
-  --gris-200: #E1E7E4;
-  --gris-600: #5B6472;
-  --gris-900: #1F2937;
-
-  /* Azul, ambar y rojo no vienen de la identidad: son para estados y feedback. */
-  --azul-700:  #1565C0;
-  --azul-50:   #E3F2FD;
-  --ambar-800: #8A5300;
-  --ambar-50:  #FFF6E5;
-  --rojo-700:  #B3261E;
-  --rojo-50:   #FBE6E6;
-
+  --verde-oscuro-total: #243300;
+  --verde-oscuro-medio: #234004;
+  --verde-oscuro-bajo: #264D1D;
+  --verde-oscuro-alto: #104214;
+  --verde-agua-oscuro-alto: #004322;
+  --verde-agua-oscuro-medio: #005133;
+  --gris-clarito : #848B84;
+  --violeta-oscuro: #4B1B58;
+  --violeta-claro: #5D3068;
+  --sepia: #F9FAFB;
 
   /* Semanticos. Es lo unico que usan paginas y componentes. */
 
-  --color-fondo:            var(--gris-50);
-  --color-superficie:       var(--blanco);
-  --color-superficie-suave: var(--gris-100);
-
-  --color-texto-primario:     var(--gris-900);
-  --color-texto-secundario:   var(--gris-600);
-  --color-texto-sobre-oscuro: var(--blanco);
-
-  --color-marca:       var(--verde-900);
-  --color-marca-medio: var(--verde-700);
-  --color-marca-suave: var(--verde-50);
-
-  --color-accion-primaria:         var(--naranja-500);
-  --color-accion-primaria-texto:   var(--gris-900);
-  --color-accion-secundaria:       var(--verde-700);
-  --color-accion-secundaria-texto: var(--blanco);
-
-  --color-borde:        var(--gris-200);
-  --color-borde-fuerte: var(--gris-600);
-  --color-foco:         var(--naranja-700);
-
-  --color-exito:       var(--verde-700);
-  --color-exito-fondo: var(--verde-50);
-  --color-error:       var(--rojo-700);
-  --color-error-fondo: var(--rojo-50);
-  --color-aviso:       var(--ambar-800);
-  --color-aviso-fondo: var(--ambar-50);
-
-
-  /* Estados de una donacion. Unico lugar donde vive el mapeo estado -> color.
-     Cada estado es un par: fondo claro + texto oscuro de la misma familia. */
-
-  --estado-en-deposito-fondo: var(--gris-100);
-  --estado-en-deposito-texto: var(--gris-900);
-
-  --estado-asignada-fondo:    var(--azul-50);
-  --estado-asignada-texto:    var(--azul-700);
-
-  --estado-lista-fondo:       var(--naranja-50);
-  --estado-lista-texto:       var(--naranja-700);
-
-  --estado-en-traslado-fondo: var(--azul-50);
-  --estado-en-traslado-texto: var(--azul-700);
-
-  --estado-entregada-fondo:   var(--verde-50);
-  --estado-entregada-texto:   var(--verde-800);
-
-  --estado-fallida-fondo:     var(--rojo-50);
-  --estado-fallida-texto:     var(--rojo-700);
-
-  --estado-vencida-fondo:     var(--ambar-50);
-  --estado-vencida-texto:     var(--ambar-800);
+  --color-fondo:            var(--sepia);
+  --color-titulo-principal: var(--verde-oscuro-total);
+  --color-titulo-header: var(--verde-agua-oscuro-medio);
+  --color-subtitulo-principal: var(--gris-clarito);
 }
-
-
-/* Contraste medido (WCAG AA pide 4.5:1 para texto normal):
-     blanco sobre verde-700 ...... 5.1
-     verde-800 sobre verde-50 .... 7.0
-     naranja-700 sobre blanco .... 5.1
-     blanco sobre naranja-500 .... 2.8  <- no llega, el CTA lleva texto oscuro */

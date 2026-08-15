@@ -1,0 +1,34 @@
+.titulo {
+    max-width: 1220px;
+    margin: 0px auto;
+    padding: clamp(58px, 7vw, 16px);
+    display: flex;
+    align-items: stretch;
+    gap: var(--espaciado-lg);
+}
+
+.titulo_central {
+    margin: 2px;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(25px, 9vw, 60px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--color-titulo-principal);
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.subtitulo_central {
+    margin-top: var(--espaciado-md);
+    font-size: clamp(7px, 1.5vw, 15px);
+    line-height: 1.6;
+    color: var(--gris-clarito);
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+.barrita_titulo_central {
+    flex: 0 0 4px;
+    background: linear-gradient(180deg, var(--color-titulo-principal), var(--violeta-claro));
+    border-radius: 999px;
+}

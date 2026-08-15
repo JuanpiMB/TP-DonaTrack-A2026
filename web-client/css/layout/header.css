@@ -1,0 +1,52 @@
+:root {
+    --white: #ffffff;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-sm) var(--espaciado-lg);
+    min-height: var(--area-tactil-minima);
+    background-color: var(--color-fondo);
+    box-shadow: var(--sombra-header);
+}
+
+.header_logo {
+    height: 40px;
+    width: auto;
+}
+
+.header_titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: var(--peso-bold);
+    font-size: var(--texto-lg);
+    color: var(--color-titulo-header);
+}
+
+.login_button{
+    color: var(--color-titulo-header);
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0px 22px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-weight: var(--peso-bold);
+    font-size: var(--texto-base);
+    font-family: var(--fuente-texto);
+}
+
+.registry_button{
+    background-color: var(--color-titulo-header); ;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0px 22px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-weight: var(--peso-bold);
+    font-size: var(--texto-base);
+    font-family: var(--fuente-texto);
+}
