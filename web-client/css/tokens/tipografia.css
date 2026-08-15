@@ -1,0 +1,71 @@
+@font-face {
+  font-family: "Poppins";
+  src: url("../../fonts/poppins-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../fonts/poppins-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+
+  --fuente-titulos: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-texto:   "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --texto-xs:   0.75rem;
+  --texto-sm:   0.875rem;
+  --texto-base: 1rem;
+  --texto-lg:   1.125rem;
+  --texto-xl:   1.375rem;
+  --texto-2xl:  1.75rem;
+  --texto-3xl:  2.25rem;
+  --texto-4xl:  3rem;
+
+  --texto-hero: clamp(2.5rem, 8vw, 5.5rem);
+
+  --peso-regular:  400;
+  --peso-medio:    500;
+  --peso-semibold: 600;
+  --peso-bold:     700;
+
+  --interlineado-titulo:   1.15;
+  --interlineado-ajustado: 1.3;
+  --interlineado-normal:   1.6;
+
+  --tracking-titulo:     -0.02em;
+  --tracking-normal:      0;
+  --tracking-mayusculas:  0.08em;
+
+  --numeros-tabulares: "tnum" 1;
+}
