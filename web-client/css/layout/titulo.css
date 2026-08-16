@@ -32,3 +32,47 @@
     background: linear-gradient(180deg, var(--color-titulo-principal), var(--violeta-claro));
     border-radius: 999px;
 }
+
+.botones_titulo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: clamp(28px, 4vw, 20px);
+}
+
+.donar_button {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 45px;
+    padding: 0 34px;
+    border-radius: 999px;
+    background: var(--violeta-claro);
+    font-family: var(--fuente-texto);
+    color: whitesmoke;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(var(--violeta-oscuro-rgb), 0.35);
+}
+
+.saber_mas_button{
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 45px;
+    padding: 0px 34px;
+    border-radius: 999px;
+    border: 1.5px solid var(--violeta-oscuro);
+    color: var(--violeta-oscuro);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    font-family: var(--fuente-texto);
+    text-transform: uppercase;
+}

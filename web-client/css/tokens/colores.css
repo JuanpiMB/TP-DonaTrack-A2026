@@ -9,14 +9,20 @@
   --verde-agua-oscuro-alto: #004322;
   --verde-agua-oscuro-medio: #005133;
   --gris-clarito : #848B84;
+  --gris-400: #C2C2C2;
   --violeta-oscuro: #4B1B58;
   --violeta-claro: #5D3068;
   --sepia: #F9FAFB;
 
+  --violeta-oscuro-rgb: 75, 27, 88;
+
   /* Semanticos. Es lo unico que usan paginas y componentes. */
 
-  --color-fondo:            var(--sepia);
+  --color-fondo: var(--sepia);
   --color-titulo-principal: var(--verde-oscuro-total);
   --color-titulo-header: var(--verde-agua-oscuro-medio);
   --color-subtitulo-principal: var(--gris-clarito);
+  --color-borde-header: var(--gris-400);
 }
+
+

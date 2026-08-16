@@ -3,13 +3,35 @@
 }
 
 .header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--color-fondo);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gris-400);
+}
+
+.header_contenido {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding-inline: 24px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header_marca {
     display: flex;
     align-items: center;
     gap: var(--espaciado-sm);
-    padding: var(--espaciado-sm) var(--espaciado-lg);
-    min-height: var(--area-tactil-minima);
-    background-color: var(--color-fondo);
-    box-shadow: var(--sombra-header);
+}
+
+.header_acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
 }
 
 .header_logo {
