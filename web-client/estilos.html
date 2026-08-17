@@ -6,6 +6,276 @@
   <title>Guía de estilos · DonaTrack</title>
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body class="guia">
+
+<h1>Guía de estilos</h1>
+<p>Markup canónico de cada componente. Al maquetar una pantalla, copiá de acá en vez de reinventar.</p>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">boton</h2>
+  <p class="guia_seccion_nota">componentes/boton.css · bloque <code>.boton</code></p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Normal</p>
+    <div class="guia_fila">
+      <button class="boton boton_primario" type="button">Completar registro</button>
+      <button class="boton boton_secundario" type="button">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Deshabilitado</p>
+    <div class="guia_fila">
+      <button class="boton boton_primario" type="button" disabled>Completar registro</button>
+      <button class="boton boton_secundario" type="button" disabled>Cancelar</button>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Cargando · indicador asincrónico</p>
+    <div class="guia_fila">
+      <button class="boton boton_primario boton_cargando" type="button" aria-busy="true">
+        Creando la cuenta
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">boton_social</h2>
+  <p class="guia_seccion_nota">
+    componentes/boton-social.css · bloque <code>.boton_social</code>.
+    Único lugar con colores fuera de tokens: el logo de Google es marca ajena y sus
+    guías de uso prohíben recolorearlo.
+  </p>
+  <button class="boton_social" type="button">
+    <img class="boton_social_logo" src="icons/google.svg" alt="">
+    Continuar con Google
+  </button>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">divisor</h2>
+  <p class="guia_seccion_nota">componentes/divisor.css · bloque <code>.divisor</code></p>
+  <p class="divisor">o</p>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">campo_texto</h2>
+  <p class="guia_seccion_nota">componentes/campo-texto.css · bloque <code>.campo_texto</code></p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Normal, con ayuda</p>
+    <div class="campo_texto">
+      <label class="campo_texto_etiqueta" for="demo_documento">
+        Número de documento <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+      </label>
+      <input class="campo_texto_control campo_texto_documento" type="text" id="demo_documento"
+             placeholder="30123456" aria-required="true" aria-describedby="demo_ayuda">
+      <p class="campo_texto_ayuda" id="demo_ayuda">Sin puntos ni espacios.</p>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Error · aria-invalid + mensaje_error</p>
+    <div class="campo_texto">
+      <label class="campo_texto_etiqueta" for="demo_error">
+        Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+      </label>
+      <input class="campo_texto_control" type="email" id="demo_error" value="maria.garcia"
+             aria-invalid="true" aria-describedby="demo_msj_error">
+      <p class="mensaje_error" id="demo_msj_error">
+        Ese correo no es válido. Revisá que tenga arroba y dominio.
+      </p>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Deshabilitado</p>
+    <div class="campo_texto">
+      <label class="campo_texto_etiqueta" for="demo_deshabilitado">Razón social</label>
+      <input class="campo_texto_control" type="text" id="demo_deshabilitado"
+             value="Arcos Plateados S.A." disabled>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">campo_select</h2>
+  <p class="guia_seccion_nota">componentes/campo-select.css · bloque <code>.campo_select</code></p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Normal</p>
+    <div class="campo_select">
+      <label class="campo_select_etiqueta" for="demo_tipo_org">Tipo de organización</label>
+      <select class="campo_select_control" id="demo_tipo_org">
+        <option value="">Elegí una opción</option>
+        <option value="GUBERNAMENTAL">Gubernamental</option>
+        <option value="ONG">ONG</option>
+        <option value="EMPRESA">Empresa</option>
+        <option value="INSTITUCION">Institución</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">campo_opcion</h2>
+  <p class="guia_seccion_nota">
+    componentes/campo-opcion.css · bloque <code>.campo_opcion</code>.
+    El área táctil de 48px la da la etiqueta entera, no el control.
+  </p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Grupo de radios</p>
+    <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal">
+      <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
+      <label class="campo_opcion" for="demo_medio_correo">
+        <input class="campo_opcion_control" type="radio" id="demo_medio_correo"
+               name="demo_medio" value="EMAIL" checked>
+        <span class="campo_opcion_texto">Correo electrónico</span>
+      </label>
+      <label class="campo_opcion" for="demo_medio_sms">
+        <input class="campo_opcion_control" type="radio" id="demo_medio_sms"
+               name="demo_medio" value="SMS">
+        <span class="campo_opcion_texto">SMS</span>
+      </label>
+      <label class="campo_opcion" for="demo_medio_whatsapp">
+        <input class="campo_opcion_control" type="radio" id="demo_medio_whatsapp"
+               name="demo_medio" value="WHATSAPP">
+        <span class="campo_opcion_texto">WhatsApp</span>
+      </label>
+    </fieldset>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Checkbox</p>
+    <label class="campo_opcion" for="demo_terminos">
+      <input class="campo_opcion_control" type="checkbox" id="demo_terminos">
+      <span class="campo_opcion_texto">Leí y acepto los términos del servicio.</span>
+    </label>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">mensaje_error</h2>
+  <p class="guia_seccion_nota">
+    componentes/mensaje-error.css · bloque <code>.mensaje_error</code>.
+    Lleva símbolo además del color: el color no puede ser el único portador (WCAG 1.4.1).
+  </p>
+  <p class="mensaje_error">Las contraseñas no coinciden.</p>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">banner</h2>
+  <p class="guia_seccion_nota">
+    componentes/banner.css · bloque <code>.banner</code>.
+    Va dentro del flujo de la página, no flotante. Lleva <code>role="status"</code> si
+    informa y <code>role="alert"</code> si es un error que interrumpe.
+  </p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Informativo</p>
+    <div class="banner banner_info" role="status">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_texto">
+          Cuando termines te mandamos un correo para activar la cuenta.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Éxito</p>
+    <div class="banner banner_exito" role="status">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Donación registrada</p>
+        <p class="banner_texto">Ya está en el depósito, esperando asignación.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Error</p>
+    <div class="banner banner_error" role="alert">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">No pudimos iniciar sesión</p>
+        <p class="banner_texto">Revisá el correo y la contraseña, y volvé a intentar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">toast</h2>
+  <p class="guia_seccion_nota">
+    componentes/toast.css · bloque <code>.toast</code>.
+    Acá se muestra en su lugar; en una pantalla real va dentro de
+    <code>.toast_contenedor</code>, que es el que lo fija abajo con
+    <code>var(--z-toast)</code>.
+  </p>
+  <div class="toast" role="status">
+    <svg class="toast_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
+    </svg>
+    <p class="toast_texto">Tu donación cambió a “En traslado”.</p>
+    <button class="toast_cerrar" type="button" aria-label="Cerrar aviso">×</button>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">spinner</h2>
+  <p class="guia_seccion_nota">
+    componentes/spinner.css · bloque <code>.spinner</code>.
+    Lleva texto al lado: un aro girando solo no comunica nada a un lector de pantalla.
+    Con <code>prefers-reduced-motion</code> se ralentiza en vez de frenarse, porque un
+    spinner quieto parece un proceso colgado.
+  </p>
+  <p class="spinner" role="status">Cargando las donaciones…</p>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">selector_tipo</h2>
+  <p class="guia_seccion_nota">
+    componentes/selector-tipo.css · bloque <code>.selector_tipo</code>.
+    Los radios van fuera del bloque, como hermanos, para que el selector <code>~</code> alcance
+    también a las secciones del formulario. El estado activo se resuelve en paginas/auth.css.
+    Se navega con las flechas del teclado, sin JavaScript.
+  </p>
+
+  <fieldset class="registro_bloque">
+    <legend class="registro_bloque_titulo">¿Qué tipo de cuenta querés crear?</legend>
+
+    <input class="registro_radio" type="radio" id="tipo_humana" name="tipo_cuenta" value="humana" checked>
+    <input class="registro_radio" type="radio" id="tipo_juridica" name="tipo_cuenta" value="juridica">
+    <input class="registro_radio" type="radio" id="tipo_entidad" name="tipo_cuenta" value="entidad">
+
+    <div class="selector_tipo">
+      <label class="selector_tipo_opcion" for="tipo_humana">Soy persona humana</label>
+      <label class="selector_tipo_opcion" for="tipo_juridica">Soy persona jurídica</label>
+      <label class="selector_tipo_opcion" for="tipo_entidad">Soy entidad beneficiaria</label>
+    </div>
+
+    <div class="registro_seccion registro_seccion_humana">
+      <p class="campo_opcion_ayuda">Acá van los campos de la persona humana donante.</p>
+    </div>
+    <div class="registro_seccion registro_seccion_juridica">
+      <p class="campo_opcion_ayuda">Acá van los campos de la persona jurídica donante.</p>
+    </div>
+    <div class="registro_seccion registro_seccion_entidad">
+      <p class="campo_opcion_ayuda">Acá van los campos de la entidad beneficiaria.</p>
+    </div>
+  </fieldset>
+</section>
+
 </body>
 </html>

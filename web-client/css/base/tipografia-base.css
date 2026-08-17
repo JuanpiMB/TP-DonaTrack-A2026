@@ -13,7 +13,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: var(--peso-semibold);
   line-height: var(--interlineado-titulo);
   letter-spacing: var(--tracking-titulo);
-  color: var(--color-marca);
+  color: var(--color-texto-primario);
 }
 
 h1 {

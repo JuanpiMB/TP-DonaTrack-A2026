@@ -1,0 +1,14 @@
+.mensaje_error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaciado-xs);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-medio);
+    color: var(--color-error);
+}
+
+.mensaje_error::before {
+    content: "\26A0";
+    font-size: var(--texto-sm);
+    line-height: 1;
+}

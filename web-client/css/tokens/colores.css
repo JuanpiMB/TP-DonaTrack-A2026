@@ -1,7 +1,4 @@
 :root {
-
-  /* Paleta cruda. No usarla desde componentes: usar los semanticos de abajo. */
-
   --verde-oscuro-total: #243300;
   --verde-oscuro-medio: #234004;
   --verde-oscuro-bajo: #264D1D;
@@ -15,14 +12,52 @@
   --sepia: #F9FAFB;
 
   --violeta-oscuro-rgb: 75, 27, 88;
+  --verde-agua-oscuro-alto-rgb: 0, 67, 34;
+  --verde-oscuro-total-rgb: 36, 51, 0;
 
-  /* Semanticos. Es lo unico que usan paginas y componentes. */
+  --gris-900: #212121;
+  --gris-600: #616161;
+  --gris-500: #757575;
+  --gris-100: #F0F0F0;
+
+  --rojo-error: #A4161A;
+  --rojo-fondo: #FBEAEA;
+  --verde-fondo: #E6F0EA;
+  --blanco: #FFFFFF;
 
   --color-fondo: var(--sepia);
+  --color-superficie: var(--blanco);
+  --color-superficie-hundida: var(--gris-100);
   --color-titulo-principal: var(--verde-oscuro-total);
   --color-titulo-header: var(--verde-agua-oscuro-medio);
   --color-subtitulo-principal: var(--gris-clarito);
   --color-borde-header: var(--gris-400);
+
+  --color-texto-primario: var(--gris-900);
+  --color-texto-secundario: var(--gris-600);
+  --color-marca: var(--verde-agua-oscuro-medio);
+
+  --color-etiqueta: var(--gris-900);
+
+  --color-campo-fondo: var(--blanco);
+  --color-borde-campo: var(--gris-500);
+  --color-borde-campo-foco: var(--color-marca);
+  --color-texto-placeholder: var(--gris-600);
+
+  --color-error: var(--rojo-error);
+  --color-foco: var(--violeta-claro);
+
+  --color-error-fondo: var(--rojo-fondo);
+  --color-exito: var(--verde-agua-oscuro-medio);
+  --color-exito-fondo: var(--verde-fondo);
+  --color-info: var(--verde-agua-oscuro-medio);
+  --color-info-fondo: var(--verde-fondo);
+  --color-toast-fondo: var(--gris-900);
+  --color-toast-texto: var(--blanco);
+
+  --color-accion-primaria: var(--verde-agua-oscuro-medio);
+  --color-accion-primaria-texto: var(--blanco);
+
+  --color-velo-panel-desde: rgba(var(--verde-agua-oscuro-alto-rgb), 0.60);
+  --color-velo-panel-hasta: rgba(var(--verde-oscuro-total-rgb), 0.55);
 }
-
-

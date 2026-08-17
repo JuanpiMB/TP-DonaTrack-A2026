@@ -23,6 +23,8 @@
 
 /* Componentes */
 @import url("componentes/boton.css");
+@import url("componentes/boton-social.css");
+@import url("componentes/divisor.css");
 @import url("componentes/badge-estado.css");
 @import url("componentes/card-donacion.css");
 @import url("componentes/linea-tiempo.css");
@@ -31,6 +33,8 @@
 @import url("componentes/campo-texto.css");
 @import url("componentes/campo-select.css");
 @import url("componentes/campo-archivo.css");
+@import url("componentes/campo-opcion.css");
+@import url("componentes/selector-tipo.css");
 @import url("componentes/mensaje-error.css");
 @import url("componentes/toast.css");
 @import url("componentes/banner.css");
@@ -44,6 +48,7 @@
 
 /* Paginas */
 @import url("paginas/landing.css");
+@import url("paginas/auth.css");
 @import url("paginas/estilos.css");
 
 /* Utilidades */
