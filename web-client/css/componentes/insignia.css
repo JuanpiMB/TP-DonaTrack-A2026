@@ -1,0 +1,64 @@
+.insignia_lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaciado-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.insignia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    text-align: center;
+}
+
+.insignia_medalla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: var(--grosor-borde) solid var(--color-marca);
+    border-radius: var(--radio-completo);
+    background-color: var(--color-info-fondo);
+    color: var(--color-marca);
+}
+
+.insignia_icono {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.insignia_nombre {
+    max-width: none;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.insignia_fecha {
+    max-width: none;
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.insignia_bloqueada .insignia_medalla {
+    border-color: var(--color-borde-campo);
+    border-style: dashed;
+    background-color: var(--color-superficie-hundida);
+    color: var(--color-texto-secundario);
+}
+
+.insignia_bloqueada .insignia_nombre {
+    color: var(--color-texto-secundario);
+}
