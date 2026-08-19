@@ -1,0 +1,135 @@
+.barra_sesion {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-md);
+    min-height: 4rem;
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    background-color: var(--color-superficie);
+    border-bottom: var(--grosor-borde) solid var(--color-borde-header);
+}
+
+.barra_sesion_marca {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    min-height: var(--area-tactil-minima);
+    color: var(--color-marca);
+}
+
+.barra_sesion_logo {
+    height: 32px;
+    width: auto;
+    border-radius: var(--radio-sm);
+}
+
+.barra_sesion_nombre {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-bold);
+}
+
+.barra_sesion_salir_texto {
+    display: none;
+}
+
+.barra_sesion .barra_sesion_salir {
+    padding: 0 var(--espaciado-md);
+}
+
+.barra_sesion_cuenta {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+}
+
+.barra_sesion_perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    min-height: var(--area-tactil-minima);
+    padding: var(--espaciado-xs);
+    border-radius: var(--radio-completo);
+    color: var(--color-texto-primario);
+}
+
+.barra_sesion_perfil:hover {
+    background-color: var(--color-superficie-hundida);
+}
+
+.barra_sesion_avatar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radio-completo);
+    background-color: var(--color-accion-primaria);
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-bold);
+    color: var(--color-accion-primaria-texto);
+}
+
+.barra_sesion_datos {
+    display: none;
+    flex-direction: column;
+    padding-right: var(--espaciado-sm);
+}
+
+.barra_sesion_persona {
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.barra_sesion_rol {
+    font-size: var(--texto-xs);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-secundario);
+}
+
+.barra_sesion_salir_icono {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (min-width: 48em) {
+    .barra_sesion {
+        padding-left: var(--espaciado-xl);
+        padding-right: var(--espaciado-xl);
+    }
+
+    .barra_sesion_salir_texto {
+        display: inline;
+    }
+
+    .barra_sesion_datos {
+        display: flex;
+    }
+
+    .barra_sesion .barra_sesion_salir {
+        padding: 0 var(--espaciado-lg);
+    }
+}
+
+@media (min-width: 64em) {
+    .barra_sesion {
+        flex: 0 0 100%;
+    }
+
+    .barra_sesion .barra_sesion_salir {
+        display: none;
+    }
+}
