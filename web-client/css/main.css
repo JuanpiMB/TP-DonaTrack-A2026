@@ -44,7 +44,9 @@
 @import url("componentes/estado-vacio.css");
 @import url("componentes/mapa.css");
 @import url("componentes/barra-progreso.css");
+@import url("componentes/place-holder-imagen.css");
 @import url("componentes/insignia.css");
+@import url("componentes/estadisticas-card.css");
 
 /* Paginas */
 @import url("paginas/landing.css");

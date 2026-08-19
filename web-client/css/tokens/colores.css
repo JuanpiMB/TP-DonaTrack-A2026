@@ -1,4 +1,5 @@
 :root {
+  --verde-muy-claro: #60955C;
   --verde-oscuro-total: #243300;
   --verde-oscuro-medio: #234004;
   --verde-oscuro-bajo: #264D1D;
@@ -9,6 +10,7 @@
   --gris-400: #C2C2C2;
   --violeta-oscuro: #4B1B58;
   --violeta-claro: #5D3068;
+  --violeta-muy-claro: #B382BF;
   --sepia: #F9FAFB;
 
   --violeta-oscuro-rgb: 75, 27, 88;
@@ -19,6 +21,7 @@
   --gris-600: #616161;
   --gris-500: #757575;
   --gris-100: #F0F0F0;
+
 
   --rojo-error: #A4161A;
   --rojo-fondo: #FBEAEA;
