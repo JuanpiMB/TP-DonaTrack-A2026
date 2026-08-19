@@ -1,0 +1,4 @@
+:focus-visible {
+    outline: var(--grosor-foco) solid var(--color-foco);
+    outline-offset: 2px;
+}

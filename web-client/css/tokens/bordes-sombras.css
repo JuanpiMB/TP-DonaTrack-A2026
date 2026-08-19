@@ -1,0 +1,12 @@
+:root {
+    --radio-sm: 4px;
+    --radio-md: 8px;
+    --radio-completo: 999px;
+
+    --grosor-borde: 1px;
+    --grosor-foco: 3px;
+
+    --sombra-header: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --sombra-tarjeta: 0 4px 16px rgba(0, 0, 0, 0.06);
+    --sombra-pastilla: 0 1px 3px rgba(0, 0, 0, 0.18);
+}

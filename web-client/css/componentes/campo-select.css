@@ -1,0 +1,42 @@
+.campo_select {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xs);
+}
+
+.campo_select_etiqueta {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-etiqueta);
+}
+
+.campo_select_control {
+    width: 100%;
+    min-height: var(--area-tactil-minima);
+    padding: 0 var(--espaciado-md);
+    border: var(--grosor-borde) solid var(--color-borde-campo);
+    border-radius: var(--radio-md);
+    background-color: var(--color-campo-fondo);
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-base);
+    color: var(--color-texto-primario);
+    cursor: pointer;
+}
+
+.campo_select_control:focus {
+    border-color: var(--color-borde-campo-foco);
+}
+
+.campo_select_control:disabled {
+    background-color: var(--color-fondo);
+    color: var(--color-texto-secundario);
+    cursor: not-allowed;
+}
+
+.campo_select_ayuda {
+    margin: 0;
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+}

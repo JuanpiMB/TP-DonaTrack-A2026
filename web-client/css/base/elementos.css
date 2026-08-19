@@ -1,0 +1,8 @@
+html {
+    scrollbar-gutter: stable;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}

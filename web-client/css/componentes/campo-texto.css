@@ -1,0 +1,89 @@
+.campo_texto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xs);
+}
+
+.campo_texto_etiqueta {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-etiqueta);
+}
+
+.campo_texto_obligatorio {
+    color: var(--color-error);
+}
+
+.campo_texto_opcional {
+    font-weight: var(--peso-regular);
+    letter-spacing: var(--tracking-normal);
+    text-transform: none;
+    color: var(--color-texto-secundario);
+}
+
+.campo_texto_envoltorio {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.campo_texto_icono {
+    position: absolute;
+    left: var(--espaciado-md);
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--color-texto-secundario);
+    pointer-events: none;
+}
+
+.campo_texto_control {
+    width: 100%;
+    min-height: var(--area-tactil-minima);
+    padding: 0 var(--espaciado-md);
+    border: var(--grosor-borde) solid var(--color-borde-campo);
+    border-radius: var(--radio-md);
+    background-color: var(--color-campo-fondo);
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-base);
+    color: var(--color-texto-primario);
+}
+
+.campo_texto_control_con_icono {
+    padding-left: calc(var(--espaciado-md) * 2 + 20px);
+}
+
+.campo_texto_control::placeholder {
+    color: var(--color-texto-placeholder);
+}
+
+.campo_texto_control:focus {
+    border-color: var(--color-borde-campo-foco);
+}
+
+.campo_texto_control:disabled {
+    background-color: var(--color-fondo);
+    color: var(--color-texto-secundario);
+    cursor: not-allowed;
+}
+
+.campo_texto_control[aria-invalid="true"] {
+    border-color: var(--color-error);
+    border-width: 2px;
+}
+
+.campo_texto_ayuda {
+    margin: 0;
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+}
+
+.campo_texto_documento {
+    font-feature-settings: var(--numeros-tabulares);
+}

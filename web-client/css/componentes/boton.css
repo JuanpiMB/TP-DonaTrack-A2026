@@ -1,0 +1,57 @@
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaciado-sm);
+    min-height: var(--area-tactil-minima);
+    padding: 0 var(--espaciado-lg);
+    border: var(--grosor-borde) solid transparent;
+    border-radius: var(--radio-completo);
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-bold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+}
+
+.boton_primario {
+    background-color: var(--color-accion-primaria);
+    color: var(--color-accion-primaria-texto);
+}
+
+.boton_secundario {
+    background-color: transparent;
+    border-color: var(--color-marca);
+    color: var(--color-marca);
+}
+
+.boton_ancho_completo {
+    width: 100%;
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boton_cargando::before {
+    content: "";
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: var(--radio-completo);
+    background-color: currentColor;
+    animation: boton_latido 1s ease-in-out infinite;
+}
+
+@keyframes boton_latido {
+    0%, 100% { opacity: 0.25; }
+    50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton_cargando::before {
+        animation: none;
+    }
+}

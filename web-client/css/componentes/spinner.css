@@ -1,0 +1,28 @@
+.spinner {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.spinner::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-borde-campo);
+    border-top-color: var(--color-marca);
+    border-radius: var(--radio-completo);
+    animation: spinner_giro 0.7s linear infinite;
+}
+
+@keyframes spinner_giro {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner::before {
+        animation-duration: 3s;
+    }
+}

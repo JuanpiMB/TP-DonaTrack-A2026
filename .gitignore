@@ -27,7 +27,7 @@ hs_err_pid*
 replay_pid*
 
 # maven build
-target/**
+target/
 
 # IJ files
 *.iml

@@ -1,0 +1,74 @@
+:root {
+    --white: #ffffff;
+}
+
+.header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--color-fondo);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gris-400);
+}
+
+.header_contenido {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding-inline: 24px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header_marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+}
+
+.header_acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+}
+
+.header_logo {
+    height: 40px;
+    width: auto;
+}
+
+.header_titulo {
+    font-family: var(--fuente-titulos);
+    font-weight: var(--peso-bold);
+    font-size: var(--texto-lg);
+    color: var(--color-titulo-header);
+}
+
+.login_button{
+    color: var(--color-titulo-header);
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0px 22px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-weight: var(--peso-bold);
+    font-size: var(--texto-base);
+    font-family: var(--fuente-texto);
+}
+
+.registry_button{
+    background-color: var(--color-titulo-header); ;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0px 22px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-weight: var(--peso-bold);
+    font-size: var(--texto-base);
+    font-family: var(--fuente-texto);
+}
