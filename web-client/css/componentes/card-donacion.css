@@ -1,0 +1,87 @@
+.card_donacion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.card_donacion_encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+}
+
+.card_donacion_categoria {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+}
+
+.card_donacion_titulo {
+    margin: var(--espaciado-xs) 0 0;
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.card_donacion_datos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-sm);
+    margin: 0;
+}
+
+.card_donacion_rotulo {
+    font-size: var(--texto-xs);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+}
+
+.card_donacion_valor {
+    margin: 0;
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-primario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.card_donacion_pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+    padding-top: var(--espaciado-md);
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+}
+
+.card_donacion_fecha {
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.card_donacion_enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--area-tactil-minima);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+    text-decoration: underline;
+}
+
+@media (min-width: 48em) {
+    .card_donacion_datos {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--espaciado-md);
+    }
+}

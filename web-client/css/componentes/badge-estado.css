@@ -1,0 +1,71 @@
+.badge_estado {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    padding: var(--espaciado-xs) var(--espaciado-sm);
+    border: var(--grosor-borde) solid transparent;
+    border-radius: var(--radio-completo);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-bold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge_estado::before {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: var(--radio-completo);
+    background-color: currentColor;
+}
+
+.badge_estado_deposito {
+    background-color: var(--color-superficie-hundida);
+    color: var(--color-texto-secundario);
+}
+
+.badge_estado_asignada {
+    border-color: var(--color-marca);
+    color: var(--color-marca);
+}
+
+.badge_estado_lista {
+    background-color: var(--color-info-fondo);
+    color: var(--color-info);
+}
+
+.badge_estado_traslado {
+    background-color: var(--color-accion-primaria);
+    color: var(--color-accion-primaria-texto);
+}
+
+.badge_estado_entregada {
+    background-color: var(--color-exito-fondo);
+    color: var(--color-exito);
+}
+
+.badge_estado_fallida {
+    background-color: var(--color-error-fondo);
+    color: var(--color-error);
+}
+
+.badge_estado_vencida {
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.badge_estado_entregada::before,
+.badge_estado_fallida::before,
+.badge_estado_vencida::before {
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background-color: transparent;
+    font-size: 1em;
+    line-height: 1;
+}
+
+.badge_estado_entregada::before { content: "\2713"; }
+.badge_estado_fallida::before   { content: "\2715"; }
+.badge_estado_vencida::before   { content: "\0021"; }

@@ -1,0 +1,81 @@
+.metrica_lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.metrica {
+    display: flex;
+    flex-direction: column;
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.metrica_valor {
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-3xl);
+    font-weight: var(--peso-bold);
+    line-height: var(--interlineado-titulo);
+    color: var(--color-marca);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.metrica_rotulo {
+    flex: 1 1 auto;
+    margin-top: var(--espaciado-xs);
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.metrica_comparacion {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    margin-top: var(--espaciado-sm);
+    max-width: none;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.metrica_comparacion::before {
+    content: "\2192";
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.metrica_comparacion_sube {
+    color: var(--color-exito);
+}
+
+.metrica_comparacion_sube::before {
+    content: "\2191";
+}
+
+.metrica_comparacion_baja {
+    color: var(--color-error);
+}
+
+.metrica_comparacion_baja::before {
+    content: "\2193";
+}
+
+@media (min-width: 48em) {
+    .metrica_lista {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64em) {
+    .metrica_lista {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
