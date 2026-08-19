@@ -29,6 +29,7 @@
 @import url("componentes/divisor.css");
 @import url("componentes/badge-estado.css");
 @import url("componentes/card-donacion.css");
+@import url("componentes/ficha-datos.css");
 @import url("componentes/metrica.css");
 @import url("componentes/linea-tiempo.css");
 @import url("componentes/galeria-fotos.css");
@@ -51,6 +52,7 @@
 @import url("componentes/actividad.css");
 @import url("componentes/ranking.css");
 @import url("componentes/invitacion.css");
+@import url("componentes/jerarquia.css");
 
 /* Paginas */
 @import url("paginas/landing.css");

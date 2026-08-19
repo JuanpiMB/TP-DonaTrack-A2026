@@ -1,0 +1,44 @@
+.jerarquia {
+    margin-left: calc(var(--espaciado-sm) * -1);
+    margin-bottom: var(--espaciado-sm);
+}
+
+.jerarquia_lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jerarquia_item {
+    display: flex;
+    align-items: center;
+}
+
+.jerarquia_item + .jerarquia_item::before {
+    content: "/";
+    font-size: var(--texto-sm);
+    color: var(--color-borde-header);
+}
+
+.jerarquia_enlace,
+.jerarquia_actual {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--area-tactil-minima);
+    padding: 0 var(--espaciado-sm);
+    font-size: var(--texto-sm);
+}
+
+.jerarquia_enlace {
+    font-weight: var(--peso-medio);
+    color: var(--color-marca);
+    text-decoration: underline;
+}
+
+.jerarquia_actual {
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+}

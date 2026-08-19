@@ -1,0 +1,44 @@
+.galeria_fotos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.galeria_fotos_item {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.galeria_fotos_imagen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: var(--grosor-borde) solid var(--color-borde-header);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie-hundida);
+}
+
+.galeria_fotos_epigrafe {
+    margin-top: var(--espaciado-sm);
+    max-width: none;
+    font-size: var(--texto-xs);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-secundario);
+}
+
+.galeria_fotos_fecha {
+    display: block;
+    margin-top: var(--espaciado-xs);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+@media (min-width: 48em) {
+    .galeria_fotos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

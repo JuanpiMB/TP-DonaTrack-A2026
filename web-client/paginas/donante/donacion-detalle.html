@@ -6,6 +6,374 @@
   <title>Trazabilidad de la donación · DonaTrack</title>
   <link rel="stylesheet" href="../../css/main.css">
 </head>
-<body>
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" href="../../index.html">
+    <img class="barra_sesion_logo" src="../../img/logoDonaTrack.jpg" alt="Logo DonaTrack">
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+    <a class="barra_sesion_perfil" href="perfil.html">
+      <span class="barra_sesion_avatar" aria-hidden="true">ME</span>
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">María Elena García</span>
+        <span class="barra_sesion_rol">Persona donante · Sostenedor</span>
+      </span>
+    </a>
+
+    <a class="boton boton_secundario barra_sesion_salir" href="../auth/ingresar.html" aria-label="Salir de la sesión">
+      <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+  </div>
+</header>
+
+<nav class="sidebar" aria-label="Secciones">
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" href="dashboard.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+          <path d="M9.5 21v-5h5v5"/>
+        </svg>
+        <span class="sidebar_texto">Inicio</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace sidebar_enlace_activo" href="donaciones.html" aria-current="page">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+          <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+        </svg>
+        <span class="sidebar_texto">Donaciones</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="seguimiento.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+        <span class="sidebar_texto">Seguimiento</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="entidades.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 21h18"/>
+          <path d="M6 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17"/>
+          <path d="M15 10h3a1 1 0 0 1 1 1v10"/>
+          <path d="M9 7h3M9 11h3M9 15h3"/>
+        </svg>
+        <span class="sidebar_texto">Entidades</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="incentivos.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="5"/>
+          <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+        </svg>
+        <span class="sidebar_texto">Incentivos</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar_pie">
+    <a class="sidebar_enlace sidebar_salir" href="../auth/ingresar.html">
+      <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="sidebar_texto">Salir</span>
+    </a>
+  </div>
+</nav>
+
+<main class="panel_principal" id="contenido">
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" href="dashboard.html">Inicio</a></li>
+      <li class="jerarquia_item"><a class="jerarquia_enlace" href="donaciones.html">Donaciones</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Camperas de abrigo</span></li>
+    </ol>
+  </nav>
+
+  <div class="detalle_encabezado">
+    <h1 class="panel_titulo">Camperas de abrigo</h1>
+    <p class="badge_estado badge_estado_entregada">Entregada</p>
+  </div>
+
+  <p class="detalle_bajada">
+    Vestimenta · 24 unidades usadas · Registrada el <time datetime="2026-07-28">28/07/2026</time>
+  </p>
+
+  <div class="detalle">
+
+    <div class="detalle_principal">
+
+      <section class="detalle_bloque" aria-labelledby="titulo_trazabilidad">
+        <h2 class="detalle_bloque_titulo" id="titulo_trazabilidad">Trazabilidad de la donación</h2>
+
+        <ol class="linea_tiempo">
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo">En depósito</h3>
+              <p class="linea_tiempo_texto">
+                Una persona administradora registró la donación a tu nombre en el depósito
+                de Av. Medrano 951.
+              </p>
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-07-28T11:20">28/07/2026 · 11:20</time>
+              </p>
+            </div>
+          </li>
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo">Asignación realizada</h3>
+              <p class="linea_tiempo_texto">
+                El sistema asignó la donación a la Escuela rural N.º 10, que había publicado
+                una necesidad extraordinaria de camperas de abrigo.
+              </p>
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-07-29T03:10">29/07/2026 · 03:10</time>
+              </p>
+            </div>
+          </li>
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo">Lista para entregar</h3>
+              <p class="linea_tiempo_texto">
+                Se planificó la ruta del 02/08 y la donación quedó incluida en el reparto.
+              </p>
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-01T18:40">01/08/2026 · 18:40</time>
+              </p>
+            </div>
+          </li>
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo">En traslado</h3>
+              <p class="linea_tiempo_texto">
+                El camión AB 123 CD inició el recorrido desde el depósito.
+              </p>
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-02T08:05">02/08/2026 · 08:05</time>
+              </p>
+            </div>
+          </li>
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo">Entregada</h3>
+              <p class="linea_tiempo_texto">
+                La Escuela rural N.º 10 confirmó la recepción y cargó las fotos de lo recibido.
+              </p>
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-02T15:12">02/08/2026 · 15:12</time>
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="detalle_bloque" aria-labelledby="titulo_bienes">
+        <h2 class="detalle_bloque_titulo" id="titulo_bienes">Bienes de la donación</h2>
+
+        <dl class="ficha_datos ficha_datos_columnas">
+          <div>
+            <dt class="ficha_datos_rotulo">Descripción</dt>
+            <dd class="ficha_datos_valor">Camperas de abrigo para adultos, talles surtidos</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Categoría</dt>
+            <dd class="ficha_datos_valor">Vestimenta</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Subcategoría</dt>
+            <dd class="ficha_datos_valor">Camperas de abrigo</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Cantidad</dt>
+            <dd class="ficha_datos_valor">24 unidades</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Estado de los bienes</dt>
+            <dd class="ficha_datos_valor">Usados, en buen estado</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Fecha de vencimiento</dt>
+            <dd class="ficha_datos_valor ficha_datos_valor_apagado">No aplica, no es un bien perecedero</dd>
+          </div>
+        </dl>
+
+        <p class="detalle_nota">
+          Forma parte de la carga que registraste el 28/07/2026, que el sistema segmentó en
+          2 donaciones independientes por subcategoría: estas camperas y 6 sillas usadas que
+          todavía están en depósito.
+          <a class="detalle_enlace" href="donaciones.html">Ver tus donaciones</a>
+        </p>
+      </section>
+
+      <section class="detalle_bloque" aria-labelledby="titulo_fotos">
+        <h2 class="detalle_bloque_titulo" id="titulo_fotos">Fotos de la donación</h2>
+
+        <div class="detalle_grupo">
+          <h3 class="detalle_grupo_titulo">Al ingresar al depósito</h3>
+          <ul class="galeria_fotos">
+            <li>
+              <figure class="galeria_fotos_item">
+                <div class="galeria_fotos_imagen"></div>
+                <figcaption class="galeria_fotos_epigrafe">
+                  Recepción de los bienes
+                  <span class="galeria_fotos_fecha"><time datetime="2026-07-28">28/07/2026</time></span>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="galeria_fotos_item">
+                <div class="galeria_fotos_imagen"></div>
+                <figcaption class="galeria_fotos_epigrafe">
+                  Control de estado antes de guardarlas
+                  <span class="galeria_fotos_fecha"><time datetime="2026-07-28">28/07/2026</time></span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+
+        <div class="detalle_grupo">
+          <h3 class="detalle_grupo_titulo">Cargadas por la entidad al confirmar la recepción</h3>
+          <ul class="galeria_fotos">
+            <li>
+              <figure class="galeria_fotos_item">
+                <div class="galeria_fotos_imagen"></div>
+                <figcaption class="galeria_fotos_epigrafe">
+                  Camperas guardadas en la escuela
+                  <span class="galeria_fotos_fecha"><time datetime="2026-08-02">02/08/2026</time></span>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="galeria_fotos_item">
+                <div class="galeria_fotos_imagen"></div>
+                <figcaption class="galeria_fotos_epigrafe">
+                  Remito de recepción firmado
+                  <span class="galeria_fotos_fecha"><time datetime="2026-08-02">02/08/2026</time></span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="detalle_lateral">
+
+      <section class="detalle_bloque" aria-labelledby="titulo_comprobante">
+        <h2 class="detalle_bloque_titulo" id="titulo_comprobante">Comprobante de entrega</h2>
+
+        <dl class="ficha_datos">
+          <div>
+            <dt class="ficha_datos_rotulo">Fecha</dt>
+            <dd class="ficha_datos_valor"><time datetime="2026-08-02">02/08/2026</time></dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Hora</dt>
+            <dd class="ficha_datos_valor">15:12</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Camión responsable</dt>
+            <dd class="ficha_datos_valor">AB 123 CD</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Recibido por</dt>
+            <dd class="ficha_datos_valor">Escuela rural N.º 10</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="detalle_bloque" aria-labelledby="titulo_entidad">
+        <h2 class="detalle_bloque_titulo" id="titulo_entidad">Entidad beneficiaria</h2>
+
+        <dl class="ficha_datos">
+          <div>
+            <dt class="ficha_datos_rotulo">Razón social</dt>
+            <dd class="ficha_datos_valor">Escuela rural N.º 10</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Dirección</dt>
+            <dd class="ficha_datos_valor">Ruta Provincial 6 km 42, Cañuelas</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Necesidad que cubriste</dt>
+            <dd class="ficha_datos_valor">Extraordinaria · 40 camperas de abrigo</dd>
+          </div>
+        </dl>
+
+        <div class="barra_progreso detalle_cobertura">
+          <div class="barra_progreso_encabezado">
+            <span class="barra_progreso_rotulo">Tu aporte</span>
+            <span class="barra_progreso_valor">24 de 40</span>
+          </div>
+          <progress class="barra_progreso_control" value="24" max="40"
+                    aria-label="Tu aporte cubrió 24 de las 40 camperas solicitadas"></progress>
+        </div>
+
+        <p class="detalle_nota">
+          Las 16 camperas restantes las aportaron otras personas donantes. La necesidad quedó
+          satisfecha el <time datetime="2026-08-05">05/08/2026</time>.
+          <a class="detalle_enlace" href="entidades.html">Ver entidades beneficiarias</a>
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
 </body>
 </html>
