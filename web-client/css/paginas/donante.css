@@ -85,15 +85,6 @@
     color: var(--color-texto-primario);
 }
 
-.tablero_meses {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-md);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
 .tablero_progreso {
     display: flex;
     flex-direction: column;
@@ -453,5 +444,50 @@
 
     .detalle_lateral {
         flex: 1 1 0;
+    }
+}
+
+.seguimiento_mapa {
+    margin-top: var(--espaciado-lg);
+}
+
+.seguimiento_seccion {
+    margin-top: var(--espaciado-xl);
+}
+
+.seguimiento_titulo {
+    font-size: var(--texto-xl);
+    color: var(--color-texto-primario);
+}
+
+.seguimiento_conteo {
+    margin-top: var(--espaciado-xs);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.seguimiento_lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: var(--espaciado-lg) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.seguimiento_nota {
+    margin-top: var(--espaciado-lg);
+    padding-top: var(--espaciado-md);
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+    max-width: none;
+    font-size: var(--texto-sm);
+    line-height: var(--interlineado-normal);
+    color: var(--color-texto-secundario);
+}
+
+@media (min-width: 64em) {
+    .seguimiento_lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

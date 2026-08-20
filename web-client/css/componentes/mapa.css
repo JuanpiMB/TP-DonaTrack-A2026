@@ -1,0 +1,36 @@
+.mapa {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.mapa_lienzo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: var(--grosor-borde) solid var(--color-borde-header);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie-hundida);
+}
+
+.mapa_epigrafe {
+    margin-top: var(--espaciado-sm);
+    max-width: none;
+    font-size: var(--texto-xs);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-secundario);
+}
+
+.mapa_actualizacion {
+    display: block;
+    margin-top: var(--espaciado-xs);
+    font-weight: var(--peso-semibold);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+@media (min-width: 48em) {
+    .mapa_lienzo {
+        aspect-ratio: 16 / 9;
+        max-height: 22rem;
+    }
+}

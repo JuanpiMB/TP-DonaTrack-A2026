@@ -123,9 +123,9 @@
       <circle cx="17" cy="17.5" r="1.8"/>
     </svg>
     <div class="banner_contenido">
-      <p class="banner_titulo">Tenés 2 donaciones en traslado</p>
+      <p class="banner_titulo">Tenés 2 entregas en curso</p>
       <p class="banner_texto">
-        Los camiones salieron esta mañana del depósito.
+        Una salió esta mañana del depósito y la otra sale mañana.
         <a class="tablero_enlace" href="seguimiento.html">Seguilas en el mapa</a>
       </p>
     </div>
@@ -178,6 +178,58 @@
         <p class="metrica_comparacion">Igual que en julio</p>
       </li>
     </ul>
+  </section>
+
+
+  <section class="panel_seccion" aria-labelledby="titulo_meses">
+    <div class="tablero_seccion_encabezado">
+      <h2 class="panel_seccion_titulo" id="titulo_meses">Donaciones por mes</h2>
+      <p class="grafico_barras_escala">Tu mejor mes fueron 4 donaciones</p>
+    </div>
+
+    <ol class="grafico_barras">
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Marzo</span>
+        <progress class="grafico_barras_barra" value="1" max="4"
+                  aria-label="Marzo: 1 donación"></progress>
+        <span class="grafico_barras_valor">1</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Abril</span>
+        <progress class="grafico_barras_barra" value="2" max="4"
+                  aria-label="Abril: 2 donaciones"></progress>
+        <span class="grafico_barras_valor">2</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Mayo</span>
+        <progress class="grafico_barras_barra" value="3" max="4"
+                  aria-label="Mayo: 3 donaciones"></progress>
+        <span class="grafico_barras_valor">3</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Junio</span>
+        <progress class="grafico_barras_barra" value="2" max="4"
+                  aria-label="Junio: 2 donaciones"></progress>
+        <span class="grafico_barras_valor">2</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Julio</span>
+        <progress class="grafico_barras_barra" value="3" max="4"
+                  aria-label="Julio: 3 donaciones"></progress>
+        <span class="grafico_barras_valor">3</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Agosto</span>
+        <progress class="grafico_barras_barra" value="4" max="4"
+                  aria-label="Agosto: 4 donaciones"></progress>
+        <span class="grafico_barras_valor">4</span>
+      </li>
+    </ol>
   </section>
 
   <div class="tablero">
@@ -279,65 +331,6 @@
         </div>
       </section>
 
-      <section class="tablero_bloque" aria-labelledby="titulo_meses">
-        <h2 class="tablero_bloque_titulo" id="titulo_meses">Tus donaciones por mes</h2>
-
-        <ul class="tablero_meses">
-          <li class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Marzo</span>
-              <span class="barra_progreso_valor">1 donación</span>
-            </div>
-            <progress class="barra_progreso_control" value="1" max="4"
-                      aria-label="Marzo: 1 donación de un máximo de 4"></progress>
-          </li>
-
-          <li class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Abril</span>
-              <span class="barra_progreso_valor">2 donaciones</span>
-            </div>
-            <progress class="barra_progreso_control" value="2" max="4"
-                      aria-label="Abril: 2 donaciones de un máximo de 4"></progress>
-          </li>
-
-          <li class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Mayo</span>
-              <span class="barra_progreso_valor">3 donaciones</span>
-            </div>
-            <progress class="barra_progreso_control" value="3" max="4"
-                      aria-label="Mayo: 3 donaciones de un máximo de 4"></progress>
-          </li>
-
-          <li class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Junio</span>
-              <span class="barra_progreso_valor">2 donaciones</span>
-            </div>
-            <progress class="barra_progreso_control" value="2" max="4"
-                      aria-label="Junio: 2 donaciones de un máximo de 4"></progress>
-          </li>
-
-          <li class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Julio</span>
-              <span class="barra_progreso_valor">3 donaciones</span>
-            </div>
-            <progress class="barra_progreso_control" value="3" max="4"
-                      aria-label="Julio: 3 donaciones de un máximo de 4"></progress>
-          </li>
-
-          <li class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Agosto</span>
-              <span class="barra_progreso_valor">4 donaciones</span>
-            </div>
-            <progress class="barra_progreso_control" value="4" max="4"
-                      aria-label="Agosto: 4 donaciones de un máximo de 4"></progress>
-          </li>
-        </ul>
-      </section>
 
     </div>
 
@@ -380,68 +373,37 @@
 
         <ul class="insignia_lista">
           <li class="insignia">
-            <span class="insignia_medalla">
-              <svg class="insignia_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
-                <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
-              </svg>
-            </span>
+            <span class="insignia_medalla"></span>
             <span class="insignia_nombre">Primera donación</span>
             <span class="insignia_fecha">03/2026</span>
           </li>
 
           <li class="insignia">
-            <span class="insignia_medalla">
-              <svg class="insignia_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v18M5 8l7-5 7 5"/>
-                <path d="M4 12h16"/>
-              </svg>
-            </span>
+            <span class="insignia_medalla"></span>
             <span class="insignia_nombre">Hábil donadora</span>
             <span class="insignia_fecha">04/2026</span>
           </li>
 
           <li class="insignia">
-            <span class="insignia_medalla">
-              <svg class="insignia_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4" y="4" width="7" height="7" rx="1"/>
-                <rect x="13" y="4" width="7" height="7" rx="1"/>
-                <rect x="4" y="13" width="7" height="7" rx="1"/>
-              </svg>
-            </span>
+            <span class="insignia_medalla"></span>
             <span class="insignia_nombre">Tres categorías</span>
             <span class="insignia_fecha">05/2026</span>
           </li>
 
           <li class="insignia">
-            <span class="insignia_medalla">
-              <svg class="insignia_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="8"/>
-                <path d="M12 8v4l3 2"/>
-              </svg>
-            </span>
+            <span class="insignia_medalla"></span>
             <span class="insignia_nombre">Racha de 3 meses</span>
             <span class="insignia_fecha">06/2026</span>
           </li>
 
           <li class="insignia">
-            <span class="insignia_medalla">
-              <svg class="insignia_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="8"/>
-                <path d="m8 12.5 2.5 2.5 5-5"/>
-              </svg>
-            </span>
+            <span class="insignia_medalla"></span>
             <span class="insignia_nombre">10 entregas exitosas</span>
             <span class="insignia_fecha">08/2026</span>
           </li>
 
           <li class="insignia insignia_bloqueada">
-            <span class="insignia_medalla">
-              <svg class="insignia_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="5" y="10" width="14" height="10" rx="1.5"/>
-                <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
-              </svg>
-            </span>
+            <span class="insignia_medalla"></span>
             <span class="insignia_nombre">Racha de 6 meses</span>
             <span class="insignia_fecha">Bloqueada</span>
           </li>
