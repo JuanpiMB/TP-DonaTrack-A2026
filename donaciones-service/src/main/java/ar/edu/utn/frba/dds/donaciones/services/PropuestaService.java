@@ -20,8 +20,8 @@ import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
-import ar.edu.utn.frba.dds.messaging.PublicadorDonacionAsignada;
-import ar.edu.utn.frba.dds.messaging.PublicadorDonacionParaLogistica;
+import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
+import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -82,9 +82,11 @@ public class PropuestaService {
                 donacion.getIdDonanteAsociado()
         );
 
+        // Broker de Notificaciones
         publicarNotificacionEntidad(entidad, propuestaAsignacion);
         DestinatarioNotificacionDTO destinatarioDonante = publicarNotificacionDonante(donante, propuestaAsignacion);
 
+        // Broker de Integracion
         publicarEventoIncentivos(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
         publicarEventoLogistica(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
 
@@ -122,12 +124,11 @@ public class PropuestaService {
             DonacionResultante donacion,
             DestinatarioNotificacionDTO destinatarioDonante
     ) {
-        Bien bien = donacion.getBienADonar() != null ? donacion.getBienADonar().getBien() : null;
-        Integer cantidad = donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null;
-        Double pesoTotal = (bien != null && bien.getPesoKg() != null && cantidad != null)
-                ? bien.getPesoKg() * cantidad : null;
-        Double volumenTotal = (bien != null && bien.getVolumenM3() != null && cantidad != null)
-                ? bien.getVolumenM3() * cantidad : null;
+        Bien bien =
+                donacion.getBienADonar() != null ? donacion.getBienADonar().getBien() : null;
+                Integer cantidad = donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null;
+                Double pesoTotal = (bien != null && bien.getPesoKg() != null && cantidad != null)  ? bien.getPesoKg() * cantidad : null;
+                Double volumenTotal = (bien != null && bien.getVolumenM3() != null && cantidad != null)  ? bien.getVolumenM3() * cantidad : null;
 
         DonacionParaLogisticaEventoDTO evento = new DonacionParaLogisticaEventoDTO(
                 donacion.getIdDonacion(),
