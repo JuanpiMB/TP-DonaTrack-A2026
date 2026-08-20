@@ -5,6 +5,8 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
+@Entity
+@Table(name = "camion")
 public class Camion {
     String patente;
     Double capacidadVolumenM3;

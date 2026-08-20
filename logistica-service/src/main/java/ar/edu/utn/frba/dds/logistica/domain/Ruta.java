@@ -12,12 +12,24 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "ruta")
 public class Ruta {
+    @Column
     private Long idRuta;
+
+    @Column
     private LocalDate fecha;
+
+    @Enumerated(EnumType.STRING)
     private EstadoRuta estadoRuta;
+
+    @Column
     private PosicionCamion posicionCamion;
+
     private List<String> destinos;
+
+    @Column
     private Long idCamion;
 
     public void iniciar() {
