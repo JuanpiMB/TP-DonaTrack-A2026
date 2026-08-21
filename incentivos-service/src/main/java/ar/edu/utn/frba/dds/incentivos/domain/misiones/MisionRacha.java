@@ -1,27 +1,46 @@
 package ar.edu.utn.frba.dds.incentivos.domain.misiones;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
+import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.ZoneId;
-
-import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
-import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import lombok.Getter;
 
+@Entity
+@DiscriminatorValue("RACHA")
 @Getter
 public class MisionRacha extends Mision {
 
+  @Column(name = "meses_requeridos")
   private int mesesRequeridos;
 
-  public MisionRacha(String titulo, String nombre, String descripcion, Categoria categoria, Insignia insignia, int objetivoMision, int mesesRequeridos) {
+  protected MisionRacha() {
+  }
+
+  public MisionRacha(
+          String titulo,
+          String nombre,
+          String descripcion,
+          Categoria categoria,
+          Insignia insignia,
+          int objetivoMision,
+          int mesesRequeridos
+  ) {
     super(titulo, nombre, descripcion, categoria, insignia, objetivoMision);
     this.mesesRequeridos = mesesRequeridos;
   }
 
   @Override
-  public void evaluarConDonacion(DonacionAsignadaEventoDTO donacion, ProgresoMision progreso) {
+  public void evaluarConDonacion(
+          DonacionAsignadaEventoDTO donacion,
+          ProgresoMision progreso
+  ) {
     YearMonth mesDonacion = mesDeLaDonacion(donacion);
     YearMonth ultimo = progreso.getUltimoMesRacha();
 
@@ -34,6 +53,7 @@ public class MisionRacha extends Mision {
     } else {
       progreso.setObjetivosActuales(1);
     }
+
     progreso.setUltimoMesRacha(mesDonacion);
   }
 
@@ -43,12 +63,18 @@ public class MisionRacha extends Mision {
   }
 
   @Override
-  public void recalcularSiPierde(ProgresoMision progreso, LocalDateTime ahora) {
+  public void recalcularSiPierde(
+          ProgresoMision progreso,
+          LocalDateTime ahora
+  ) {
     YearMonth ultimo = progreso.getUltimoMesRacha();
+
     if (ultimo == null) {
       return;
     }
+
     YearMonth mesActual = YearMonth.from(ahora);
+
     if (mesActual.isAfter(ultimo.plusMonths(1))) {
       progreso.setObjetivosActuales(0);
       progreso.setUltimoMesRacha(null);
@@ -59,10 +85,11 @@ public class MisionRacha extends Mision {
     if (donacion.getFechaEpochMillis() == null) {
       return YearMonth.now();
     }
-    return YearMonth.from(
-        Instant.ofEpochMilli(donacion.getFechaEpochMillis())
-            .atZone(ZoneId.systemDefault())
-            .toLocalDate());
-  }
 
+    return YearMonth.from(
+            Instant.ofEpochMilli(donacion.getFechaEpochMillis())
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate()
+    );
+  }
 }

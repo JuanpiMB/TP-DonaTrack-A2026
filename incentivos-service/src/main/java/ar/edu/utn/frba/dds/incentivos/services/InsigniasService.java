@@ -2,11 +2,9 @@ package ar.edu.utn.frba.dds.incentivos.services;
 
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
-
-import java.util.ArrayList;
+import ar.edu.utn.frba.dds.incentivos.repositories.InsigniaRepository;
 import java.util.List;
-
-import java.util.stream.Collectors;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,22 +13,33 @@ import org.springframework.stereotype.Service;
 public class InsigniasService {
 
   private final N8nDifusionService difusionService;
-  private final List<InsigniaObtenida> historial = new ArrayList<>();
+  private final InsigniaRepository insigniaRepository;
 
-  public InsigniaObtenida otorgarInsignia(String donanteId, String donanteNombre, String handleBluesky, Insignia insignia, boolean esVisible) {
+  public InsigniaObtenida otorgarInsignia(
+          UUID donanteId,
+          String donanteNombre,
+          String handleBluesky,
+          Insignia insignia,
+          boolean esVisible
+  ) {
 
-    InsigniaObtenida insigniaObtenida = new InsigniaObtenida(donanteId, donanteNombre, handleBluesky, insignia, esVisible);
-    historial.add(insigniaObtenida);
-    difusionService.difundirInsignia(insigniaObtenida);
-    return insigniaObtenida;
+    InsigniaObtenida insigniaObtenida = new InsigniaObtenida(
+            donanteId,
+            donanteNombre,
+            handleBluesky,
+            insignia,
+            esVisible
+    );
 
+    InsigniaObtenida guardada =
+            insigniaRepository.guardar(insigniaObtenida);
+
+    difusionService.difundirInsignia(guardada);
+
+    return guardada;
   }
 
-  public List<InsigniaObtenida> getInsigniasByDonanteId(String donanteId) {
-    return historial.stream()
-        .filter(io -> io.getDonanteId().equals(donanteId))
-        .collect(Collectors.toList());
+  public List<InsigniaObtenida> getInsigniasByDonanteId(UUID donanteId) {
+    return insigniaRepository.obtenerPorDonanteId(donanteId);
   }
-
-
 }

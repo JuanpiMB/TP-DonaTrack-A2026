@@ -1,18 +1,18 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
+import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
+import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
-import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
-import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
-import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -26,13 +26,15 @@ public class MisionesService {
   private final PublicadorEventosDeNotificacion publicadorEventos;
   private final InsigniasService insigniasService;
 
-  public List<MisionCumplida> obtenerMisionesCompletadas(Long donanteId) {
+  public List<MisionCumplida> obtenerMisionesCompletadas(UUID donanteId) {
     validarDonanteId(donanteId);
+
     return misionRepository.obtenerMisionesCompletadasDeDonante(donanteId);
   }
 
-  public Optional<ProgresoMision> obtenerMisionActiva(Long donanteId) {
+  public Optional<ProgresoMision> obtenerMisionActiva(UUID donanteId) {
     validarDonanteId(donanteId);
+
     return misionRepository.obtenerProgresoDeDonante(donanteId);
   }
 
@@ -55,28 +57,50 @@ public class MisionesService {
             destinatario
     );
 
-    evento.agregarDato("mision", misionCumplida.getMision().getTitulo());
+    evento.agregarDato(
+            "mision",
+            misionCumplida.getMision().getTitulo()
+    );
 
-    publicadorEventos.publicarEventoDeIncentivos("mision.cumplida", evento);
+    publicadorEventos.publicarEventoDeIncentivos(
+            "mision.cumplida",
+            evento
+    );
   }
 
-  public List<MisionCumplida> evaluarMisiones(DonacionAsignadaEventoDTO evento) {
-    Long donanteId = evento.getDonanteId();
+  public List<MisionCumplida> evaluarMisiones(
+          DonacionAsignadaEventoDTO evento
+  ) {
+    UUID donanteId = evento.getDonanteId();
     DestinatarioNotificacionDTO destinatario = evento.getDestinatario();
     String handleBluesky = evento.getHandleBluesky();
 
+    validarDonanteId(donanteId);
+
     List<MisionCumplida> cumplidas = new ArrayList<>();
 
-    for (ProgresoMision progreso : misionRepository.obtenerProgresosActivosDeDonante(donanteId)) {
-      progreso.getMision().evaluarConDonacion(evento, progreso);
+    for (ProgresoMision progreso :
+            misionRepository.obtenerProgresosActivosDeDonante(donanteId)) {
+
+      progreso.getMision().evaluarConDonacion(
+              evento,
+              progreso
+      );
 
       if (progreso.estaCompletada()) {
-        MisionCumplida cumplida = new MisionCumplida(progreso.getMision(), donanteId);
 
-        registrarMisionCumplida(cumplida, destinatario);
+        MisionCumplida cumplida = new MisionCumplida(
+                progreso.getMision(),
+                donanteId
+        );
+
+        registrarMisionCumplida(
+                cumplida,
+                destinatario
+        );
 
         insigniasService.otorgarInsignia(
-                String.valueOf(donanteId),
+                donanteId,
                 destinatario.getNombre(),
                 handleBluesky,
                 progreso.getMision().getInsignia(),
@@ -84,51 +108,92 @@ public class MisionesService {
         );
 
         misionRepository.removerProgreso(progreso);
+
         cumplidas.add(cumplida);
+
+      } else {
+
+        misionRepository.guardarProgreso(progreso);
       }
     }
 
     if (!cumplidas.isEmpty()) {
-      verificarAscensoDeCategoria(donanteId, destinatario);
+      verificarAscensoDeCategoria(
+              donanteId,
+              destinatario
+      );
     }
 
     return cumplidas;
   }
 
-  private void verificarAscensoDeCategoria(Long donanteId, DestinatarioNotificacionDTO destinatario) {
-    misionRepository.obtenerProgresoCategoria(donanteId).ifPresent(progresoCategoria -> {
-      Categoria actual = progresoCategoria.getCategoriaActual();
+  private void verificarAscensoDeCategoria(
+          UUID donanteId,
+          DestinatarioNotificacionDTO destinatario
+  ) {
+    misionRepository.obtenerProgresoCategoria(donanteId)
+            .ifPresent(progresoCategoria -> {
 
-      long cumplidasEnCategoria = misionRepository.obtenerMisionesCompletadasDeDonante(donanteId)
-              .stream()
-              .filter(mc -> mc.getMision().getCategoria().getNivel().equals(actual.getNivel()))
-              .count();
+              Categoria actual =
+                      progresoCategoria.getCategoriaActual();
 
-      if (cumplidasEnCategoria >= actual.getListaMisiones().size()) {
-        misionRepository.obtenerCategoriaSiguiente(actual).ifPresent(siguiente -> {
-          progresoCategoria.setCategoriaActual(siguiente);
+              long cumplidasEnCategoria =
+                      misionRepository
+                              .obtenerMisionesCompletadasDeDonante(donanteId)
+                              .stream()
+                              .filter(mc ->
+                                      mc.getMision()
+                                              .getCategoria()
+                                              .getNivel()
+                                              .equals(actual.getNivel())
+                              )
+                              .count();
 
-          EventoNotificacionDTO evento = new EventoNotificacionDTO(
-                  "categoria.cambiada",
-                  destinatario
-          );
+              if (
+                      cumplidasEnCategoria
+                              >= actual.getListaMisiones().size()
+              ) {
 
-          evento.agregarDato("categoria", siguiente.getNombre());
+                misionRepository
+                        .obtenerCategoriaSiguiente(actual)
+                        .ifPresent(siguiente -> {
 
-          publicadorEventos.publicarEventoDeIncentivos("categoria.cambiada", evento);
-        });
-      }
-    });
+                          progresoCategoria.setCategoriaActual(
+                                  siguiente
+                          );
+
+                          misionRepository.guardarProgresoCategoria(
+                                  progresoCategoria
+                          );
+
+                          EventoNotificacionDTO evento =
+                                  new EventoNotificacionDTO(
+                                          "categoria.cambiada",
+                                          destinatario
+                                  );
+
+                          evento.agregarDato(
+                                  "categoria",
+                                  siguiente.getNombre()
+                          );
+
+                          publicadorEventos.publicarEventoDeIncentivos(
+                                  "categoria.cambiada",
+                                  evento
+                          );
+                        });
+              }
+            });
   }
 
-  public Optional<MetricasDonante> obtenerMetricas(Long donanteId) {
+  public Optional<MetricasDonante> obtenerMetricas(UUID donanteId) {
     validarDonanteId(donanteId);
+
     return misionRepository.obtenerMetricasDeDonante(donanteId);
   }
 
-
-  private void validarDonanteId(Long donanteId) {
-    if (donanteId == null || donanteId <= 0) {
+  private void validarDonanteId(UUID donanteId) {
+    if (donanteId == null) {
       throw new ResponseStatusException(
               HttpStatus.BAD_REQUEST,
               "El id del donante no puede estar vacío"
