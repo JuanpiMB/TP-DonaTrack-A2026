@@ -14,10 +14,6 @@ import java.util.List;
 public class PerfilDeContacto {
 
   @ElementCollection
-  @CollectionTable(
-          name = "perfil_contacto",
-          joinColumns = @JoinColumn(name = "representante_id")
-  )
   private List<Contacto> contactos = new ArrayList<>();
 
   @Embedded

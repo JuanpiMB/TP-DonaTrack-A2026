@@ -10,25 +10,26 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Donacion {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID idDonacion;
 
-    @OneToOne
-    @JoinColumn(name="id_donante_asociado", referencedColumnName = "id_donante")
+    @ManyToOne
+    @JoinColumn(name="id_donante_asociado")
     private Donante donanteAsociado;
 
     @Column
     private String descripcionGeneral;
 
-    @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacion")
-    private List<BienADonar> bienesDonados;
+    @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacion", cascade = CascadeType.ALL)
+    private List<BienADonar> bienesDonados = new ArrayList<>();
 
-    @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacion_resultante")
-    private List<DonacionResultante> donacionesResultantes;
+    @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacionAsociada", cascade = CascadeType.ALL)
+    private List<DonacionResultante> donacionesResultantes = new ArrayList<>();
 
     @Column
     private LocalDate fechaDonacion = LocalDate.now();

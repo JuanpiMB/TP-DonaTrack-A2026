@@ -34,6 +34,13 @@ public class Representante {
     private String direccion;
 
     @Embedded
+    @AssociationOverride(
+            name = "contactos",
+            joinTable = @JoinTable(
+                    name = "representante_contacto",
+                    joinColumns = @JoinColumn(name = "id_representante")
+            )
+    )
     private PerfilDeContacto medioContacto;
 }
 

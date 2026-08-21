@@ -2,7 +2,8 @@ package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -13,6 +14,7 @@ import java.util.UUID;
 @Embeddable
 @Setter
 @Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class HistorialEstados {
     @Enumerated(EnumType.STRING)
     private EstadoDonacion estadoAnterior;

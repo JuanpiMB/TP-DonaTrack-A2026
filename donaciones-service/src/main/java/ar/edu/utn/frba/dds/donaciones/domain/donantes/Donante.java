@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -24,7 +25,17 @@ public class Donante {
 
 
     private TipoDonante tipo;
+
+    @Embedded
+    @AssociationOverride(
+            name = "contactos",
+            joinTable = @JoinTable(
+                    name = "donante_contacto",
+                    joinColumns = @JoinColumn(name = "id_donante")
+            )
+    )
     private PerfilDeContacto perfilDeContacto;
+
     private String nombre;
     private String genero;
     private Date fechaDeNacimiento;
@@ -34,7 +45,11 @@ public class Donante {
     private Organizacion tipoOrganizacion;
     private String rubro;
     private String usuarioBluesky;
-    private List<Representante> representantes;
+
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_donante")
+    private List<Representante> representantes = new ArrayList<>();
+
     private LocalDate ultimaDonacion;
 
     public Donante(String nombre, PerfilDeContacto contacto, Long id){

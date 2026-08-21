@@ -18,7 +18,7 @@ public class Subcategoria {
     private String nombre;
 
     @ManyToOne(fetch= FetchType.EAGER)
-    @JoinColumn(name="categoria_id", referencedColumnName = "id_categoria")
+    @JoinColumn(name="id_categoria")
     private Categoria categoria;
 
 }

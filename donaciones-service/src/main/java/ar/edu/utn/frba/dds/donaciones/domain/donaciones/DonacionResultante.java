@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,23 +19,25 @@ public class DonacionResultante {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id_donacion_resultante;
 
-    @OneToOne
-    @JoinColumn(name = "id_donacion", referencedColumnName = "id_donacion")
+    @ManyToOne
+    @JoinColumn(name = "id_donacion")
     private Donacion donacionAsociada;
 
     @OneToOne
-    @JoinColumn(name = "id_bien_a_donar", referencedColumnName = "id_bien_a_donar")
+    @JoinColumn(name = "id_bien_a_donar")
     private BienADonar bienADonar;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private EstadoDonacion estado;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "historial_estados",
             joinColumns = @JoinColumn(name = "id_donacion_resultante")
     )
-    private List<HistorialEstados> historialEstados;
+    @OrderColumn(name = "orden")
+    private List<HistorialEstados> historialEstados = new ArrayList<>();
 
     public DonacionResultante(Donacion donacion, BienADonar bienADonar) {
         this.donacionAsociada = donacion;

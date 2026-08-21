@@ -2,13 +2,15 @@ package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
 @Table(name="bien")
-@Data
+@Getter
+@Setter
 public class Bien {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -20,8 +22,8 @@ public class Bien {
     @Column
     private String unidad;
 
-    @OneToOne
-    @JoinColumn(name = "id_subcategoria", referencedColumnName = "id_subcategoria")
+    @ManyToOne
+    @JoinColumn(name = "id_subcategoria")
     private Subcategoria subcategoria;
 
     @Column

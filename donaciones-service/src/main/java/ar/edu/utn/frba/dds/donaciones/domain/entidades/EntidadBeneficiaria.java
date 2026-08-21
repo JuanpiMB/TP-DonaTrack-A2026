@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name="entidad beneficiaria")
+@Table(name="entidad_beneficiaria")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Data
 public class EntidadBeneficiaria {
@@ -24,16 +24,12 @@ public class EntidadBeneficiaria {
     @Column(nullable = false)
     private String direccion;
 
-    @ElementCollection
-    @CollectionTable(
-            name = "necesidades",
-            joinColumns = @JoinColumn(name = "id_necesidad")
-    )
-    private List<Necesidad> necesidades;
+    @OneToMany(mappedBy = "entidad", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Necesidad> necesidades = new ArrayList<>();
 
-    @OneToMany(fetch = FetchType.EAGER)
-    @JoinColumn(name = "representante", referencedColumnName = "id_representante")
-    @NonNull private List<Representante> representantes;
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_entidad_beneficiaria")
+    @NonNull private List<Representante> representantes = new ArrayList<>();
 
     @Column(nullable = false)
     private Integer cantidadDonacionesTrimestre;
