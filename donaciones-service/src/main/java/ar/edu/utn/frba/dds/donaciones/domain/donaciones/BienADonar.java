@@ -29,13 +29,13 @@ public class BienADonar {
     @Column(nullable = false)
     private Integer cantidad;
 
-    @Column(nullable = false)
+    @Column
     private Boolean esUsado;
 
-    @Column(nullable = false)
+    @Column
     private LocalDate fechaDeVencimiento;
 
     public boolean estaVencido(){
-        return fechaDeVencimiento.isBefore(LocalDate.now());
+        return fechaDeVencimiento != null && fechaDeVencimiento.isBefore(LocalDate.now());
     }
 }

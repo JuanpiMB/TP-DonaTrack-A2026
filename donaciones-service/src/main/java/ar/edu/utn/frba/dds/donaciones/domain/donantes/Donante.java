@@ -24,6 +24,7 @@ public class Donante {
     private UUID id;
 
 
+    @Enumerated(EnumType.STRING)
     private TipoDonante tipo;
 
     @Embedded
@@ -42,7 +43,10 @@ public class Donante {
     private String direccion;
     private String DNI;
     private String razonSocial;
+
+    @Enumerated(EnumType.STRING)
     private Organizacion tipoOrganizacion;
+
     private String rubro;
     private String usuarioBluesky;
 

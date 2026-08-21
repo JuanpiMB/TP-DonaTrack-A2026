@@ -32,12 +32,12 @@ public class EntidadBeneficiaria {
     @NonNull private List<Representante> representantes = new ArrayList<>();
 
     @Column(nullable = false)
-    private Integer cantidadDonacionesTrimestre;
+    private Integer cantidadDonacionesTrimestre = 0;
 
-    @Column(nullable = false)
+    @Column
     private Double latitud;
 
-    @Column(nullable = false)
+    @Column
     private Double longitud;
 
    public EntidadBeneficiaria(String razonSocial, String direccion, List<Necesidad> necesidades){
