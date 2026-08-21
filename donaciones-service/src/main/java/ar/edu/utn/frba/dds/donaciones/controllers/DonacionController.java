@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/donaciones")
@@ -49,7 +50,7 @@ public class DonacionController {
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity<?> eliminarDonacion(@PathVariable Long id){
+	public ResponseEntity<?> eliminarDonacion(@PathVariable UUID id){
 		Donacion donacionEliminada = donacionService.eliminarDonacion(id);
 
 		return ResponseEntity.ok(Map.of(

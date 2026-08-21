@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.Temporal;
 import java.util.List;
+import java.util.UUID;
 
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteHumanoRequest;
@@ -36,12 +37,12 @@ public class DonanteService {
     return donanteRepository.guardarDonante(donante);
   }
 
-  public Donante obtenerDonante(Long id) {
+  public Donante obtenerDonante(UUID id) {
     validarId(id);
     return donanteRepository.buscarDonantePorId(id);
   }
 
-    public Donante eliminarDonante(Long id) {
+    public Donante eliminarDonante(UUID id) {
       validarId(id);
       return donanteRepository.eliminarDonante(id);
     }
@@ -99,8 +100,8 @@ public class DonanteService {
     return donanteRepository.modificarDonante(donante);
   }
 
-    private void validarId(Long id) {
-      if (id == null || id <= 0) {
+    private void validarId(UUID id) {
+      if (id == null) {
         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
       }
     }

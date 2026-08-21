@@ -1,17 +1,32 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NonNull;
+import org.hibernate.annotations.Cache;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
+@Entity
 @Data
-@AllArgsConstructor
 public class BienADonar {
-    Bien bien;
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id_bien_a_donar;
+
+    @OneToOne
+    @JoinColumn(name="id_bien", referencedColumnName = "id_bien")
+    private Bien bien;
+
+    @Column(nullable = false)
     private Integer cantidad;
+
+    @Column(nullable = false)
     private Boolean esUsado;
+
+    @Column(nullable = false)
     private LocalDate fechaDeVencimiento;
 
     public boolean estaVencido(){

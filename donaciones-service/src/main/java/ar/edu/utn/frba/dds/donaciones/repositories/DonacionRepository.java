@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.DoublePredicate;
 
 @Repository
@@ -32,13 +33,13 @@ public class DonacionRepository {
         return donacion;
     }
 
-    public Donacion eliminarDonacion(Long idDonacion){
+    public Donacion eliminarDonacion(UUID idDonacion){
         Donacion donacionAEliminar = buscarDonacionPorId(idDonacion);
         donacionesHechas.remove(donacionAEliminar);
         return donacionAEliminar;
     }
 
-    public Donacion buscarDonacionPorId(Long idDonacion) {
+    public Donacion buscarDonacionPorId(UUID idDonacion) {
         return donacionesHechas.stream()
                 .filter(donacion -> donacion.getIdDonacion().equals(idDonacion))
                 .findFirst()

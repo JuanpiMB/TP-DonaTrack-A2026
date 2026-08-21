@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class EntidadBeneficiariaService {
@@ -21,30 +22,31 @@ public class EntidadBeneficiariaService {
 
     public List<EntidadBeneficiaria> obtenerEntidades() { return entidadBeneficiariaRepository.obtenerEntidades(); }
 
-    public EntidadBeneficiaria obtenerEntidad(Long id) {
+    public EntidadBeneficiaria obtenerEntidad(UUID id) {
         validarId(id);
         return entidadBeneficiariaRepository.buscarEntidadPorId(id);
     }
 
     public EntidadBeneficiaria crearEntidad(EntidadBeneficiariaRequest request) {
-        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.idEntidadBeneficiaria(), request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
+        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>());
         return entidadBeneficiariaRepository.guardarEntidad(entidad);
     }
 
-    public EntidadBeneficiaria modificarEntidad(Long id, EntidadBeneficiariaRequest request){
+    //MODIFICAR
+    /*public EntidadBeneficiaria modificarEntidad(UUID id, EntidadBeneficiariaRequest request){
         this.validarId(id);
-        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.idEntidadBeneficiaria(), request.razonSocial(), request.direccion(), new ArrayList<>(), new ArrayList<>() );
+        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>());
         entidad.setIdEntidadBeneficiaria(id);
         return entidadBeneficiariaRepository.modificarEntidad(entidad);
-    }
+    }*/
 
-    public void eliminarEntidad(Long id) {
+    public void eliminarEntidad(UUID id) {
         validarId(id);
         entidadBeneficiariaRepository.eliminarEntidad(id);
     }
 
-    private void validarId(Long id) {
-        if (id == null || id <= 0) {
+    private void validarId(UUID id) {
+        if (id == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la entidad debe ser mayor a cero");
         }
     }

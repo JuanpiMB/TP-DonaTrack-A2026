@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/entidades")
@@ -42,13 +43,13 @@ public class EntidadController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizarEntidad(@PathVariable Long id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
+    public ResponseEntity<?> actualizarEntidad(@PathVariable UUID id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.modificarEntidad(id, entidad);
         return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> eliminarEntidad(@PathVariable Long id){
+    public ResponseEntity<?> eliminarEntidad(@PathVariable UUID id){
         entidadBeneficiariaService.eliminarEntidad(id);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Entidad eliminada"));
     }

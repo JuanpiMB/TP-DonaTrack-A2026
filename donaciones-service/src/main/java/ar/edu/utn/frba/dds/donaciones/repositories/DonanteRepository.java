@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class DonanteRepository {
@@ -34,7 +35,7 @@ public class DonanteRepository {
     return donantes;
   }
 
-  public Donante buscarDonantePorId(Long id) {
+  public Donante buscarDonantePorId(UUID id) {
     return donantes.stream()
         .filter(d -> id.equals(d.getId()))
         .findFirst()
@@ -53,7 +54,7 @@ public class DonanteRepository {
     return donante;
   }
 
-  public Donante eliminarDonante(Long id) {
+  public Donante eliminarDonante(UUID id) {
     Donante donante = buscarDonantePorId(id);
     donantes.remove(donante);
     return donante;

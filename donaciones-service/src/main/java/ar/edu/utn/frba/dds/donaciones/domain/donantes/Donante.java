@@ -5,7 +5,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -14,7 +14,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name="donante")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Donante {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -37,7 +39,6 @@ public class Donante {
 
     public Donante(String nombre, PerfilDeContacto contacto, Long id){
         this.tipo = TipoDonante.HUMANO;
-        this.id = id;
         this.nombre = nombre;
         this.perfilDeContacto = contacto;
         this.ultimaDonacion = LocalDate.of(2018, 2, 28);
@@ -48,7 +49,6 @@ public class Donante {
         this.razonSocial = razonSocial;
         this.tipoOrganizacion = organizacion;
         this.rubro = rubro;
-        this.id = id;
         this.perfilDeContacto = contacto;
         this.representantes = representantes;
     }

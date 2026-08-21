@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 @Data
@@ -26,21 +27,21 @@ public class EntidadBeneficiariaRepository {
         return entidad;
     }
 
-    public EntidadBeneficiaria buscarEntidadPorId(Long idDonacion) {
+    public EntidadBeneficiaria buscarEntidadPorId(UUID idDonacion) {
         return entidades.stream()
-                .filter(donacion -> donacion.getIdEntidadBeneficiaria().equals(idDonacion))
+                .filter(donacion -> donacion.getId_entidad_beneficiaria().equals(idDonacion))
                 .findFirst()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
     }
 
     public EntidadBeneficiaria modificarEntidad(EntidadBeneficiaria datos) {
-        EntidadBeneficiaria entidad = buscarEntidadPorId(datos.getIdEntidadBeneficiaria());
+        EntidadBeneficiaria entidad = buscarEntidadPorId(datos.getId_entidad_beneficiaria());
         entidad.setRazonSocial(datos.getRazonSocial());
         entidad.setDireccion(datos.getDireccion());
         return entidad;
     }
 
-    public EntidadBeneficiaria eliminarEntidad (Long idEntidad){
+    public EntidadBeneficiaria eliminarEntidad (UUID idEntidad){
         EntidadBeneficiaria entidad = buscarEntidadPorId(idEntidad);
         entidades.remove(entidad);
         return entidad;
