@@ -8,17 +8,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
-import java.util.UUID;
-
 @Data
 @Embeddable
 @NoArgsConstructor(access = AccessLevel.PROTECTED) // JPA lo necesita
 @AllArgsConstructor
 public class Contacto {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id_contacto;
 
     @Column (nullable = false)
     private String contacto;
