@@ -6,15 +6,43 @@ import ar.edu.utn.frba.dds.notificaciones.domain.enums.EstadoNotificacion;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
+import lombok.*;
+import jakarta.persistence.*;
 
+@Entity
 @Data
+@Table(name = "Notificacion")
+@Getter @Setter
+@NoArgsConstructor
 public class Notificacion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID idNotificacion;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_destinatario", referencedColumnName = "id_destinatario")
     private Destinatario destinatario;
+
+    @Column
     private String mensaje;
+
+    @Enumerated(EnumType.STRING)
+    @Column
     private EstadoNotificacion estado;
+
+    @Enumerated(EnumType.STRING)
+    @Column
     private TipoContacto medioElegido;
+
+    @Column
     private LocalDateTime fechaCreacion;
+
+    @Column
     private LocalDateTime fechaEnvio;
+
+    @Column
     private String claveEvento;
 
     public Notificacion(Destinatario destinatario,String mensaje,TipoContacto medioElegido, String claveEvento) {
