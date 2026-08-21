@@ -9,8 +9,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "historial_estado_entrega")
 public class HistorialEstadoEntrega {
     private EstadoEntrega estado;
     private LocalDateTime fechaHora;

@@ -8,8 +8,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "posicion_camion")
 public class PosicionCamion {
     private Double latitud;
     private Double longitud;
