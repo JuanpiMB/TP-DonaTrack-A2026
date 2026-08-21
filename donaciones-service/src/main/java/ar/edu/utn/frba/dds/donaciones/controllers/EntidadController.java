@@ -31,7 +31,7 @@ public class EntidadController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> buscarEntidadPorId(@PathVariable Long id){
+    public ResponseEntity<?> buscarEntidadPorId(@PathVariable UUID id){
         EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(id);
         return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
     }

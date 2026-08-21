@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.common.eventos;
 
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CambioEstadoDonacionEventoDTO {
 
-  private Long idDonacionResultante;
+  private UUID idDonacionResultante;
 
   private String nuevoEstado;
 

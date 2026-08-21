@@ -24,5 +24,5 @@ public class DonacionAsignadaEventoDTO {
 
   private Long fechaEpochMillis;
 
-  private Long entidadId;
+  private UUID entidadId;
 }
