@@ -8,22 +8,25 @@ import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Document(collection = "ruta")
 public class Ruta {
+    @Id
     private Long idRuta;
 
     private LocalDate fecha;
 
     private EstadoRuta estadoRuta;
-
+    @Transient
     private PosicionCamion posicionCamion;
 
     private List<String> destinos;
-
-
     private Long idCamion;
 
     public void iniciar() {
