@@ -79,7 +79,7 @@ public class PropuestaService {
                 propuestaAsignacion.getDonacion().getDonacionAsociada().getIdDonacion()
         );
 
-        Donante donante = donanteRepository.buscarDonantePorId(
+        Donante donante = donanteRepository.getById(
                 donacion.getDonanteAsociado().getId()
         );
 

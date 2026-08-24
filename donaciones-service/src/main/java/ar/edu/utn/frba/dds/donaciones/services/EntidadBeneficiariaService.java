@@ -32,13 +32,14 @@ public class EntidadBeneficiariaService {
         return entidadBeneficiariaRepository.guardarEntidad(entidad);
     }
 
-    //MODIFICAR
-    /*public EntidadBeneficiaria modificarEntidad(UUID id, EntidadBeneficiariaRequest request){
+
+    public EntidadBeneficiaria modificarEntidad(UUID id, EntidadBeneficiariaRequest request){
         this.validarId(id);
-        EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>());
+
+        EntidadBeneficiaria entidad = entidadBeneficiariaRepository.;
         entidad.setIdEntidadBeneficiaria(id);
         return entidadBeneficiariaRepository.modificarEntidad(entidad);
-    }*/
+    }
 
     public void eliminarEntidad(UUID id) {
         validarId(id);
