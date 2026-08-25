@@ -1,0 +1,35 @@
+.ficha_datos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: 0;
+}
+
+.ficha_datos_rotulo {
+    font-size: var(--texto-xs);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+}
+
+.ficha_datos_valor {
+    margin: var(--espaciado-xs) 0 0;
+    max-width: none;
+    font-size: var(--texto-base);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.ficha_datos_valor_apagado {
+    font-weight: var(--peso-regular);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+@media (min-width: 48em) {
+    .ficha_datos_columnas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

@@ -43,11 +43,7 @@
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">boton_social</h2>
-  <p class="guia_seccion_nota">
-    componentes/boton-social.css · bloque <code>.boton_social</code>.
-    Único lugar con colores fuera de tokens: el logo de Google es marca ajena y sus
-    guías de uso prohíben recolorearlo.
-  </p>
+  <p class="guia_seccion_nota">componentes/boton-social.css · bloque <code>.boton_social</code></p>
   <button class="boton_social" type="button">
     <img class="boton_social_logo" src="icons/google.svg" alt="">
     Continuar con Google
@@ -121,10 +117,7 @@
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">campo_opcion</h2>
-  <p class="guia_seccion_nota">
-    componentes/campo-opcion.css · bloque <code>.campo_opcion</code>.
-    El área táctil de 48px la da la etiqueta entera, no el control.
-  </p>
+  <p class="guia_seccion_nota">componentes/campo-opcion.css · bloque <code>.campo_opcion</code></p>
 
   <div class="guia_variante">
     <p class="guia_variante_rotulo">Grupo de radios</p>
@@ -159,20 +152,13 @@
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">mensaje_error</h2>
-  <p class="guia_seccion_nota">
-    componentes/mensaje-error.css · bloque <code>.mensaje_error</code>.
-    Lleva símbolo además del color: el color no puede ser el único portador (WCAG 1.4.1).
-  </p>
+  <p class="guia_seccion_nota">componentes/mensaje-error.css · bloque <code>.mensaje_error</code></p>
   <p class="mensaje_error">Las contraseñas no coinciden.</p>
 </section>
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">banner</h2>
-  <p class="guia_seccion_nota">
-    componentes/banner.css · bloque <code>.banner</code>.
-    Va dentro del flujo de la página, no flotante. Lleva <code>role="status"</code> si
-    informa y <code>role="alert"</code> si es un error que interrumpe.
-  </p>
+  <p class="guia_seccion_nota">componentes/banner.css · bloque <code>.banner</code></p>
 
   <div class="guia_variante">
     <p class="guia_variante_rotulo">Informativo</p>
@@ -217,12 +203,7 @@
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">toast</h2>
-  <p class="guia_seccion_nota">
-    componentes/toast.css · bloque <code>.toast</code>.
-    Acá se muestra en su lugar; en una pantalla real va dentro de
-    <code>.toast_contenedor</code>, que es el que lo fija abajo con
-    <code>var(--z-toast)</code>.
-  </p>
+  <p class="guia_seccion_nota">componentes/toast.css · bloque <code>.toast</code></p>
   <div class="toast" role="status">
     <svg class="toast_icono" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
@@ -234,23 +215,13 @@
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">spinner</h2>
-  <p class="guia_seccion_nota">
-    componentes/spinner.css · bloque <code>.spinner</code>.
-    Lleva texto al lado: un aro girando solo no comunica nada a un lector de pantalla.
-    Con <code>prefers-reduced-motion</code> se ralentiza en vez de frenarse, porque un
-    spinner quieto parece un proceso colgado.
-  </p>
+  <p class="guia_seccion_nota">componentes/spinner.css · bloque <code>.spinner</code></p>
   <p class="spinner" role="status">Cargando las donaciones…</p>
 </section>
 
 <section class="guia_seccion">
   <h2 class="guia_seccion_titulo">selector_tipo</h2>
-  <p class="guia_seccion_nota">
-    componentes/selector-tipo.css · bloque <code>.selector_tipo</code>.
-    Los radios van fuera del bloque, como hermanos, para que el selector <code>~</code> alcance
-    también a las secciones del formulario. El estado activo se resuelve en paginas/auth.css.
-    Se navega con las flechas del teclado, sin JavaScript.
-  </p>
+  <p class="guia_seccion_nota">componentes/selector-tipo.css · bloque <code>.selector_tipo</code></p>
 
   <fieldset class="registro_bloque">
     <legend class="registro_bloque_titulo">¿Qué tipo de cuenta querés crear?</legend>
@@ -276,6 +247,642 @@
     </div>
   </fieldset>
 </section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">metrica</h2>
+  <p class="guia_seccion_nota">componentes/metrica.css · bloque <code>.metrica</code></p>
+
+  <ul class="metrica_lista">
+    <li class="metrica">
+      <p class="metrica_valor">14</p>
+      <p class="metrica_rotulo">Donaciones registradas</p>
+      <p class="metrica_comparacion metrica_comparacion_sube">2 más que en julio</p>
+    </li>
+    <li class="metrica">
+      <p class="metrica_valor">3</p>
+      <p class="metrica_rotulo">En curso hacia una entidad</p>
+      <p class="metrica_comparacion metrica_comparacion_baja">1 menos que en julio</p>
+    </li>
+    <li class="metrica">
+      <p class="metrica_valor">11</p>
+      <p class="metrica_rotulo">Entregadas y confirmadas</p>
+      <p class="metrica_comparacion">Igual que en julio</p>
+    </li>
+    <li class="metrica">
+      <p class="metrica_valor">6</p>
+      <p class="metrica_rotulo">Entidades beneficiarias ayudadas</p>
+    </li>
+  </ul>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">badge_estado</h2>
+  <p class="guia_seccion_nota">componentes/badge-estado.css · bloque <code>.badge_estado</code></p>
+  <div class="guia_fila">
+    <p class="badge_estado badge_estado_deposito">En depósito</p>
+    <p class="badge_estado badge_estado_asignada">Asignación realizada</p>
+    <p class="badge_estado badge_estado_lista">Lista para entregar</p>
+    <p class="badge_estado badge_estado_traslado">En traslado</p>
+    <p class="badge_estado badge_estado_entregada">Entregada</p>
+    <p class="badge_estado badge_estado_fallida">Entrega fallida</p>
+    <p class="badge_estado badge_estado_vencida">Vencida</p>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">card_donacion</h2>
+  <p class="guia_seccion_nota">componentes/card-donacion.css · bloque <code>.card_donacion</code></p>
+
+  <article class="card_donacion">
+    <div class="card_donacion_encabezado">
+      <div>
+        <p class="card_donacion_categoria">Alimentos</p>
+        <h3 class="card_donacion_titulo">Fideos secos</h3>
+      </div>
+      <p class="badge_estado badge_estado_traslado">En traslado</p>
+    </div>
+
+    <dl class="card_donacion_datos">
+      <div>
+        <dt class="card_donacion_rotulo">Cantidad</dt>
+        <dd class="card_donacion_valor">100 paquetes</dd>
+      </div>
+      <div>
+        <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+        <dd class="card_donacion_valor">Comedor infantil Escobar Sonrisas</dd>
+      </div>
+    </dl>
+
+    <div class="card_donacion_pie">
+      <p class="card_donacion_fecha">
+        Registrada el <time datetime="2026-08-14">14/08/2026</time>
+      </p>
+      <a class="card_donacion_enlace" href="#">Ver detalle</a>
+    </div>
+    </div>
+  </article>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">barra_progreso</h2>
+  <p class="guia_seccion_nota">componentes/barra-progreso.css · bloque <code>.barra_progreso</code></p>
+
+  <div class="barra_progreso">
+    <div class="barra_progreso_encabezado">
+      <span class="barra_progreso_rotulo">Racha solidaria</span>
+      <span class="barra_progreso_valor">4 de 6 meses</span>
+    </div>
+    <progress class="barra_progreso_control" value="4" max="6"
+              aria-label="Racha solidaria: 4 de 6 meses"></progress>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">insignia</h2>
+  <p class="guia_seccion_nota">componentes/insignia.css · bloque <code>.insignia</code></p>
+
+  <ul class="insignia_lista">
+    <li class="insignia">
+      <span class="insignia_medalla"></span>
+      <span class="insignia_nombre">Primera donación</span>
+      <span class="insignia_fecha">03/2026</span>
+    </li>
+    <li class="insignia">
+      <span class="insignia_medalla"></span>
+      <span class="insignia_nombre">10 entregas exitosas</span>
+      <span class="insignia_fecha">08/2026</span>
+    </li>
+    <li class="insignia insignia_bloqueada">
+      <span class="insignia_medalla"></span>
+      <span class="insignia_nombre">Racha de 6 meses</span>
+      <span class="insignia_fecha">Bloqueada</span>
+    </li>
+  </ul>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">actividad</h2>
+  <p class="guia_seccion_nota">componentes/actividad.css · bloque <code>.actividad</code></p>
+
+  <ul class="actividad">
+    <li class="actividad_item">
+      <span class="actividad_marca">
+        <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+      </span>
+      <div class="actividad_cuerpo">
+        <p class="actividad_texto">
+          Tus 100 paquetes de fideos secos pasaron a <strong>En traslado</strong>.
+        </p>
+        <span class="actividad_fecha">14/08/2026 · 08:40</span>
+      </div>
+    </li>
+    <li class="actividad_item">
+      <span class="actividad_marca">
+        <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12.5 2.5 2.5 5-5"/>
+        </svg>
+      </span>
+      <div class="actividad_cuerpo">
+        <p class="actividad_texto">
+          La Escuela rural N.º 10 confirmó la recepción de 24 camperas de abrigo.
+        </p>
+        <span class="actividad_fecha">02/08/2026 · 15:12</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">linea_tiempo</h2>
+  <p class="guia_seccion_nota">componentes/linea-tiempo.css · bloque <code>.linea_tiempo</code></p>
+
+  <ol class="linea_tiempo">
+    <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+      <span class="linea_tiempo_marca">
+        <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 12.5 4 4 8-8"/>
+        </svg>
+      </span>
+      <div class="linea_tiempo_cuerpo">
+        <h3 class="linea_tiempo_titulo">Racha de 3 meses</h3>
+        <p class="linea_tiempo_texto">
+          Registrá al menos una donación por mes durante 3 meses seguidos.
+        </p>
+        <p class="linea_tiempo_meta">
+          Cumplida el <time datetime="2026-06-30">30/06/2026</time> · Insignia obtenida
+        </p>
+      </div>
+    </li>
+
+    <li class="linea_tiempo_item linea_tiempo_item_actual">
+      <span class="linea_tiempo_marca">
+        <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+      </span>
+      <div class="linea_tiempo_cuerpo">
+        <h3 class="linea_tiempo_titulo">Racha de 6 meses</h3>
+        <p class="linea_tiempo_texto">
+          Registrá al menos una donación por mes durante 6 meses seguidos.
+        </p>
+        <div class="barra_progreso linea_tiempo_progreso">
+          <div class="barra_progreso_encabezado">
+            <span class="barra_progreso_rotulo">En curso</span>
+            <span class="barra_progreso_valor">4 de 6 meses</span>
+          </div>
+          <progress class="barra_progreso_control" value="4" max="6"
+                    aria-label="Racha de 6 meses: 4 de 6 completados"></progress>
+        </div>
+      </div>
+    </li>
+
+    <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
+      <span class="linea_tiempo_marca">
+        <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="10" rx="1.5"/>
+          <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
+        </svg>
+      </span>
+      <div class="linea_tiempo_cuerpo">
+        <h3 class="linea_tiempo_titulo">Gran donación</h3>
+        <p class="linea_tiempo_texto">
+          Registrá una donación de más de 100 bienes en una sola entrega.
+        </p>
+        <p class="linea_tiempo_meta">Se desbloquea al completar la misión anterior</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">ranking</h2>
+  <p class="guia_seccion_nota">componentes/ranking.css · bloque <code>.ranking</code></p>
+
+  <div class="ranking">
+    <ol class="ranking_podio">
+      <li class="ranking_puesto ranking_puesto_primero">
+        <span class="ranking_medalla" aria-hidden="true">1</span>
+        <span class="ranking_persona">
+          <span class="ranking_nombre">Lucía Fernández</span>
+          <span class="ranking_categoria">Transformador</span>
+          <span class="ranking_misiones">4 misiones cumplidas</span>
+        </span>
+      </li>
+      <li class="ranking_puesto">
+        <span class="ranking_medalla" aria-hidden="true">2</span>
+        <span class="ranking_persona">
+          <span class="ranking_nombre">Diego Ramírez</span>
+          <span class="ranking_categoria">Transformador</span>
+          <span class="ranking_misiones">3 misiones cumplidas</span>
+        </span>
+      </li>
+      <li class="ranking_puesto">
+        <span class="ranking_medalla" aria-hidden="true">3</span>
+        <span class="ranking_persona">
+          <span class="ranking_nombre">Paula Antúnez</span>
+          <span class="ranking_categoria">Sostenedor</span>
+          <span class="ranking_misiones">3 misiones cumplidas</span>
+        </span>
+      </li>
+    </ol>
+
+    <div class="ranking_tabla_contenedor">
+      <table class="ranking_tabla">
+        <caption>Posiciones 4 a 6</caption>
+        <thead>
+          <tr>
+            <th class="ranking_tabla_puesto" scope="col">Puesto</th>
+            <th scope="col">Persona donante</th>
+            <th scope="col">Categoría</th>
+            <th class="ranking_tabla_numero" scope="col">Misiones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ranking_tabla_puesto">4</td>
+            <td>Martín Sosa</td>
+            <td>Sostenedor</td>
+            <td class="ranking_tabla_numero">2</td>
+          </tr>
+          <tr class="ranking_fila_propia">
+            <td class="ranking_tabla_puesto">5</td>
+            <td>María Elena García (vos)</td>
+            <td>Sostenedor</td>
+            <td class="ranking_tabla_numero">2</td>
+          </tr>
+          <tr>
+            <td class="ranking_tabla_puesto">6</td>
+            <td>Julián Ferreyra</td>
+            <td>Colaborador</td>
+            <td class="ranking_tabla_numero">2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">estado_vacio</h2>
+  <p class="guia_seccion_nota">componentes/estado-vacio.css · bloque <code>.estado_vacio</code></p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Sin insignias todavía · persona recién registrada</p>
+    <div class="estado_vacio estado_vacio_compacto">
+      <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="9" r="5"/>
+        <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+      </svg>
+      <p class="estado_vacio_titulo">Todavía no ganaste insignias</p>
+      <p class="estado_vacio_texto">
+        Se desbloquean al completar misiones. La primera llega con tu primera donación
+        registrada en el depósito.
+      </p>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Fuera del ranking del mes</p>
+    <div class="estado_vacio estado_vacio_compacto">
+      <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/>
+      </svg>
+      <p class="estado_vacio_titulo">Este mes todavía no entraste al ranking</p>
+      <p class="estado_vacio_texto">
+        Entran las diez personas donantes con más misiones cumplidas en el mes. Cierra el
+        último día de agosto.
+      </p>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Sin donaciones · con acción</p>
+    <div class="estado_vacio">
+      <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+        <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+      </svg>
+      <p class="estado_vacio_titulo">Todavía no registraste donaciones</p>
+      <p class="estado_vacio_texto">
+        Las donaciones se cargan en el depósito. Acercate a Av. Medrano 951 con los bienes
+        y una persona administradora las registra a tu nombre.
+      </p>
+      <p class="estado_vacio_accion">
+        <a class="boton boton_primario" href="#">Ver cómo donar</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Filtro sin resultados</p>
+    <div class="estado_vacio">
+      <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+      <p class="estado_vacio_titulo">Ninguna donación coincide con el filtro</p>
+      <p class="estado_vacio_texto">
+        Probá con otra categoría o sacá el filtro de estado. Tenés 14 donaciones en total.
+      </p>
+      <p class="estado_vacio_accion">
+        <a class="boton boton_secundario" href="#">Limpiar filtros</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">confirmación sin JavaScript</h2>
+  <p class="guia_seccion_nota">Patrón, no componente</p>
+
+  <div class="banner banner_exito" role="status">
+    <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
+    </svg>
+    <div class="banner_contenido">
+      <p class="banner_titulo">Preferencias guardadas</p>
+      <p class="banner_texto">Los cambios ya están activos en tu perfil público.</p>
+    </div>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">invitacion</h2>
+  <p class="guia_seccion_nota">componentes/invitacion.css · bloque <code>.invitacion</code></p>
+
+  <div class="invitacion">
+    <span class="invitacion_marca" aria-hidden="true">
+      <svg class="invitacion_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+        <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+      </svg>
+    </span>
+
+    <div class="invitacion_cuerpo">
+      <p class="invitacion_titulo">¿Tenés algo para donar?</p>
+      <p class="invitacion_texto">
+        Las donaciones se reciben en el depósito de Av. Medrano 951. Acercate con los bienes
+        y una persona administradora los registra a tu nombre en el momento.
+      </p>
+    </div>
+
+    <a class="boton boton_primario invitacion_accion" href="#">Quiero donar</a>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">filtros</h2>
+  <p class="guia_seccion_nota">componentes/filtros.css · bloque <code>.filtros</code></p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Completo</p>
+
+    <section class="filtros" aria-label="Filtros de ejemplo">
+      <ul class="filtros_rapidos">
+        <li><a class="filtros_rapido filtros_rapido_activo" href="#" aria-current="true">Todas</a></li>
+        <li><a class="filtros_rapido" href="#">Alimentos</a></li>
+        <li><a class="filtros_rapido" href="#">Vestimenta</a></li>
+      </ul>
+
+      <details class="filtros_detalle">
+        <summary class="filtros_detalle_titulo">
+          <svg class="filtros_detalle_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4"/>
+          </svg>
+          <span class="filtros_detalle_nombre">Filtro detallado</span>
+          <svg class="filtros_detalle_flecha" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </summary>
+
+        <form class="filtros_form" method="get" action="#">
+          <div class="filtros_campos">
+            <div class="campo_select filtros_campo">
+              <label class="campo_select_etiqueta" for="guia_filtro_estado">Estado</label>
+              <select class="campo_select_control" id="guia_filtro_estado" name="estado">
+                <option value="">Todos los estados</option>
+                <option value="EN_DEPOSITO">En depósito</option>
+                <option value="EN_TRASLADO">En traslado</option>
+                <option value="ENTREGADA">Entregada</option>
+              </select>
+            </div>
+
+            <div class="campo_select filtros_campo">
+              <label class="campo_select_etiqueta" for="guia_filtro_bien">Categoría o subcategoría</label>
+              <select class="campo_select_control" id="guia_filtro_bien" name="bien"
+                      aria-describedby="guia_filtro_bien_ayuda">
+                <option value="">Todas las categorías</option>
+                <optgroup label="Alimentos">
+                  <option value="categoria:alimentos">Toda la categoría Alimentos</option>
+                  <option value="subcategoria:fideos-secos">Fideos secos</option>
+                  <option value="subcategoria:arroz">Arroz</option>
+                </optgroup>
+                <optgroup label="Vestimenta">
+                  <option value="categoria:vestimenta">Toda la categoría Vestimenta</option>
+                  <option value="subcategoria:remeras">Remeras</option>
+                </optgroup>
+              </select>
+              <p class="campo_select_ayuda" id="guia_filtro_bien_ayuda">
+                Elegí una categoría entera o una subcategoría puntual.
+              </p>
+            </div>
+          </div>
+
+          <div class="filtros_acciones">
+            <button class="boton boton_primario filtros_accion" type="submit">Filtrar</button>
+            <a class="boton boton_secundario filtros_accion" href="#">Limpiar</a>
+          </div>
+        </form>
+      </details>
+    </section>
+  </div>
+</section>
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">jerarquia</h2>
+  <p class="guia_seccion_nota">componentes/jerarquia.css · bloque <code>.jerarquia</code></p>
+
+  <nav class="jerarquia" aria-label="Ubicación de ejemplo">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" href="#">Inicio</a></li>
+      <li class="jerarquia_item"><a class="jerarquia_enlace" href="#">Donaciones</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Camperas de abrigo</span></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">ficha_datos</h2>
+  <p class="guia_seccion_nota">componentes/ficha-datos.css · bloque <code>.ficha_datos</code></p>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Una columna</p>
+    <dl class="ficha_datos">
+      <div>
+        <dt class="ficha_datos_rotulo">Camión responsable</dt>
+        <dd class="ficha_datos_valor">AB 123 CD</dd>
+      </div>
+      <div>
+        <dt class="ficha_datos_rotulo">Fecha de vencimiento</dt>
+        <dd class="ficha_datos_valor ficha_datos_valor_apagado">No aplica, no es un bien perecedero</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="guia_variante">
+    <p class="guia_variante_rotulo">Dos columnas desde 48em</p>
+    <dl class="ficha_datos ficha_datos_columnas">
+      <div>
+        <dt class="ficha_datos_rotulo">Categoría</dt>
+        <dd class="ficha_datos_valor">Vestimenta</dd>
+      </div>
+      <div>
+        <dt class="ficha_datos_rotulo">Subcategoría</dt>
+        <dd class="ficha_datos_valor">Camperas de abrigo</dd>
+      </div>
+      <div>
+        <dt class="ficha_datos_rotulo">Cantidad</dt>
+        <dd class="ficha_datos_valor">24 unidades</dd>
+      </div>
+      <div>
+        <dt class="ficha_datos_rotulo">Estado de los bienes</dt>
+        <dd class="ficha_datos_valor">Usados, en buen estado</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">galeria_fotos</h2>
+  <p class="guia_seccion_nota">componentes/galeria-fotos.css · bloque <code>.galeria_fotos</code></p>
+
+  <ul class="galeria_fotos">
+    <li>
+      <figure class="galeria_fotos_item">
+        <div class="galeria_fotos_imagen"></div>
+        <figcaption class="galeria_fotos_epigrafe">
+          Recepción de los bienes
+          <span class="galeria_fotos_fecha"><time datetime="2026-07-28">28/07/2026</time></span>
+        </figcaption>
+      </figure>
+    </li>
+    <li>
+      <figure class="galeria_fotos_item">
+        <div class="galeria_fotos_imagen"></div>
+        <figcaption class="galeria_fotos_epigrafe">
+          Camperas guardadas en la escuela
+          <span class="galeria_fotos_fecha"><time datetime="2026-08-02">02/08/2026</time></span>
+        </figcaption>
+      </figure>
+    </li>
+  </ul>
+</section>
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">grafico_barras</h2>
+  <p class="guia_seccion_nota">componentes/grafico-barras.css · bloque <code>.grafico_barras</code></p>
+
+  <ol class="grafico_barras">
+    <li class="grafico_barras_fila">
+      <span class="grafico_barras_periodo">Marzo</span>
+      <progress class="grafico_barras_barra" value="1" max="4"
+                aria-label="Marzo: 1 donación"></progress>
+      <span class="grafico_barras_valor">1</span>
+    </li>
+
+    <li class="grafico_barras_fila">
+      <span class="grafico_barras_periodo">Abril</span>
+      <progress class="grafico_barras_barra" value="2" max="4"
+                aria-label="Abril: 2 donaciones"></progress>
+      <span class="grafico_barras_valor">2</span>
+    </li>
+
+    <li class="grafico_barras_fila">
+      <span class="grafico_barras_periodo">Mayo</span>
+      <progress class="grafico_barras_barra" value="3" max="4"
+                aria-label="Mayo: 3 donaciones"></progress>
+      <span class="grafico_barras_valor">3</span>
+    </li>
+
+    <li class="grafico_barras_fila">
+      <span class="grafico_barras_periodo">Agosto</span>
+      <progress class="grafico_barras_barra" value="4" max="4"
+                aria-label="Agosto: 4 donaciones"></progress>
+      <span class="grafico_barras_valor">4</span>
+    </li>
+  </ol>
+</section>
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">necesidad</h2>
+  <p class="guia_seccion_nota">componentes/necesidad.css · bloque <code>.necesidad</code></p>
+
+  <ul class="necesidad_lista">
+    <li class="necesidad">
+      <span class="necesidad_cuerpo">
+        <span class="necesidad_subcategoria">Fideos secos</span>
+        <span class="necesidad_cantidad">100 paquetes por semana</span>
+      </span>
+      <span class="necesidad_tipo">recurrente</span>
+    </li>
+    <li class="necesidad">
+      <span class="necesidad_cuerpo">
+        <span class="necesidad_subcategoria">Bancos</span>
+        <span class="necesidad_cantidad">30 unidades</span>
+      </span>
+      <span class="necesidad_tipo">extraordinaria</span>
+    </li>
+  </ul>
+</section>
+
+<section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">card_entidad</h2>
+  <p class="guia_seccion_nota">componentes/card-entidad.css · bloque <code>.card_entidad</code></p>
+
+  <article class="card_entidad">
+    <div class="card_entidad_imagen"></div>
+
+    <div class="card_entidad_cuerpo">
+      <p class="card_entidad_tipo">Escuela</p>
+      <h3 class="card_entidad_nombre">Escuela rural N.º 10</h3>
+
+      <ul class="card_entidad_contacto">
+        <li class="card_entidad_dato">
+          <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <span>Ruta Provincial 6 km 42, Cañuelas</span>
+        </li>
+        <li class="card_entidad_dato">
+          <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+          </svg>
+          <span>Tel. 02226 43-2015</span>
+        </li>
+      </ul>
+
+      <div class="card_entidad_bloque">
+        <p class="card_entidad_rotulo">Necesidades publicadas</p>
+        <ul class="necesidad_lista">
+          <li class="necesidad">
+            <span class="necesidad_cuerpo">
+              <span class="necesidad_subcategoria">Bancos</span>
+              <span class="necesidad_cantidad">30 unidades</span>
+            </span>
+            <span class="necesidad_tipo">extraordinaria</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+
+
+
 
 </body>
 </html>

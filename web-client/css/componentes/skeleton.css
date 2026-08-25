@@ -1,0 +1,114 @@
+.skeleton {
+    background-color: var(--color-superficie-hundida);
+    border-radius: var(--radio-sm);
+    animation: skeleton_pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton_pulso {
+    50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+        opacity: 0.7;
+    }
+}
+
+.skeleton_linea {
+    height: 0.75rem;
+    margin-top: var(--espaciado-sm);
+}
+
+.skeleton_linea:first-child {
+    margin-top: 0;
+}
+
+.skeleton_linea_corta {
+    width: 40%;
+}
+
+.skeleton_linea_media {
+    width: 65%;
+}
+
+.skeleton_titulo {
+    height: 1.25rem;
+    width: 55%;
+    border-radius: var(--radio-sm);
+}
+
+.skeleton_bloque {
+    width: 100%;
+    height: 12rem;
+    border-radius: var(--radio-md);
+}
+
+.skeleton_pastilla {
+    height: 1.5rem;
+    width: 6rem;
+    border-radius: var(--radio-completo);
+}
+
+.skeleton_circulo {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radio-completo);
+    flex: 0 0 auto;
+}
+
+.skeleton_card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-lg);
+    border: var(--grosor-borde) solid var(--color-borde-header);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie);
+}
+
+.skeleton_card_encabezado {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-md);
+    margin-bottom: var(--espaciado-sm);
+}
+
+.skeleton_card_encabezado .skeleton_titulo {
+    flex: 1 1 auto;
+}
+
+.skeleton_lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: var(--espaciado-lg) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skeleton_grilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+}
+
+@media (min-width: 48em) {
+    .skeleton_grilla {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 64em) {
+    .skeleton_grilla {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.cargando {
+    display: none;
+}
+
+.cargando_aviso {
+    margin-bottom: var(--espaciado-md);
+}

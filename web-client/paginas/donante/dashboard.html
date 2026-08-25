@@ -3,9 +3,485 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel · DonaTrack</title>
+  <title>Inicio · DonaTrack</title>
   <link rel="stylesheet" href="../../css/main.css">
 </head>
-<body>
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" href="../../index.html">
+    <img class="barra_sesion_logo" src="../../img/logoDonaTrack.jpg" alt="Logo DonaTrack">
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+    <a class="barra_sesion_perfil" href="perfil.html">
+      <span class="barra_sesion_avatar" aria-hidden="true">ME</span>
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">María Elena García</span>
+        <span class="barra_sesion_rol">Persona donante · Sostenedor</span>
+      </span>
+    </a>
+
+    <a class="boton boton_secundario barra_sesion_salir" href="../auth/ingresar.html" aria-label="Salir de la sesión">
+      <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+  </div>
+</header>
+
+<nav class="sidebar" aria-label="Secciones">
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace sidebar_enlace_activo" href="dashboard.html" aria-current="page">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+          <path d="M9.5 21v-5h5v5"/>
+        </svg>
+        <span class="sidebar_texto">Inicio</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="donaciones.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+          <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+        </svg>
+        <span class="sidebar_texto">Donaciones</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="seguimiento.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+        <span class="sidebar_texto">Seguimiento</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="entidades.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 21h18"/>
+          <path d="M6 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17"/>
+          <path d="M15 10h3a1 1 0 0 1 1 1v10"/>
+          <path d="M9 7h3M9 11h3M9 15h3"/>
+        </svg>
+        <span class="sidebar_texto">Entidades</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" href="incentivos.html">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="5"/>
+          <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+        </svg>
+        <span class="sidebar_texto">Incentivos</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar_pie">
+    <a class="sidebar_enlace sidebar_salir" href="../auth/ingresar.html">
+      <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="sidebar_texto">Salir</span>
+    </a>
+  </div>
+</nav>
+
+<main class="panel_principal" id="contenido">
+
+  <h1 class="panel_titulo">Hola, María Elena</h1>
+  <p class="panel_bajada">Donás desde marzo de 2026 · 6 entidades beneficiarias ayudadas</p>
+  <p class="tablero_categoria">
+    <svg class="tablero_categoria_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="9" r="5"/>
+      <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+    </svg>
+    Categoría Sostenedor
+  </p>
+
+  <div class="banner banner_info tablero_aviso" role="status">
+    <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+      <path d="M13 10h4l3 3v3h-7z"/>
+      <circle cx="7.5" cy="17.5" r="1.8"/>
+      <circle cx="17" cy="17.5" r="1.8"/>
+    </svg>
+    <div class="banner_contenido">
+      <p class="banner_titulo">Tenés 2 entregas en curso</p>
+      <p class="banner_texto">
+        Una salió esta mañana del depósito y la otra sale mañana.
+        <a class="tablero_enlace" href="seguimiento.html">Seguilas en el mapa</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="invitacion tablero_aviso">
+    <span class="invitacion_marca" aria-hidden="true">
+      <svg class="invitacion_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+        <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+      </svg>
+    </span>
+
+    <div class="invitacion_cuerpo">
+      <p class="invitacion_titulo">¿Tenés algo para donar?</p>
+      <p class="invitacion_texto">
+        Las donaciones se reciben en el depósito de Av. Medrano 951. Acercate con los bienes
+        y una persona administradora los registra a tu nombre en el momento.
+      </p>
+    </div>
+
+    <a class="boton boton_primario invitacion_accion" href="como-donar.html">Quiero donar</a>
+  </div>
+
+  <section class="panel_seccion" aria-labelledby="titulo_impacto">
+    <h2 class="panel_seccion_titulo" id="titulo_impacto">Tu impacto</h2>
+
+    <ul class="metrica_lista">
+      <li class="metrica">
+        <p class="metrica_valor">14</p>
+        <p class="metrica_rotulo">Donaciones registradas</p>
+        <p class="metrica_comparacion metrica_comparacion_sube">2 más que en julio</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor">3</p>
+        <p class="metrica_rotulo">En curso hacia una entidad</p>
+        <p class="metrica_comparacion metrica_comparacion_sube">1 más que en julio</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor">11</p>
+        <p class="metrica_rotulo">Entregadas y confirmadas</p>
+        <p class="metrica_comparacion metrica_comparacion_sube">2 más que en julio</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor">6</p>
+        <p class="metrica_rotulo">Entidades beneficiarias ayudadas</p>
+        <p class="metrica_comparacion">Igual que en julio</p>
+      </li>
+    </ul>
+  </section>
+
+
+  <section class="panel_seccion" aria-labelledby="titulo_meses">
+    <div class="tablero_seccion_encabezado">
+      <h2 class="panel_seccion_titulo" id="titulo_meses">Donaciones por mes</h2>
+      <p class="grafico_barras_escala">Tu mejor mes fueron 4 donaciones</p>
+    </div>
+
+    <ol class="grafico_barras">
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Marzo</span>
+        <progress class="grafico_barras_barra" value="1" max="4"
+                  aria-label="Marzo: 1 donación"></progress>
+        <span class="grafico_barras_valor">1</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Abril</span>
+        <progress class="grafico_barras_barra" value="2" max="4"
+                  aria-label="Abril: 2 donaciones"></progress>
+        <span class="grafico_barras_valor">2</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Mayo</span>
+        <progress class="grafico_barras_barra" value="3" max="4"
+                  aria-label="Mayo: 3 donaciones"></progress>
+        <span class="grafico_barras_valor">3</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Junio</span>
+        <progress class="grafico_barras_barra" value="2" max="4"
+                  aria-label="Junio: 2 donaciones"></progress>
+        <span class="grafico_barras_valor">2</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Julio</span>
+        <progress class="grafico_barras_barra" value="3" max="4"
+                  aria-label="Julio: 3 donaciones"></progress>
+        <span class="grafico_barras_valor">3</span>
+      </li>
+
+      <li class="grafico_barras_fila">
+        <span class="grafico_barras_periodo">Agosto</span>
+        <progress class="grafico_barras_barra" value="4" max="4"
+                  aria-label="Agosto: 4 donaciones"></progress>
+        <span class="grafico_barras_valor">4</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="tablero">
+
+    <div class="tablero_principal">
+
+      <section aria-labelledby="titulo_ultimas">
+        <div class="tablero_seccion_encabezado">
+          <h2 class="tablero_seccion_titulo" id="titulo_ultimas">Tus últimas donaciones</h2>
+          <a class="tablero_enlace" href="donaciones.html">Ver todas</a>
+        </div>
+
+        <div class="tablero_donaciones">
+
+          <article class="card_donacion">
+            <div class="card_donacion_encabezado">
+              <div>
+                <p class="card_donacion_categoria">Alimentos</p>
+                <h3 class="card_donacion_titulo">Fideos secos</h3>
+              </div>
+              <p class="badge_estado badge_estado_traslado">En traslado</p>
+            </div>
+
+            <dl class="card_donacion_datos">
+              <div>
+                <dt class="card_donacion_rotulo">Cantidad</dt>
+                <dd class="card_donacion_valor">100 paquetes</dd>
+              </div>
+              <div>
+                <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+                <dd class="card_donacion_valor">Comedor infantil Escobar Sonrisas</dd>
+              </div>
+            </dl>
+
+            <div class="card_donacion_pie">
+              <p class="card_donacion_fecha">
+                Registrada el <time datetime="2026-08-14">14/08/2026</time>
+              </p>
+              <a class="card_donacion_enlace" href="donacion-detalle.html">Ver detalle</a>
+            </div>
+          </article>
+
+          <article class="card_donacion">
+            <div class="card_donacion_encabezado">
+              <div>
+                <p class="card_donacion_categoria">Vestimenta</p>
+                <h3 class="card_donacion_titulo">Camperas de abrigo</h3>
+              </div>
+              <p class="badge_estado badge_estado_entregada">Entregada</p>
+            </div>
+
+            <dl class="card_donacion_datos">
+              <div>
+                <dt class="card_donacion_rotulo">Cantidad</dt>
+                <dd class="card_donacion_valor">24 unidades usadas</dd>
+              </div>
+              <div>
+                <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+                <dd class="card_donacion_valor">Escuela rural N.º 10</dd>
+              </div>
+            </dl>
+
+            <div class="card_donacion_pie">
+              <p class="card_donacion_fecha">
+                Entregada el <time datetime="2026-08-02">02/08/2026</time>
+              </p>
+              <a class="card_donacion_enlace" href="donacion-detalle.html">Ver comprobante</a>
+            </div>
+          </article>
+
+          <article class="card_donacion">
+            <div class="card_donacion_encabezado">
+              <div>
+                <p class="card_donacion_categoria">Mobiliario</p>
+                <h3 class="card_donacion_titulo">Sillas</h3>
+              </div>
+              <p class="badge_estado badge_estado_deposito">En depósito</p>
+            </div>
+
+            <dl class="card_donacion_datos">
+              <div>
+                <dt class="card_donacion_rotulo">Cantidad</dt>
+                <dd class="card_donacion_valor">6 unidades usadas</dd>
+              </div>
+              <div>
+                <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+                <dd class="card_donacion_valor">Todavía sin asignar</dd>
+              </div>
+            </dl>
+
+            <div class="card_donacion_pie">
+              <p class="card_donacion_fecha">
+                Registrada el <time datetime="2026-07-28">28/07/2026</time>
+              </p>
+              <a class="card_donacion_enlace" href="donacion-detalle.html">Ver detalle</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+    </div>
+
+    <div class="tablero_lateral">
+
+      <section class="tablero_bloque" aria-labelledby="titulo_progreso">
+        <h2 class="tablero_bloque_titulo" id="titulo_progreso">Tu progreso</h2>
+
+        <div class="tablero_progreso">
+          <div class="barra_progreso">
+            <div class="barra_progreso_encabezado">
+              <span class="barra_progreso_rotulo">Racha solidaria</span>
+              <span class="barra_progreso_valor">4 de 6 meses</span>
+            </div>
+            <progress class="barra_progreso_control" value="4" max="6"
+                      aria-label="Racha solidaria: 4 de 6 meses"></progress>
+            <p class="tablero_progreso_nota">
+              Doná al menos una vez por mes durante 6 meses seguidos. Te faltan 2.
+            </p>
+          </div>
+
+          <div class="barra_progreso">
+            <div class="barra_progreso_encabezado">
+              <span class="barra_progreso_rotulo">Hacia Transformador</span>
+              <span class="barra_progreso_valor">3 de 5 misiones</span>
+            </div>
+            <progress class="barra_progreso_control" value="3" max="5"
+                      aria-label="Hacia la categoría Transformador: 3 de 5 misiones"></progress>
+            <p class="tablero_progreso_nota">
+              Completá las misiones de Sostenedor para subir de categoría.
+            </p>
+          </div>
+
+          <a class="tablero_enlace" href="incentivos.html">Ver todas las misiones</a>
+        </div>
+      </section>
+
+      <section class="tablero_bloque" aria-labelledby="titulo_insignias">
+        <h2 class="tablero_bloque_titulo" id="titulo_insignias">Tus insignias</h2>
+
+        <ul class="insignia_lista">
+          <li class="insignia">
+            <span class="insignia_medalla"></span>
+            <span class="insignia_nombre">Primera donación</span>
+            <span class="insignia_fecha">03/2026</span>
+          </li>
+
+          <li class="insignia">
+            <span class="insignia_medalla"></span>
+            <span class="insignia_nombre">Hábil donadora</span>
+            <span class="insignia_fecha">04/2026</span>
+          </li>
+
+          <li class="insignia">
+            <span class="insignia_medalla"></span>
+            <span class="insignia_nombre">Tres categorías</span>
+            <span class="insignia_fecha">05/2026</span>
+          </li>
+
+          <li class="insignia">
+            <span class="insignia_medalla"></span>
+            <span class="insignia_nombre">Racha de 3 meses</span>
+            <span class="insignia_fecha">06/2026</span>
+          </li>
+
+          <li class="insignia">
+            <span class="insignia_medalla"></span>
+            <span class="insignia_nombre">10 entregas exitosas</span>
+            <span class="insignia_fecha">08/2026</span>
+          </li>
+
+          <li class="insignia insignia_bloqueada">
+            <span class="insignia_medalla"></span>
+            <span class="insignia_nombre">Racha de 6 meses</span>
+            <span class="insignia_fecha">Bloqueada</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tablero_bloque" aria-labelledby="titulo_actividad">
+        <h2 class="tablero_bloque_titulo" id="titulo_actividad">Actividad reciente</h2>
+
+        <ul class="actividad">
+          <li class="actividad_item">
+            <span class="actividad_marca">
+              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+                <path d="M13 10h4l3 3v3h-7z"/>
+                <circle cx="7.5" cy="17.5" r="1.8"/>
+                <circle cx="17" cy="17.5" r="1.8"/>
+              </svg>
+            </span>
+            <div class="actividad_cuerpo">
+              <p class="actividad_texto">
+                Tus 100 paquetes de fideos secos pasaron a <strong>En traslado</strong>.
+              </p>
+              <span class="actividad_fecha">14/08/2026 · 08:40</span>
+            </div>
+          </li>
+
+          <li class="actividad_item">
+            <span class="actividad_marca">
+              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m8 12.5 2.5 2.5 5-5"/>
+              </svg>
+            </span>
+            <div class="actividad_cuerpo">
+              <p class="actividad_texto">
+                La Escuela rural N.º 10 confirmó la recepción de 24 camperas de abrigo.
+              </p>
+              <span class="actividad_fecha">02/08/2026 · 15:12</span>
+            </div>
+          </li>
+
+          <li class="actividad_item">
+            <span class="actividad_marca">
+              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="9" r="5"/>
+                <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+              </svg>
+            </span>
+            <div class="actividad_cuerpo">
+              <p class="actividad_texto">
+                Desbloqueaste la insignia <strong>10 entregas exitosas</strong>.
+              </p>
+              <span class="actividad_fecha">02/08/2026 · 15:12</span>
+            </div>
+          </li>
+
+          <li class="actividad_item">
+            <span class="actividad_marca">
+              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+              </svg>
+            </span>
+            <div class="actividad_cuerpo">
+              <p class="actividad_texto">
+                Se registraron 6 sillas a tu nombre en el depósito.
+              </p>
+              <span class="actividad_fecha">28/07/2026 · 11:05</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
 </body>
 </html>

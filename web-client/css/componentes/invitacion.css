@@ -1,0 +1,68 @@
+.invitacion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaciado-md);
+    padding: var(--espaciado-lg);
+    border: var(--grosor-borde) solid var(--color-borde-header);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.invitacion_marca {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radio-completo);
+    background-color: var(--color-info-fondo);
+    color: var(--color-marca);
+}
+
+.invitacion_icono {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.invitacion_cuerpo {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.invitacion_titulo {
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.invitacion_texto {
+    margin-top: var(--espaciado-xs);
+    max-width: none;
+    font-size: var(--texto-sm);
+    line-height: var(--interlineado-normal);
+    color: var(--color-texto-secundario);
+}
+
+.invitacion_accion {
+    flex: 0 0 auto;
+}
+
+@media (min-width: 48em) {
+    .invitacion {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--espaciado-lg);
+        padding: var(--espaciado-lg) var(--espaciado-xl);
+    }
+}

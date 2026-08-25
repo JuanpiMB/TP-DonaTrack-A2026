@@ -1,0 +1,11 @@
+:root {
+    --bp-tablet: 48em;
+    --bp-desktop: 64em;
+    --bp-ancho: 90em;
+
+    --medida-card-min: 16rem;
+    --medida-metrica-min: 12rem;
+    --medida-entidad-min: 18rem;
+
+    --medida-lectura: 68ch;
+}

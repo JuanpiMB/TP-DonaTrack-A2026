@@ -1,0 +1,44 @@
+.necesidad_lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.necesidad {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espaciado-md);
+}
+
+.necesidad_cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xs);
+    min-width: 0;
+}
+
+.necesidad_subcategoria {
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-primario);
+}
+
+.necesidad_cantidad {
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.necesidad_tipo {
+    flex: 0 0 6rem;
+    text-align: right;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+}

@@ -16,6 +16,8 @@
 /* Layout */
 @import url("layout/contenedor.css");
 @import url("layout/grilla.css");
+@import url("layout/panel.css");
+@import url("layout/barra-sesion.css");
 @import url("layout/sidebar.css");
 @import url("layout/titulo.css");
 @import url("layout/header.css");
@@ -27,6 +29,10 @@
 @import url("componentes/divisor.css");
 @import url("componentes/badge-estado.css");
 @import url("componentes/card-donacion.css");
+@import url("componentes/card-entidad.css");
+@import url("componentes/necesidad.css");
+@import url("componentes/ficha-datos.css");
+@import url("componentes/metrica.css");
 @import url("componentes/linea-tiempo.css");
 @import url("componentes/galeria-fotos.css");
 @import url("componentes/filtros.css");
@@ -44,14 +50,20 @@
 @import url("componentes/estado-vacio.css");
 @import url("componentes/mapa.css");
 @import url("componentes/barra-progreso.css");
+@import url("componentes/grafico-barras.css");
 @import url("componentes/place-holder-imagen.css");
-@import url("componentes/insignia.css");
 @import url("componentes/estadisticas-card.css");
+@import url("componentes/insignia.css");
+@import url("componentes/actividad.css");
+@import url("componentes/ranking.css");
+@import url("componentes/invitacion.css");
+@import url("componentes/jerarquia.css");
 
 /* Paginas */
 @import url("paginas/landing.css");
 @import url("paginas/auth.css");
 @import url("paginas/legal.css");
+@import url("paginas/donante.css");
 @import url("paginas/estilos.css");
 
 /* Utilidades */
