@@ -51,7 +51,7 @@ public class PrioridadSubAtendidos implements Algoritmo {
         }
 
         EntidadBeneficiaria entidad = entidades.stream()
-                .filter(e -> e.getIdEntidadBeneficiaria().equals(necesidad.getIdEntidad()))
+                .filter(e -> e.getId_entidad_beneficiaria().equals(necesidad.getEntidad().getId_entidad_beneficiaria()))
                 .findFirst()
                 .orElse(null);
 

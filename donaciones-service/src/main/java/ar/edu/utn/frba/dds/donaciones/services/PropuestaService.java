@@ -20,9 +20,10 @@ import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
-import ar.edu.utn.frba.dds.messaging.PublicadorDonacionAsignada;
-import ar.edu.utn.frba.dds.messaging.PublicadorDonacionParaLogistica;
+import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
+import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -64,7 +65,7 @@ public class PropuestaService {
         propuestaRepository.añadirPropuestas(propuestas);
     }
 
-    public AsignacionResultado asignarEntidad(Long idPropuesta, Long idEntidad) {
+    public AsignacionResultado asignarEntidad(Long idPropuesta, UUID idEntidad) {
         PropuestaAsignacion propuestaAsignacion = propuestaRepository.obtenerPropuestaPorId(idPropuesta);
 
         validarPropuestaNoAsignada(propuestaAsignacion);
@@ -75,16 +76,18 @@ public class PropuestaService {
         propuestaAsignacion.propuestaResuelta(entidad);
 
         Donacion donacion = donacionRepository.buscarDonacionPorId(
-                propuestaAsignacion.getDonacion().getIdDonacion()
+                propuestaAsignacion.getDonacion().getDonacionAsociada().getIdDonacion()
         );
 
-        Donante donante = donanteRepository.buscarDonantePorId(
-                donacion.getIdDonanteAsociado()
+        Donante donante = donanteRepository.getById(
+                donacion.getDonanteAsociado().getId()
         );
 
+        // Broker de Notificaciones
         publicarNotificacionEntidad(entidad, propuestaAsignacion);
         DestinatarioNotificacionDTO destinatarioDonante = publicarNotificacionDonante(donante, propuestaAsignacion);
 
+        // Broker de Integracion
         publicarEventoIncentivos(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
         publicarEventoLogistica(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
 
@@ -110,7 +113,7 @@ public class PropuestaService {
                 donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null,
                 donacion.getEstado() != null ? donacion.getEstado().name() : null,
                 fechaEpochMillisDe(donacion),
-                entidad.getIdEntidadBeneficiaria()
+                entidad.getId_entidad_beneficiaria()
         );
 
         publicadorDonacionAsignada.publicar(evento);
@@ -122,20 +125,19 @@ public class PropuestaService {
             DonacionResultante donacion,
             DestinatarioNotificacionDTO destinatarioDonante
     ) {
-        Bien bien = donacion.getBienADonar() != null ? donacion.getBienADonar().getBien() : null;
-        Integer cantidad = donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null;
-        Double pesoTotal = (bien != null && bien.getPesoKg() != null && cantidad != null)
-                ? bien.getPesoKg() * cantidad : null;
-        Double volumenTotal = (bien != null && bien.getVolumenM3() != null && cantidad != null)
-                ? bien.getVolumenM3() * cantidad : null;
+        Bien bien =
+                donacion.getBienADonar() != null ? donacion.getBienADonar().getBien() : null;
+                Integer cantidad = donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null;
+                Double pesoTotal = (bien != null && bien.getPesoKg() != null && cantidad != null)  ? bien.getPesoKg() * cantidad : null;
+                Double volumenTotal = (bien != null && bien.getVolumenM3() != null && cantidad != null)  ? bien.getVolumenM3() * cantidad : null;
 
         DonacionParaLogisticaEventoDTO evento = new DonacionParaLogisticaEventoDTO(
-                donacion.getIdDonacion(),
+                donacion.getId_donacion_resultante(),
                 bien != null ? bien.getDescripcion() : null,
                 cantidad,
                 pesoTotal,
                 volumenTotal,
-                entidad.getIdEntidadBeneficiaria(),
+                entidad.getId_entidad_beneficiaria(),
                 entidad.getRazonSocial(),
                 entidad.getDireccion(),
                 entidad.getLatitud(),
@@ -174,12 +176,12 @@ public class PropuestaService {
         }
     }
 
-    private void validarEntidadEsCandidata(PropuestaAsignacion propuesta, Long idEntidad) {
+    private void validarEntidadEsCandidata(PropuestaAsignacion propuesta, UUID idEntidad) {
         boolean esCandidata = propuesta.getPosiblesRankings()
                 .stream()
                 .flatMap(ranking -> ranking.getNecesidades().stream())
                 .anyMatch(necesidadPuntuada ->
-                        idEntidad.equals(necesidadPuntuada.necesidad().getIdEntidad())
+                        idEntidad.equals(necesidadPuntuada.necesidad().getEntidad().getId_entidad_beneficiaria())
                 );
 
         if (!esCandidata) {

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/administrador")
@@ -27,7 +28,7 @@ public class AdministradorController {
     }
 
     @PostMapping("/propuestas")
-    public ResponseEntity<?> seleccionarEntidad(@RequestParam Long idPropuesta, @RequestParam Long idEntidad) {
+    public ResponseEntity<?> seleccionarEntidad(@RequestParam Long idPropuesta, @RequestParam UUID idEntidad) {
         propuestaService.asignarEntidad(idPropuesta, idEntidad);
         return ResponseEntity.ok(Map.of(
                 "status",

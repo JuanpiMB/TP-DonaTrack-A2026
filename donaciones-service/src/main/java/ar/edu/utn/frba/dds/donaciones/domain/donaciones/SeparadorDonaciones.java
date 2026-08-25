@@ -14,11 +14,10 @@ public class SeparadorDonaciones {
         List<DonacionResultante> donaciones = new ArrayList<>();
 
         donacion.getBienesDonados().forEach(bienADonar -> {
-            DonacionResultante donacionResultante= new DonacionResultante(
-                    donacion.getIdDonacion(),
-                    bienADonar,
-                    EstadoDonacion.EN_DEPOSITO,
-                    new ArrayList<>());
+            DonacionResultante donacionResultante= new DonacionResultante(donacion, bienADonar);
+
+            donacionResultante.setEstado(EstadoDonacion.EN_DEPOSITO);
+            donacionResultante.setHistorialEstados(new ArrayList<>());
 
                     donaciones.add(donacionResultante);
                     donacion.getDonacionesResultantes().add(donacionResultante);

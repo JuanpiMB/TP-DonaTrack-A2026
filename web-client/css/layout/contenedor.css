@@ -1,0 +1,8 @@
+.imagen_contenedor {
+    margin-top: clamp(36px, 5vw, 64px);
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--gris-clarito);
+    border: 1px solid var(--gris-400);
+}

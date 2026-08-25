@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.common.eventos;
 
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DonacionParaLogisticaEventoDTO {
 
-  private Long idDonacionResultante;
+  private UUID idDonacionResultante;
 
   private String descripcionBien;
 
@@ -19,7 +20,7 @@ public class DonacionParaLogisticaEventoDTO {
 
   private Double volumenTotalM3;
 
-  private Long entidadId;
+  private UUID entidadId;
 
   private String entidadRazonSocial;
 
@@ -31,7 +32,7 @@ public class DonacionParaLogisticaEventoDTO {
 
   private DestinatarioNotificacionDTO entidadDestinatario;
 
-  private Long donanteId;
+  private UUID donanteId;
 
   private DestinatarioNotificacionDTO donanteDestinatario;
 }

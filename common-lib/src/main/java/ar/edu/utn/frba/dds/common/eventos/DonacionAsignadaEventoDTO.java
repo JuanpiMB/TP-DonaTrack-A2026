@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.common.eventos;
 
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DonacionAsignadaEventoDTO {
 
-  private Long donanteId;
+  private UUID donanteId;
 
   private DestinatarioNotificacionDTO destinatario;
 
@@ -23,5 +24,5 @@ public class DonacionAsignadaEventoDTO {
 
   private Long fechaEpochMillis;
 
-  private Long entidadId;
+  private UUID entidadId;
 }

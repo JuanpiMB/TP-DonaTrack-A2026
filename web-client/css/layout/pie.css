@@ -1,0 +1,70 @@
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER / PIE
+   ═══════════════════════════════════════════════════════════════ */
+
+.pie {
+    border-top: 1px solid var(--gris-400);
+    padding: clamp(24px, 3vw, 40px) 24px;
+    background: var(--color-fondo);
+}
+
+.pie__contenido {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pie__copyright {
+    font-size: 13px;
+    color: var(--gris-600);
+    font-weight: 500;
+}
+
+.pie__links {
+    display: flex;
+    gap: 24px;
+}
+
+.pie__link {
+    font-size: 13px;
+    color: var(--gris-600);
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.pie__link:hover {
+    color: var(--verde-oscuro-alto);
+}
+
+.pie__link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--verde-oscuro-alto);
+    transition: width 0.25s ease;
+}
+
+.pie__link:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    .pie__contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .pie__links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

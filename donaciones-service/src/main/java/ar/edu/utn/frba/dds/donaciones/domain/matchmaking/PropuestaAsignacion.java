@@ -45,6 +45,7 @@ public class PropuestaAsignacion {
                         estadoAnterior,
                         estadoNuevo,
                         new Date(),
+                        null,
                         "Asignación confirmada por propuesta"
                 )
         );
