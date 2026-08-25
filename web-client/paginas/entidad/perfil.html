@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de la organización · DonaTrack</title>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" href="../../index.html">
+    <img
+            class="barra_sesion_logo"
+            src="../../img/logoDonaTrack.jpg"
+            alt="Logo DonaTrack"
+    >
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+
+    <a
+            class="entidad_notificaciones_acceso"
+            href="notificaciones.html"
+            aria-label="Notificaciones, 2 sin leer"
+    >
+      <svg
+              class="entidad_notificaciones_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+
+      <span
+              class="entidad_notificaciones_contador"
+              aria-hidden="true"
+      >
+        2
+      </span>
+    </a>
+
+
+    <a class="barra_sesion_perfil" href="perfil.html">
+      <span class="barra_sesion_avatar" aria-hidden="true">ES</span>
+
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">Escobar Sonrisas</span>
+        <span class="barra_sesion_rol">Entidad beneficiaria</span>
+      </span>
+    </a>
+
+
+    <a
+            class="boton boton_secundario barra_sesion_salir"
+            href="../auth/ingresar.html"
+            aria-label="Salir de la sesión"
+    >
+      <svg
+              class="barra_sesion_salir_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+
+  </div>
+</header>
+
+
+<nav class="sidebar" aria-label="Secciones">
+
+    <ul class="sidebar_lista">
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="dashboard.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+                    <path d="M9.5 21v-5h5v5"/>
+                </svg>
+
+                <span class="sidebar_texto">Inicio</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="necesidades.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M6 4h12a1 1 0 0 1 1 1v16H5V5a1 1 0 0 1 1-1z"/>
+                    <path d="M9 8h6"/>
+                    <path d="M9 12h6"/>
+                    <path d="M9 16h4"/>
+                </svg>
+
+                <span class="sidebar_texto">Necesidades</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="donaciones.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                    <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+                </svg>
+
+                <span class="sidebar_texto">Donaciones</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="seguimiento.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+                    <path d="M13 10h4l3 3v3h-7z"/>
+                    <circle cx="7.5" cy="17.5" r="1.8"/>
+                    <circle cx="17" cy="17.5" r="1.8"/>
+                </svg>
+
+                <span class="sidebar_texto">Seguimiento</span>
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="sidebar_pie">
+
+        <a
+                class="sidebar_enlace sidebar_salir"
+                href="../auth/ingresar.html"
+        >
+            <svg
+                    class="sidebar_icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+            >
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+
+            <span class="sidebar_texto">Salir</span>
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="panel_principal" id="contenido">
+
+    <h1 class="panel_titulo">
+        Perfil de la organización
+    </h1>
+
+    <p class="panel_bajada">
+        Administrá los datos de Escobar Sonrisas y los medios de contacto
+        utilizados por DonaTrack.
+    </p>
+
+
+    <div class="entidad_perfil">
+
+        <div class="entidad_perfil_principal">
+
+
+            <div
+                    class="banner banner_exito entidad_perfil_guardado"
+                    id="datos-guardados"
+                    role="status"
+            >
+                <svg
+                        class="banner_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 12.5 2.5 2.5 5-5"/>
+                </svg>
+
+                <div class="banner_contenido">
+
+                    <p class="banner_titulo">
+                        Datos guardados
+                    </p>
+
+                    <p class="banner_texto">
+                        Los cambios del perfil de la organización quedaron registrados.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <form
+                    class="entidad_perfil_form"
+                    method="get"
+                    action="#datos-guardados"
+            >
+
+
+                <section
+                        class="entidad_perfil_bloque"
+                        aria-labelledby="titulo_organizacion"
+                >
+
+                    <h2
+                            class="entidad_perfil_bloque_titulo"
+                            id="titulo_organizacion"
+                    >
+                        Datos de la organización
+                    </h2>
+
+
+                    <div class="entidad_perfil_grilla">
+
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_razon_social"
+                            >
+                                Razón social
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="text"
+                                    id="perfil_razon_social"
+                                    name="razon_social"
+                                    value="Escobar Sonrisas"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_direccion"
+                            >
+                                Dirección completa
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="text"
+                                    id="perfil_direccion"
+                                    name="direccion"
+                                    autocomplete="street-address"
+                                    value="Av. Tapia de Cruz 1280, Belén de Escobar, Buenos Aires"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_telefono"
+                            >
+                                Teléfono
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control campo_texto_documento"
+                                    type="tel"
+                                    id="perfil_telefono"
+                                    name="telefono"
+                                    autocomplete="tel"
+                                    value="+54 3484 42-1870"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section
+                        class="entidad_perfil_bloque"
+                        aria-labelledby="titulo_representante"
+                >
+
+                    <h2
+                            class="entidad_perfil_bloque_titulo"
+                            id="titulo_representante"
+                    >
+                        Persona representante
+                    </h2>
+
+                    <p class="entidad_perfil_bloque_ayuda">
+                        Estos datos se utilizan para contactar a la organización ante
+                        novedades relacionadas con sus donaciones y entregas.
+                    </p>
+
+
+                    <div class="entidad_perfil_grilla">
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_representante_nombre"
+                            >
+                                Nombre
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="text"
+                                    id="perfil_representante_nombre"
+                                    name="representante_nombre"
+                                    autocomplete="name"
+                                    value="Lucía Fernández"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_representante_correo"
+                            >
+                                Correo electrónico
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="email"
+                                    id="perfil_representante_correo"
+                                    name="representante_correo"
+                                    autocomplete="email"
+                                    value="lucia.fernandez@escobarsonrisas.org.ar"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_representante_sms"
+                            >
+                                Teléfono para SMS
+                                <span class="campo_texto_opcional">
+                  Opcional
+                </span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control campo_texto_documento"
+                                    type="tel"
+                                    id="perfil_representante_sms"
+                                    name="representante_sms"
+                                    value="+54 3484 55-2187"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_representante_whatsapp"
+                            >
+                                WhatsApp
+                                <span class="campo_texto_opcional">
+                  Opcional
+                </span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control campo_texto_documento"
+                                    type="tel"
+                                    id="perfil_representante_whatsapp"
+                                    name="representante_whatsapp"
+                                    value="+54 9 3484 55-2187"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_representante_secundario"
+                            >
+                                Correo de otra persona representante
+                                <span class="campo_texto_opcional">
+                  Opcional
+                </span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="email"
+                                    id="perfil_representante_secundario"
+                                    name="representante_secundario"
+                                    value="coordinacion@escobarsonrisas.org.ar"
+                                    aria-describedby="ayuda_representante_secundario"
+                            >
+
+                            <p
+                                    class="campo_texto_ayuda"
+                                    id="ayuda_representante_secundario"
+                            >
+                                Podés registrar un correo adicional de una persona autorizada
+                                a representar a la organización.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <fieldset
+                            class="campo_opcion_grupo campo_opcion_grupo_horizontal entidad_perfil_medio"
+                    >
+
+                        <legend class="campo_opcion_titulo">
+                            Medio predeterminado para notificaciones
+                        </legend>
+
+
+                        <label
+                                class="campo_opcion"
+                                for="perfil_medio_correo"
+                        >
+
+                            <input
+                                    class="campo_opcion_control"
+                                    type="radio"
+                                    id="perfil_medio_correo"
+                                    name="medio_notificacion"
+                                    value="EMAIL"
+                            >
+
+                            <span class="campo_opcion_texto">
+                Correo electrónico
+              </span>
+
+                        </label>
+
+
+                        <label
+                                class="campo_opcion"
+                                for="perfil_medio_sms"
+                        >
+
+                            <input
+                                    class="campo_opcion_control"
+                                    type="radio"
+                                    id="perfil_medio_sms"
+                                    name="medio_notificacion"
+                                    value="SMS"
+                            >
+
+                            <span class="campo_opcion_texto">
+                SMS
+              </span>
+
+                        </label>
+
+
+                        <label
+                                class="campo_opcion"
+                                for="perfil_medio_whatsapp"
+                        >
+
+                            <input
+                                    class="campo_opcion_control"
+                                    type="radio"
+                                    id="perfil_medio_whatsapp"
+                                    name="medio_notificacion"
+                                    value="WHATSAPP"
+                                    checked
+                            >
+
+                            <span class="campo_opcion_texto">
+                WhatsApp
+              </span>
+
+                        </label>
+
+                    </fieldset>
+
+
+                    <p class="entidad_perfil_nota">
+                        DonaTrack utiliza estos datos para los avisos relacionados con
+                        asignaciones, inicio de rutas y confirmaciones de entrega.
+                    </p>
+
+
+                    <div class="entidad_perfil_acciones">
+
+                        <button
+                                class="boton boton_primario"
+                                type="submit"
+                        >
+                            Guardar cambios
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+
+            <div
+                    class="banner banner_exito entidad_perfil_guardado"
+                    id="clave-guardada"
+                    role="status"
+            >
+
+                <svg
+                        class="banner_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 12.5 2.5 2.5 5-5"/>
+                </svg>
+
+                <div class="banner_contenido">
+
+                    <p class="banner_titulo">
+                        Contraseña actualizada
+                    </p>
+
+                    <p class="banner_texto">
+                        La próxima vez que ingreses a DonaTrack utilizá la nueva
+                        contraseña.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                    class="entidad_perfil_form"
+                    method="get"
+                    action="#clave-guardada"
+            >
+
+                <section
+                        class="entidad_perfil_bloque"
+                        aria-labelledby="titulo_clave"
+                >
+
+                    <h2
+                            class="entidad_perfil_bloque_titulo"
+                            id="titulo_clave"
+                    >
+                        Contraseña
+                    </h2>
+
+
+                    <div class="entidad_perfil_grilla">
+
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_clave_actual"
+                            >
+                                Contraseña actual
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="password"
+                                    id="perfil_clave_actual"
+                                    name="clave_actual"
+                                    autocomplete="current-password"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_clave_nueva"
+                            >
+                                Contraseña nueva
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="password"
+                                    id="perfil_clave_nueva"
+                                    name="clave_nueva"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="ayuda_clave_nueva"
+                            >
+
+                            <p
+                                    class="campo_texto_ayuda"
+                                    id="ayuda_clave_nueva"
+                            >
+                                Debe tener al menos 8 caracteres.
+                            </p>
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_clave_repetida"
+                            >
+                                Repetir contraseña nueva
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="password"
+                                    id="perfil_clave_repetida"
+                                    name="clave_repetida"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                    aria-required="true"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="entidad_perfil_acciones">
+
+                        <button
+                                class="boton boton_secundario"
+                                type="submit"
+                        >
+                            Cambiar contraseña
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+        </div>
+
+
+        <aside class="entidad_perfil_lateral">
+
+
+            <section
+                    class="entidad_perfil_bloque"
+                    aria-labelledby="titulo_cuenta"
+            >
+
+                <h2
+                        class="entidad_perfil_bloque_titulo"
+                        id="titulo_cuenta"
+                >
+                    Tu cuenta
+                </h2>
+
+
+                <dl class="ficha_datos">
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Tipo de cuenta
+                        </dt>
+
+                        <dd class="ficha_datos_valor">
+                            Entidad beneficiaria
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Organización
+                        </dt>
+
+                        <dd class="ficha_datos_valor">
+                            Escobar Sonrisas
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Necesidades activas
+                        </dt>
+
+                        <dd class="ficha_datos_valor">
+                            3
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Donaciones recibidas
+                        </dt>
+
+                        <dd class="ficha_datos_valor">
+                            8
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Registrada desde
+                        </dt>
+
+                        <dd class="ficha_datos_valor">
+                            <time datetime="2026-03">
+                                Marzo de 2026
+                            </time>
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+
+                <p class="entidad_perfil_nota">
+                    Las necesidades materiales se administran desde la sección
+                    Necesidades y no desde esta pantalla.
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+</body>
+</html>

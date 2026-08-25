@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donaciones · DonaTrack</title>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" href="../../index.html">
+    <img
+            class="barra_sesion_logo"
+            src="../../img/logoDonaTrack.jpg"
+            alt="Logo DonaTrack"
+    >
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+
+    <a
+            class="entidad_notificaciones_acceso"
+            href="notificaciones.html"
+            aria-label="Notificaciones, 2 sin leer"
+    >
+      <svg
+              class="entidad_notificaciones_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+
+      <span
+              class="entidad_notificaciones_contador"
+              aria-hidden="true"
+      >
+        2
+      </span>
+    </a>
+
+
+    <a class="barra_sesion_perfil" href="perfil.html">
+      <span class="barra_sesion_avatar" aria-hidden="true">ES</span>
+
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">Escobar Sonrisas</span>
+        <span class="barra_sesion_rol">Entidad beneficiaria</span>
+      </span>
+    </a>
+
+
+    <a
+            class="boton boton_secundario barra_sesion_salir"
+            href="../auth/ingresar.html"
+            aria-label="Salir de la sesión"
+    >
+      <svg
+              class="barra_sesion_salir_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+
+  </div>
+</header>
+
+
+<nav class="sidebar" aria-label="Secciones">
+    <ul class="sidebar_lista">
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="dashboard.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+                    <path d="M9.5 21v-5h5v5"/>
+                </svg>
+
+                <span class="sidebar_texto">Inicio</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="necesidades.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M6 4h12a1 1 0 0 1 1 1v16H5V5a1 1 0 0 1 1-1z"/>
+                    <path d="M9 8h6"/>
+                    <path d="M9 12h6"/>
+                    <path d="M9 16h4"/>
+                </svg>
+
+                <span class="sidebar_texto">Necesidades</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace sidebar_enlace_activo"
+                    href="donaciones.html"
+                    aria-current="page"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                    <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+                </svg>
+
+                <span class="sidebar_texto">Donaciones</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="seguimiento.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+                    <path d="M13 10h4l3 3v3h-7z"/>
+                    <circle cx="7.5" cy="17.5" r="1.8"/>
+                    <circle cx="17" cy="17.5" r="1.8"/>
+                </svg>
+
+                <span class="sidebar_texto">Seguimiento</span>
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="sidebar_pie">
+        <a
+                class="sidebar_enlace sidebar_salir"
+                href="../auth/ingresar.html"
+        >
+            <svg
+                    class="sidebar_icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+            >
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+
+            <span class="sidebar_texto">Salir</span>
+        </a>
+    </div>
+</nav>
+
+
+<main class="panel_principal" id="contenido">
+
+    <h1 class="panel_titulo">
+        Donaciones asignadas
+    </h1>
+
+    <p class="panel_bajada">
+        Consultá qué donaciones fueron asignadas a tu organización y seguí su
+        estado hasta la entrega.
+    </p>
+
+
+    <section
+            class="filtros entidad_donaciones_filtros"
+            aria-label="Filtros de donaciones"
+    >
+
+        <div class="filtros_rapidos">
+
+            <a
+                    class="filtros_rapido filtros_rapido_activo"
+                    href="donaciones.html"
+            >
+                Todas
+            </a>
+
+            <a
+                    class="filtros_rapido"
+                    href="donaciones.html"
+            >
+                En curso
+            </a>
+
+            <a
+                    class="filtros_rapido"
+                    href="donaciones.html"
+            >
+                En traslado
+            </a>
+
+            <a
+                    class="filtros_rapido"
+                    href="donaciones.html"
+            >
+                Entregadas
+            </a>
+
+            <a
+                    class="filtros_rapido"
+                    href="donaciones.html#sin_resultados"
+            >
+                Abrigo
+            </a>
+
+        </div>
+
+
+        <details class="filtros_detalle">
+
+            <summary class="filtros_detalle_titulo">
+
+                <svg
+                        class="filtros_detalle_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M4 6h16M7 12h10M10 18h4"/>
+                </svg>
+
+                <span class="filtros_detalle_nombre">
+          Filtro detallado
+        </span>
+
+                <svg
+                        class="filtros_detalle_flecha"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+
+            </summary>
+
+
+            <form
+                    class="filtros_form"
+                    method="get"
+                    action="donaciones.html"
+            >
+
+                <div class="filtros_campos">
+
+                    <div class="campo_select filtros_campo">
+
+                        <label
+                                class="campo_select_etiqueta"
+                                for="filtro_estado"
+                        >
+                            Estado
+                        </label>
+
+                        <select
+                                class="campo_select_control"
+                                id="filtro_estado"
+                                name="estado"
+                        >
+                            <option value="">
+                                Todos
+                            </option>
+
+                            <option value="ASIGNACION_REALIZADA">
+                                Asignación realizada
+                            </option>
+
+                            <option value="LISTA_PARA_ENTREGAR">
+                                Lista para entregar
+                            </option>
+
+                            <option value="EN_TRASLADO">
+                                En traslado
+                            </option>
+
+                            <option value="ENTREGADA">
+                                Entregada
+                            </option>
+
+                            <option value="ENTREGA_FALLIDA">
+                                Entrega fallida
+                            </option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo_select filtros_campo">
+
+                        <label
+                                class="campo_select_etiqueta"
+                                for="filtro_categoria"
+                        >
+                            Categoría o subcategoría
+                        </label>
+
+                        <select
+                                class="campo_select_control"
+                                id="filtro_categoria"
+                                name="categoria"
+                        >
+                            <option value="">
+                                Todas
+                            </option>
+
+                            <option value="alimentos">
+                                Alimentos
+                            </option>
+
+                            <option value="vestimenta">
+                                Vestimenta
+                            </option>
+
+                            <option value="mobiliario">
+                                Mobiliario
+                            </option>
+
+                            <option value="abrigo">
+                                Abrigo
+                            </option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filtros_acciones">
+
+                    <a
+                            class="boton boton_secundario filtros_accion"
+                            href="donaciones.html"
+                    >
+                        Limpiar
+                    </a>
+
+                    <button
+                            class="boton boton_primario filtros_accion"
+                            type="submit"
+                    >
+                        Aplicar filtros
+                    </button>
+
+                </div>
+
+            </form>
+
+        </details>
+
+    </section>
+
+
+    <section
+            class="entidad_donaciones_resultados"
+            aria-labelledby="titulo_resultados"
+    >
+
+        <h2
+                class="entidad_donaciones_titulo"
+                id="titulo_resultados"
+        >
+            Todas las donaciones
+        </h2>
+
+        <p class="entidad_donaciones_conteo">
+            5 donaciones asignadas · 3 todavía en curso
+        </p>
+
+
+        <ul class="entidad_donaciones_lista">
+
+
+            <li>
+
+                <article class="card_donacion">
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Alimentos
+                            </p>
+
+                            <h3 class="card_donacion_titulo">
+                                Fideos secos
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado badge_estado_traslado">
+                            En traslado
+                        </p>
+
+                    </div>
+
+
+                    <dl class="card_donacion_datos">
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                30 paquetes
+                            </dd>
+
+                        </div>
+
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Necesidad relacionada
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                Fideos secos · recurrente
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+
+                    <div class="card_donacion_pie">
+
+                        <p class="card_donacion_fecha">
+                            Asignada el
+                            <time datetime="2026-08-23">
+                                23/08/2026
+                            </time>
+                        </p>
+
+                        <a
+                                class="card_donacion_enlace"
+                                href="donacion-detalle.html"
+                        >
+                            Ver detalle
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </li>
+
+
+            <li>
+
+                <article class="card_donacion">
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Mobiliario
+                            </p>
+
+                            <h3 class="card_donacion_titulo">
+                                Sillas
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado badge_estado_lista">
+                            Lista para entregar
+                        </p>
+
+                    </div>
+
+
+                    <dl class="card_donacion_datos">
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                8 unidades usadas
+                            </dd>
+
+                        </div>
+
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Necesidad relacionada
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                Sillas · extraordinaria
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+
+                    <div class="card_donacion_pie">
+
+                        <p class="card_donacion_fecha">
+                            Asignada el
+                            <time datetime="2026-08-21">
+                                21/08/2026
+                            </time>
+                        </p>
+
+                        <a
+                                class="card_donacion_enlace"
+                                href="donacion-detalle.html"
+                        >
+                            Ver detalle
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </li>
+
+
+            <li>
+
+                <article class="card_donacion">
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Alimentos
+                            </p>
+
+                            <h3 class="card_donacion_titulo">
+                                Leche larga vida
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado badge_estado_asignada">
+                            Asignación realizada
+                        </p>
+
+                    </div>
+
+
+                    <dl class="card_donacion_datos">
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                20 litros
+                            </dd>
+
+                        </div>
+
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Necesidad relacionada
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                Leche larga vida · recurrente
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+
+                    <div class="card_donacion_pie">
+
+                        <p class="card_donacion_fecha">
+                            Asignada el
+                            <time datetime="2026-08-19">
+                                19/08/2026
+                            </time>
+                        </p>
+
+                        <a
+                                class="card_donacion_enlace"
+                                href="donacion-detalle.html"
+                        >
+                            Ver detalle
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </li>
+
+
+            <li>
+
+                <article class="card_donacion">
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Vestimenta
+                            </p>
+
+                            <h3 class="card_donacion_titulo">
+                                Camperas de abrigo
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado badge_estado_entregada">
+                            Entregada
+                        </p>
+
+                    </div>
+
+
+                    <dl class="card_donacion_datos">
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                24 unidades usadas
+                            </dd>
+
+                        </div>
+
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Recepción
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                Confirmada
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+
+                    <div class="card_donacion_pie">
+
+                        <p class="card_donacion_fecha">
+                            Entregada el
+                            <time datetime="2026-08-15">
+                                15/08/2026
+                            </time>
+                        </p>
+
+                        <a
+                                class="card_donacion_enlace"
+                                href="donacion-detalle.html"
+                        >
+                            Ver comprobante
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </li>
+
+
+            <li>
+
+                <article class="card_donacion">
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Alimentos
+                            </p>
+
+                            <h3 class="card_donacion_titulo">
+                                Arroz
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado badge_estado_fallida">
+                            Entrega fallida
+                        </p>
+
+                    </div>
+
+
+                    <dl class="card_donacion_datos">
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                25 kg
+                            </dd>
+
+                        </div>
+
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Motivo
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+                                La entrega no pudo concretarse en la fecha prevista.
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+
+                    <div class="card_donacion_pie">
+
+                        <p class="card_donacion_fecha">
+                            Intento de entrega
+                            <time datetime="2026-08-08">
+                                08/08/2026
+                            </time>
+                        </p>
+
+                        <a
+                                class="card_donacion_enlace"
+                                href="donacion-detalle.html"
+                        >
+                            Ver detalle
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </li>
+
+        </ul>
+
+
+        <div
+                class="estado_vacio entidad_donaciones_vacio"
+                id="sin_resultados"
+                role="status"
+        >
+
+            <svg
+                    class="estado_vacio_icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+            >
+                <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+            </svg>
+
+
+            <h2 class="estado_vacio_titulo">
+                No encontramos donaciones
+            </h2>
+
+            <p class="estado_vacio_texto">
+                No hay donaciones asignadas que coincidan con los filtros
+                seleccionados.
+            </p>
+
+            <a
+                    class="boton boton_secundario estado_vacio_accion"
+                    href="donaciones.html"
+            >
+                Limpiar filtros
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
