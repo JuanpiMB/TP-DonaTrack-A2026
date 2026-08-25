@@ -22,6 +22,7 @@ public class Donante {
 
 
     @Enumerated(EnumType.STRING)
+    @Column(name="tipo_donante")
     private TipoDonante tipo;
 
     @Embedded

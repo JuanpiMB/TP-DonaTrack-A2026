@@ -42,11 +42,11 @@ public class EntidadController {
         return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidad));
     }
 
-    @PutMapping("/{id}")
+    /*@PutMapping("/{id}")
     public ResponseEntity<?> actualizarEntidad(@PathVariable UUID id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.modificarEntidad(id, entidad);
         return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
-    }
+    }*/
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarEntidad(@PathVariable UUID id){

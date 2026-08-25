@@ -71,7 +71,7 @@ public class PropuestaService {
         validarPropuestaNoAsignada(propuestaAsignacion);
         validarEntidadEsCandidata(propuestaAsignacion, idEntidad);
 
-        EntidadBeneficiaria entidad = entidadBeneficiariaRepository.buscarEntidadPorId(idEntidad);
+        EntidadBeneficiaria entidad = entidadBeneficiariaRepository.getById(idEntidad);
 
         propuestaAsignacion.propuestaResuelta(entidad);
 

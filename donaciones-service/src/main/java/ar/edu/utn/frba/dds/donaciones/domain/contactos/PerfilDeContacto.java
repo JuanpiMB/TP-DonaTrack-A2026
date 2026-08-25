@@ -10,7 +10,7 @@ import java.util.List;
 @Getter
 @Setter
 @Embeddable
-@NoArgsConstructor(access = AccessLevel.PROTECTED) // solo para JPA/Hibernate
+@NoArgsConstructor
 public class PerfilDeContacto {
 
   @ElementCollection

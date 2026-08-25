@@ -7,12 +7,14 @@ import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.*;
 
 import java.util.List;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 public class DonanteJuridicoRequest extends DonanteRequest {
     @NotBlank(message = "La razón social es obligatoria")
@@ -24,10 +26,12 @@ public class DonanteJuridicoRequest extends DonanteRequest {
     @NotBlank(message = "El rubro es obligatorio")
     private String rubro;
 
+    @NotNull(message = "Los representantes son obligatorios")
     private List<Representante> representantes;
+
 
     @Override
     public Donante toEntity() {
-        return new Donante(this.razonSocial, this.tipoOrganizacion, this.rubro,this.getIdDonante(), this.getContacto(), this.representantes);
+        return new Donante(this.razonSocial, this.tipoOrganizacion, this.rubro, this.getContacto(), this.representantes);
     }
 }

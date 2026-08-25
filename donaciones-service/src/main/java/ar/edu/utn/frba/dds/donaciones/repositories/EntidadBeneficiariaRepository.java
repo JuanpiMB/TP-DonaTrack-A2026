@@ -24,38 +24,6 @@ import java.util.function.Function;
 @Repository
 @Data
 public class EntidadBeneficiariaRepository implements JpaRepository <EntidadBeneficiaria, UUID> {
-
-    @NonNull private List<EntidadBeneficiaria> entidades = new ArrayList<>();
-
-    public List<EntidadBeneficiaria> obtenerEntidades() {
-        return entidades;
-    }
-
-    public EntidadBeneficiaria guardarEntidad(EntidadBeneficiaria entidad) {
-        entidades.add(entidad);
-        return entidad;
-    }
-
-    public EntidadBeneficiaria buscarEntidadPorId(UUID idDonacion) {
-        return entidades.stream()
-                .filter(donacion -> donacion.getId_entidad_beneficiaria().equals(idDonacion))
-                .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
-    }
-
-    public EntidadBeneficiaria modificarEntidad(EntidadBeneficiaria datos) {
-        EntidadBeneficiaria entidad = buscarEntidadPorId(datos.getId_entidad_beneficiaria());
-        entidad.setRazonSocial(datos.getRazonSocial());
-        entidad.setDireccion(datos.getDireccion());
-        return entidad;
-    }
-
-    public EntidadBeneficiaria eliminarEntidad (UUID idEntidad){
-        EntidadBeneficiaria entidad = buscarEntidadPorId(idEntidad);
-        entidades.remove(entidad);
-        return entidad;
-    }
-
     @Override
     public void flush() {
 
@@ -206,3 +174,36 @@ public class EntidadBeneficiariaRepository implements JpaRepository <EntidadBene
         return null;
     }
 }
+
+/*
+    public List<EntidadBeneficiaria> obtenerEntidades() {
+        return entidades;
+    }
+
+    public EntidadBeneficiaria guardarEntidad(EntidadBeneficiaria entidad) {
+        entidades.add(entidad);
+        return entidad;
+    }
+
+    public EntidadBeneficiaria buscarEntidadPorId(UUID idDonacion) {
+        return entidades.stream()
+                .filter(donacion -> donacion.getId_entidad_beneficiaria().equals(idDonacion))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
+    }
+
+    public EntidadBeneficiaria modificarEntidad(EntidadBeneficiaria datos) {
+        EntidadBeneficiaria entidad = buscarEntidadPorId(datos.getId_entidad_beneficiaria());
+        entidad.setRazonSocial(datos.getRazonSocial());
+        entidad.setDireccion(datos.getDireccion());
+        return entidad;
+    }
+
+    public EntidadBeneficiaria eliminarEntidad (UUID idEntidad){
+        EntidadBeneficiaria entidad = buscarEntidadPorId(idEntidad);
+        entidades.remove(entidad);
+        return entidad;
+    }
+
+ */
+

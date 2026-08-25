@@ -10,7 +10,7 @@ import lombok.NonNull;
 
 @Data
 @Embeddable
-@NoArgsConstructor(access = AccessLevel.PROTECTED) // JPA lo necesita
+@NoArgsConstructor
 @AllArgsConstructor
 public class Contacto {
 

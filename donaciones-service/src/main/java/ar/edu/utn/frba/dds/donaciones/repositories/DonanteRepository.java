@@ -22,7 +22,30 @@ import java.util.UUID;
 import java.util.function.Function;
 
 @Repository
-public class DonanteRepository implements JpaRepository<Donante, UUID> {
+public class DonanteRepository implements JpaRepository <Donante, UUID>{
+/*
+  public List<Donante> obtenerDonantes(){
+
+  }
+
+  public Donante guardarDonante(Donante donante){
+
+  }
+
+  public Donante obtenerDonantePorId(UUID id){
+
+  }
+
+  public Donante modificarDonante(Donante donante, Donante donanteNuevo){
+    this.eliminarDonante(donante.getId());
+    donanteNuevo.setUltimaDonacion(donante.getUltimaDonacion());
+    return this.guardarDonante(donanteNuevo);
+  }
+
+  public Donante eliminarDonante(UUID id){
+
+  }
+  */
 
   @Override
   public void flush() {
@@ -30,8 +53,8 @@ public class DonanteRepository implements JpaRepository<Donante, UUID> {
   }
 
   @Override
-  public Donante saveAndFlush(Donante entity) {
-    return entity;
+  public <S extends Donante> S saveAndFlush(S entity) {
+    return null;
   }
 
   @Override
@@ -105,8 +128,8 @@ public class DonanteRepository implements JpaRepository<Donante, UUID> {
   }
 
   @Override
-  public Donante save(Donante entity) {
-    return entity;
+  public <S extends Donante> S save(S entity) {
+    return null;
   }
 
   @Override

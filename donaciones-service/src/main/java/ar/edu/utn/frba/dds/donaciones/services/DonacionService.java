@@ -40,17 +40,17 @@ public class DonacionService {
 
 	public Donacion crearDonacion(DonacionRequest request){
 		this.validarDonacionBody(request);
-		Donante donante = this.donanteRepository.buscarDonantePorId(request.getDonanteId());
+		Donante donante = this.donanteRepository.getById(request.getDonanteId());
 		Donacion donacion = new Donacion(donante, request.getItems());
 		return donacionRepository.guardarDonacion(donacion);
 	}
 
-	public Donacion modificarDonacion(DonacionRequest request){
+	/*public Donacion modificarDonacion(DonacionRequest request){
 		this.validarDonacionBody(request);
-		Donante donante = this.donanteRepository.buscarDonantePorId(request.getDonanteId());
+		Donante donante = this.donanteRepository.getById(request.getDonanteId());
 		Donacion donacion = new Donacion(donante, request.getItems());
 		return donacionRepository.modificarDonacion(donacion);
-	}
+	}*/
 
 	public Donacion eliminarDonacion(UUID idDonacion){
 		if(idDonacion == null)
@@ -128,10 +128,6 @@ public class DonacionService {
 	public void validarDonacionBody(DonacionRequest donacion) {
 		if (donacion.getDonanteId() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
-		}
-
-		if (donacion.getDonacionId() == null) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la donacion debe ser mayor a cero");
 		}
 
 		if(donacion.getItems().size() <= 0 || donacion.getItems() == null){
