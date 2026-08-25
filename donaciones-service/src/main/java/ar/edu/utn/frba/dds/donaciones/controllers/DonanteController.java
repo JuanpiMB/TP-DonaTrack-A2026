@@ -7,6 +7,7 @@ import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -48,7 +49,7 @@ public class DonanteController {
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<?> eliminarDonante(@PathVariable Long id){
+  public ResponseEntity<?> eliminarDonante(@PathVariable UUID id){
     Donante donanteEliminado = donanteService.eliminarDonante(id);
 
     return ResponseEntity.ok(Map.of(

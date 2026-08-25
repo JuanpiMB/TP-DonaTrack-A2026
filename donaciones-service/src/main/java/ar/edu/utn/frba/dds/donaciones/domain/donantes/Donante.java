@@ -4,43 +4,89 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
-@Data
+@Entity
+@Table(name="donante")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Donante {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+
+    @Enumerated(EnumType.STRING)
     private TipoDonante tipo;
+
+    @Embedded
+    @AssociationOverride(
+            name = "contactos",
+            joinTable = @JoinTable(
+                    name = "donante_contacto",
+                    joinColumns = @JoinColumn(name = "id_donante")
+            )
+    )
     private PerfilDeContacto perfilDeContacto;
-    private Long id;
+
+    @Column
     private String nombre;
+
+    @Column
     private String genero;
+
+    @Column
     private Date fechaDeNacimiento;
+
+    @Column
     private String direccion;
-    private String DNI;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "documento_donante",
+            joinColumns = @JoinColumn(name = "id_donante")
+    )
+    private Set<Documento> documentos = new HashSet<>();
+
+    @Column
     private String razonSocial;
+
+    @Enumerated(EnumType.STRING)
     private Organizacion tipoOrganizacion;
+
+    @Column
     private String rubro;
+
+    @Column
     private String usuarioBluesky;
-    private List<Representante> representantes;
+
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_donante")
+    private List<Representante> representantes = new ArrayList<>();
+
+    @Column
     private LocalDate ultimaDonacion;
 
-    public Donante(String nombre, PerfilDeContacto contacto, Long id){
+    public Donante(String nombre, String genero, Date fechaNacimiento, String direccion, PerfilDeContacto contacto){
         this.tipo = TipoDonante.HUMANO;
-        this.id = id;
         this.nombre = nombre;
+        this.genero = genero;
+        this.fechaDeNacimiento = fechaNacimiento;
+        this.direccion = direccion;
         this.perfilDeContacto = contacto;
-        this.ultimaDonacion = LocalDate.of(2018, 2, 28);
+        this.ultimaDonacion = null;
     }
 
-    public Donante(String razonSocial, Organizacion organizacion, String rubro, Long id, PerfilDeContacto contacto, List<Representante> representantes){
+    public Donante(String razonSocial, Organizacion organizacion, String rubro, PerfilDeContacto contacto, List<Representante> representantes){
         this.tipo = TipoDonante.JURIDICO;
         this.razonSocial = razonSocial;
         this.tipoOrganizacion = organizacion;
         this.rubro = rubro;
-        this.id = id;
         this.perfilDeContacto = contacto;
         this.representantes = representantes;
     }

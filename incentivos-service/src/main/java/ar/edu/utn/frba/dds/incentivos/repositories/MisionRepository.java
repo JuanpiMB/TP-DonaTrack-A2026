@@ -1,83 +1,138 @@
 package ar.edu.utn.frba.dds.incentivos.repositories;
 
-import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoCategoria;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
-import java.util.ArrayList;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 @Repository
+@Transactional
 public class MisionRepository {
 
-  private final List<MisionCumplida> misionesCumplidas = new ArrayList<>();
-  private final List<ProgresoMision> progresos = new ArrayList<>();
-  private final List<MetricasDonante> metricas = new ArrayList<>();
-  private final List<Categoria> categorias = new ArrayList<>();
-  private final List<ProgresoCategoria> progresoCategorias = new ArrayList<>();
+  @PersistenceContext
+  private EntityManager entityManager;
 
   public void guardarMisionCumplida(MisionCumplida misionCumplida) {
-    misionesCumplidas.add(misionCumplida);
+    entityManager.persist(misionCumplida);
   }
 
-  public List<MisionCumplida> obtenerMisionesCompletadasDeDonante(Long donanteId) {
-    return misionesCumplidas.stream()
-        .filter(mc -> mc.getDonanteId().equals(donanteId))
-        .collect(Collectors.toList());
+  public List<MisionCumplida> obtenerMisionesCompletadasDeDonante(
+          UUID donanteId
+  ) {
+    return entityManager.createQuery(
+                    """
+                    SELECT mc
+                    FROM MisionCumplida mc
+                    WHERE mc.donanteId = :donanteId
+                    """,
+                    MisionCumplida.class
+            )
+            .setParameter("donanteId", donanteId)
+            .getResultList();
   }
 
   public void guardarProgreso(ProgresoMision progreso) {
-    progresos.add(progreso);
+    if (progreso.getIdProgresoMision() == null) {
+      entityManager.persist(progreso);
+    } else {
+      entityManager.merge(progreso);
+    }
   }
 
-  public Optional<ProgresoMision> obtenerProgresoDeDonante(Long donanteId) {
-    return progresos.stream()
-        .filter(p -> p.getDonanteId().equals(donanteId))
-        .findFirst();
+  public Optional<ProgresoMision> obtenerProgresoDeDonante(
+          UUID donanteId
+  ) {
+    return entityManager.createQuery(
+                    """
+                    SELECT p
+                    FROM ProgresoMision p
+                    WHERE p.donanteId = :donanteId
+                    """,
+                    ProgresoMision.class
+            )
+            .setParameter("donanteId", donanteId)
+            .setMaxResults(1)
+            .getResultStream()
+            .findFirst();
   }
 
   public void guardarMetricas(MetricasDonante metricasDonante) {
-    metricas.add(metricasDonante);
+    entityManager.merge(metricasDonante);
   }
 
-  public Optional<MetricasDonante> obtenerMetricasDeDonante(Long donanteId) {
-    return metricas.stream()
-        .filter(m -> m.getDonanteId().equals(donanteId))
-        .findFirst();
+  public Optional<MetricasDonante> obtenerMetricasDeDonante(
+          UUID donanteId
+  ) {
+    return Optional.ofNullable(
+            entityManager.find(MetricasDonante.class, donanteId)
+    );
   }
 
-  public List<ProgresoMision> obtenerProgresosActivosDeDonante(Long donanteId) {
-    return progresos.stream()
-            .filter(p -> p.getDonanteId().equals(donanteId))
-            .collect(Collectors.toList());
+  public List<ProgresoMision> obtenerProgresosActivosDeDonante(
+          UUID donanteId
+  ) {
+    return entityManager.createQuery(
+                    """
+                    SELECT p
+                    FROM ProgresoMision p
+                    WHERE p.donanteId = :donanteId
+                    """,
+                    ProgresoMision.class
+            )
+            .setParameter("donanteId", donanteId)
+            .getResultList();
   }
 
   public void removerProgreso(ProgresoMision progreso) {
-    progresos.remove(progreso);
+    ProgresoMision progresoGestionado = entityManager.contains(progreso)
+            ? progreso
+            : entityManager.merge(progreso);
+
+    entityManager.remove(progresoGestionado);
   }
 
   public void guardarCategoria(Categoria categoria) {
-    categorias.add(categoria);
+    if (categoria.getIdCategoria() == null) {
+      entityManager.persist(categoria);
+    } else {
+      entityManager.merge(categoria);
+    }
   }
 
   public Optional<Categoria> obtenerCategoriaSiguiente(Categoria actual) {
-    return categorias.stream()
-        .filter(c -> c.getNivel().equals(actual.getNivel() + 1))
-        .findFirst();
+    return entityManager.createQuery(
+                    """
+                    SELECT c
+                    FROM Categoria c
+                    WHERE c.nivel = :nivel
+                    """,
+                    Categoria.class
+            )
+            .setParameter("nivel", actual.getNivel() + 1)
+            .setMaxResults(1)
+            .getResultStream()
+            .findFirst();
   }
 
-  public void guardarProgresoCategoria(ProgresoCategoria progresoCategoria) {
-    progresoCategorias.add(progresoCategoria);
+  public void guardarProgresoCategoria(
+          ProgresoCategoria progresoCategoria
+  ) {
+    entityManager.merge(progresoCategoria);
   }
 
-  public Optional<ProgresoCategoria> obtenerProgresoCategoria(Long donanteId) {
-    return progresoCategorias.stream()
-        .filter(pc -> pc.getDonanteId().equals(donanteId))
-        .findFirst();
+  public Optional<ProgresoCategoria> obtenerProgresoCategoria(
+          UUID donanteId
+  ) {
+    return Optional.ofNullable(
+            entityManager.find(ProgresoCategoria.class, donanteId)
+    );
   }
-
 }

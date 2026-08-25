@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/entidades/{idEntidad}/necesidades")
@@ -29,14 +30,14 @@ public class NecesidadController {
 	}
 
 	@GetMapping
-	public ResponseEntity<?> obtenerNecesidades(@PathVariable Long idEntidad){
+	public ResponseEntity<?> obtenerNecesidades(@PathVariable UUID idEntidad){
 		List<Necesidad> necesidades = necesidadService.obtenerNecesidades(idEntidad);
 		return ResponseEntity.ok(Map.of("status", "success", "data", necesidades));
 	}
 
 	@PostMapping
 	public ResponseEntity<?> crearNecesidad(
-			@PathVariable Long idEntidad,
+			@PathVariable UUID idEntidad,
 			@Valid @RequestBody NecesidadRequest request) {
 
 		Necesidad necesidadCreada = necesidadService.crearNecesidad(idEntidad, request);
@@ -45,8 +46,8 @@ public class NecesidadController {
 
 	@PatchMapping("/{idNecesidad}")
 	public ResponseEntity<?> modificarNecesidad(
-			@PathVariable Long idEntidad,
-			@PathVariable Long idNecesidad,
+			@PathVariable UUID idEntidad,
+			@PathVariable UUID idNecesidad,
 			@Valid @RequestBody NecesidadRequest request){
 		Necesidad necesidadModificada = necesidadService.modificarNecesidad(idEntidad, idNecesidad, request);
 		return ResponseEntity.status(HttpStatus.OK).body(Map.of("status", "success", "data", necesidadModificada));
@@ -54,8 +55,8 @@ public class NecesidadController {
 
 	@DeleteMapping("/{idNecesidad}")
 	public ResponseEntity<?> eliminarNecesidad(
-			@PathVariable Long idEntidad,
-			@PathVariable Long idNecesidad) {
+			@PathVariable UUID idEntidad,
+			@PathVariable UUID idNecesidad) {
 
 		Necesidad necesidadEliminada = necesidadService.eliminarNecesidad(idEntidad, idNecesidad);
 		return ResponseEntity.status(HttpStatus.OK).body(Map.of("status", "success", "data", necesidadEliminada));

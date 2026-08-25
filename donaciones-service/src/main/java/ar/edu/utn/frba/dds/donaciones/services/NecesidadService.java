@@ -1,27 +1,32 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class NecesidadService {
-	private final NecesidadRepository necesidadRepository;
+	private NecesidadRepository necesidadRepository;
+	private EntidadBeneficiariaService entidadBeneficiariaService;
 
 	public NecesidadService(NecesidadRepository necesidadRepository){
 		this.necesidadRepository = necesidadRepository;
 	}
 
-	public List<Necesidad> obtenerNecesidades(Long idEntidad){
+	public List<Necesidad> obtenerNecesidades(UUID idEntidad){
 		return necesidadRepository.obtenerNecesidadesPorEntidad(idEntidad);
 	}
 
-	public Necesidad crearNecesidad(Long idEntidad, NecesidadRequest request){
+	public Necesidad crearNecesidad(UUID idEntidad, NecesidadRequest request){
 		this.validarNecesidadBody(request);
 
 		try{
@@ -34,8 +39,8 @@ public class NecesidadService {
 		}
 
 		Necesidad necesidad = new Necesidad();
-		necesidad.setId(request.id());
-		necesidad.setIdEntidad(idEntidad);
+		EntidadBeneficiaria entidad = this.entidadBeneficiariaService.obtenerEntidad(idEntidad);
+		necesidad.setEntidad(entidad);
 		necesidad.setBienesPedidos(request.bienesPedidos());
 		necesidad.setSubcategoria(request.subcategoria());
 		necesidad.setDescripcion(request.descripcion());
@@ -45,18 +50,18 @@ public class NecesidadService {
 		return necesidadRepository.guardarNecesidad(necesidad);
 	}
 
-	public Necesidad modificarNecesidad(Long idEntidad,Long idNecesidad, NecesidadRequest request){
+	public Necesidad modificarNecesidad(UUID idEntidad, UUID idNecesidad, NecesidadRequest request){
 		this.validarNecesidadBody(request);
 
 		Necesidad necesidadExistente = necesidadRepository.buscarNecesidadPorId(idNecesidad);
 
-		if(!necesidadExistente.getIdEntidad().equals(idEntidad)){
+		if(!necesidadExistente.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)){
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La necesidad no pertenece a esta entidad");
 		}
 
 		Necesidad necesidadAModificar = new Necesidad();
-		necesidadAModificar.setId(idNecesidad);
-		necesidadAModificar.setIdEntidad(idEntidad);
+		EntidadBeneficiaria entidad = this.entidadBeneficiariaService.obtenerEntidad(idEntidad);
+		necesidadAModificar.setEntidad(entidad);
 		necesidadAModificar.setDescripcion(request.descripcion());
 		necesidadAModificar.setPeriodo(request.periodo());
 		necesidadAModificar.setEsExtraordinaria(request.esExtraordinaria());
@@ -77,14 +82,14 @@ public class NecesidadService {
 		return necesidadRepository.modificarNecesidad(necesidadAModificar);
 	}
 
-	public Necesidad eliminarNecesidad(Long idEntidad, Long id){
-		if(id == null || id <= 0){
+	public Necesidad eliminarNecesidad(UUID idEntidad, UUID id){
+		if(id == null){
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la necesidad debe ser mayor a 0");
 		}
 
 		Necesidad necesidadAEliminar = necesidadRepository.buscarNecesidadPorId(id);
 
-		if (!necesidadAEliminar.getIdEntidad().equals(idEntidad)) {
+		if (!necesidadAEliminar.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La necesidad no pertenece a esta entidad");
 		}
 
@@ -94,7 +99,7 @@ public class NecesidadService {
 	}
 
 	public void validarNecesidadBody(NecesidadRequest request) {
-		if (request.id() == null || request.id() <= 0) {
+		if (request.id() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la necesidad es obligatorio y debe ser mayor a cero");
 		}
 		if (request.descripcion() == null || request.descripcion().trim().isEmpty()) {

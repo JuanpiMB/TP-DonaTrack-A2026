@@ -21,7 +21,6 @@ import lombok.NonNull;
 })
 @Data
 public abstract class DonanteRequest {
-    @NotNull(message = "El id del donante es obligatorio") Long idDonante;
     @NotNull(message = "El perfil de contacto es obligatorio") PerfilDeContacto contacto;
     public abstract Donante toEntity();
 }
