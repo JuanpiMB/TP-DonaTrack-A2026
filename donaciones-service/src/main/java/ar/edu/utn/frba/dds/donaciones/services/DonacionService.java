@@ -35,14 +35,16 @@ public class DonacionService {
 	}
 
 	public List<Donacion> obtenerDonaciones() {
-		return donacionRepository.obtenerDonaciones();
+		return donacionRepository.findAll();
 	}
 
 	public Donacion crearDonacion(DonacionRequest request){
 		this.validarDonacionBody(request);
-		Donante donante = this.donanteRepository.getById(request.getDonanteId());
+		Donante donante = this.donanteRepository.findById(request.getDonanteId())
+				.orElseThrow(() -> new ResponseStatusException(
+						HttpStatus.NOT_FOUND, "El donante no fue encontrado"));
 		Donacion donacion = new Donacion(donante, request.getItems());
-		return donacionRepository.guardarDonacion(donacion);
+		return donacionRepository.save(donacion);
 	}
 
 	/*public Donacion modificarDonacion(DonacionRequest request){
@@ -55,7 +57,13 @@ public class DonacionService {
 	public Donacion eliminarDonacion(UUID idDonacion){
 		if(idDonacion == null)
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la donacion debe ser mayor a 0");
-		return donacionRepository.eliminarDonacion(idDonacion);
+
+		Donacion donacion = donacionRepository.findById(idDonacion)
+				.orElseThrow(() -> new ResponseStatusException(
+						HttpStatus.NOT_FOUND, "La donación no fue encontrada"));
+
+		donacionRepository.delete(donacion);
+		return donacion;
 	}
 
 	public String obtenerMensajeServicio(){
@@ -71,7 +79,7 @@ public class DonacionService {
 						propuesta -> propuesta.getEntidadFinal(),
 						(unaEntidad, otraEntidad) -> unaEntidad));
 
-		return donacionRepository.obtenerDonaciones().stream()
+		return donacionRepository.findAll().stream()
 				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
 				.filter(resultante -> resultante.getEstado() == EstadoDonacion.ASIGNACION_REALIZADA)
 				.filter(resultante -> entidadPorDonacion.containsKey(resultante.getId_donacion_resultante()))
@@ -91,7 +99,7 @@ public class DonacionService {
 	}
 
 	public void aplicarCambioEstado(UUID idDonacionResultante,UUID idUsuario, String nuevoEstado, String motivo) {
-		DonacionResultante resultante = donacionRepository.obtenerDonaciones().stream()
+		DonacionResultante resultante = donacionRepository.findAll().stream()
 				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
 				.filter(candidata -> candidata.getId_donacion_resultante().equals(idDonacionResultante))
 				.findFirst()
@@ -111,7 +119,7 @@ public class DonacionService {
 	}
 
 	public void marcarListaParaEntregar(UUID idDonacion, UUID usuario) {
-		DonacionResultante resultante = donacionRepository.obtenerDonaciones().stream()
+		DonacionResultante resultante = donacionRepository.findAll().stream()
 				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
 				.filter(candidata -> candidata.getId_donacion_resultante().equals(idDonacion))
 				.findFirst()

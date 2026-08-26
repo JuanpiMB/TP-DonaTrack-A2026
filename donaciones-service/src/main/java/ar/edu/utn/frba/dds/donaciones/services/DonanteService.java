@@ -34,8 +34,7 @@ public class DonanteService {
   public Donante crearDonante(DonanteRequest request){
     validarDonanteBody(request);
     Donante donante = request.toEntity();
-    donanteRepository.save(donante);
-    return donante;
+    return donanteRepository.save(donante);
   }
 
   /*public Donante modificarDonante(DonanteRequest request, UUID id){
@@ -48,13 +47,15 @@ public class DonanteService {
 
   public Donante obtenerDonantePorId(UUID id) {
     validarId(id);
-    return donanteRepository.getById(id);
+    return donanteRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "El donante no fue encontrado"));
   }
 
   public Donante eliminarDonante(UUID id) {
       validarId(id);
-      Donante donanteEliminado = donanteRepository.getById(id);
-      donanteRepository.deleteById(id);
+      Donante donanteEliminado = obtenerDonantePorId(id);
+      donanteRepository.delete(donanteEliminado);
       return donanteEliminado;
     }
 

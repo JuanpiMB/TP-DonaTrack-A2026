@@ -28,7 +28,7 @@ public class MatchmakingService{
     public void ejecutarMatchmaking(List<Algoritmo> algoritmos, Donacion donacion){
         List<PropuestaAsignacion> propuestas = new ArrayList<>();
         List<EntidadBeneficiaria> entidades = entidadBeneficiariaRepository.findAll();
-        List<Necesidad> necesidades = necesidadRepository.getNecesidades();
+        List<Necesidad> necesidades = necesidadRepository.findAll();
 
         MatchmakingDonaciones matchmaking = new MatchmakingDonaciones(algoritmos, necesidades, entidades);
 

@@ -38,8 +38,8 @@ public class EntidadController {
 
     @PostMapping
     public ResponseEntity<?> crearEntidad(@Valid @RequestBody EntidadBeneficiariaRequest entidad){
-        entidadBeneficiariaService.crearEntidad(entidad);
-        return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidad));
+        EntidadBeneficiaria entidadCreada = entidadBeneficiariaService.crearEntidad(entidad);
+        return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidadCreada));
     }
 
     /*@PutMapping("/{id}")

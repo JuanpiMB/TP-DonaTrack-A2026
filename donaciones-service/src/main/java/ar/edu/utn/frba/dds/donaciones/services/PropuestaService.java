@@ -71,17 +71,21 @@ public class PropuestaService {
         validarPropuestaNoAsignada(propuestaAsignacion);
         validarEntidadEsCandidata(propuestaAsignacion, idEntidad);
 
-        EntidadBeneficiaria entidad = entidadBeneficiariaRepository.getById(idEntidad);
+        EntidadBeneficiaria entidad = entidadBeneficiariaRepository.findById(idEntidad)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
 
         propuestaAsignacion.propuestaResuelta(entidad);
 
-        Donacion donacion = donacionRepository.buscarDonacionPorId(
+        Donacion donacion = donacionRepository.findById(
                 propuestaAsignacion.getDonacion().getDonacionAsociada().getIdDonacion()
-        );
+        ).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "La donación no fue encontrada"));
 
-        Donante donante = donanteRepository.getById(
+        Donante donante = donanteRepository.findById(
                 donacion.getDonanteAsociado().getId()
-        );
+        ).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "El donante no fue encontrado"));
 
         // Broker de Notificaciones
         publicarNotificacionEntidad(entidad, propuestaAsignacion);

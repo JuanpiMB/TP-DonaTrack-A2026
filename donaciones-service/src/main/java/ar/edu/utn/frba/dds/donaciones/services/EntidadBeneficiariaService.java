@@ -26,7 +26,9 @@ public class EntidadBeneficiariaService {
 
     public EntidadBeneficiaria obtenerEntidad(UUID id) {
         validarId(id);
-        return entidadBeneficiariaRepository.getById(id);
+        return entidadBeneficiariaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
     }
 
     public EntidadBeneficiaria crearEntidad(EntidadBeneficiariaRequest request) {
@@ -43,7 +45,7 @@ public class EntidadBeneficiariaService {
 
     public void eliminarEntidad(UUID id) {
         validarId(id);
-        entidadBeneficiariaRepository.deleteById(id);
+        entidadBeneficiariaRepository.delete(obtenerEntidad(id));
     }
 
     private void validarId(UUID id) {

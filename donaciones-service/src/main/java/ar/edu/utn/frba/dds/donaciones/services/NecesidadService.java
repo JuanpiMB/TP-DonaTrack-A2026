@@ -23,19 +23,14 @@ public class NecesidadService {
 	}
 
 	public List<Necesidad> obtenerNecesidades(UUID idEntidad){
-		return necesidadRepository.obtenerNecesidadesPorEntidad(idEntidad);
+		return necesidadRepository.buscarPorEntidad(idEntidad);
 	}
 
 	public Necesidad crearNecesidad(UUID idEntidad, NecesidadRequest request){
 		this.validarNecesidadBody(request);
 
-		try{
-			necesidadRepository.buscarNecesidadPorId(request.id());
+		if (necesidadRepository.existsById(request.id())) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ya existe una necesidad con el ID:" + request.id());
- 		} catch (ResponseStatusException exception){
-			if(exception.getStatusCode() != HttpStatus.NOT_FOUND){
-				throw exception;
-			}
 		}
 
 		Necesidad necesidad = new Necesidad();
@@ -47,13 +42,13 @@ public class NecesidadService {
 		necesidad.setPeriodo(request.periodo());
 		necesidad.setEsExtraordinaria((request.esExtraordinaria()));
 
-		return necesidadRepository.guardarNecesidad(necesidad);
+		return necesidadRepository.save(necesidad);
 	}
 
 	public Necesidad modificarNecesidad(UUID idEntidad, UUID idNecesidad, NecesidadRequest request){
 		this.validarNecesidadBody(request);
 
-		Necesidad necesidadExistente = necesidadRepository.buscarNecesidadPorId(idNecesidad);
+		Necesidad necesidadExistente = this.buscarNecesidadPorId(idNecesidad);
 
 		if(!necesidadExistente.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)){
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La necesidad no pertenece a esta entidad");
@@ -79,7 +74,7 @@ public class NecesidadService {
 			necesidadAModificar.setBienesPedidos(necesidadExistente.getBienesPedidos());
 		}
 		
-		return necesidadRepository.modificarNecesidad(necesidadAModificar);
+		return necesidadRepository.save(necesidadAModificar);
 	}
 
 	public Necesidad eliminarNecesidad(UUID idEntidad, UUID id){
@@ -87,15 +82,21 @@ public class NecesidadService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la necesidad debe ser mayor a 0");
 		}
 
-		Necesidad necesidadAEliminar = necesidadRepository.buscarNecesidadPorId(id);
+		Necesidad necesidadAEliminar = this.buscarNecesidadPorId(id);
 
 		if (!necesidadAEliminar.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La necesidad no pertenece a esta entidad");
 		}
 
-		necesidadRepository.eliminarNecesidad(id);
+		necesidadRepository.deleteById(id);
 
 		return necesidadAEliminar;
+	}
+
+	private Necesidad buscarNecesidadPorId(UUID id){
+		return necesidadRepository.findById(id)
+				.orElseThrow(() -> new ResponseStatusException(
+						HttpStatus.NOT_FOUND, "La necesidad no fue encontrada"));
 	}
 
 	public void validarNecesidadBody(NecesidadRequest request) {

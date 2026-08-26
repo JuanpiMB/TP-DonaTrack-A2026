@@ -31,7 +31,7 @@ public class GeneracionPropuestasJob {
 
         List<Algoritmo> algoritmos = List.of(new CompatibilidadSemantica(), new PrioridadSubAtendidos());
 
-        List<Donacion> pendientes = donacionRepository.obtenerDonaciones().stream()
+        List<Donacion> pendientes = donacionRepository.findAll().stream()
                 .filter(this::tieneBienesEnDeposito)
                 .toList();
 
