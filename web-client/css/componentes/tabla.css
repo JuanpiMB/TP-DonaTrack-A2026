@@ -1,0 +1,53 @@
+/* ============================================
+   TABLA — componente genérico para listados
+   tabulares (camiones, donaciones, donantes, etc.)
+   ============================================ */
+
+.tabla_contenedor {
+    overflow-x: auto;
+    background: var(--color-superficie);
+    border-radius: var(--espaciado-sm);
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-sm);
+}
+
+.tabla caption {
+    text-align: left;
+    font-weight: var(--peso-medio);
+    font-size: var(--texto-base);
+    color: var(--color-titulo-principal);
+    padding: var(--espaciado-md) var(--espaciado-lg);
+}
+
+.tabla th,
+.tabla td {
+    padding: var(--espaciado-md) var(--espaciado-lg);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabla thead th {
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+    font-size: var(--texto-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mayusculas);
+    border-bottom: 1px solid var(--color-borde-header);
+}
+
+.tabla tbody tr {
+    border-bottom: 1px solid var(--color-borde-header);
+}
+
+.tabla tbody tr:last-child {
+    border-bottom: none;
+}
+
+.tabla_columna_numero {
+    text-align: right;
+    font-variant-numeric: var(--numeros-tabulares);
+}

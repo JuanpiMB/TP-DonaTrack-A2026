@@ -58,10 +58,12 @@
 @import url("componentes/ranking.css");
 @import url("componentes/invitacion.css");
 @import url("componentes/jerarquia.css");
+@import url("componentes/tabla.css");
 
 /* Paginas */
 @import url("paginas/landing.css");
 @import url("paginas/auth.css");
+@import url("paginas/administrador.css");
 @import url("paginas/legal.css");
 @import url("paginas/donante.css");
 @import url("paginas/estilos.css");
