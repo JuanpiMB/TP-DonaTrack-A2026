@@ -17,19 +17,11 @@
     </a>
 
     <div class="barra_sesion_cuenta">
-        <a class="campana_notificaciones" href="notificaciones.html" aria-label="Notificaciones (3 sin leer)">
-            <svg class="campana_notificaciones_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="campana_notificaciones_contador">3</span>
-        </a>
-
         <a class="barra_sesion_perfil" href="perfil.html">
             <span class="barra_sesion_avatar" aria-hidden="true">F</span>
             <span class="barra_sesion_datos">
           <span class="barra_sesion_persona">Fernando</span>
-          <span class="barra_sesion_rol">Persona administradora</span>
+          <span class="barra_sesion_rol">Administrador</span>
         </span>
         </a>
 
@@ -129,8 +121,8 @@
             </dl>
 
             <div class="campo_select donacion_campo">
-                <label for="entidad_8472">Entidad beneficiaria</label>
-                <select id="entidad_8472" name="entidad_8472">
+                <label class="campo_select_etiqueta" for="entidad_8472">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8472" name="entidad_8472">
                     <option value="">Seleccioná una entidad…</option>
                     <option value="1">Comedor Escobar Sonrisas — score 0.92</option>
                     <option value="2">Escuela Rural N°10 — score 0.87</option>
@@ -139,8 +131,8 @@
             </div>
 
             <div class="campo_select donacion_campo">
-                <label for="estado_8472">Estado</label>
-                <select id="estado_8472" name="estado_8472">
+                <label class="campo_select_etiqueta" for="estado_8472">Estado</label>
+                <select class="campo_select_control" id="estado_8472" name="estado_8472">
                     <option value="deposito" selected>En depósito</option>
                     <option value="vencida">Vencida</option>
                 </select>
@@ -176,8 +168,8 @@
             </dl>
 
             <div class="campo_select donacion_campo">
-                <label for="entidad_8471">Entidad beneficiaria</label>
-                <select id="entidad_8471" name="entidad_8471">
+                <label class="campo_select_etiqueta" for="entidad_8471">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8471" name="entidad_8471">
                     <option value="2" selected>Escuela Rural N°10 — score 0.91</option>
                     <option value="1">Comedor Escobar Sonrisas — score 0.68</option>
                     <option value="3">Hogar de Niños Belén — score 0.55</option>
@@ -185,8 +177,8 @@
             </div>
 
             <div class="campo_select donacion_campo">
-                <label for="estado_8471">Estado</label>
-                <select id="estado_8471" name="estado_8471">
+                <label class="campo_select_etiqueta" for="estado_8471">Estado</label>
+                <select class="campo_select_control" id="estado_8471" name="estado_8471">
                     <option value="asignada" selected>Asignación realizada</option>
                     <option value="deposito">En depósito</option>
                     <option value="vencida">Vencida</option>
@@ -223,15 +215,15 @@
             </dl>
 
             <div class="campo_select donacion_campo">
-                <label for="entidad_8469">Entidad beneficiaria</label>
-                <select id="entidad_8469" name="entidad_8469" disabled>
+                <label class="campo_select_etiqueta" for="entidad_8469">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8469" name="entidad_8469" disabled>
                     <option value="">No asignable — donación vencida</option>
                 </select>
             </div>
 
             <div class="campo_select donacion_campo">
-                <label for="estado_8469">Estado</label>
-                <select id="estado_8469" name="estado_8469">
+                <label class="campo_select_etiqueta" for="estado_8469">Estado</label>
+                <select class="campo_select_control" id="estado_8469" name="estado_8469">
                     <option value="vencida" selected>Vencida</option>
                     <option value="deposito">En depósito</option>
                 </select>

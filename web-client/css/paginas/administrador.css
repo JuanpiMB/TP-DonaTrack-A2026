@@ -41,7 +41,6 @@
     font-size: var(--texto-base);
 }
 
-/* ---- Tarjetas de camión ---- */
 .camion_lista {
     list-style: none;
     padding: 0;
@@ -107,7 +106,6 @@
     margin-top: auto;
 }
 
-/* ---- Botón "Añadir nuevo camión" ---- */
 .camion_agregar {
     display: flex;
     align-items: center;
@@ -137,7 +135,6 @@
     stroke-linecap: round;
 }
 
-/* ---- Tarjetas de donación ---- */
 .donacion_lista {
     list-style: none;
     padding: 0;
@@ -215,7 +212,6 @@
     margin-top: auto;
 }
 
-/* ---- Estados de donación ---- */
 .badge_estado_deposito {
     color: var(--color-info);
     background: var(--color-info-fondo);
@@ -231,7 +227,28 @@
     background: var(--color-error-fondo);
 }
 
-/* ---- Layout de ranking ---- */
+.badge_estado_activo,
+.badge_estado_inactivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mayusculas);
+}
+
+.badge_estado_activo {
+    color: var(--color-exito);
+    background: var(--color-exito-fondo);
+}
+
+.badge_estado_inactivo {
+    color: var(--color-texto-secundario);
+    background: var(--color-superficie-hundida);
+}
 .ranking_layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -244,7 +261,6 @@
     }
 }
 
-/* ---- Historial lateral ---- */
 .ranking_historial {
     background: var(--color-superficie);
     border: 1px solid var(--color-borde-header);
@@ -294,7 +310,6 @@
     color: var(--color-marca);
 }
 
-/* ---- Panel del período ---- */
 .ranking_periodo {
     background: var(--color-superficie);
     border: 1px solid var(--color-borde-header);
@@ -309,7 +324,6 @@
     color: var(--color-titulo-principal);
 }
 
-/* ---- Gráfico de barras ---- */
 .ranking_grafico {
     margin-bottom: var(--espaciado-xl);
     border-bottom: 2px solid var(--color-borde-header);
@@ -351,7 +365,6 @@
     line-height: var(--interlineado-ajustado);
 }
 
-/* ---- Detalle en lista ---- */
 .ranking_detalle {
     list-style: none;
     padding: 0;
@@ -393,4 +406,66 @@
 .ranking_valor {
     color: var(--color-texto-secundario);
     font-variant-numeric: var(--numeros-tabulares);
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-lg);
+    max-width: 60rem;
+}
+
+.formulario_grupo {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde-header);
+    border-radius: var(--espaciado-sm);
+    padding: var(--espaciado-lg);
+    margin: 0;
+}
+
+.formulario_leyenda {
+    padding: 0 var(--espaciado-sm);
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-base);
+    font-weight: var(--peso-semibold);
+    color: var(--color-titulo-principal);
+}
+
+.formulario_grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--espaciado-md);
+}
+
+.campo_texto_ancho {
+    grid-column: 1 / -1;
+}
+
+.formulario_acciones {
+    display: flex;
+    gap: var(--espaciado-md);
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.selector_tipo {
+    display: flex;
+    gap: var(--espaciado-md);
+    flex-wrap: wrap;
+}
+
+.selector_tipo_opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    min-height: var(--area-tactil-minima);
+    padding: 0 var(--espaciado-md);
+    border: 1px solid var(--color-borde-campo);
+    border-radius: var(--espaciado-sm);
+    cursor: pointer;
+    font-size: var(--texto-sm);
+}
+
+.selector_tipo_opcion:hover {
+    border-color: var(--color-marca);
 }

@@ -17,19 +17,11 @@
     </a>
 
     <div class="barra_sesion_cuenta">
-        <a class="campana_notificaciones" href="notificaciones.html" aria-label="Notificaciones (3 sin leer)">
-            <svg class="campana_notificaciones_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="campana_notificaciones_contador">3</span>
-        </a>
-
         <a class="barra_sesion_perfil" href="perfil.html">
             <span class="barra_sesion_avatar" aria-hidden="true">F</span>
             <span class="barra_sesion_datos">
           <span class="barra_sesion_persona">Fernando</span>
-          <span class="barra_sesion_rol">Persona administradora</span>
+          <span class="barra_sesion_rol">Administrador</span>
         </span>
         </a>
 
@@ -195,29 +187,36 @@
 
 </main>
 
-<!-- MODAL: ALTA -->
 <div id="modal-alta-camion" class="modal_fondo">
     <div class="modal" role="dialog" aria-labelledby="titulo_modal_alta">
         <h2 id="titulo_modal_alta">Añadir nuevo camión</h2>
 
         <div class="campo_texto">
-            <label for="alta_patente">Patente</label>
-            <input type="text" id="alta_patente" name="alta_patente" placeholder="AA 123 BB">
+            <label class="campo_texto_etiqueta" for="alta_patente">
+                Patente <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control" type="text" id="alta_patente" name="alta_patente" placeholder="AA 123 BB" aria-required="true">
         </div>
 
         <div class="campo_texto">
-            <label for="alta_altura">Altura (m)</label>
-            <input type="number" id="alta_altura" name="alta_altura" step="0.01" placeholder="2.40">
+            <label class="campo_texto_etiqueta" for="alta_altura">
+                Altura (m) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="alta_altura" name="alta_altura" step="0.01" placeholder="2.40" aria-required="true">
         </div>
 
         <div class="campo_texto">
-            <label for="alta_volumen">Volumen (m³)</label>
-            <input type="number" id="alta_volumen" name="alta_volumen" step="0.1" placeholder="12.5">
+            <label class="campo_texto_etiqueta" for="alta_volumen">
+                Volumen (m³) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="alta_volumen" name="alta_volumen" step="0.1" placeholder="12.5" aria-required="true">
         </div>
 
         <div class="campo_texto">
-            <label for="alta_carga">Carga máxima (kg)</label>
-            <input type="number" id="alta_carga" name="alta_carga" placeholder="3500">
+            <label class="campo_texto_etiqueta" for="alta_carga">
+                Carga máxima (kg) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="alta_carga" name="alta_carga" placeholder="3500" aria-required="true">
         </div>
 
         <div class="admin_modal_acciones">
@@ -227,29 +226,28 @@
     </div>
 </div>
 
-<!-- MODALES: EDICIÓN -->
 <div id="modal-editar-af321hz" class="modal_fondo">
     <div class="modal" role="dialog" aria-labelledby="titulo_editar_af321hz">
         <h2 id="titulo_editar_af321hz">Editar camión AF 321 HZ</h2>
 
         <div class="campo_texto">
-            <label for="editar_patente_af321hz">Patente</label>
-            <input type="text" id="editar_patente_af321hz" value="AF 321 HZ">
+            <label class="campo_texto_etiqueta" for="editar_patente_af321hz">Patente</label>
+            <input class="campo_texto_control" type="text" id="editar_patente_af321hz" value="AF 321 HZ">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_altura_af321hz">Altura (m)</label>
-            <input type="number" id="editar_altura_af321hz" step="0.01" value="2.40">
+            <label class="campo_texto_etiqueta" for="editar_altura_af321hz">Altura (m)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_altura_af321hz" step="0.01" value="2.40">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_volumen_af321hz">Volumen (m³)</label>
-            <input type="number" id="editar_volumen_af321hz" step="0.1" value="12.5">
+            <label class="campo_texto_etiqueta" for="editar_volumen_af321hz">Volumen (m³)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_volumen_af321hz" step="0.1" value="12.5">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_carga_af321hz">Carga máxima (kg)</label>
-            <input type="number" id="editar_carga_af321hz" value="3500">
+            <label class="campo_texto_etiqueta" for="editar_carga_af321hz">Carga máxima (kg)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_carga_af321hz" value="3500">
         </div>
 
         <div class="admin_modal_acciones">
@@ -264,23 +262,23 @@
         <h2 id="titulo_editar_ab987xy">Editar camión AB 987 XY</h2>
 
         <div class="campo_texto">
-            <label for="editar_patente_ab987xy">Patente</label>
-            <input type="text" id="editar_patente_ab987xy" value="AB 987 XY">
+            <label class="campo_texto_etiqueta" for="editar_patente_ab987xy">Patente</label>
+            <input class="campo_texto_control" type="text" id="editar_patente_ab987xy" value="AB 987 XY">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_altura_ab987xy">Altura (m)</label>
-            <input type="number" id="editar_altura_ab987xy" step="0.01" value="2.60">
+            <label class="campo_texto_etiqueta" for="editar_altura_ab987xy">Altura (m)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_altura_ab987xy" step="0.01" value="2.60">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_volumen_ab987xy">Volumen (m³)</label>
-            <input type="number" id="editar_volumen_ab987xy" step="0.1" value="15.0">
+            <label class="campo_texto_etiqueta" for="editar_volumen_ab987xy">Volumen (m³)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_volumen_ab987xy" step="0.1" value="15.0">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_carga_ab987xy">Carga máxima (kg)</label>
-            <input type="number" id="editar_carga_ab987xy" value="4200">
+            <label class="campo_texto_etiqueta" for="editar_carga_ab987xy">Carga máxima (kg)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_carga_ab987xy" value="4200">
         </div>
 
         <div class="admin_modal_acciones">
@@ -295,23 +293,23 @@
         <h2 id="titulo_editar_ae456fg">Editar camión AE 456 FG</h2>
 
         <div class="campo_texto">
-            <label for="editar_patente_ae456fg">Patente</label>
-            <input type="text" id="editar_patente_ae456fg" value="AE 456 FG">
+            <label class="campo_texto_etiqueta" for="editar_patente_ae456fg">Patente</label>
+            <input class="campo_texto_control" type="text" id="editar_patente_ae456fg" value="AE 456 FG">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_altura_ae456fg">Altura (m)</label>
-            <input type="number" id="editar_altura_ae456fg" step="0.01" value="2.10">
+            <label class="campo_texto_etiqueta" for="editar_altura_ae456fg">Altura (m)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_altura_ae456fg" step="0.01" value="2.10">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_volumen_ae456fg">Volumen (m³)</label>
-            <input type="number" id="editar_volumen_ae456fg" step="0.1" value="8.0">
+            <label class="campo_texto_etiqueta" for="editar_volumen_ae456fg">Volumen (m³)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_volumen_ae456fg" step="0.1" value="8.0">
         </div>
 
         <div class="campo_texto">
-            <label for="editar_carga_ae456fg">Carga máxima (kg)</label>
-            <input type="number" id="editar_carga_ae456fg" value="1500">
+            <label class="campo_texto_etiqueta" for="editar_carga_ae456fg">Carga máxima (kg)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_carga_ae456fg" value="1500">
         </div>
 
         <div class="admin_modal_acciones">
@@ -321,7 +319,6 @@
     </div>
 </div>
 
-<!-- MODALES: BAJA -->
 <div id="modal-baja-af321hz" class="modal_fondo">
     <div class="modal" role="dialog" aria-labelledby="titulo_modal_af321hz">
         <h2 id="titulo_modal_af321hz">Confirmar baja del camión AF 321 HZ</h2>
