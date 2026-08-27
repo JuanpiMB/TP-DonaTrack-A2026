@@ -13,7 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 public class PerfilDeContacto {
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   private List<Contacto> contactos = new ArrayList<>();
 
   @Embedded

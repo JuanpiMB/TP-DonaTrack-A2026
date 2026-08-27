@@ -6,3 +6,4 @@ GRANT ALL PRIVILEGES ON donatrack_donaciones.* TO 'donatrack'@'%';
 GRANT ALL PRIVILEGES ON donatrack_incentivos.* TO 'donatrack'@'%';
 GRANT ALL PRIVILEGES ON donatrack_notificaciones.* TO 'donatrack'@'%';
 FLUSH PRIVILEGES;
+

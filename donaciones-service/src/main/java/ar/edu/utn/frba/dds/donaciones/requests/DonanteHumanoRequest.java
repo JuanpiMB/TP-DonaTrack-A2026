@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
 
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import jakarta.validation.constraints.NotBlank;
@@ -28,6 +29,7 @@ public class DonanteHumanoRequest extends DonanteRequest {
 
     @Override
     public Donante toEntity() {
+        Bien bien = new Bien();
         return new Donante(this.nombre, this.genero, this.fechaNacimiento, this.direccion, this.getContacto());
     }
 }

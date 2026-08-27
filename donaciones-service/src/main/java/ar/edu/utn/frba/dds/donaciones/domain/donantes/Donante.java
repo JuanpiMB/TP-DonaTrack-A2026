@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
+import ar.edu.utn.frba.dds.donaciones.domain.usuarios.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -35,6 +36,10 @@ public class Donante {
     )
     private PerfilDeContacto perfilDeContacto;
 
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_usuario")
+    private Usuario usuario;
+
     @Column
     private String nombre;
 
@@ -47,7 +52,7 @@ public class Donante {
     @Column
     private String direccion;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
             name = "documento_donante",
             joinColumns = @JoinColumn(name = "id_donante")
