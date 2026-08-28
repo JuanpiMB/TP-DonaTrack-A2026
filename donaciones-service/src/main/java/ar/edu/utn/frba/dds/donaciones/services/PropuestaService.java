@@ -1,32 +1,35 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.common.enums.TipoContacto;
+import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
+import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
+import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
+import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
-import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
+import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
+import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
-import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
-import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
-import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
-import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
-import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
-import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
-import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
-import java.util.List;
-import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class PropuestaService {
@@ -91,7 +94,7 @@ public class PropuestaService {
         publicarNotificacionEntidad(entidad, propuestaAsignacion);
         DestinatarioNotificacionDTO destinatarioDonante = publicarNotificacionDonante(donante, propuestaAsignacion);
 
-        // Broker de Integracion
+        // Broker de Integración
         publicarEventoIncentivos(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
         publicarEventoLogistica(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
 
@@ -109,12 +112,16 @@ public class PropuestaService {
             DonacionResultante donacion,
             DestinatarioNotificacionDTO destinatario
     ) {
+        int cantidadTotal = donacion.getBienesADonar() != null ? donacion.getBienesADonar().stream()
+                                                                 .mapToInt(b -> b.getCantidad() != null ? b.getCantidad() : 0)
+                                                                 .sum() : 0;
+
         DonacionAsignadaEventoDTO evento = new DonacionAsignadaEventoDTO(
                 donante.getId(),
                 destinatario,
                 donante.getUsuarioBluesky(),
                 categoriaNombreDe(donacion),
-                donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null,
+                cantidadTotal,
                 donacion.getEstado() != null ? donacion.getEstado().name() : null,
                 fechaEpochMillisDe(donacion),
                 entidad.getId_entidad_beneficiaria()
@@ -129,16 +136,42 @@ public class PropuestaService {
             DonacionResultante donacion,
             DestinatarioNotificacionDTO destinatarioDonante
     ) {
-        Bien bien =
-                donacion.getBienADonar() != null ? donacion.getBienADonar().getBien() : null;
-                Integer cantidad = donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null;
-                Double pesoTotal = (bien != null && bien.getPesoKg() != null && cantidad != null)  ? bien.getPesoKg() * cantidad : null;
-                Double volumenTotal = (bien != null && bien.getVolumenM3() != null && cantidad != null)  ? bien.getVolumenM3() * cantidad : null;
+        List<BienADonar> bienes = donacion.getBienesADonar() != null ? donacion.getBienesADonar() : List.of();
+
+        int cantidadTotal = bienes.stream()
+                .mapToInt(b -> b.getCantidad() != null ? b.getCantidad() : 0)
+                .sum();
+
+        boolean tienePesos = bienes.stream()
+                .anyMatch(b -> b.getBien() != null && b.getBien().getPesoKg() != null);
+
+        Double pesoTotal = tienePesos ? bienes.stream()
+                                        .filter(b -> b.getBien() != null && b.getBien().getPesoKg() != null && b.getCantidad() != null)
+                                        .mapToDouble(b -> b.getBien().getPesoKg() * b.getCantidad())
+                                        .sum() : null;
+
+        boolean tieneVolumenes = bienes.stream()
+                .anyMatch(b -> b.getBien() != null && b.getBien().getVolumenM3() != null);
+
+        Double volumenTotal = tieneVolumenes ? bienes.stream()
+                                               .filter(b -> b.getBien() != null && b.getBien().getVolumenM3() != null && b.getCantidad() != null)
+                                               .mapToDouble(b -> b.getBien().getVolumenM3() * b.getCantidad())
+                                               .sum() : null;
+
+        String descripcionBienes = bienes.stream()
+                .map(b -> b.getBien() != null ? b.getBien().getDescripcion() : null)
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.joining(", "));
+
+        if (descripcionBienes.isBlank() && donacion.getSubcategoria() != null) {
+            descripcionBienes = donacion.getSubcategoria().getNombre();
+        }
 
         DonacionParaLogisticaEventoDTO evento = new DonacionParaLogisticaEventoDTO(
                 donacion.getId_donacion_resultante(),
-                bien != null ? bien.getDescripcion() : null,
-                cantidad,
+                descripcionBienes,
+                cantidadTotal,
                 pesoTotal,
                 volumenTotal,
                 entidad.getId_entidad_beneficiaria(),
@@ -155,13 +188,10 @@ public class PropuestaService {
     }
 
     private String categoriaNombreDe(DonacionResultante donacion) {
-        if (donacion.getBienADonar() == null
-                || donacion.getBienADonar().getBien() == null
-                || donacion.getBienADonar().getBien().getSubcategoria() == null
-                || donacion.getBienADonar().getBien().getSubcategoria().getCategoria() == null) {
+        if (donacion.getSubcategoria() == null || donacion.getSubcategoria().getCategoria() == null) {
             return null;
         }
-        return donacion.getBienADonar().getBien().getSubcategoria().getCategoria().getNombre();
+        return donacion.getSubcategoria().getCategoria().getNombre();
     }
 
     private Long fechaEpochMillisDe(DonacionResultante donacion) {
@@ -206,11 +236,23 @@ public class PropuestaService {
         );
 
         DonacionResultante donacion = propuesta.getDonacion();
+        List<BienADonar> bienes = donacion.getBienesADonar() != null ? donacion.getBienesADonar() : List.of();
 
-        String descripcionDonacion =
-                donacion.getBienADonar().getCantidad()
-                        + " x "
-                        + donacion.getBienADonar().getBien().getDescripcion();
+        int cantidadTotal = bienes.stream()
+                .mapToInt(b -> b.getCantidad() != null ? b.getCantidad() : 0)
+                .sum();
+
+        String descripcionBienes = bienes.stream()
+                .map(b -> b.getBien() != null ? b.getBien().getDescripcion() : null)
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.joining(", "));
+
+        if (descripcionBienes.isBlank() && donacion.getSubcategoria() != null) {
+            descripcionBienes = donacion.getSubcategoria().getNombre();
+        }
+
+        String descripcionDonacion = cantidadTotal + " x " + descripcionBienes;
 
         evento.agregarDato("donacion", descripcionDonacion);
         evento.agregarDato("entidad", entidad.getRazonSocial());

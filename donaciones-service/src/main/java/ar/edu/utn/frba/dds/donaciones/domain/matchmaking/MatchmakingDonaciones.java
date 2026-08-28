@@ -10,10 +10,9 @@ import lombok.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Data
-public class MatchmakingDonaciones{
+public class MatchmakingDonaciones {
     @NonNull private List<Algoritmo> algoritmosAUtilizar;
     @NonNull private List<Necesidad> necesidades;
     @NonNull private List<EntidadBeneficiaria> entidades;
@@ -22,17 +21,22 @@ public class MatchmakingDonaciones{
 
         List<RankingAlgoritmo> rankings = new ArrayList<>();
 
+        // 1. Filtramos comparando directamente con la subcategoría asignada a la DonacionResultante
         List<Necesidad> necesidadesCompatibles =
                 necesidades.stream()
-                        .filter(n -> n.getSubcategoria().equals(donacion.getBienADonar().getBien().getSubcategoria()))
+                        .filter(n -> n.getSubcategoria() != null
+                                && donacion.getSubcategoria() != null
+                                && n.getSubcategoria().equals(donacion.getSubcategoria()))
                         .toList();
 
+        // 2. Evaluamos usando los algoritmos (los cuales ya actualizamos para soportar el nuevo diseño)
         for (Algoritmo algoritmo : algoritmosAUtilizar) {
             List<NecesidadPuntuada> resultados = algoritmo.evaluarDonacion(donacion, necesidadesCompatibles, entidades);
             rankings.add(new RankingAlgoritmo(algoritmo, resultados));
         }
 
-        PropuestaAsignacion propuesta = new PropuestaAsignacion(donacion,rankings, EstadoPropuesta.PENDIENTE);
+        // 3. Generamos la propuesta
+        PropuestaAsignacion propuesta = new PropuestaAsignacion(donacion, rankings, EstadoPropuesta.PENDIENTE);
 
         return propuesta;
     }

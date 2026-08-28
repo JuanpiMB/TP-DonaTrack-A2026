@@ -40,11 +40,15 @@ public class PrioridadSubAtendidos implements Algoritmo {
             Necesidad necesidad,
             List<EntidadBeneficiaria> entidades
     ) {
+        if (donacionResultante.getSubcategoria() == null || necesidad.getBienesPedidos() == null) {
+            return 0;
+        }
+
+        // Verifica si alguna necesidad pide la misma subcategoría que la donación resultante
         boolean compatible = necesidad.getBienesPedidos()
                 .stream()
-                .anyMatch(bp -> bp.getBienSolicitado()
-                        .getSubcategoria()
-                        .equals(donacionResultante.getBienADonar().getBien().getSubcategoria()));
+                .anyMatch(bp -> bp.getBienSolicitado() != null
+                        && donacionResultante.getSubcategoria().equals(bp.getBienSolicitado().getSubcategoria()));
 
         if (!compatible) {
             return 0;

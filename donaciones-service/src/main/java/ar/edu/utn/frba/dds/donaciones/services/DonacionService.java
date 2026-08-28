@@ -1,22 +1,21 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.HistorialEstados;
+import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.*;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.dto.DonacionAsignadaDTO;
-import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
-import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
-import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
+import ar.edu.utn.frba.dds.donaciones.events.DonacionRegistradaEvent;
+import ar.edu.utn.frba.dds.donaciones.repositories.*;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
-import org.apache.coyote.BadRequestException;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
@@ -24,27 +23,53 @@ import java.util.stream.Collectors;
 
 @Service
 public class DonacionService {
+	private final ApplicationEventPublisher eventPublisher;
 	private final DonacionRepository donacionRepository;
 	private final DonanteRepository donanteRepository;
 	private final PropuestaRepository propuestaRepository;
+	private final SubcategoriaRepository subcategoriaRepository;
+	private final BienRepository bienRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, PropuestaRepository propuestaRepository){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, PropuestaRepository propuestaRepository, SubcategoriaRepository subcategoriaRepository, BienRepository bienRepository, ApplicationEventPublisher publisher){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
         this.propuestaRepository = propuestaRepository;
+		this.subcategoriaRepository = subcategoriaRepository;
+		this.bienRepository = bienRepository;
+		this.eventPublisher = publisher;
 	}
 
 	public List<Donacion> obtenerDonaciones() {
 		return donacionRepository.findAll();
 	}
 
-	public Donacion crearDonacion(DonacionRequest request){
+	public Donacion crearDonacion(DonacionRequest request) {
 		this.validarDonacionBody(request);
 		Donante donante = this.donanteRepository.findById(request.getDonanteId())
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "El donante no fue encontrado"));
+
+
 		Donacion donacion = new Donacion(donante, request.getItems());
-		return donacionRepository.save(donacion);
+		for (BienADonar item : donacion.getBienesDonados()) {
+			item.setDonacion(donacion);
+
+			Bien bien = item.getBien();
+			if (bien != null) {
+				if (bien.getSubcategoria() != null) {
+					Subcategoria subcat = subcategoriaRepository.findByNombre(bien.getSubcategoria().getNombre())
+							.orElseGet(() -> subcategoriaRepository.save(bien.getSubcategoria()));
+					bien.setSubcategoria(subcat);
+				}
+
+				bienRepository.save(bien);
+				item.setBien(bien);
+			}
+		}
+
+		Donacion donacionGuardada = donacionRepository.save(donacion);
+		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacionGuardada));
+		return donacionGuardada;
 	}
 
 	/*public Donacion modificarDonacion(DonacionRequest request){
@@ -66,10 +91,6 @@ public class DonacionService {
 		return donacion;
 	}
 
-	public String obtenerMensajeServicio(){
-		return "Hola desde el Servicio de Donaciones";
-	}
-
 	public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
 		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaRepository.obtenerPropuestas().stream()
 				.filter(propuesta -> propuesta.getEstado() == EstadoPropuesta.CONFIRMADA)
@@ -88,14 +109,53 @@ public class DonacionService {
 	}
 
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {
-		Bien bien = resultante.getBienADonar().getBien();
-		Integer cantidad = resultante.getBienADonar().getCantidad();
-		Double pesoTotal = bien.getPesoKg() != null ? bien.getPesoKg() * cantidad : null;
-		Double volumenTotal = bien.getVolumenM3() != null ? bien.getVolumenM3() * cantidad : null;
+
+		// 1. Sumar la cantidad total de todos los bienes en la donación resultante
+		int cantidadTotal = resultante.getBienesADonar().stream()
+				.mapToInt(b -> b.getCantidad() != null ? b.getCantidad() : 0)
+				.sum();
+
+		// 2. Calcular el peso total acumulado (pesoKg * cantidad de cada bien)
+		boolean tienePesos = resultante.getBienesADonar().stream()
+				.anyMatch(b -> b.getBien() != null && b.getBien().getPesoKg() != null);
+
+		Double pesoTotal = tienePesos ? resultante.getBienesADonar().stream()
+										.filter(b -> b.getBien() != null && b.getBien().getPesoKg() != null && b.getCantidad() != null)
+										.mapToDouble(b -> b.getBien().getPesoKg() * b.getCantidad())
+										.sum() : null;
+
+		// 3. Calcular el volumen total acumulado (volumenM3 * cantidad de cada bien)
+		boolean tieneVolumenes = resultante.getBienesADonar().stream()
+				.anyMatch(b -> b.getBien() != null && b.getBien().getVolumenM3() != null);
+
+		Double volumenTotal = tieneVolumenes ? resultante.getBienesADonar().stream()
+											   .filter(b -> b.getBien() != null && b.getBien().getVolumenM3() != null && b.getCantidad() != null)
+											   .mapToDouble(b -> b.getBien().getVolumenM3() * b.getCantidad())
+											   .sum() : null;
+
+		// 4. Concatenar las descripciones distintas de los bienes cargados (ej: "Mandarina Criolla, Mandarina Satsuma")
+		String descripcion = resultante.getBienesADonar().stream()
+				.map(b -> b.getBien() != null ? b.getBien().getDescripcion() : null)
+				.filter(Objects::nonNull)
+				.distinct()
+				.collect(Collectors.joining(", "));
+
+		// Fallback: si no hay descripción en los bienes, usa el nombre de la subcategoría
+		if (descripcion.isBlank() && resultante.getSubcategoria() != null) {
+			descripcion = resultante.getSubcategoria().getNombre();
+		}
 
 		return new DonacionAsignadaDTO(
-				resultante.getId_donacion_resultante(), bien.getDescripcion(), cantidad, pesoTotal, volumenTotal,
-				entidad.getId_entidad_beneficiaria(), entidad.getDireccion(), entidad.getLatitud(), entidad.getLongitud());
+				resultante.getId_donacion_resultante(),
+				descripcion,
+				cantidadTotal,
+				pesoTotal,
+				volumenTotal,
+				entidad.getId_entidad_beneficiaria(),
+				entidad.getDireccion(),
+				entidad.getLatitud(),
+				entidad.getLongitud()
+		);
 	}
 
 	public void aplicarCambioEstado(UUID idDonacionResultante,UUID idUsuario, String nuevoEstado, String motivo) {
@@ -141,5 +201,9 @@ public class DonacionService {
 		if(donacion.getItems().size() <= 0 || donacion.getItems() == null){
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La cantidad de items a donar debe ser mayor a cero");
 		}
+	}
+
+	public String obtenerMensajeServicio(){
+		return "Hola desde el Servicio de Donaciones";
 	}
 }
