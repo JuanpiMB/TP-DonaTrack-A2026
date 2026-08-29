@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.logistica.domain.camion.PosicionCamion;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoRuta;
 import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
+import dev.morphia.annotations.Indexed;
 import dev.morphia.annotations.Transient;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -23,18 +24,25 @@ public class Ruta {
 
     private LocalDate fecha;
 
+    @Indexed
     private EstadoRuta estadoRuta;
+
     @Transient
     private PosicionCamion posicionCamion;
 
     private List<String> destinos;
+
+    @Indexed
     private Long idCamion;
 
     public void iniciar() {
         this.estadoRuta = EstadoRuta.EN_CURSO;
     }
 
-    public void actualizarPosicion(Double latitud, Double longitud, Double velocidadKmh, LocalDateTime timestamp) {
-        this.posicionCamion = new PosicionCamion(latitud, longitud, velocidadKmh, timestamp);
+    public PosicionCamion actualizarPosicion(Double latitud, Double longitud, Double velocidadKmh, LocalDateTime timestamp) {
+        PosicionCamion posicion = new PosicionCamion(latitud, longitud, velocidadKmh, timestamp);
+        posicion.setIdRuta(this.idRuta);
+        this.posicionCamion = posicion;
+        return posicion;
     }
 }

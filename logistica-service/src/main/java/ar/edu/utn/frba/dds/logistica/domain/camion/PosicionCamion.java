@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.logistica.domain.camion;
 
 import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
+import dev.morphia.annotations.Indexed;
 import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,6 +16,7 @@ import org.bson.types.ObjectId;
 public class PosicionCamion {
     @Id
     private ObjectId id;
+    @Indexed
     private Long idRuta;
 
     private Double latitud;

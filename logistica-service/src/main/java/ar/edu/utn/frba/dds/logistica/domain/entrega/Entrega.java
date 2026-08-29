@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.logistica.domain.entrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
+import dev.morphia.annotations.Indexed;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,7 @@ import lombok.NoArgsConstructor;
 public class Entrega {
     @Id
     private Long idEntrega;
+    @Indexed
     private EstadoEntrega estadoEntrega;
     private String direccionEntrega;
     private LocalDateTime fechaEntrega;
@@ -25,6 +27,7 @@ public class Entrega {
     private Integer orden;
     private List<Long> idsDonacionesResultantes;
     private Long idCamion;
+    @Indexed
     private Long idRuta;
     private Long idEntidadBeneficiaria;
     private List<HistorialEstadoEntrega> historial;
