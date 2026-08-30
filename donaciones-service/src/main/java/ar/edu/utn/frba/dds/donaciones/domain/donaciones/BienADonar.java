@@ -35,7 +35,7 @@ public class BienADonar {
     @Column
     private Boolean esUsado;
 
-    @Column
+    @Column(nullable = true)
     private LocalDate fechaDeVencimiento;
 
     public boolean estaVencido(){

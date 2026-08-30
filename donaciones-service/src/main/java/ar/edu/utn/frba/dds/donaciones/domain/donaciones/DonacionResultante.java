@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -22,6 +23,7 @@ public class DonacionResultante {
 
     @ManyToOne
     @JoinColumn(name = "id_donacion")
+    @JsonIgnore
     private Donacion donacionAsociada;
 
     @ManyToOne(fetch = FetchType.EAGER)

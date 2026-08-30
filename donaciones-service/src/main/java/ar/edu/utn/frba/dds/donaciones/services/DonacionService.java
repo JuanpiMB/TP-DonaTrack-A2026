@@ -13,6 +13,7 @@ import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import jakarta.transaction.Transactional;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -43,6 +44,7 @@ public class DonacionService {
 		return donacionRepository.findAll();
 	}
 
+	@Transactional
 	public Donacion crearDonacion(DonacionRequest request) {
 		this.validarDonacionBody(request);
 		Donante donante = this.donanteRepository.findById(request.getDonanteId())
@@ -67,8 +69,8 @@ public class DonacionService {
 			}
 		}
 
+		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacion));
 		Donacion donacionGuardada = donacionRepository.save(donacion);
-		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacionGuardada));
 		return donacionGuardada;
 	}
 

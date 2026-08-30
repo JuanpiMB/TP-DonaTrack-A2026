@@ -25,8 +25,16 @@ public class DonacionRegistradaListener {
         System.out.println("[EVENTO DOMINIO] Separando donación ID: " + evento.donacion().getIdDonacion());
         Donacion donacion = evento.donacion();
 
-        List<DonacionResultante> donacionesResultantes = separadorDonaciones.separarDonacion(donacion);
+        List<DonacionResultante> resultantes = separadorDonaciones.separarDonacion(donacion);
 
-        donacionResultanteRepository.saveAll(donacionesResultantes);
+        resultantes.forEach(donacionResultante -> donacionResultante.setDonacionAsociada(donacion));
+
+        donacionResultanteRepository.saveAll(resultantes);
+
+        if (donacion.getDonacionesResultantes() == null) {
+            donacion.setDonacionesResultantes(resultantes);
+        } else {
+            donacion.getDonacionesResultantes().addAll(resultantes);
+        }
     }
 }
