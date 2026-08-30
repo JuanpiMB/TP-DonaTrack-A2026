@@ -3,9 +3,765 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de la entidad · DonaTrack</title>
+  <title>Inicio · DonaTrack</title>
   <link rel="stylesheet" href="../../css/main.css">
 </head>
-<body>
+
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" href="../../index.html">
+    <img
+            class="barra_sesion_logo"
+            src="../../img/logoDonaTrack.jpg"
+            alt="Logo DonaTrack"
+    >
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+
+    <a
+            class="entidad_notificaciones_acceso"
+            href="notificaciones.html"
+            aria-label="Notificaciones, 2 sin leer"
+    >
+      <svg
+              class="entidad_notificaciones_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+
+      <span
+              class="entidad_notificaciones_contador"
+              aria-hidden="true"
+      >
+        2
+      </span>
+    </a>
+
+
+    <a class="barra_sesion_perfil" href="perfil.html">
+      <span class="barra_sesion_avatar" aria-hidden="true">ES</span>
+
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">Escobar Sonrisas</span>
+        <span class="barra_sesion_rol">Entidad beneficiaria</span>
+      </span>
+    </a>
+
+
+    <a
+            class="boton boton_secundario barra_sesion_salir"
+            href="../auth/ingresar.html"
+            aria-label="Salir de la sesión"
+    >
+      <svg
+              class="barra_sesion_salir_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+
+  </div>
+</header>
+
+
+<nav class="sidebar" aria-label="Secciones">
+  <ul class="sidebar_lista">
+
+    <li>
+      <a
+              class="sidebar_enlace sidebar_enlace_activo"
+              href="dashboard.html"
+              aria-current="page"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+          <path d="M9.5 21v-5h5v5"/>
+        </svg>
+
+        <span class="sidebar_texto">Inicio</span>
+      </a>
+    </li>
+
+
+    <li>
+      <a
+              class="sidebar_enlace"
+              href="necesidades.html"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M6 4h12a1 1 0 0 1 1 1v16H5V5a1 1 0 0 1 1-1z"/>
+          <path d="M9 8h6"/>
+          <path d="M9 12h6"/>
+          <path d="M9 16h4"/>
+        </svg>
+
+        <span class="sidebar_texto">Necesidades</span>
+      </a>
+    </li>
+
+
+    <li>
+      <a
+              class="sidebar_enlace"
+              href="donaciones.html"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+          <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+        </svg>
+
+        <span class="sidebar_texto">Donaciones</span>
+      </a>
+    </li>
+
+
+    <li>
+      <a
+              class="sidebar_enlace"
+              href="seguimiento.html"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+
+        <span class="sidebar_texto">Seguimiento</span>
+      </a>
+    </li>
+
+  </ul>
+
+
+  <div class="sidebar_pie">
+    <a
+            class="sidebar_enlace sidebar_salir"
+            href="../auth/ingresar.html"
+    >
+      <svg
+              class="sidebar_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="sidebar_texto">Salir</span>
+    </a>
+  </div>
+</nav>
+
+
+<main class="panel_principal" id="contenido">
+
+  <h1 class="panel_titulo">Hola, Escobar Sonrisas</h1>
+
+  <p class="panel_bajada">
+    Gestioná las necesidades y donaciones de tu organización.
+  </p>
+
+
+  <div
+          class="banner banner_info entidad_tablero_aviso"
+          role="status"
+  >
+    <svg
+            class="banner_icono"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+    >
+      <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+      <path d="M13 10h4l3 3v3h-7z"/>
+      <circle cx="7.5" cy="17.5" r="1.8"/>
+      <circle cx="17" cy="17.5" r="1.8"/>
+    </svg>
+
+    <div class="banner_contenido">
+      <p class="banner_titulo">Tenés una entrega en camino</p>
+
+      <p class="banner_texto">
+        El camión asignado ya inició su recorrido.
+
+        <a
+                class="entidad_enlace"
+                href="seguimiento.html"
+        >
+          Seguí la entrega en el mapa
+        </a>
+      </p>
+    </div>
+  </div>
+
+
+  <div class="invitacion entidad_tablero_aviso">
+
+    <span
+            class="invitacion_marca"
+            aria-hidden="true"
+    >
+      <svg
+              class="invitacion_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M12 5v14"/>
+        <path d="M5 12h14"/>
+      </svg>
+    </span>
+
+
+    <div class="invitacion_cuerpo">
+
+      <p class="invitacion_titulo">
+        Publicá una necesidad
+      </p>
+
+      <p class="invitacion_texto">
+        Registrá los bienes que necesita tu organización para que puedan
+        ser considerados al asignar nuevas donaciones.
+      </p>
+
+    </div>
+
+
+    <a
+            class="boton boton_primario invitacion_accion"
+            href="necesidad-nueva.html"
+    >
+      Publicar necesidad
+    </a>
+
+  </div>
+
+
+  <section
+          class="panel_seccion"
+          aria-labelledby="titulo_resumen"
+  >
+
+    <h2
+            class="panel_seccion_titulo"
+            id="titulo_resumen"
+    >
+      Resumen
+    </h2>
+
+
+    <ul class="metrica_lista">
+
+      <li class="metrica">
+        <p class="metrica_valor">3</p>
+
+        <p class="metrica_rotulo">
+          Necesidades activas
+        </p>
+
+        <p class="metrica_comparacion">
+          2 recurrentes y 1 extraordinaria
+        </p>
+      </li>
+
+
+      <li class="metrica">
+        <p class="metrica_valor">2</p>
+
+        <p class="metrica_rotulo">
+          Donaciones asignadas
+        </p>
+
+        <p class="metrica_comparacion metrica_comparacion_sube">
+          1 nueva este mes
+        </p>
+      </li>
+
+
+      <li class="metrica">
+        <p class="metrica_valor">1</p>
+
+        <p class="metrica_rotulo">
+          Entrega en camino
+        </p>
+
+        <p class="metrica_comparacion">
+          En traslado
+        </p>
+      </li>
+
+
+      <li class="metrica">
+        <p class="metrica_valor">8</p>
+
+        <p class="metrica_rotulo">
+          Donaciones recibidas
+        </p>
+
+        <p class="metrica_comparacion metrica_comparacion_sube">
+          2 recibidas en agosto
+        </p>
+      </li>
+
+    </ul>
+
+  </section>
+
+
+  <div class="entidad_tablero">
+
+    <div class="entidad_tablero_principal">
+
+
+      <section
+              class="panel_seccion entidad_tablero_seccion"
+              aria-labelledby="titulo_necesidades"
+      >
+
+        <div class="entidad_seccion_encabezado">
+
+          <h2
+                  class="panel_seccion_titulo"
+                  id="titulo_necesidades"
+          >
+            Necesidades activas
+          </h2>
+
+          <a
+                  class="entidad_enlace"
+                  href="necesidades.html"
+          >
+            Ver todas
+          </a>
+
+        </div>
+
+
+        <div class="entidad_necesidades_resumen">
+
+
+          <article class="entidad_necesidad_resumen">
+
+            <div class="necesidad">
+              <span class="necesidad_cuerpo">
+
+                <span class="necesidad_subcategoria">
+                  Fideos secos
+                </span>
+
+                <span class="necesidad_cantidad">
+                  100 paquetes por semana
+                </span>
+
+              </span>
+
+              <span class="necesidad_tipo">
+                recurrente
+              </span>
+            </div>
+
+
+            <div class="barra_progreso">
+
+              <div class="barra_progreso_encabezado">
+
+                <span class="barra_progreso_rotulo">
+                  Cobertura de esta semana
+                </span>
+
+                <span class="barra_progreso_valor">
+                  70 de 100
+                </span>
+
+              </div>
+
+              <progress
+                      class="barra_progreso_control"
+                      value="70"
+                      max="100"
+                      aria-label="Fideos secos: 70 de 100 paquetes cubiertos esta semana"
+              ></progress>
+
+            </div>
+
+          </article>
+
+
+          <article class="entidad_necesidad_resumen">
+
+            <div class="necesidad">
+
+              <span class="necesidad_cuerpo">
+
+                <span class="necesidad_subcategoria">
+                  Sillas
+                </span>
+
+                <span class="necesidad_cantidad">
+                  30 unidades
+                </span>
+
+              </span>
+
+              <span class="necesidad_tipo">
+                extraordinaria
+              </span>
+
+            </div>
+
+
+            <div class="barra_progreso">
+
+              <div class="barra_progreso_encabezado">
+
+                <span class="barra_progreso_rotulo">
+                  Cobertura total
+                </span>
+
+                <span class="barra_progreso_valor">
+                  22 de 30
+                </span>
+
+              </div>
+
+              <progress
+                      class="barra_progreso_control"
+                      value="22"
+                      max="30"
+                      aria-label="Sillas: 22 de 30 unidades cubiertas"
+              ></progress>
+
+            </div>
+
+          </article>
+
+
+          <article class="entidad_necesidad_resumen">
+
+            <div class="necesidad">
+
+              <span class="necesidad_cuerpo">
+
+                <span class="necesidad_subcategoria">
+                  Leche larga vida
+                </span>
+
+                <span class="necesidad_cantidad">
+                  60 litros por mes
+                </span>
+
+              </span>
+
+              <span class="necesidad_tipo">
+                recurrente
+              </span>
+
+            </div>
+
+
+            <div class="barra_progreso">
+
+              <div class="barra_progreso_encabezado">
+
+                <span class="barra_progreso_rotulo">
+                  Cobertura de agosto
+                </span>
+
+                <span class="barra_progreso_valor">
+                  40 de 60
+                </span>
+
+              </div>
+
+              <progress
+                      class="barra_progreso_control"
+                      value="40"
+                      max="60"
+                      aria-label="Leche larga vida: 40 de 60 litros cubiertos en agosto"
+              ></progress>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+    </div>
+
+
+    <div class="entidad_tablero_lateral">
+
+
+      <section
+              class="panel_seccion entidad_tablero_seccion"
+              aria-labelledby="titulo_donaciones"
+      >
+
+        <div class="entidad_seccion_encabezado">
+
+          <h2
+                  class="panel_seccion_titulo"
+                  id="titulo_donaciones"
+          >
+            Donaciones recientes
+          </h2>
+
+          <a
+                  class="entidad_enlace"
+                  href="donaciones.html"
+          >
+            Ver todas
+          </a>
+
+        </div>
+
+
+        <div class="entidad_donaciones_resumen">
+
+
+          <article class="card_donacion">
+
+            <div class="card_donacion_encabezado">
+
+              <div>
+                <p class="card_donacion_categoria">
+                  Alimentos
+                </p>
+
+                <h3 class="card_donacion_titulo">
+                  Fideos secos
+                </h3>
+              </div>
+
+              <p class="badge_estado badge_estado_traslado">
+                En traslado
+              </p>
+
+            </div>
+
+
+            <dl class="card_donacion_datos">
+
+              <div>
+                <dt class="card_donacion_rotulo">
+                  Cantidad
+                </dt>
+
+                <dd class="card_donacion_valor">
+                  30 paquetes
+                </dd>
+              </div>
+
+
+              <div>
+                <dt class="card_donacion_rotulo">
+                  Necesidad relacionada
+                </dt>
+
+                <dd class="card_donacion_valor">
+                  Fideos secos
+                </dd>
+              </div>
+
+            </dl>
+
+
+            <div class="card_donacion_pie">
+
+              <p class="card_donacion_fecha">
+                Asignada el
+                <time datetime="2026-08-23">
+                  23/08/2026
+                </time>
+              </p>
+
+              <a
+                      class="card_donacion_enlace"
+                      href="donacion-detalle.html"
+              >
+                Ver detalle
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <article class="card_donacion">
+
+            <div class="card_donacion_encabezado">
+
+              <div>
+                <p class="card_donacion_categoria">
+                  Mobiliario
+                </p>
+
+                <h3 class="card_donacion_titulo">
+                  Sillas
+                </h3>
+              </div>
+
+              <p class="badge_estado badge_estado_asignada">
+                Asignación realizada
+              </p>
+
+            </div>
+
+
+            <dl class="card_donacion_datos">
+
+              <div>
+                <dt class="card_donacion_rotulo">
+                  Cantidad
+                </dt>
+
+                <dd class="card_donacion_valor">
+                  8 unidades
+                </dd>
+              </div>
+
+
+              <div>
+                <dt class="card_donacion_rotulo">
+                  Necesidad relacionada
+                </dt>
+
+                <dd class="card_donacion_valor">
+                  Sillas
+                </dd>
+              </div>
+
+            </dl>
+
+
+            <div class="card_donacion_pie">
+
+              <p class="card_donacion_fecha">
+                Asignada el
+                <time datetime="2026-08-21">
+                  21/08/2026
+                </time>
+              </p>
+
+              <a
+                      class="card_donacion_enlace"
+                      href="donacion-detalle.html"
+              >
+                Ver detalle
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <article class="card_donacion">
+
+            <div class="card_donacion_encabezado">
+
+              <div>
+                <p class="card_donacion_categoria">
+                  Vestimenta
+                </p>
+
+                <h3 class="card_donacion_titulo">
+                  Camperas de abrigo
+                </h3>
+              </div>
+
+              <p class="badge_estado badge_estado_entregada">
+                Entregada
+              </p>
+
+            </div>
+
+
+            <dl class="card_donacion_datos">
+
+              <div>
+                <dt class="card_donacion_rotulo">
+                  Cantidad
+                </dt>
+
+                <dd class="card_donacion_valor">
+                  24 unidades
+                </dd>
+              </div>
+
+
+              <div>
+                <dt class="card_donacion_rotulo">
+                  Recepción
+                </dt>
+
+                <dd class="card_donacion_valor">
+                  Confirmada
+                </dd>
+              </div>
+
+            </dl>
+
+
+            <div class="card_donacion_pie">
+
+              <p class="card_donacion_fecha">
+                Recibida el
+                <time datetime="2026-08-15">
+                  15/08/2026
+                </time>
+              </p>
+
+              <a
+                      class="card_donacion_enlace"
+                      href="donacion-detalle.html"
+              >
+                Ver comprobante
+              </a>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
 </body>
 </html>
