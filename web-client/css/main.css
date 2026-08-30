@@ -62,6 +62,7 @@
 /* Paginas */
 @import url("paginas/landing.css");
 @import url("paginas/auth.css");
+@import url("paginas/administrador.css");
 @import url("paginas/legal.css");
 @import url("paginas/donante.css");
 @import url("paginas/entidad.css");

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar camiones · DonaTrack</title>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body class="panel layout_con_sidebar">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+    <a class="barra_sesion_marca" href="../../index.html">
+        <img class="barra_sesion_logo" src="../../img/logoDonaTrack.jpg" alt="Logo DonaTrack">
+        <span class="barra_sesion_nombre">DonaTrack</span>
+    </a>
+
+    <div class="barra_sesion_cuenta">
+        <a class="barra_sesion_perfil" href="perfil.html">
+            <span class="barra_sesion_avatar" aria-hidden="true">F</span>
+            <span class="barra_sesion_datos">
+          <span class="barra_sesion_persona">Fernando</span>
+          <span class="barra_sesion_rol">Administrador</span>
+        </span>
+        </a>
+
+        <a class="boton boton_secundario barra_sesion_salir" href="../auth/ingresar.html" aria-label="Salir de la sesión">
+            <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+            <span class="barra_sesion_salir_texto">Salir</span>
+        </a>
+    </div>
+</header>
+
+<nav class="sidebar" aria-label="Secciones">
+    <ul class="sidebar_lista">
+        <li>
+            <a class="sidebar_enlace" href="dashboard.html">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+                    <path d="M9.5 21v-5h5v5"/>
+                </svg>
+                <span class="sidebar_texto">Panel General</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidebar_enlace" href="donaciones.html">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                    <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+                </svg>
+                <span class="sidebar_texto">Donaciones Disponibles</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidebar_enlace sidebar_enlace_activo" href="camiones.html" aria-current="page">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                <span class="sidebar_texto">Administrar Camiones</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidebar_enlace" href="ranking.html">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M4 20V10M12 20V4M20 20v-7"/>
+                </svg>
+                <span class="sidebar_texto">Ranking Donantes</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar_pie">
+        <a class="sidebar_enlace sidebar_salir" href="../auth/ingresar.html">
+            <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+            <span class="sidebar_texto">Salir</span>
+        </a>
+    </div>
+</nav>
+
+<main class="panel_principal" id="contenido">
+
+    <h1 class="panel_titulo">Administrar camiones</h1>
+    <p class="panel_bajada">Administrá los vehículos disponibles para las entregas diarias.</p>
+
+    <ul class="camion_lista">
+        <li class="camion_tarjeta">
+            <div class="camion_tarjeta_encabezado">
+                <p class="camion_patente">AF 321 HZ</p>
+                <span class="badge_estado badge_estado_activo">Activo</span>
+            </div>
+
+            <dl class="camion_datos">
+                <div class="camion_dato">
+                    <dt>Altura</dt>
+                    <dd>2.40 m</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Volumen</dt>
+                    <dd>12.5 m³</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Carga máxima</dt>
+                    <dd>3500 kg</dd>
+                </div>
+            </dl>
+
+            <div class="camion_acciones">
+                <a href="#modal-editar-af321hz" class="boton boton_secundario">Editar</a>
+                <a href="#modal-baja-af321hz" class="boton boton_secundario admin_boton_peligro">Eliminar</a>
+            </div>
+        </li>
+
+        <li class="camion_tarjeta">
+            <div class="camion_tarjeta_encabezado">
+                <p class="camion_patente">AB 987 XY</p>
+                <span class="badge_estado badge_estado_activo">Activo</span>
+            </div>
+
+            <dl class="camion_datos">
+                <div class="camion_dato">
+                    <dt>Altura</dt>
+                    <dd>2.60 m</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Volumen</dt>
+                    <dd>15.0 m³</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Carga máxima</dt>
+                    <dd>4200 kg</dd>
+                </div>
+            </dl>
+
+            <div class="camion_acciones">
+                <a href="#modal-editar-ab987xy" class="boton boton_secundario">Editar</a>
+                <a href="#modal-baja-ab987xy" class="boton boton_secundario admin_boton_peligro">Eliminar</a>
+            </div>
+        </li>
+
+        <li class="camion_tarjeta">
+            <div class="camion_tarjeta_encabezado">
+                <p class="camion_patente">AE 456 FG</p>
+                <span class="badge_estado badge_estado_inactivo">Inactivo</span>
+            </div>
+
+            <dl class="camion_datos">
+                <div class="camion_dato">
+                    <dt>Altura</dt>
+                    <dd>2.10 m</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Volumen</dt>
+                    <dd>8.0 m³</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Carga máxima</dt>
+                    <dd>1500 kg</dd>
+                </div>
+            </dl>
+
+            <div class="camion_acciones">
+                <a href="#modal-editar-ae456fg" class="boton boton_secundario">Editar</a>
+                <a href="#modal-baja-ae456fg" class="boton boton_secundario admin_boton_peligro">Eliminar</a>
+            </div>
+        </li>
+    </ul>
+
+    <a href="#modal-alta-camion" class="camion_agregar">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Añadir nuevo camión</span>
+    </a>
+
+</main>
+
+<div id="modal-alta-camion" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_modal_alta">
+        <h2 id="titulo_modal_alta">Añadir nuevo camión</h2>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="alta_patente">
+                Patente <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control" type="text" id="alta_patente" name="alta_patente" placeholder="AA 123 BB" aria-required="true">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="alta_altura">
+                Altura (m) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="alta_altura" name="alta_altura" step="0.01" placeholder="2.40" aria-required="true">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="alta_volumen">
+                Volumen (m³) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="alta_volumen" name="alta_volumen" step="0.1" placeholder="12.5" aria-required="true">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="alta_carga">
+                Carga máxima (kg) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="alta_carga" name="alta_carga" placeholder="3500" aria-required="true">
+        </div>
+
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario">Guardar camión</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-editar-af321hz" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_editar_af321hz">
+        <h2 id="titulo_editar_af321hz">Editar camión AF 321 HZ</h2>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_patente_af321hz">Patente</label>
+            <input class="campo_texto_control" type="text" id="editar_patente_af321hz" value="AF 321 HZ">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_altura_af321hz">Altura (m)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_altura_af321hz" step="0.01" value="2.40">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_volumen_af321hz">Volumen (m³)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_volumen_af321hz" step="0.1" value="12.5">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_carga_af321hz">Carga máxima (kg)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_carga_af321hz" value="3500">
+        </div>
+
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario">Guardar cambios</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-editar-ab987xy" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_editar_ab987xy">
+        <h2 id="titulo_editar_ab987xy">Editar camión AB 987 XY</h2>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_patente_ab987xy">Patente</label>
+            <input class="campo_texto_control" type="text" id="editar_patente_ab987xy" value="AB 987 XY">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_altura_ab987xy">Altura (m)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_altura_ab987xy" step="0.01" value="2.60">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_volumen_ab987xy">Volumen (m³)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_volumen_ab987xy" step="0.1" value="15.0">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_carga_ab987xy">Carga máxima (kg)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_carga_ab987xy" value="4200">
+        </div>
+
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario">Guardar cambios</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-editar-ae456fg" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_editar_ae456fg">
+        <h2 id="titulo_editar_ae456fg">Editar camión AE 456 FG</h2>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_patente_ae456fg">Patente</label>
+            <input class="campo_texto_control" type="text" id="editar_patente_ae456fg" value="AE 456 FG">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_altura_ae456fg">Altura (m)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_altura_ae456fg" step="0.01" value="2.10">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_volumen_ae456fg">Volumen (m³)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_volumen_ae456fg" step="0.1" value="8.0">
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="editar_carga_ae456fg">Carga máxima (kg)</label>
+            <input class="campo_texto_control campo_texto_documento" type="number" id="editar_carga_ae456fg" value="1500">
+        </div>
+
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario">Guardar cambios</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-baja-af321hz" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_modal_af321hz">
+        <h2 id="titulo_modal_af321hz">Confirmar baja del camión AF 321 HZ</h2>
+        <p>¿Estás seguro de que querés dar de baja este camión? No podrá asignarse a futuras rutas.</p>
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario admin_boton_peligro_solido">Sí, dar de baja</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-baja-ab987xy" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_modal_ab987xy">
+        <h2 id="titulo_modal_ab987xy">Confirmar baja del camión AB 987 XY</h2>
+        <p>¿Estás seguro de que querés dar de baja este camión? No podrá asignarse a futuras rutas.</p>
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario admin_boton_peligro_solido">Sí, dar de baja</a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-baja-ae456fg" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_modal_ae456fg">
+        <h2 id="titulo_modal_ae456fg">Confirmar baja del camión AE 456 FG</h2>
+        <p>¿Estás seguro de que querés dar de baja este camión? No podrá asignarse a futuras rutas.</p>
+        <div class="admin_modal_acciones">
+            <a href="camiones.html" class="boton boton_secundario">Cancelar</a>
+            <a href="camiones.html" class="boton boton_primario admin_boton_peligro_solido">Sí, dar de baja</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

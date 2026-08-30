@@ -1,13 +1,14 @@
 package ar.edu.utn.frba.dds.logistica.domain.camion;
 
+import dev.morphia.annotations.Entity;
+import dev.morphia.annotations.Id;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+
 
 @Data
 @AllArgsConstructor
-@Document(collection = "camion")
+@Entity("camion")
 public class Camion {
     String patente;
     Double capacidadVolumenM3;
