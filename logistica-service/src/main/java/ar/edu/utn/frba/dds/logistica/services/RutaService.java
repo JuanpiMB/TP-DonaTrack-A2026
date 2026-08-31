@@ -57,12 +57,14 @@ public class RutaService {
 	}
 
 	public List<Ruta> obtenerRutas() {
-		return rutaRepository.obtenerRutas();
+		List<Ruta> rutas = rutaRepository.obtenerRutas();
+		rutas.forEach(this::completarUltimaPosicion);
+		return rutas;
 	}
 
 	public Ruta obtenerRuta(UUID idRuta) {
 		validarId(idRuta);
-		return rutaRepository.buscarRutaPorId(idRuta);
+		return completarUltimaPosicion(rutaRepository.buscarRutaPorId(idRuta));
 	}
 
 	public Ruta crearRuta(RutaRequest request) {
@@ -147,6 +149,17 @@ public class RutaService {
 		messagingTemplate.convertAndSend("/topic/rutas" + idRuta + "/posicion", posicion);
 
 		return ruta;
+	}
+
+	private Ruta completarUltimaPosicion(Ruta ruta) {
+		ruta.setPosicionCamion(posicionCamionRepository.ultimaPosicion(ruta.getIdRuta()));
+		return ruta;
+	}
+
+	public List<PosicionCamion> obtenerRecorrido(UUID idRuta) {
+		validarId(idRuta);
+		rutaRepository.buscarRutaPorId(idRuta);
+		return posicionCamionRepository.buscarPorIdRuta(idRuta);
 	}
 
 		private List<Entrega> obtenerEntregasPendientesDeLaRuta (Ruta ruta){
