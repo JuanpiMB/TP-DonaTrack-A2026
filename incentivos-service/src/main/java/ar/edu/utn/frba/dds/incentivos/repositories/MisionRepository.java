@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.incentivos.repositories;
 
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.Mision;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoCategoria;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
@@ -64,18 +65,6 @@ public class MisionRepository {
             .findFirst();
   }
 
-  public void guardarMetricas(MetricasDonante metricasDonante) {
-    entityManager.merge(metricasDonante);
-  }
-
-  public Optional<MetricasDonante> obtenerMetricasDeDonante(
-          UUID donanteId
-  ) {
-    return Optional.ofNullable(
-            entityManager.find(MetricasDonante.class, donanteId)
-    );
-  }
-
   public List<ProgresoMision> obtenerProgresosActivosDeDonante(
           UUID donanteId
   ) {
@@ -92,9 +81,10 @@ public class MisionRepository {
   }
 
   public void removerProgreso(ProgresoMision progreso) {
-    ProgresoMision progresoGestionado = entityManager.contains(progreso)
-            ? progreso
-            : entityManager.merge(progreso);
+    ProgresoMision progresoGestionado =
+            entityManager.contains(progreso)
+                    ? progreso
+                    : entityManager.merge(progreso);
 
     entityManager.remove(progresoGestionado);
   }
@@ -105,6 +95,20 @@ public class MisionRepository {
     } else {
       entityManager.merge(categoria);
     }
+  }
+
+  public Optional<Categoria> obtenerCategoriaInicial() {
+    return entityManager.createQuery(
+                    """
+                    SELECT c
+                    FROM Categoria c
+                    ORDER BY c.nivel ASC
+                    """,
+                    Categoria.class
+            )
+            .setMaxResults(1)
+            .getResultStream()
+            .findFirst();
   }
 
   public Optional<Categoria> obtenerCategoriaSiguiente(Categoria actual) {
@@ -122,17 +126,100 @@ public class MisionRepository {
             .findFirst();
   }
 
+  public Optional<Mision> obtenerPrimeraMision(Categoria categoria) {
+    Categoria categoriaGestionada = entityManager.find(
+            Categoria.class,
+            categoria.getIdCategoria()
+    );
+
+    if (categoriaGestionada == null
+            || categoriaGestionada.getListaMisiones() == null
+            || categoriaGestionada.getListaMisiones().isEmpty()) {
+      return Optional.empty();
+    }
+
+    return Optional.of(
+            categoriaGestionada.getListaMisiones().get(0)
+    );
+  }
+
+  public Optional<Mision> obtenerMisionSiguiente(Mision misionActual) {
+
+    if (misionActual == null
+            || misionActual.getCategoria() == null
+            || misionActual.getIdMision() == null) {
+      return Optional.empty();
+    }
+
+    Categoria categoriaGestionada = entityManager.find(
+            Categoria.class,
+            misionActual.getCategoria().getIdCategoria()
+    );
+
+    if (categoriaGestionada == null
+            || categoriaGestionada.getListaMisiones() == null) {
+      return Optional.empty();
+    }
+
+    List<Mision> misiones = categoriaGestionada.getListaMisiones();
+
+    for (int i = 0; i < misiones.size(); i++) {
+
+      Mision mision = misiones.get(i);
+
+      if (misionActual.getIdMision().equals(mision.getIdMision())) {
+
+        int indiceSiguiente = i + 1;
+
+        if (indiceSiguiente < misiones.size()) {
+          return Optional.of(misiones.get(indiceSiguiente));
+        }
+
+        return Optional.empty();
+      }
+    }
+
+    return Optional.empty();
+  }
+
   public void guardarProgresoCategoria(
           ProgresoCategoria progresoCategoria
   ) {
-    entityManager.merge(progresoCategoria);
+    if (
+            entityManager.find(
+                    ProgresoCategoria.class,
+                    progresoCategoria.getDonanteId()
+            ) == null
+    ) {
+      entityManager.persist(progresoCategoria);
+    } else {
+      entityManager.merge(progresoCategoria);
+    }
   }
 
   public Optional<ProgresoCategoria> obtenerProgresoCategoria(
           UUID donanteId
   ) {
     return Optional.ofNullable(
-            entityManager.find(ProgresoCategoria.class, donanteId)
+            entityManager.find(
+                    ProgresoCategoria.class,
+                    donanteId
+            )
+    );
+  }
+
+  public void guardarMetricas(MetricasDonante metricasDonante) {
+    entityManager.merge(metricasDonante);
+  }
+
+  public Optional<MetricasDonante> obtenerMetricasDeDonante(
+          UUID donanteId
+  ) {
+    return Optional.ofNullable(
+            entityManager.find(
+                    MetricasDonante.class,
+                    donanteId
+            )
     );
   }
 }

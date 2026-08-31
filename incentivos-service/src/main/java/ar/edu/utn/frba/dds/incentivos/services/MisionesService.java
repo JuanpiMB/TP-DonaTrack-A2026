@@ -6,10 +6,12 @@ import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.Mision;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoCategoria;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
-import java.util.ArrayList;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -22,182 +24,298 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class MisionesService {
 
-  private final MisionRepository misionRepository;
-  private final PublicadorEventosDeNotificacion publicadorEventos;
-  private final InsigniasService insigniasService;
+    private final MisionRepository misionRepository;
+    private final PublicadorEventosDeNotificacion publicadorEventos;
+    private final InsigniasService insigniasService;
 
-  public List<MisionCumplida> obtenerMisionesCompletadas(UUID donanteId) {
-    validarDonanteId(donanteId);
+    public List<MisionCumplida> obtenerMisionesCompletadas(UUID donanteId) {
+        validarDonanteId(donanteId);
 
-    return misionRepository.obtenerMisionesCompletadasDeDonante(donanteId);
-  }
+        return misionRepository.obtenerMisionesCompletadasDeDonante(donanteId);
+    }
 
-  public Optional<ProgresoMision> obtenerMisionActiva(UUID donanteId) {
-    validarDonanteId(donanteId);
+    public Optional<ProgresoMision> obtenerMisionActiva(UUID donanteId) {
+        validarDonanteId(donanteId);
 
-    return misionRepository.obtenerProgresoDeDonante(donanteId);
-  }
+        return misionRepository.obtenerProgresoDeDonante(donanteId);
+    }
 
-  public void registrarMisionCumplida(MisionCumplida misionCumplida) {
-    misionRepository.guardarMisionCumplida(misionCumplida);
-  }
+    public void registrarMisionCumplida(MisionCumplida misionCumplida) {
+        misionRepository.guardarMisionCumplida(misionCumplida);
+    }
 
-  public void registrarProgreso(ProgresoMision progreso) {
-    misionRepository.guardarProgreso(progreso);
-  }
+    public void registrarProgreso(ProgresoMision progreso) {
+        misionRepository.guardarProgreso(progreso);
+    }
 
-  public void registrarMisionCumplida(
-          MisionCumplida misionCumplida,
-          DestinatarioNotificacionDTO destinatario
-  ) {
-    misionRepository.guardarMisionCumplida(misionCumplida);
+    public void registrarMisionCumplida(
+            MisionCumplida misionCumplida,
+            DestinatarioNotificacionDTO destinatario
+    ) {
+        misionRepository.guardarMisionCumplida(misionCumplida);
 
-    EventoNotificacionDTO evento = new EventoNotificacionDTO(
-            "mision.cumplida",
-            destinatario
-    );
+        EventoNotificacionDTO evento = new EventoNotificacionDTO(
+                "mision.cumplida",
+                destinatario
+        );
 
-    evento.agregarDato(
-            "mision",
-            misionCumplida.getMision().getTitulo()
-    );
+        evento.agregarDato(
+                "mision",
+                misionCumplida.getMision().getTitulo()
+        );
 
-    publicadorEventos.publicarEventoDeIncentivos(
-            "mision.cumplida",
-            evento
-    );
-  }
+        publicadorEventos.publicarEventoDeIncentivos(
+                "mision.cumplida",
+                evento
+        );
+    }
 
-  public List<MisionCumplida> evaluarMisiones(
-          DonacionAsignadaEventoDTO evento
-  ) {
-    UUID donanteId = evento.getDonanteId();
-    DestinatarioNotificacionDTO destinatario = evento.getDestinatario();
-    String handleBluesky = evento.getHandleBluesky();
+    @Transactional
+    public List<MisionCumplida> evaluarMisiones(
+            DonacionAsignadaEventoDTO evento
+    ) {
+        validarEvento(evento);
 
-    validarDonanteId(donanteId);
+        UUID donanteId = evento.getDonanteId();
 
-    List<MisionCumplida> cumplidas = new ArrayList<>();
+        ProgresoMision progreso = obtenerOCrearProgresoActivo(donanteId);
 
-    for (ProgresoMision progreso :
-            misionRepository.obtenerProgresosActivosDeDonante(donanteId)) {
+        progreso.getMision().evaluarConDonacion(
+                evento,
+                progreso
+        );
 
-      progreso.getMision().evaluarConDonacion(
-              evento,
-              progreso
-      );
+        if (!progreso.estaCompletada()) {
+            misionRepository.guardarProgreso(progreso);
+            return List.of();
+        }
 
-      if (progreso.estaCompletada()) {
+        Mision misionCompletada = progreso.getMision();
 
         MisionCumplida cumplida = new MisionCumplida(
-                progreso.getMision(),
+                misionCompletada,
                 donanteId
         );
 
         registrarMisionCumplida(
                 cumplida,
-                destinatario
+                evento.getDestinatario()
         );
 
         insigniasService.otorgarInsignia(
                 donanteId,
-                destinatario.getNombre(),
-                handleBluesky,
-                progreso.getMision().getInsignia(),
+                evento.getDestinatario().getNombre(),
+                evento.getHandleBluesky(),
+                misionCompletada.getInsignia(),
                 true
         );
 
         misionRepository.removerProgreso(progreso);
 
-        cumplidas.add(cumplida);
+        desbloquearSiguienteMisionOAscender(
+                donanteId,
+                misionCompletada,
+                evento.getDestinatario()
+        );
 
-      } else {
-
-        misionRepository.guardarProgreso(progreso);
-      }
+        return List.of(cumplida);
     }
 
-    if (!cumplidas.isEmpty()) {
-      verificarAscensoDeCategoria(
-              donanteId,
-              destinatario
-      );
+    private ProgresoMision obtenerOCrearProgresoActivo(UUID donanteId) {
+
+        Optional<ProgresoMision> progresoExistente =
+                misionRepository.obtenerProgresoDeDonante(donanteId);
+
+        if (progresoExistente.isPresent()) {
+            return progresoExistente.get();
+        }
+
+        ProgresoCategoria progresoCategoria =
+                obtenerOCrearProgresoCategoria(donanteId);
+
+        Mision primeraMision = misionRepository
+                .obtenerPrimeraMision(
+                        progresoCategoria.getCategoriaActual()
+                )
+                .orElseThrow(() -> new IllegalStateException(
+                        "La categoría "
+                                + progresoCategoria.getCategoriaActual().getNombre()
+                                + " no tiene misiones configuradas"
+                ));
+
+        ProgresoMision nuevoProgreso = new ProgresoMision(
+                primeraMision,
+                donanteId
+        );
+
+        misionRepository.guardarProgreso(nuevoProgreso);
+
+        return nuevoProgreso;
     }
 
-    return cumplidas;
-  }
+    private ProgresoCategoria obtenerOCrearProgresoCategoria(
+            UUID donanteId
+    ) {
 
-  private void verificarAscensoDeCategoria(
-          UUID donanteId,
-          DestinatarioNotificacionDTO destinatario
-  ) {
-    misionRepository.obtenerProgresoCategoria(donanteId)
-            .ifPresent(progresoCategoria -> {
+        Optional<ProgresoCategoria> progresoExistente =
+                misionRepository.obtenerProgresoCategoria(donanteId);
 
-              Categoria actual =
-                      progresoCategoria.getCategoriaActual();
+        if (progresoExistente.isPresent()) {
+            return progresoExistente.get();
+        }
 
-              long cumplidasEnCategoria =
-                      misionRepository
-                              .obtenerMisionesCompletadasDeDonante(donanteId)
-                              .stream()
-                              .filter(mc ->
-                                      mc.getMision()
-                                              .getCategoria()
-                                              .getNivel()
-                                              .equals(actual.getNivel())
-                              )
-                              .count();
+        Categoria categoriaInicial = misionRepository
+                .obtenerCategoriaInicial()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No existen categorías de incentivos configuradas"
+                ));
 
-              if (
-                      cumplidasEnCategoria
-                              >= actual.getListaMisiones().size()
-              ) {
+        ProgresoCategoria nuevoProgresoCategoria =
+                new ProgresoCategoria(
+                        donanteId,
+                        categoriaInicial
+                );
 
+        misionRepository.guardarProgresoCategoria(
+                nuevoProgresoCategoria
+        );
+
+        return nuevoProgresoCategoria;
+    }
+
+    private void desbloquearSiguienteMisionOAscender(
+            UUID donanteId,
+            Mision misionCompletada,
+            DestinatarioNotificacionDTO destinatario
+    ) {
+
+        Optional<Mision> siguienteMision =
+                misionRepository.obtenerMisionSiguiente(
+                        misionCompletada
+                );
+
+        if (siguienteMision.isPresent()) {
+
+            ProgresoMision nuevoProgreso = new ProgresoMision(
+                    siguienteMision.get(),
+                    donanteId
+            );
+
+            misionRepository.guardarProgreso(nuevoProgreso);
+
+            return;
+        }
+
+        ascenderCategoria(
+                donanteId,
+                misionCompletada.getCategoria(),
+                destinatario
+        );
+    }
+
+    private void ascenderCategoria(
+            UUID donanteId,
+            Categoria categoriaActual,
+            DestinatarioNotificacionDTO destinatario
+    ) {
+
+        Optional<Categoria> siguienteCategoria =
+                misionRepository.obtenerCategoriaSiguiente(
+                        categoriaActual
+                );
+
+        if (siguienteCategoria.isEmpty()) {
+            return;
+        }
+
+        Categoria nuevaCategoria = siguienteCategoria.get();
+
+        ProgresoCategoria progresoCategoria =
+                misionRepository.obtenerProgresoCategoria(donanteId)
+                        .orElseThrow(() -> new IllegalStateException(
+                                "No existe progreso de categoría para el donante "
+                                        + donanteId
+                        ));
+
+        progresoCategoria.setCategoriaActual(nuevaCategoria);
+
+        misionRepository.guardarProgresoCategoria(
+                progresoCategoria
+        );
+
+        publicarCambioCategoria(
+                destinatario,
+                nuevaCategoria
+        );
+
+        Mision primeraMisionNuevaCategoria =
                 misionRepository
-                        .obtenerCategoriaSiguiente(actual)
-                        .ifPresent(siguiente -> {
+                        .obtenerPrimeraMision(nuevaCategoria)
+                        .orElseThrow(() -> new IllegalStateException(
+                                "La categoría "
+                                        + nuevaCategoria.getNombre()
+                                        + " no tiene misiones configuradas"
+                        ));
 
-                          progresoCategoria.setCategoriaActual(
-                                  siguiente
-                          );
+        ProgresoMision nuevoProgreso = new ProgresoMision(
+                primeraMisionNuevaCategoria,
+                donanteId
+        );
 
-                          misionRepository.guardarProgresoCategoria(
-                                  progresoCategoria
-                          );
-
-                          EventoNotificacionDTO evento =
-                                  new EventoNotificacionDTO(
-                                          "categoria.cambiada",
-                                          destinatario
-                                  );
-
-                          evento.agregarDato(
-                                  "categoria",
-                                  siguiente.getNombre()
-                          );
-
-                          publicadorEventos.publicarEventoDeIncentivos(
-                                  "categoria.cambiada",
-                                  evento
-                          );
-                        });
-              }
-            });
-  }
-
-  public Optional<MetricasDonante> obtenerMetricas(UUID donanteId) {
-    validarDonanteId(donanteId);
-
-    return misionRepository.obtenerMetricasDeDonante(donanteId);
-  }
-
-  private void validarDonanteId(UUID donanteId) {
-    if (donanteId == null) {
-      throw new ResponseStatusException(
-              HttpStatus.BAD_REQUEST,
-              "El id del donante no puede estar vacío"
-      );
+        misionRepository.guardarProgreso(nuevoProgreso);
     }
-  }
+
+    private void publicarCambioCategoria(
+            DestinatarioNotificacionDTO destinatario,
+            Categoria nuevaCategoria
+    ) {
+
+        EventoNotificacionDTO evento =
+                new EventoNotificacionDTO(
+                        "categoria.cambiada",
+                        destinatario
+                );
+
+        evento.agregarDato(
+                "categoria",
+                nuevaCategoria.getNombre()
+        );
+
+        publicadorEventos.publicarEventoDeIncentivos(
+                "categoria.cambiada",
+                evento
+        );
+    }
+
+    public Optional<MetricasDonante> obtenerMetricas(UUID donanteId) {
+        validarDonanteId(donanteId);
+
+        return misionRepository.obtenerMetricasDeDonante(donanteId);
+    }
+
+    private void validarEvento(DonacionAsignadaEventoDTO evento) {
+
+        if (evento == null) {
+            throw new IllegalArgumentException(
+                    "El evento de donación no puede ser null"
+            );
+        }
+
+        validarDonanteId(evento.getDonanteId());
+
+        if (evento.getDestinatario() == null) {
+            throw new IllegalArgumentException(
+                    "El evento debe contener un destinatario"
+            );
+        }
+    }
+
+    private void validarDonanteId(UUID donanteId) {
+        if (donanteId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "El id del donante no puede estar vacío"
+            );
+        }
+    }
 }

@@ -15,6 +15,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import java.time.YearMonth;
 import java.util.HashSet;
 import java.util.Set;
@@ -23,7 +24,15 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "progreso_mision")
+@Table(
+        name = "progreso_mision",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_progreso_mision_donante",
+                        columnNames = "donante_id"
+                )
+        }
+)
 @Getter
 @Setter
 public class ProgresoMision {
@@ -50,7 +59,7 @@ public class ProgresoMision {
           name = "progreso_mision_categorias_donadas",
           joinColumns = @JoinColumn(name = "progreso_mision_id")
   )
-  @Column(name = "categoria")
+  @Column(name = "categoria", nullable = false)
   private Set<String> categoriasDonadas = new HashSet<>();
 
   @Convert(converter = YearMonthConverter.class)
@@ -60,7 +69,10 @@ public class ProgresoMision {
   protected ProgresoMision() {
   }
 
-  public ProgresoMision(Mision mision, UUID donanteId) {
+  public ProgresoMision(
+          Mision mision,
+          UUID donanteId
+  ) {
     this.mision = mision;
     this.donanteId = donanteId;
   }
@@ -74,13 +86,21 @@ public class ProgresoMision {
           implements AttributeConverter<YearMonth, String> {
 
     @Override
-    public String convertToDatabaseColumn(YearMonth attribute) {
-      return attribute != null ? attribute.toString() : null;
+    public String convertToDatabaseColumn(
+            YearMonth attribute
+    ) {
+      return attribute != null
+              ? attribute.toString()
+              : null;
     }
 
     @Override
-    public YearMonth convertToEntityAttribute(String dbData) {
-      return dbData != null ? YearMonth.parse(dbData) : null;
+    public YearMonth convertToEntityAttribute(
+            String dbData
+    ) {
+      return dbData != null
+              ? YearMonth.parse(dbData)
+              : null;
     }
   }
 }

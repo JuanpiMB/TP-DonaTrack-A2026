@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +35,7 @@ public class Categoria {
           fetch = FetchType.EAGER,
           cascade = CascadeType.ALL
   )
+  @OrderColumn(name = "orden_en_categoria")
   private List<Mision> listaMisiones = new ArrayList<>();
 
   protected Categoria() {

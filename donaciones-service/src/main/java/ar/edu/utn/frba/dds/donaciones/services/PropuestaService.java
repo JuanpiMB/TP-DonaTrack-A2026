@@ -85,11 +85,23 @@ public class PropuestaService {
 
         // Broker de Notificaciones
         publicarNotificacionEntidad(entidad, propuestaAsignacion);
-        DestinatarioNotificacionDTO destinatarioDonante = publicarNotificacionDonante(donante, propuestaAsignacion);
+        DestinatarioNotificacionDTO destinatarioDonante =
+                publicarNotificacionDonante(donante, propuestaAsignacion);
 
         // Broker de Integracion
-        publicarEventoIncentivos(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
-        publicarEventoLogistica(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
+        publicarEventoIncentivos(
+                donante,
+                entidad,
+                propuestaAsignacion.getDonacion(),
+                destinatarioDonante
+        );
+
+        publicarEventoLogistica(
+                donante,
+                entidad,
+                propuestaAsignacion.getDonacion(),
+                destinatarioDonante
+        );
 
         return new AsignacionResultado(
                 donante.getId(),
@@ -106,12 +118,17 @@ public class PropuestaService {
             DestinatarioNotificacionDTO destinatario
     ) {
         DonacionAsignadaEventoDTO evento = new DonacionAsignadaEventoDTO(
+                donacion.getId_donacion_resultante(),
                 donante.getId(),
                 destinatario,
                 donante.getUsuarioBluesky(),
                 categoriaNombreDe(donacion),
-                donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null,
-                donacion.getEstado() != null ? donacion.getEstado().name() : null,
+                donacion.getBienADonar() != null
+                        ? donacion.getBienADonar().getCantidad()
+                        : null,
+                donacion.getEstado() != null
+                        ? donacion.getEstado().name()
+                        : null,
                 fechaEpochMillisDe(donacion),
                 entidad.getId_entidad_beneficiaria()
         );
@@ -126,26 +143,41 @@ public class PropuestaService {
             DestinatarioNotificacionDTO destinatarioDonante
     ) {
         Bien bien =
-                donacion.getBienADonar() != null ? donacion.getBienADonar().getBien() : null;
-                Integer cantidad = donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null;
-                Double pesoTotal = (bien != null && bien.getPesoKg() != null && cantidad != null)  ? bien.getPesoKg() * cantidad : null;
-                Double volumenTotal = (bien != null && bien.getVolumenM3() != null && cantidad != null)  ? bien.getVolumenM3() * cantidad : null;
+                donacion.getBienADonar() != null
+                        ? donacion.getBienADonar().getBien()
+                        : null;
 
-        DonacionParaLogisticaEventoDTO evento = new DonacionParaLogisticaEventoDTO(
-                donacion.getId_donacion_resultante(),
-                bien != null ? bien.getDescripcion() : null,
-                cantidad,
-                pesoTotal,
-                volumenTotal,
-                entidad.getId_entidad_beneficiaria(),
-                entidad.getRazonSocial(),
-                entidad.getDireccion(),
-                entidad.getLatitud(),
-                entidad.getLongitud(),
-                destinatarioDeEntidad(entidad),
-                donante.getId(),
-                destinatarioDonante
-        );
+        Integer cantidad =
+                donacion.getBienADonar() != null
+                        ? donacion.getBienADonar().getCantidad()
+                        : null;
+
+        Double pesoTotal =
+                (bien != null && bien.getPesoKg() != null && cantidad != null)
+                        ? bien.getPesoKg() * cantidad
+                        : null;
+
+        Double volumenTotal =
+                (bien != null && bien.getVolumenM3() != null && cantidad != null)
+                        ? bien.getVolumenM3() * cantidad
+                        : null;
+
+        DonacionParaLogisticaEventoDTO evento =
+                new DonacionParaLogisticaEventoDTO(
+                        donacion.getId_donacion_resultante(),
+                        bien != null ? bien.getDescripcion() : null,
+                        cantidad,
+                        pesoTotal,
+                        volumenTotal,
+                        entidad.getId_entidad_beneficiaria(),
+                        entidad.getRazonSocial(),
+                        entidad.getDireccion(),
+                        entidad.getLatitud(),
+                        entidad.getLongitud(),
+                        destinatarioDeEntidad(entidad),
+                        donante.getId(),
+                        destinatarioDonante
+                );
 
         publicadorDonacionParaLogistica.publicar(evento);
     }
@@ -157,14 +189,26 @@ public class PropuestaService {
                 || donacion.getBienADonar().getBien().getSubcategoria().getCategoria() == null) {
             return null;
         }
-        return donacion.getBienADonar().getBien().getSubcategoria().getCategoria().getNombre();
+
+        return donacion
+                .getBienADonar()
+                .getBien()
+                .getSubcategoria()
+                .getCategoria()
+                .getNombre();
     }
 
     private Long fechaEpochMillisDe(DonacionResultante donacion) {
-        if (donacion.getHistorialEstados() == null || donacion.getHistorialEstados().isEmpty()) {
+        if (donacion.getHistorialEstados() == null
+                || donacion.getHistorialEstados().isEmpty()) {
             return null;
         }
-        return donacion.getHistorialEstados().get(0).getFechaCambio().getTime();
+
+        return donacion
+                .getHistorialEstados()
+                .get(0)
+                .getFechaCambio()
+                .getTime();
     }
 
     private void validarPropuestaNoAsignada(PropuestaAsignacion propuesta) {
@@ -176,12 +220,21 @@ public class PropuestaService {
         }
     }
 
-    private void validarEntidadEsCandidata(PropuestaAsignacion propuesta, UUID idEntidad) {
-        boolean esCandidata = propuesta.getPosiblesRankings()
+    private void validarEntidadEsCandidata(
+            PropuestaAsignacion propuesta,
+            UUID idEntidad
+    ) {
+        boolean esCandidata = propuesta
+                .getPosiblesRankings()
                 .stream()
                 .flatMap(ranking -> ranking.getNecesidades().stream())
                 .anyMatch(necesidadPuntuada ->
-                        idEntidad.equals(necesidadPuntuada.necesidad().getEntidad().getId_entidad_beneficiaria())
+                        idEntidad.equals(
+                                necesidadPuntuada
+                                        .necesidad()
+                                        .getEntidad()
+                                        .getId_entidad_beneficiaria()
+                        )
                 );
 
         if (!esCandidata) {
@@ -211,28 +264,40 @@ public class PropuestaService {
         evento.agregarDato("donacion", descripcionDonacion);
         evento.agregarDato("entidad", entidad.getRazonSocial());
 
-        publicadorEventos.publicarEventoDeDonaciones("donacion.asignada", evento);
+        publicadorEventos.publicarEventoDeDonaciones(
+                "donacion.asignada",
+                evento
+        );
     }
 
     private DestinatarioNotificacionDTO publicarNotificacionDonante(
             Donante donante,
             PropuestaAsignacion propuesta
     ) {
-        DestinatarioNotificacionDTO destinatario = destinatarioDeDonante(donante);
+        DestinatarioNotificacionDTO destinatario =
+                destinatarioDeDonante(donante);
 
         EventoNotificacionDTO evento = new EventoNotificacionDTO(
                 "donacion.asignada.donante",
                 destinatario
         );
 
-        evento.agregarDato("entidad", propuesta.getEntidadFinal().getRazonSocial());
+        evento.agregarDato(
+                "entidad",
+                propuesta.getEntidadFinal().getRazonSocial()
+        );
 
-        publicadorEventos.publicarEventoDeDonaciones("donacion.asignada", evento);
+        publicadorEventos.publicarEventoDeDonaciones(
+                "donacion.asignada",
+                evento
+        );
 
         return destinatario;
     }
 
-    private DestinatarioNotificacionDTO destinatarioDeDonante(Donante donante) {
+    private DestinatarioNotificacionDTO destinatarioDeDonante(
+            Donante donante
+    ) {
         PerfilDeContacto perfil = donante.getPerfilDeContacto();
         Contacto contactoPreferido = perfil.getContactoPredeterminado();
 
@@ -241,11 +306,15 @@ public class PropuestaService {
                 contactoPorTipo(perfil, TipoContacto.EMAIL),
                 contactoPorTipo(perfil, TipoContacto.SMS),
                 contactoPorTipo(perfil, TipoContacto.WHATSAPP),
-                contactoPreferido != null ? contactoPreferido.getTipo().name() : null
+                contactoPreferido != null
+                        ? contactoPreferido.getTipo().name()
+                        : null
         );
     }
 
-    private DestinatarioNotificacionDTO destinatarioDeEntidad(EntidadBeneficiaria entidad) {
+    private DestinatarioNotificacionDTO destinatarioDeEntidad(
+            EntidadBeneficiaria entidad
+    ) {
         Representante representante = entidad.getRepresentantes().get(0);
         PerfilDeContacto perfil = representante.getMedioContacto();
         Contacto contactoPreferido = perfil.getContactoPredeterminado();
@@ -255,16 +324,22 @@ public class PropuestaService {
                 contactoPorTipo(perfil, TipoContacto.EMAIL),
                 contactoPorTipo(perfil, TipoContacto.SMS),
                 contactoPorTipo(perfil, TipoContacto.WHATSAPP),
-                contactoPreferido != null ? contactoPreferido.getTipo().name() : null
+                contactoPreferido != null
+                        ? contactoPreferido.getTipo().name()
+                        : null
         );
     }
 
-    private String contactoPorTipo(PerfilDeContacto perfil, TipoContacto tipo) {
+    private String contactoPorTipo(
+            PerfilDeContacto perfil,
+            TipoContacto tipo
+    ) {
         if (perfil == null || perfil.getContactos() == null) {
             return null;
         }
 
-        return perfil.getContactos()
+        return perfil
+                .getContactos()
                 .stream()
                 .filter(contacto -> tipo.equals(contacto.getTipo()))
                 .map(Contacto::getContacto)
@@ -277,7 +352,8 @@ public class PropuestaService {
             return donante.getNombre();
         }
 
-        if (donante.getRazonSocial() != null && !donante.getRazonSocial().isBlank()) {
+        if (donante.getRazonSocial() != null
+                && !donante.getRazonSocial().isBlank()) {
             return donante.getRazonSocial();
         }
 
