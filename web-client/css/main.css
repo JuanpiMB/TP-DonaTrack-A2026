@@ -42,10 +42,8 @@
 @import url("componentes/campo-opcion.css");
 @import url("componentes/selector-tipo.css");
 @import url("componentes/mensaje-error.css");
-@import url("componentes/toast.css");
 @import url("componentes/banner.css");
 @import url("componentes/modal.css");
-@import url("componentes/skeleton.css");
 @import url("componentes/spinner.css");
 @import url("componentes/estado-vacio.css");
 @import url("componentes/mapa.css");
@@ -64,6 +62,7 @@
 @import url("paginas/auth.css");
 @import url("paginas/administrador.css");
 @import url("paginas/legal.css");
+@import url("paginas/publico.css");
 @import url("paginas/donante.css");
 @import url("paginas/entidad.css");
 @import url("paginas/estilos.css");
