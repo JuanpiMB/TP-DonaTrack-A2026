@@ -14,7 +14,6 @@
 @import url("base/accesibilidad.css");
 
 /* Layout */
-@import url("layout/contenedor.css");
 @import url("layout/grilla.css");
 @import url("layout/panel.css");
 @import url("layout/barra-sesion.css");
@@ -32,6 +31,7 @@
 @import url("componentes/card-entidad.css");
 @import url("componentes/necesidad.css");
 @import url("componentes/ficha-datos.css");
+@import url("componentes/perfil.css");
 @import url("componentes/metrica.css");
 @import url("componentes/linea-tiempo.css");
 @import url("componentes/galeria-fotos.css");
@@ -54,6 +54,7 @@
 @import url("componentes/insignia.css");
 @import url("componentes/actividad.css");
 @import url("componentes/ranking.css");
+@import url("componentes/tabla.css");
 @import url("componentes/invitacion.css");
 @import url("componentes/jerarquia.css");
 
