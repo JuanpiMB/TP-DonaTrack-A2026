@@ -7,10 +7,11 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record RutaRequest(
-		Long idRuta,
+		UUID idRuta,
 
 		@NotNull(message = "La fecha de la ruta es obligatoria")
 		LocalDate fecha,
@@ -24,6 +25,6 @@ public record RutaRequest(
 		List<String> destinos,
 
 		@NotNull(message = "El id del camión es obligatorio")
-		Long idCamion
+		UUID idCamion
 ) {
 }

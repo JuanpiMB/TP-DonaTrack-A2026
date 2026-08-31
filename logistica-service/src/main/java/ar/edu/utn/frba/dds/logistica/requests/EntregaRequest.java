@@ -7,10 +7,11 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record EntregaRequest(
-		Long idEntrega,
+		UUID idEntrega,
 
 		@NotNull(message = "El estado de la entrega es obligatorio")
 		EstadoEntrega estadoEntrega,
@@ -29,14 +30,14 @@ public record EntregaRequest(
 		Integer orden,
 
 		@NotEmpty(message = "La entrega debe tener al menos una donación resultante asociada")
-		List<Long> idsDonacionesResultantes,
+		List<UUID> idsDonacionesResultantes,
 
 		@NotNull(message = "El id del camión es obligatorio")
-		Long idCamion,
+		UUID idCamion,
 
-		Long idRuta,
+		UUID idRuta,
 
 		@NotNull(message = "El id de la entidad beneficiaria es obligatorio")
-		Long idEntidadBeneficiaria
+		UUID idEntidadBeneficiaria
 ) {
 }

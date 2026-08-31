@@ -8,6 +8,7 @@ import ar.edu.utn.frba.dds.logistica.services.RutaService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +34,7 @@ public class RutaController {
 	}
 
 	@GetMapping("/{idRuta}")
-	public ResponseEntity<?> obtenerRuta(@PathVariable Long idRuta) {
+	public ResponseEntity<?> obtenerRuta(@PathVariable UUID idRuta) {
 		Ruta ruta = rutaService.obtenerRuta(idRuta);
 
 		return ResponseEntity.ok(Map.of(
@@ -43,7 +44,7 @@ public class RutaController {
 	}
 
 	@GetMapping("/{idRuta}/mapa")
-	public ResponseEntity<?> obtenerMapaRuta(@PathVariable Long idRuta) {
+	public ResponseEntity<?> obtenerMapaRuta(@PathVariable UUID idRuta) {
 		Ruta ruta = rutaService.obtenerRuta(idRuta);
 
 		return ResponseEntity.ok(Map.of(
@@ -64,7 +65,7 @@ public class RutaController {
 	}
 
 	@PostMapping("/{idRuta}/iniciar")
-	public ResponseEntity<?> iniciarRuta(@PathVariable Long idRuta) {
+	public ResponseEntity<?> iniciarRuta(@PathVariable UUID idRuta) {
 		Ruta rutaIniciada = rutaService.iniciarRuta(idRuta);
 
 		return ResponseEntity.ok(Map.of(
@@ -76,7 +77,7 @@ public class RutaController {
 
 	@PutMapping("/{idRuta}")
 	public ResponseEntity<?> modificarRuta(
-			@PathVariable Long idRuta,
+			@PathVariable UUID idRuta,
 			@Valid @RequestBody RutaRequest request
 	) {
 		Ruta rutaModificada = rutaService.modificarRuta(idRuta, request);
@@ -88,7 +89,7 @@ public class RutaController {
 	}
 
 	@DeleteMapping("/{idRuta}")
-	public ResponseEntity<?> eliminarRuta(@PathVariable Long idRuta) {
+	public ResponseEntity<?> eliminarRuta(@PathVariable UUID idRuta) {
 		Ruta rutaEliminada = rutaService.eliminarRuta(idRuta);
 
 		return ResponseEntity.ok(Map.of(
@@ -99,7 +100,7 @@ public class RutaController {
 
 	@PatchMapping("/{idRuta}")
 	public ResponseEntity<?> cambiarEstado(
-			@PathVariable Long idRuta,
+			@PathVariable UUID idRuta,
 			@Valid @RequestBody CambioEstadoRutaRequest request
 	) {
 		Ruta ruta = rutaService.cambiarEstado(idRuta, request);
@@ -112,7 +113,7 @@ public class RutaController {
 
 	@PostMapping("/{idRuta}/posicion")
 	public ResponseEntity<?> actualizarPosicion(
-			@PathVariable Long idRuta,
+			@PathVariable UUID idRuta,
 			@Valid @RequestBody PosicionRequest request
 	) {
 		Ruta ruta = rutaService.actualizarPosicion(idRuta, request);

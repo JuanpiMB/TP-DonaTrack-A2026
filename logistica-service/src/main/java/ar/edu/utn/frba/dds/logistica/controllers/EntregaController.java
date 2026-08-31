@@ -9,6 +9,7 @@ import ar.edu.utn.frba.dds.logistica.services.EntregaService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,7 +35,7 @@ public class EntregaController {
 	}
 
 	@GetMapping("/{idEntrega}")
-	public ResponseEntity<?> obtenerEntrega(@PathVariable Long idEntrega) {
+	public ResponseEntity<?> obtenerEntrega(@PathVariable UUID idEntrega) {
 		Entrega entrega = entregaService.obtenerEntrega(idEntrega);
 
 		return ResponseEntity.ok(Map.of(
@@ -55,7 +56,7 @@ public class EntregaController {
 
 	@PostMapping("/{idEntrega}/confirmada")
 	public ResponseEntity<?> confirmarRecepcion(
-			@PathVariable Long idEntrega,
+			@PathVariable UUID idEntrega,
 			@RequestBody(required = false) ConfirmarEntregaRequest request
 	) {
 		List<String> fotos = request != null ? request.fotos() : List.of();
@@ -71,7 +72,7 @@ public class EntregaController {
 
 	@PostMapping("/{idEntrega}/no-satisfactoria")
 	public ResponseEntity<?> marcarNoSatisfactoria(
-			@PathVariable Long idEntrega,
+			@PathVariable UUID idEntrega,
 			@Valid @RequestBody EntregaNoSatisfactoriaRequest request
 	) {
 		Entrega entregaNoSatisfactoria = entregaService.marcarEntregaNoSatisfactoria(
@@ -89,7 +90,7 @@ public class EntregaController {
 
 	@PutMapping("/{idEntrega}")
 	public ResponseEntity<?> modificarEntrega(
-			@PathVariable Long idEntrega,
+			@PathVariable UUID idEntrega,
 			@Valid @RequestBody EntregaRequest request
 	) {
 		Entrega entregaModificada = entregaService.modificarEntrega(idEntrega, request);
@@ -101,7 +102,7 @@ public class EntregaController {
 	}
 
 	@DeleteMapping("/{idEntrega}")
-	public ResponseEntity<?> eliminarEntrega(@PathVariable Long idEntrega) {
+	public ResponseEntity<?> eliminarEntrega(@PathVariable UUID idEntrega) {
 		Entrega entregaEliminada = entregaService.eliminarEntrega(idEntrega);
 
 		return ResponseEntity.ok(Map.of(
@@ -112,7 +113,7 @@ public class EntregaController {
 
 	@PatchMapping("/{idEntrega}")
 	public ResponseEntity<?> cambiarEstado(
-			@PathVariable Long idEntrega,
+			@PathVariable UUID idEntrega,
 			@Valid @RequestBody CambioEstadoEntregaRequest cambioEstadoEntregaRequest
 	) {
 		Entrega entrega = entregaService.cambiarEstado(idEntrega, cambioEstadoEntregaRequest);
