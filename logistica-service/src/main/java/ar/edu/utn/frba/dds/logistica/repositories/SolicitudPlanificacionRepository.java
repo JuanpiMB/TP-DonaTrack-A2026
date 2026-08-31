@@ -1,33 +1,38 @@
 package ar.edu.utn.frba.dds.logistica.repositories;
 
+import static dev.morphia.query.experimental.filters.Filters.eq;
+
 import ar.edu.utn.frba.dds.logistica.domain.SolicitudPlanificacion;
+import dev.morphia.Datastore;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class SolicitudPlanificacionRepository {
 
-  private final List<SolicitudPlanificacion> solicitudes = new ArrayList<>();
-  private final AtomicLong contador = new AtomicLong(1);
+  private final Datastore datastore;
+
+  public SolicitudPlanificacionRepository(Datastore datastore) {
+    this.datastore = datastore;
+  }
 
   public SolicitudPlanificacion guardar(SolicitudPlanificacion solicitud) {
-    if (solicitud.getId() == null) {
-      solicitud.setId(contador.getAndIncrement());
+    if(solicitud.getId() == null){
+      solicitud.setId(UUID.randomUUID());
     }
-    solicitudes.add(solicitud);
-    return solicitud;
+    return datastore.save(solicitud);
   }
 
   public List<SolicitudPlanificacion> obtenerTodas() {
-    return solicitudes;
+    return datastore.find(SolicitudPlanificacion.class).iterator().toList();
   }
 
   public SolicitudPlanificacion buscarPorRequestId(String requestId) {
-    return solicitudes.stream()
-        .filter(solicitud -> requestId.equals(solicitud.getRequestId()))
-        .findFirst()
-        .orElse(null);
+    return datastore.find(SolicitudPlanificacion.class)
+        .filter(eq("requestId", requestId))
+        .first();
   }
 }

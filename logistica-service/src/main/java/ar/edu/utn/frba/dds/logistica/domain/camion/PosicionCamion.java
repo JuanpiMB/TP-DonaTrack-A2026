@@ -4,6 +4,7 @@ import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
 import dev.morphia.annotations.Indexed;
 import java.time.LocalDateTime;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +18,7 @@ public class PosicionCamion {
     @Id
     private ObjectId id;
     @Indexed
-    private Long idRuta;
+    private UUID idRuta;
 
     private Double latitud;
     private Double longitud;

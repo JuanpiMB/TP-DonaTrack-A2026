@@ -9,6 +9,7 @@ import dev.morphia.annotations.Transient;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,7 +21,7 @@ import lombok.NoArgsConstructor;
 @Entity("ruta")
 public class Ruta {
     @Id
-    private Long idRuta;
+    private UUID idRuta;
 
     private LocalDate fecha;
 
@@ -33,7 +34,7 @@ public class Ruta {
     private List<String> destinos;
 
     @Indexed
-    private Long idCamion;
+    private UUID idCamion;
 
     public void iniciar() {
         this.estadoRuta = EstadoRuta.EN_CURSO;
