@@ -7,13 +7,9 @@ import ar.edu.utn.frba.dds.logistica.messaging.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
 import ar.edu.utn.frba.dds.logistica.services.ports.IntegracionDonaciones;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.stereotype.Component;
 
-/**
- * Implementación de la integración con Donaciones vía read-model por eventos.
- * Lee las donaciones asignadas del store local (alimentado por RabbitMQ) y pide
- * los cambios de estado publicando eventos hacia Donaciones.
- */
 @Component
 public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
 
@@ -49,7 +45,7 @@ public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
   }
 
   @Override
-  public void marcarListaParaEntregar(Long idDonacion) {
+  public void marcarListaParaEntregar(UUID idDonacion) {
     publicadorCambioEstado.publicar(new CambioEstadoDonacionEventoDTO(
         idDonacion,
         "LISTA_PARA_EMTREGAR",

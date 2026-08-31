@@ -69,7 +69,6 @@ public class EntregaService {
 	public Entrega crearEntrega(EntregaRequest request) {
 		validarRequestCreacion(request);
 
-		// El id lo asigna EntregaRepository.guardarEntrega() con UUID.randomUUID().
 		Entrega entrega = construirEntregaDesdeRequest(request, null);
 		entrega.setHistorial(generarHistorialInicial(request.estadoEntrega()));
 
@@ -399,13 +398,6 @@ public class EntregaService {
 	}
 
 	private void validarRequestCreacion(EntregaRequest request) {
-		if (request.idEntrega() == null || request.idEntrega() <= 0) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El id de la entrega debe ser mayor a cero"
-			);
-		}
-
 		validarRequestModificacion(request);
 	}
 
@@ -445,17 +437,17 @@ public class EntregaService {
 			);
 		}
 
-		if (request.idCamion() == null || request.idCamion() <= 0) {
+		if (request.idCamion() == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
-					"El id del camión debe ser mayor a cero"
+					"El id del camión es obligatorio"
 			);
 		}
 
-		if (request.idEntidadBeneficiaria() == null || request.idEntidadBeneficiaria() <= 0) {
+		if (request.idEntidadBeneficiaria() == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
-					"El id de la entidad beneficiaria debe ser mayor a cero"
+					"El id de la entidad beneficiaria es obligatorio"
 			);
 		}
 	}
