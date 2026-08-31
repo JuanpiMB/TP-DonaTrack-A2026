@@ -16,7 +16,7 @@ public class Destinatario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id_destinatario;
+    private UUID idDestinatario;
 
     @Column
     @NonNull private String nombre;
