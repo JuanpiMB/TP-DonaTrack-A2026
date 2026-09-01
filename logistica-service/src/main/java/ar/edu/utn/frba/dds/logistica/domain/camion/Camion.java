@@ -2,11 +2,14 @@ package ar.edu.utn.frba.dds.logistica.domain.camion;
 
 import dev.morphia.annotations.Entity;
 import dev.morphia.annotations.Id;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 
 @Data
+@NoArgsConstructor
 @AllArgsConstructor
 @Entity("camion")
 public class Camion {
@@ -17,7 +20,7 @@ public class Camion {
     Boolean activo;
 
     @Id
-    Long idCamion; //
+    UUID idCamion; //
 
     public boolean estaDisponible(){
         return true;

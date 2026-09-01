@@ -12,6 +12,7 @@ import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.messaging.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
+import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
@@ -21,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -59,7 +61,7 @@ public class EntregaService {
 		return entregaRepository.obtenerEntregas();
 	}
 
-	public Entrega obtenerEntrega(Long idEntrega) {
+	public Entrega obtenerEntrega(UUID idEntrega) {
 		validarId(idEntrega);
 		return entregaRepository.buscarEntregaPorId(idEntrega);
 	}
@@ -67,20 +69,13 @@ public class EntregaService {
 	public Entrega crearEntrega(EntregaRequest request) {
 		validarRequestCreacion(request);
 
-		if (entregaRepository.existeEntregaConId(request.idEntrega())) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"Ya existe una entrega con ese id"
-			);
-		}
-
-		Entrega entrega = construirEntregaDesdeRequest(request, request.idEntrega());
+		Entrega entrega = construirEntregaDesdeRequest(request, null);
 		entrega.setHistorial(generarHistorialInicial(request.estadoEntrega()));
 
 		return entregaRepository.guardarEntrega(entrega);
 	}
 
-	public Entrega modificarEntrega(Long idEntrega, EntregaRequest request) {
+	public Entrega modificarEntrega(UUID idEntrega, EntregaRequest request) {
 		validarId(idEntrega);
 		validarRequestModificacion(request);
 
@@ -102,12 +97,12 @@ public class EntregaService {
 		return entregaRepository.modificarEntrega(entregaModificada);
 	}
 
-	public Entrega eliminarEntrega(Long idEntrega) {
+	public Entrega eliminarEntrega(UUID idEntrega) {
 		validarId(idEntrega);
 		return entregaRepository.eliminarEntrega(idEntrega);
 	}
 
-	public Entrega confirmarRecepcion(Long idEntrega, List<String> fotos) {
+	public Entrega confirmarRecepcion(UUID idEntrega, List<String> fotos) {
 		validarId(idEntrega);
 
 		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
@@ -124,7 +119,7 @@ public class EntregaService {
 	}
 
 	public Entrega marcarEntregaNoSatisfactoria(
-			Long idEntrega,
+			UUID idEntrega,
 			String motivo,
 			Boolean replanificable
 	) {
@@ -150,7 +145,7 @@ public class EntregaService {
 	}
 
 	private void marcarDonacionesComoEntregadas(Entrega entrega) {
-		for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
+		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 			publicadorCambioEstado.publicar(new CambioEstadoDonacionEventoDTO(
 					idDonacionResultante,
 					"ENTREGADA",
@@ -160,7 +155,7 @@ public class EntregaService {
 	}
 
 	private void marcarDonacionesComoEntregaFallida(Entrega entrega, String motivo) {
-		for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
+		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 			publicadorCambioEstado.publicar(new CambioEstadoDonacionEventoDTO(
 					idDonacionResultante,
 					"ENTREGA_FALLIDA",
@@ -181,9 +176,9 @@ public class EntregaService {
 
 	private void publicarNotificacionesEntregaExitosaParaDonantes(Entrega entrega) {
 		String entidadRazonSocial = entidadRazonSocialDe(entrega);
-		Set<Long> idsDonantesNotificados = new HashSet<>();
+		Set<UUID> idsDonantesNotificados = new HashSet<>();
 
-		for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
+		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 			DonacionAsignadaLogistica datos = datosDe(idDonacionResultante);
 
 			if (idsDonantesNotificados.contains(datos.donanteId())) {
@@ -222,9 +217,9 @@ public class EntregaService {
 			Boolean replanificable
 	) {
 		String entidadRazonSocial = entidadRazonSocialDe(entrega);
-		Set<Long> idsDonantesNotificados = new HashSet<>();
+		Set<UUID> idsDonantesNotificados = new HashSet<>();
 
-		for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
+		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 			DonacionAsignadaLogistica datos = datosDe(idDonacionResultante);
 
 			if (idsDonantesNotificados.contains(datos.donanteId())) {
@@ -302,7 +297,7 @@ public class EntregaService {
 				+ fechaHora.format(DateTimeFormatter.ofPattern("yyyyMMddHHmm"));
 	}
 
-	private DonacionAsignadaLogistica datosDe(Long idDonacionResultante) {
+	private DonacionAsignadaLogistica datosDe(UUID idDonacionResultante) {
 		return donacionesAsignadas.buscarPorId(idDonacionResultante)
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND,
@@ -319,7 +314,7 @@ public class EntregaService {
 		return datosDe(primerIdDonacionResultante(entrega)).entidadRazonSocial();
 	}
 
-	private Long primerIdDonacionResultante(Entrega entrega) {
+	private UUID primerIdDonacionResultante(Entrega entrega) {
 		if (entrega.getIdsDonacionesResultantes() == null || entrega.getIdsDonacionesResultantes().isEmpty()) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
@@ -339,7 +334,7 @@ public class EntregaService {
 		);
 	}
 
-	private String obtenerPatenteCamion(Long idCamion) {
+	private String obtenerPatenteCamion(UUID idCamion) {
 		try {
 			Camion camion = camionRepository.buscarCamionPorId(idCamion);
 			return camion.getPatente();
@@ -348,7 +343,7 @@ public class EntregaService {
 		}
 	}
 
-	public Entrega construirEntregaDesdeRequest(EntregaRequest request, Long idEntrega) {
+	public Entrega construirEntregaDesdeRequest(EntregaRequest request, UUID idEntrega) {
 		return new Entrega(idEntrega,request.estadoEntrega(),request.direccionEntrega(),
 				request.fechaEntrega(),
 				request.justificacion(),
@@ -362,14 +357,14 @@ public class EntregaService {
 		);
 	}
 
-	private Entrega marcarNoRecibida(Long idEntrega, String justificacion) {
+	private Entrega marcarNoRecibida(UUID idEntrega, String justificacion) {
 		validarId(idEntrega);
 		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
 		entrega.marcarNoRecibida(justificacion);
 		return entrega;
 	}
 
-	public Entrega cambiarEstado(Long idEntrega, CambioEstadoEntregaRequest request) {
+	public Entrega cambiarEstado(UUID idEntrega, CambioEstadoEntregaRequest request) {
 		if (request.estadoEntrega() == EstadoEntrega.RECIBIDA) {
 			if (request.fotos() == null || request.fotos().isEmpty()) {
 				throw new ResponseStatusException(
@@ -403,13 +398,6 @@ public class EntregaService {
 	}
 
 	private void validarRequestCreacion(EntregaRequest request) {
-		if (request.idEntrega() == null || request.idEntrega() <= 0) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El id de la entrega debe ser mayor a cero"
-			);
-		}
-
 		validarRequestModificacion(request);
 	}
 
@@ -449,26 +437,26 @@ public class EntregaService {
 			);
 		}
 
-		if (request.idCamion() == null || request.idCamion() <= 0) {
+		if (request.idCamion() == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
-					"El id del camión debe ser mayor a cero"
+					"El id del camión es obligatorio"
 			);
 		}
 
-		if (request.idEntidadBeneficiaria() == null || request.idEntidadBeneficiaria() <= 0) {
+		if (request.idEntidadBeneficiaria() == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
-					"El id de la entidad beneficiaria debe ser mayor a cero"
+					"El id de la entidad beneficiaria es obligatorio"
 			);
 		}
 	}
 
-	private void validarId(Long idEntrega) {
-		if (idEntrega == null || idEntrega <= 0) {
+	private void validarId(UUID idEntrega) {
+		if (idEntrega == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
-					"El id de la entrega debe ser mayor a cero"
+					"El id de la entrega es obligatorio"
 			);
 		}
 	}

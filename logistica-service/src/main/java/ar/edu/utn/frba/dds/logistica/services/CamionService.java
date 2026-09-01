@@ -3,6 +3,7 @@ import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
 import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CamionRequest;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,19 +20,12 @@ public class CamionService {
 		return camionRepository.obtenerCamiones();
 	}
 
-	public Camion obtenerCamion(Long id){
+	public Camion obtenerCamion(UUID id){
 		return camionRepository.buscarCamionPorId(id);
 	}
 
 	public Camion crearCamion(CamionRequest request){
 		validarRequestCreacion(request);
-
-		if (camionRepository.existeCamionConId(request.idCamion())) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"Ya existe un camion con ese id"
-			);
-		}
 
 		Camion camion =  new Camion(
 				request.patente(),
@@ -39,13 +33,13 @@ public class CamionService {
 				request.alturaM(),
 				request.capacidadCargaKG(),
 				request.activo() != null ? request.activo() : true,
-				request.idCamion()
+				null
 		);
 		return camionRepository.guardarCamion(camion);
 	}
 
 
-	public Camion modificarCamion(Long id, CamionRequest request){
+	public Camion modificarCamion(UUID id, CamionRequest request){
 		validarId(id);
 		validarRequestModificacion(request);
 
@@ -61,19 +55,14 @@ public class CamionService {
 		return camionRepository.modificarCamion(camion);
 	}
 
-	public Camion eliminarCamion(Long idCamion){
+	public Camion eliminarCamion(UUID idCamion){
 		validarId(idCamion);
 		return camionRepository.eliminarCamion(idCamion);
 	}
 
+	// El id lo genera CamionRepository.guardarCamion() con UUID.randomUUID(), asi que ya no
+	// se valida ni se toma del request.
 	private void validarRequestCreacion(CamionRequest request) {
-		if (request.idCamion() == null || request.idCamion() <= 0) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El id del camión debe ser mayor a cero"
-			);
-		}
-
 		validarRequestModificacion(request);
 	}
 
@@ -107,11 +96,11 @@ public class CamionService {
 		}
 	}
 
-	private void validarId(Long idCamion) {
-		if (idCamion == null || idCamion <= 0) {
+	private void validarId(UUID idCamion) {
+		if (idCamion == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
-					"El id del camión debe ser mayor a cero"
+					"El id del camión es obligatorio"
 			);
 		}
 	}

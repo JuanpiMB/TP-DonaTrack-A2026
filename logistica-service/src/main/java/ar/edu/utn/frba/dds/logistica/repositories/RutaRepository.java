@@ -1,8 +1,12 @@
 package ar.edu.utn.frba.dds.logistica.repositories;
 
+import static dev.morphia.query.experimental.filters.Filters.eq;
+
 import ar.edu.utn.frba.dds.logistica.domain.Ruta;
+import dev.morphia.Datastore;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import lombok.Data;
 import lombok.NonNull;
 import org.springframework.http.HttpStatus;
@@ -13,47 +17,47 @@ import org.springframework.web.server.ResponseStatusException;
 @Data
 public class RutaRepository {
 
-	@NonNull
-	private List<Ruta> rutas = new ArrayList<>();
+	private final Datastore datastore;
 
-	public List<Ruta> obtenerRutas() {
-		return rutas;
+	public RutaRepository(Datastore datastore) {
+		this.datastore = datastore;
 	}
 
-	public Ruta buscarRutaPorId(Long idRuta) {
-		return rutas.stream()
-				.filter(ruta -> ruta.getIdRuta().equals(idRuta))
-				.findFirst()
-				.orElseThrow(() -> new ResponseStatusException(
-						HttpStatus.NOT_FOUND,
-						"La ruta no fue encontrada"
-				));
+	public List<Ruta> obtenerRutas() {
+		return datastore.find(Ruta.class).iterator().toList();
+	}
+
+	public Ruta buscarRutaPorId(UUID idRuta) {
+		Ruta ruta = datastore.find(Ruta.class)
+				.filter(eq("idRuta", idRuta))
+				.first();
+
+		if (ruta == null) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "La ruta no fue encontrada");
+		}
+
+		return ruta;
 	}
 
 	public Ruta guardarRuta(Ruta ruta) {
-		rutas.add(ruta);
-		return ruta;
+		if (ruta.getIdRuta() == null) {
+			ruta.setIdRuta(UUID.randomUUID());
+		}
+		return datastore.save(ruta);
 	}
 
 	public Ruta modificarRuta(Ruta datos) {
-		Ruta ruta = buscarRutaPorId(datos.getIdRuta());
-
-		ruta.setFecha(datos.getFecha());
-		ruta.setEstadoRuta(datos.getEstadoRuta());
-		ruta.setPosicionCamion(datos.getPosicionCamion());
-		ruta.setDestinos(datos.getDestinos());
-		ruta.setIdCamion(datos.getIdCamion());
-
-		return ruta;
+		buscarRutaPorId(datos.getIdRuta());
+		return datastore.save(datos);
 	}
 
-	public Ruta eliminarRuta(Long idRuta) {
+	public Ruta eliminarRuta(UUID idRuta) {
 		Ruta ruta = buscarRutaPorId(idRuta);
-		rutas.remove(ruta);
+		datastore.delete(ruta);
 		return ruta;
 	}
 
-	public boolean existeRutaConId(Long idRuta) {
-		return rutas.stream().anyMatch(ruta -> ruta.getIdRuta().equals(idRuta));
+	public boolean existeRutaConId(UUID idRuta) {
+		return datastore.find(Ruta.class).filter(eq("idRuta", idRuta)).count() > 0;
 	}
 }

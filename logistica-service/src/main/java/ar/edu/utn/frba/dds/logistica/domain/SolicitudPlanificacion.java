@@ -1,17 +1,24 @@
 package ar.edu.utn.frba.dds.logistica.domain;
 
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoSolicitud;
+import dev.morphia.annotations.Entity;
+import dev.morphia.annotations.Id;
+import dev.morphia.annotations.Index;
+import dev.morphia.annotations.Indexed;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
+@Entity("solicitud_planificacion")
 public class SolicitudPlanificacion {
-
-  private Long id;
+  @Id
+  private UUID id;
+  @Indexed
   private String requestId;
   private LocalDate fechaJornada;
   private List<EntregaPlanificable> entregas;

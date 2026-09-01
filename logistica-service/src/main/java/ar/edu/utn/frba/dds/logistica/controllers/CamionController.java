@@ -7,6 +7,7 @@ import ar.edu.utn.frba.dds.logistica.services.CamionService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -38,7 +39,7 @@ public class CamionController {
 	}
 
 	@GetMapping("/{idCamion}")
-	public ResponseEntity<?> obtenerCamion(@PathVariable Long idCamion){
+	public ResponseEntity<?> obtenerCamion(@PathVariable UUID idCamion){
 		Camion camion = camionService.obtenerCamion(idCamion);
 
 		return ResponseEntity.ok(Map.of(
@@ -59,7 +60,7 @@ public class CamionController {
 
 	@PutMapping("/{idCamion}")
 	public ResponseEntity<?> modificarCamion(
-			@PathVariable Long idCamion,
+			@PathVariable UUID idCamion,
 			@Valid @RequestBody CamionRequest request
 		) {
 		Camion camionModificado = camionService.modificarCamion(idCamion, request);
@@ -71,7 +72,7 @@ public class CamionController {
 	}
 
 	@DeleteMapping("/{idCamion}")
-	public ResponseEntity<?> eliminarCamion(@PathVariable Long idCamion){
+	public ResponseEntity<?> eliminarCamion(@PathVariable UUID idCamion){
 		Camion camionEliminado = camionService.eliminarCamion(idCamion);
 
 		return ResponseEntity.ok(Map.of(
