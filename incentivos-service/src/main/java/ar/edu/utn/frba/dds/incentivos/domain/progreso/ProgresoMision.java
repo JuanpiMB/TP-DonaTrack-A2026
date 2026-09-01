@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.domain.progreso;
 
+import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.Mision;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.CollectionTable;
@@ -39,28 +40,48 @@ public class ProgresoMision {
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
+  @Column(name = "id_progreso_mision")
   private UUID idProgresoMision;
 
   @ManyToOne(fetch = FetchType.EAGER)
-  @JoinColumn(name = "mision_id", nullable = false)
+  @JoinColumn(
+          name = "mision_id",
+          nullable = false
+  )
   private Mision mision;
 
-  @Column(name = "donante_id", nullable = false)
-  private UUID donanteId;
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(
+          name = "donante_id",
+          nullable = false
+  )
+  private Donante donante;
 
-  @Column(nullable = false)
+  @Column(
+          name = "progreso_actual",
+          nullable = false
+  )
   private Double progresoActual = 0.0;
 
-  @Column(nullable = false)
+  @Column(
+          name = "objetivos_actuales",
+          nullable = false
+  )
   private int objetivosActuales = 0;
 
   @ElementCollection(fetch = FetchType.EAGER)
   @CollectionTable(
           name = "progreso_mision_categorias_donadas",
-          joinColumns = @JoinColumn(name = "progreso_mision_id")
+          joinColumns = @JoinColumn(
+                  name = "progreso_mision_id"
+          )
   )
-  @Column(name = "categoria", nullable = false)
-  private Set<String> categoriasDonadas = new HashSet<>();
+  @Column(
+          name = "categoria",
+          nullable = false
+  )
+  private Set<String> categoriasDonadas =
+          new HashSet<>();
 
   @Convert(converter = YearMonthConverter.class)
   @Column(name = "ultimo_mes_racha")
@@ -71,14 +92,28 @@ public class ProgresoMision {
 
   public ProgresoMision(
           Mision mision,
-          UUID donanteId
+          Donante donante
   ) {
+
+    if (mision == null) {
+      throw new IllegalArgumentException(
+              "La misión no puede ser null"
+      );
+    }
+
+    if (donante == null) {
+      throw new IllegalArgumentException(
+              "El donante no puede ser null"
+      );
+    }
+
     this.mision = mision;
-    this.donanteId = donanteId;
+    this.donante = donante;
   }
 
   public boolean estaCompletada() {
-    return objetivosActuales >= mision.getObjetivoMision();
+    return objetivosActuales
+            >= mision.getObjetivoMision();
   }
 
   @Converter

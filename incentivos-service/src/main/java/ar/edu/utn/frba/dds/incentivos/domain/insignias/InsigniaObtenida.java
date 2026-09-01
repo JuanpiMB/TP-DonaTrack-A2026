@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.domain.insignias;
 
+import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -32,14 +33,28 @@ public class InsigniaObtenida {
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
+  @Column(name = "id_insignia_obtenida")
   private UUID id;
 
-  @Column(
+  /*
+   * Relación definida en el DCL:
+   *
+   * InsigniaObtenida -> Donante
+   */
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(
           name = "donante_id",
           nullable = false
   )
-  private UUID donanteId;
+  private Donante donante;
 
+  /*
+   * Datos utilizados por el flujo de difusión
+   * de insignias mediante n8n.
+   *
+   * Los mantenemos porque actualmente son necesarios
+   * para generar la publicación.
+   */
   @Column(
           name = "donante_nombre",
           nullable = false
@@ -78,18 +93,35 @@ public class InsigniaObtenida {
   }
 
   public InsigniaObtenida(
-          UUID donanteId,
+          Donante donante,
           String donanteNombre,
           String handleBluesky,
           Insignia insignia,
           boolean esVisible
   ) {
-    this.donanteId = donanteId;
+
+    if (donante == null) {
+      throw new IllegalArgumentException(
+              "El donante no puede ser null"
+      );
+    }
+
+    if (insignia == null) {
+      throw new IllegalArgumentException(
+              "La insignia no puede ser null"
+      );
+    }
+
+    this.donante = donante;
     this.donanteNombre = donanteNombre;
     this.handleBluesky = handleBluesky;
     this.insignia = insignia;
     this.fechaObtencion = LocalDateTime.now();
     this.esVisible = esVisible;
     this.publicada = false;
+  }
+
+  public void marcarComoPublicada() {
+    this.publicada = true;
   }
 }

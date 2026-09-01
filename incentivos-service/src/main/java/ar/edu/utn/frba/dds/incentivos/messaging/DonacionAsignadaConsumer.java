@@ -2,7 +2,10 @@ package ar.edu.utn.frba.dds.incentivos.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
 import ar.edu.utn.frba.dds.incentivos.domain.actividad.ActividadDonacion;
+import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionDonacionesExitosas;
 import ar.edu.utn.frba.dds.incentivos.repositories.ActividadDonacionRepository;
+import ar.edu.utn.frba.dds.incentivos.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.incentivos.services.MisionesService;
 import jakarta.transaction.Transactional;
 import java.time.Instant;
@@ -16,21 +19,30 @@ import org.springframework.stereotype.Component;
 public class DonacionAsignadaConsumer {
 
     private final ActividadDonacionRepository actividadDonacionRepository;
+    private final DonanteRepository donanteRepository;
     private final MisionesService misionesService;
 
     public DonacionAsignadaConsumer(
             ActividadDonacionRepository actividadDonacionRepository,
+            DonanteRepository donanteRepository,
             MisionesService misionesService
     ) {
         this.actividadDonacionRepository = actividadDonacionRepository;
+        this.donanteRepository = donanteRepository;
         this.misionesService = misionesService;
     }
 
     @Transactional
-    @RabbitListener(queues = "${donatrack.rabbit.incentivos.queue}")
+    @RabbitListener(
+            queues = "${donatrack.rabbit.incentivos.queue}"
+    )
     public void recibir(DonacionAsignadaEventoDTO evento) {
 
         validarEvento(evento);
+
+        obtenerOCrearDonante(
+                evento.getDonanteId()
+        );
 
         Optional<ActividadDonacion> actividadExistente =
                 actividadDonacionRepository.obtenerPorDonacionId(
@@ -39,17 +51,31 @@ public class DonacionAsignadaConsumer {
 
         if (actividadExistente.isPresent()) {
 
+            ActividadDonacion actividad =
+                    actividadExistente.get();
+
+            String estadoAnterior =
+                    actividad.getEstado();
+
             actualizarActividad(
-                    actividadExistente.get(),
+                    actividad,
                     evento
+            );
+
+            evaluarEntregaSiCorresponde(
+                    evento,
+                    estadoAnterior
             );
 
             System.out.println(
                     "[INCENTIVOS] Evento de donación ya procesado."
-                            + " Se actualizó la actividad sin volver"
-                            + " a incrementar el progreso."
+                            + " Se actualizó la actividad."
                             + " donacionId="
                             + evento.getDonacionId()
+                            + ", estadoAnterior="
+                            + estadoAnterior
+                            + ", estadoNuevo="
+                            + evento.getEstado()
             );
 
             return;
@@ -68,6 +94,56 @@ public class DonacionAsignadaConsumer {
         );
     }
 
+    private void evaluarEntregaSiCorresponde(
+            DonacionAsignadaEventoDTO evento,
+            String estadoAnterior
+    ) {
+
+        boolean yaEstabaEntregada =
+                "ENTREGADA".equalsIgnoreCase(
+                        estadoAnterior
+                );
+
+        boolean ahoraEstaEntregada =
+                "ENTREGADA".equalsIgnoreCase(
+                        evento.getEstado()
+                );
+
+        if (yaEstabaEntregada || !ahoraEstaEntregada) {
+            return;
+        }
+
+        misionesService
+                .obtenerMisionActiva(
+                        evento.getDonanteId()
+                )
+                .filter(
+                        progreso ->
+                                progreso.getMision()
+                                        instanceof MisionDonacionesExitosas
+                )
+                .ifPresent(
+                        progreso ->
+                                misionesService.evaluarMisiones(
+                                        evento
+                                )
+                );
+    }
+
+    private void obtenerOCrearDonante(
+            java.util.UUID donanteId
+    ) {
+
+        if (donanteRepository.existePorId(donanteId)) {
+            return;
+        }
+
+        Donante donante =
+                new Donante(donanteId);
+
+        donanteRepository.guardar(donante);
+    }
+
     private void crearActividad(
             DonacionAsignadaEventoDTO evento
     ) {
@@ -76,7 +152,9 @@ public class DonacionAsignadaConsumer {
                 new ActividadDonacion(
                         evento.getDonacionId(),
                         evento.getDonanteId(),
-                        convertirFecha(evento.getFechaEpochMillis()),
+                        convertirFecha(
+                                evento.getFechaEpochMillis()
+                        ),
                         evento.getCantidad() != null
                                 ? evento.getCantidad()
                                 : 0,
@@ -87,7 +165,9 @@ public class DonacionAsignadaConsumer {
                         evento.getEntidadId()
                 );
 
-        actividadDonacionRepository.guardar(actividad);
+        actividadDonacionRepository.guardar(
+                actividad
+        );
     }
 
     private void actualizarActividad(
@@ -107,7 +187,9 @@ public class DonacionAsignadaConsumer {
             );
         }
 
-        actividadDonacionRepository.guardar(actividad);
+        actividadDonacionRepository.guardar(
+                actividad
+        );
     }
 
     private LocalDate convertirFecha(
@@ -120,7 +202,9 @@ public class DonacionAsignadaConsumer {
 
         return Instant
                 .ofEpochMilli(fechaEpochMillis)
-                .atZone(ZoneId.systemDefault())
+                .atZone(
+                        ZoneId.systemDefault()
+                )
                 .toLocalDate();
     }
 

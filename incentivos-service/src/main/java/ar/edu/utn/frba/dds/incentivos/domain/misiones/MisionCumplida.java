@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.domain.misiones;
 
+import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -35,6 +36,7 @@ public class MisionCumplida {
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
+  @Column(name = "id_mision_cumplida")
   private UUID idMisionCumplida;
 
   @ManyToOne(fetch = FetchType.EAGER)
@@ -44,11 +46,20 @@ public class MisionCumplida {
   )
   private Mision mision;
 
-  @Column(
+  /*
+   * Relación definida en el DCL:
+   *
+   * MisionCumplida -> Donante
+   *
+   * La tabla mision_cumplida tendrá la FK donante_id
+   * apuntando a donante.id_donante.
+   */
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(
           name = "donante_id",
           nullable = false
   )
-  private UUID donanteId;
+  private Donante donante;
 
   @Column(
           name = "fecha_cumplimiento",
@@ -58,10 +69,23 @@ public class MisionCumplida {
 
   public MisionCumplida(
           Mision mision,
-          UUID donanteId
+          Donante donante
   ) {
+
+    if (mision == null) {
+      throw new IllegalArgumentException(
+              "La misión no puede ser null"
+      );
+    }
+
+    if (donante == null) {
+      throw new IllegalArgumentException(
+              "El donante no puede ser null"
+      );
+    }
+
     this.mision = mision;
-    this.donanteId = donanteId;
+    this.donante = donante;
     this.fechaCumplimiento = LocalDateTime.now();
   }
 }
