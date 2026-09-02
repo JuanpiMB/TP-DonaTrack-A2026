@@ -79,6 +79,8 @@ public class PropuestaService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
 
+        validarEntidadTieneRepresentantes(entidad);
+
         propuestaAsignacion.propuestaResuelta(entidad);
 
         Donacion donacion = donacionRepository.findById(
@@ -227,6 +229,15 @@ public class PropuestaService {
         }
     }
 
+    private void validarEntidadTieneRepresentantes(EntidadBeneficiaria entidad) {
+        if (entidad.getRepresentantes() == null || entidad.getRepresentantes().isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La entidad beneficiaria no tiene representantes designados, no es posible notificarle la asignación"
+            );
+        }
+    }
+
     private void publicarNotificacionEntidad(
             EntidadBeneficiaria entidad,
             PropuestaAsignacion propuesta
@@ -293,9 +304,20 @@ public class PropuestaService {
     }
 
     private DestinatarioNotificacionDTO destinatarioDeEntidad(EntidadBeneficiaria entidad) {
-        Representante representante = entidad.getRepresentantes().get(0);
-        PerfilDeContacto perfil = representante.getMedioContacto();
-        Contacto contactoPreferido = perfil.getContactoPredeterminado();
+        Representante representante = null;
+        if (entidad.getRepresentantes() != null && !entidad.getRepresentantes().isEmpty()) {
+            representante = entidad.getRepresentantes().get(0);
+        }
+
+        PerfilDeContacto perfil = null;
+        if (representante != null) {
+            perfil = representante.getMedioContacto();
+        }
+
+        Contacto contactoPreferido = null;
+        if (perfil != null) {
+            contactoPreferido = perfil.getContactoPredeterminado();
+        }
 
         return new DestinatarioNotificacionDTO(
                 entidad.getRazonSocial(),
