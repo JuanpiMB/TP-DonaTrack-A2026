@@ -34,6 +34,7 @@ public class RepresentanteService {
         return representanteRepository.buscarPorEntidad(idEntidad).getRepresentantes();
     }
 
+    @Transactional
     public Representante añadirRepresentante(UUID idEntidad, RepresentanteRequest request){
         this.validarRepresentanteBody(request);
         EntidadBeneficiaria entidadEncontrada = entidadBeneficiariaService.obtenerEntidad(idEntidad);
