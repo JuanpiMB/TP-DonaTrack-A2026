@@ -5,16 +5,24 @@ import ar.edu.utn.frba.dds.notificaciones.factory.NotificacionFactory;
 import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.domain.notificacion.Notificacion;
 import ar.edu.utn.frba.dds.notificaciones.registries.MedioNotificacionRegistry;
+import ar.edu.utn.frba.dds.notificaciones.repositories.NotificacionesRepository;
 import ar.edu.utn.frba.dds.notificaciones.strategies.MedioDeNotificacion;
+
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
 @Service
 public class NotificacionService {
     private final MedioNotificacionRegistry medioNotificacionRegistry;
 
-    public NotificacionService(MedioNotificacionRegistry medioNotificacionRegistry) {
+    private final NotificacionesRepository notificacionesRepository;
+
+    public NotificacionService(MedioNotificacionRegistry medioNotificacionRegistry, NotificacionesRepository notificacionesRepository) {
         this.medioNotificacionRegistry = medioNotificacionRegistry;
+        this.notificacionesRepository = notificacionesRepository;
     }
 
     public Notificacion procesarYEnviar(
@@ -65,5 +73,9 @@ public class NotificacionService {
         }
 
         return destinatario.getContactoPreferido().getTipo();
+    }
+
+    public List<Notificacion> obtenerNotificacionesPorDestinatario(UUID idDestinatario) {
+        return notificacionesRepository.findByDestinatario_Id((idDestinatario));
     }
 }
