@@ -20,8 +20,7 @@ public class BienADonar {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id_bien_a_donar;
 
-    @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "id_bien")
+    @Embedded
     private Bien bien;
 
     @ManyToOne

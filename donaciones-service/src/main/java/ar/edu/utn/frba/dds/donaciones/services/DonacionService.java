@@ -29,14 +29,12 @@ public class DonacionService {
 	private final DonanteRepository donanteRepository;
 	private final PropuestaRepository propuestaRepository;
 	private final SubcategoriaRepository subcategoriaRepository;
-	private final BienRepository bienRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, PropuestaRepository propuestaRepository, SubcategoriaRepository subcategoriaRepository, BienRepository bienRepository, ApplicationEventPublisher publisher){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, PropuestaRepository propuestaRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
         this.propuestaRepository = propuestaRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
-		this.bienRepository = bienRepository;
 		this.eventPublisher = publisher;
 	}
 
@@ -64,7 +62,6 @@ public class DonacionService {
 					bien.setSubcategoria(subcat);
 				}
 
-				bienRepository.save(bien);
 				item.setBien(bien);
 			}
 		}

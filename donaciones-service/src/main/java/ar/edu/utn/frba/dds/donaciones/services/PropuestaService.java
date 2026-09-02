@@ -22,6 +22,7 @@ import ar.edu.utn.frba.dds.donaciones.repositories.DonacionRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
+import ar.edu.utn.frba.dds.donaciones.requests.AsignacionResultado;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;

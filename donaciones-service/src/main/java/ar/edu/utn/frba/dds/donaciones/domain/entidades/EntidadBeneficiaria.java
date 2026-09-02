@@ -24,7 +24,7 @@ public class EntidadBeneficiaria {
     @Column(nullable = false)
     private String direccion;
 
-    @OneToMany(mappedBy = "entidad", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "entidad", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Necesidad> necesidades = new ArrayList<>();
 
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)

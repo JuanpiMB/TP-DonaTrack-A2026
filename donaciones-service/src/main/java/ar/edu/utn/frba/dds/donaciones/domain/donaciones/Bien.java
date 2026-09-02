@@ -4,20 +4,14 @@ import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.UUID;
-
-@Entity
-@Table(name = "bien")
+@Embeddable
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Bien {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id_bien;
-
+    //No persistimos Bien como un catalogo en especifico
     @NonNull
     @Column(nullable = false)
     private String descripcion;

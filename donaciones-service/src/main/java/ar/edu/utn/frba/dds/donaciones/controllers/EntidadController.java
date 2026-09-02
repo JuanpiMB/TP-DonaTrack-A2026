@@ -54,4 +54,5 @@ public class EntidadController {
         return ResponseEntity.ok(Map.of("status", "success", "message", "Entidad eliminada"));
     }
 
+
 }

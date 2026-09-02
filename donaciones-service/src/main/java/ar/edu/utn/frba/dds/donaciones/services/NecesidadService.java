@@ -1,14 +1,18 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienPedido;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
+import ar.edu.utn.frba.dds.donaciones.repositories.SubcategoriaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,64 +21,82 @@ import org.springframework.web.server.ResponseStatusException;
 public class NecesidadService {
 	private NecesidadRepository necesidadRepository;
 	private EntidadBeneficiariaService entidadBeneficiariaService;
+	private SubcategoriaService subcategoriaService;
 
-	public NecesidadService(NecesidadRepository necesidadRepository){
+	public NecesidadService(NecesidadRepository necesidadRepository, EntidadBeneficiariaService entidadBeneficiariaService, SubcategoriaService subcategoriaService){
 		this.necesidadRepository = necesidadRepository;
+		this.entidadBeneficiariaService = entidadBeneficiariaService;
+		this.subcategoriaService = subcategoriaService;
 	}
 
 	public List<Necesidad> obtenerNecesidades(UUID idEntidad){
 		return necesidadRepository.buscarPorEntidad(idEntidad);
 	}
 
-	public Necesidad crearNecesidad(UUID idEntidad, NecesidadRequest request){
+	public Necesidad crearNecesidad(UUID idEntidad, NecesidadRequest request) {
 		this.validarNecesidadBody(request);
 
-		if (necesidadRepository.existsById(request.id())) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ya existe una necesidad con el ID:" + request.id());
+		EntidadBeneficiaria entidadEncontrada = entidadBeneficiariaService.obtenerEntidad(idEntidad);
+		if (entidadEncontrada == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No existe una entidad con ese ID");
 		}
 
-		Necesidad necesidad = new Necesidad();
-		EntidadBeneficiaria entidad = this.entidadBeneficiariaService.obtenerEntidad(idEntidad);
-		necesidad.setEntidad(entidad);
-		necesidad.setBienesPedidos(request.bienesPedidos());
-		necesidad.setSubcategoria(request.subcategoria());
-		necesidad.setDescripcion(request.descripcion());
-		necesidad.setPeriodo(request.periodo());
-		necesidad.setEsExtraordinaria((request.esExtraordinaria()));
+		// Buscamos la subcategoría principal de la necesidad
+		String nombreSubcatPrincipal = request.subcategoria().getNombre();
+		UUID idCategoriaPrincipal = request.subcategoria().getCategoria().getId_categoria();
 
+		List<Subcategoria> subcategoriasPrincipales = subcategoriaService.obtenerPorCategoria(idCategoriaPrincipal);
+		Subcategoria subcategoriaEncontrada = subcategoriasPrincipales.stream()
+				.filter(s -> s.getNombre().equals(nombreSubcatPrincipal))
+				.findFirst()
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "La subcategoría principal no existe"));
+
+		if (request.bienesPedidos() != null) {
+			for (BienPedido bien : request.bienesPedidos()) {
+				String nombreSubcatBien = bien.getBienSolicitado().getSubcategoria().getNombre();
+				UUID idCatBien = bien.getBienSolicitado().getSubcategoria().getCategoria().getId_categoria();
+
+				List<Subcategoria> subcatsDelBien = subcategoriaService.obtenerPorCategoria(idCatBien);
+
+				Subcategoria subcatBienPersistida = subcatsDelBien.stream()
+						.filter(s -> s.getNombre().equals(nombreSubcatBien))
+						.findFirst()
+						.orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "La subcategoría del bien '" + bien.getBienSolicitado().getSubcategoria().getNombre() + "' no existe"));
+
+				bien.getBienSolicitado().setSubcategoria(subcatBienPersistida);
+			}
+		}
+
+		Necesidad necesidad = new Necesidad(entidadEncontrada, subcategoriaEncontrada, request.descripcion(), request.bienesPedidos(), request.periodo(), request.esExtraordinaria());
+
+		entidadEncontrada.agregarNecesidad(necesidad);
 		return necesidadRepository.save(necesidad);
 	}
 
+	@Transactional
 	public Necesidad modificarNecesidad(UUID idEntidad, UUID idNecesidad, NecesidadRequest request){
 		this.validarNecesidadBody(request);
 
 		Necesidad necesidadExistente = this.buscarNecesidadPorId(idNecesidad);
 
-		if(!necesidadExistente.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)){
+		if (!necesidadExistente.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La necesidad no pertenece a esta entidad");
 		}
 
-		Necesidad necesidadAModificar = new Necesidad();
-		EntidadBeneficiaria entidad = this.entidadBeneficiariaService.obtenerEntidad(idEntidad);
-		necesidadAModificar.setEntidad(entidad);
-		necesidadAModificar.setDescripcion(request.descripcion());
-		necesidadAModificar.setPeriodo(request.periodo());
-		necesidadAModificar.setEsExtraordinaria(request.esExtraordinaria());
+		necesidadExistente.setDescripcion(request.descripcion());
+		necesidadExistente.setPeriodo(request.periodo());
+		necesidadExistente.setEsExtraordinaria(request.esExtraordinaria());
 
 		if (request.subcategoria() != null) {
-			necesidadAModificar.setSubcategoria(request.subcategoria());
-		} else {
-			necesidadAModificar.setSubcategoria(necesidadExistente.getSubcategoria());
+			necesidadExistente.setSubcategoria(request.subcategoria());
 		}
 
-
-		if(request.bienesPedidos() != null && !request.bienesPedidos().isEmpty()){
-			necesidadAModificar.setBienesPedidos(request.bienesPedidos());
-		} else {
-			necesidadAModificar.setBienesPedidos(necesidadExistente.getBienesPedidos());
+		if (request.bienesPedidos() != null && !request.bienesPedidos().isEmpty()) {
+			necesidadExistente.setBienesPedidos(request.bienesPedidos());
 		}
-		
-		return necesidadRepository.save(necesidadAModificar);
+
+		// Se ejecuta un save automaticamente
+		return necesidadRepository.save(necesidadExistente);
 	}
 
 	public Necesidad eliminarNecesidad(UUID idEntidad, UUID id){
@@ -100,9 +122,6 @@ public class NecesidadService {
 	}
 
 	public void validarNecesidadBody(NecesidadRequest request) {
-		if (request.id() == null) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la necesidad es obligatorio y debe ser mayor a cero");
-		}
 		if (request.descripcion() == null || request.descripcion().trim().isEmpty()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La descripción no puede estar vacía");
 		}
