@@ -15,21 +15,50 @@ public class InsigniaRepository {
     @PersistenceContext
     private EntityManager entityManager;
 
-    public InsigniaObtenida guardar(InsigniaObtenida insigniaObtenida) {
-        return entityManager.merge(insigniaObtenida);
+    public InsigniaObtenida guardar(
+            InsigniaObtenida insigniaObtenida
+    ) {
+
+        if (insigniaObtenida == null) {
+            throw new IllegalArgumentException(
+                    "La insignia obtenida no puede ser null"
+            );
+        }
+
+        /*
+         * Si todavía no existe en persistencia,
+         * merge también permite guardar la entidad.
+         *
+         * Si ya existe, actualiza su estado.
+         */
+        return entityManager.merge(
+                insigniaObtenida
+        );
     }
 
-    public List<InsigniaObtenida> obtenerPorDonanteId(UUID donanteId) {
+    public List<InsigniaObtenida> obtenerPorDonanteId(
+            UUID donanteId
+    ) {
+
+        if (donanteId == null) {
+            throw new IllegalArgumentException(
+                    "El id del donante no puede ser null"
+            );
+        }
+
         return entityManager.createQuery(
                         """
                         SELECT io
                         FROM InsigniaObtenida io
-                        WHERE io.donanteId = :donanteId
+                        WHERE io.donante.id = :donanteId
                         ORDER BY io.fechaObtencion DESC
                         """,
                         InsigniaObtenida.class
                 )
-                .setParameter("donanteId", donanteId)
+                .setParameter(
+                        "donanteId",
+                        donanteId
+                )
                 .getResultList();
     }
 }

@@ -5,6 +5,8 @@ import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,26 +24,47 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "mision")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(
+        name = "tipo_mision",
+        discriminatorType = DiscriminatorType.STRING,
+        length = 50
+)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class Mision {
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
+  @Column(name = "id_mision")
   private UUID idMision;
 
-  @Column(nullable = false)
+  @Column(
+          name = "titulo",
+          nullable = false,
+          length = 50
+  )
   private String titulo;
 
-  @Column(nullable = false)
+  @Column(
+          name = "nombre",
+          nullable = false,
+          length = 50
+  )
   private String nombre;
 
-  @Column(nullable = false)
+  @Column(
+          name = "descripcion",
+          nullable = false,
+          length = 100
+  )
   private String descripcion;
 
   @ManyToOne
-  @JoinColumn(name = "categoria_id", nullable = false)
+  @JoinColumn(
+          name = "id_categoria",
+          nullable = false
+  )
   private Categoria categoria;
 
   @ManyToOne(
@@ -50,10 +73,16 @@ public abstract class Mision {
                   CascadeType.MERGE
           }
   )
-  @JoinColumn(name = "insignia_id", nullable = false)
+  @JoinColumn(
+          name = "id_insignia",
+          nullable = false
+  )
   private Insignia insignia;
 
-  @Column(nullable = false)
+  @Column(
+          name = "objetivo_mision",
+          nullable = false
+  )
   private int objetivoMision;
 
   protected Mision(
