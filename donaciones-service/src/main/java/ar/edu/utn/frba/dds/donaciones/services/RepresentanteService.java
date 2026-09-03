@@ -9,7 +9,7 @@ import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.RepresentanteRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 
-import java.sql.Date;
+import java.util.Date;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -87,8 +87,8 @@ public class RepresentanteService {
     }
 
     public void validarRepresentanteBody(RepresentanteRequest request) {
-        if (request.fechaNacimiento() instanceof Date) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha de nacimiento debe ser de tipo Date");
+        if (request.fechaNacimiento() != null && request.fechaNacimiento().after(new Date())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha de nacimiento no puede ser futura");
         }
     }
 }
