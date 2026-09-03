@@ -50,7 +50,8 @@ public class RepresentanteService {
     public Representante modificarRepresentante(UUID idEntidad, UUID idRepresentante, RepresentanteRequest request){
         this.validarRepresentanteBody(request);
 
-        Representante representante = this.buscarRepresentantePorId(idRepresentante);
+        EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(idEntidad);
+        Representante representante = this.buscarRepresentanteDeEntidad(entidad, idRepresentante);
 
         representante.setNombre(request.nombre());
         representante.setGenero(request.genero());
@@ -62,22 +63,27 @@ public class RepresentanteService {
         return representanteRepository.save(representante);
     }
 
+    @Transactional
     public Representante eliminarRepresentante(UUID idEntidad, UUID idRepresentante){
         if(idRepresentante == null){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la necesidad debe ser mayor a 0");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del representante es obligatorio");
         }
 
-        Representante representanteAEliminar = this.buscarRepresentantePorId(idRepresentante);
+        EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(idEntidad);
+        Representante representanteAEliminar = this.buscarRepresentanteDeEntidad(entidad, idRepresentante);
 
-        representanteRepository.deleteById(idRepresentante);
+        entidad.eliminarRepresentante(representanteAEliminar);
+        representanteRepository.delete(representanteAEliminar);
 
         return representanteAEliminar;
     }
 
-    private Representante buscarRepresentantePorId(UUID id){
-        return representanteRepository.findById(id)
+    private Representante buscarRepresentanteDeEntidad(EntidadBeneficiaria entidad, UUID idRepresentante){
+        return entidad.getRepresentantes().stream()
+                .filter(representante -> representante.getId_representante().equals(idRepresentante))
+                .findFirst()
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "La necesidad no fue encontrada"));
+                        HttpStatus.NOT_FOUND, "El representante no pertenece a esta entidad"));
     }
 
     public void validarRepresentanteBody(RepresentanteRequest request) {
