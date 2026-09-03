@@ -11,6 +11,8 @@ import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 public class NotificacionRabbitConsumer {
 
@@ -84,7 +86,7 @@ public class NotificacionRabbitConsumer {
 
         Contacto contactoPreferido = new Contacto(contacto, medio);
 
-        return new Destinatario(
+        return new Destinatario(UUID.randomUUID(),
                 resolverNombre(destinatarioDto),
                 contactoPreferido
         );
