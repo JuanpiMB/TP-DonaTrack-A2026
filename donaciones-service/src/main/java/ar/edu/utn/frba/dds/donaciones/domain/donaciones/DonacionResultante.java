@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -30,13 +31,12 @@ public class DonacionResultante {
     @JoinColumn(name = "id_subcategoria", nullable = false)
     private Subcategoria subcategoria;
 
-    @OneToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "donacion_resultante_bienes",
-            joinColumns = @JoinColumn(name = "id_donacion_resultante"),
-            inverseJoinColumns = @JoinColumn(name = "id_bien_a_donar")
-    )
-    private List<BienADonar> bienesADonar = new ArrayList<>();
+    @Column(name = "es_usado")
+    private Boolean esUsado;
+
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_bien_a_donar", nullable = false)
+    private BienADonar bienADonar;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
@@ -50,11 +50,11 @@ public class DonacionResultante {
     @OrderColumn(name = "orden")
     private List<HistorialEstados> historialEstados = new ArrayList<>();
 
-    // Constructor para inicializar una DonacionResultante agrupada por Subcategoría
-    public DonacionResultante(Donacion donacionAsociada, Subcategoria subcategoria, List<BienADonar> bienesADonar) {
+    public DonacionResultante(Donacion donacionAsociada, BienADonar bienADonar) {
         this.donacionAsociada = donacionAsociada;
-        this.subcategoria = subcategoria;
-        this.bienesADonar = bienesADonar != null ? bienesADonar : new ArrayList<>();
+        this.bienADonar = bienADonar;
+        this.subcategoria = bienADonar.getBien().getSubcategoria();
+        this.esUsado = bienADonar.getEsUsado();
         this.estado = EstadoDonacion.EN_DEPOSITO;
         this.historialEstados = new ArrayList<>();
     }

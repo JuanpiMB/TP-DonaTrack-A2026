@@ -58,21 +58,13 @@ public class CompatibilidadSemantica implements Algoritmo {
             return 0;
         }
 
-        // 1. Construir descripción consolidada del lote de bienes donados
-        String descripcionDonacion = donacionResultante.getBienesADonar() != null ? donacionResultante.getBienesADonar().stream()
-                                                                                    .map(b -> b.getBien() != null ? b.getBien().getDescripcion() : null)
-                                                                                    .filter(Objects::nonNull)
-                                                                                    .distinct()
-                                                                                    .collect(Collectors.joining(", ")) : "";
+        String descripcionDonacion = donacionResultante.getBienADonar().getBien().getDescripcion();
 
         if (descripcionDonacion.isBlank() && donacionResultante.getSubcategoria() != null) {
             descripcionDonacion = donacionResultante.getSubcategoria().getNombre();
         }
 
-        // 2. Sumar cantidad total acumulada de la donación resultante
-        int cantidadTotalDonada = donacionResultante.getBienesADonar() != null ? donacionResultante.getBienesADonar().stream()
-                                                                                 .mapToInt(b -> b.getCantidad() != null ? b.getCantidad() : 0)
-                                                                                 .sum() : 0;
+        int cantidadTotalDonada = donacionResultante.getBienADonar().getCantidad();
 
         double v1 = calcularSimilitudTextual(descripcionDonacion, necesidad.getDescripcion() != null ? necesidad.getDescripcion() : "");
         double v2 = calcularCoberturaVolumen(cantidadTotalDonada, bienCompatible.getCantidadSolicitada());

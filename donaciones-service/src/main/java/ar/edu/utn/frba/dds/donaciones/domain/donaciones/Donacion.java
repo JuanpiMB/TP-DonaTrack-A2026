@@ -25,7 +25,7 @@ public class Donacion {
     @Column
     private String descripcionGeneral;
 
-    @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacion", cascade = CascadeType.ALL)
+    @OneToMany( fetch =FetchType.EAGER, mappedBy = "donacion", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BienADonar> bienesDonados = new ArrayList<>();
 
     @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacionAsociada", cascade = CascadeType.ALL)

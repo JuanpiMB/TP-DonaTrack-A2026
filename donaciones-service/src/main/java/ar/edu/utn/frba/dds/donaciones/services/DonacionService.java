@@ -42,6 +42,13 @@ public class DonacionService {
 		return donacionRepository.findAll();
 	}
 
+	public Donacion buscarDonacionPorId(UUID id) {
+		validarId(id);
+		return donacionRepository.findById(id)
+				.orElseThrow(() -> new ResponseStatusException(
+						HttpStatus.NOT_FOUND, "La donacion no fue encontrada"));
+	}
+
 	@Transactional
 	public Donacion crearDonacion(DonacionRequest request) {
 		this.validarDonacionBody(request);
@@ -65,9 +72,8 @@ public class DonacionService {
 				item.setBien(bien);
 			}
 		}
-
-		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacion));
 		Donacion donacionGuardada = donacionRepository.save(donacion);
+		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacion));
 		return donacionGuardada;
 	}
 
@@ -107,40 +113,34 @@ public class DonacionService {
 				.toList();
 	}
 
+
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {
 
-		// 1. Sumar la cantidad total de todos los bienes en la donación resultante
-		int cantidadTotal = resultante.getBienesADonar().stream()
-				.mapToInt(b -> b.getCantidad() != null ? b.getCantidad() : 0)
-				.sum();
+		BienADonar bienADonar = resultante.getBienADonar();
 
-		// 2. Calcular el peso total acumulado (pesoKg * cantidad de cada bien)
-		boolean tienePesos = resultante.getBienesADonar().stream()
-				.anyMatch(b -> b.getBien() != null && b.getBien().getPesoKg() != null);
+		// 1. Cantidad tomada directamente del único bien
+		int cantidadTotal = (bienADonar != null && bienADonar.getCantidad() != null)
+				? bienADonar.getCantidad()
+				: 0;
 
-		Double pesoTotal = tienePesos ? resultante.getBienesADonar().stream()
-										.filter(b -> b.getBien() != null && b.getBien().getPesoKg() != null && b.getCantidad() != null)
-										.mapToDouble(b -> b.getBien().getPesoKg() * b.getCantidad())
-										.sum() : null;
+		// 2. Peso total (pesoKg * cantidad)
+		Double pesoTotal = null;
+		if (bienADonar != null && bienADonar.getBien() != null && bienADonar.getBien().getPesoKg() != null) {
+			pesoTotal = bienADonar.getBien().getPesoKg() * cantidadTotal;
+		}
 
-		// 3. Calcular el volumen total acumulado (volumenM3 * cantidad de cada bien)
-		boolean tieneVolumenes = resultante.getBienesADonar().stream()
-				.anyMatch(b -> b.getBien() != null && b.getBien().getVolumenM3() != null);
+		// 3. Volumen total (volumenM3 * cantidad)
+		Double volumenTotal = null;
+		if (bienADonar != null && bienADonar.getBien() != null && bienADonar.getBien().getVolumenM3() != null) {
+			volumenTotal = bienADonar.getBien().getVolumenM3() * cantidadTotal;
+		}
 
-		Double volumenTotal = tieneVolumenes ? resultante.getBienesADonar().stream()
-											   .filter(b -> b.getBien() != null && b.getBien().getVolumenM3() != null && b.getCantidad() != null)
-											   .mapToDouble(b -> b.getBien().getVolumenM3() * b.getCantidad())
-											   .sum() : null;
+		// 4. Descripción del bien individual (o fallback al nombre de la subcategoría)
+		String descripcion = (bienADonar != null && bienADonar.getBien() != null)
+				? bienADonar.getBien().getDescripcion()
+				: null;
 
-		// 4. Concatenar las descripciones distintas de los bienes cargados (ej: "Mandarina Criolla, Mandarina Satsuma")
-		String descripcion = resultante.getBienesADonar().stream()
-				.map(b -> b.getBien() != null ? b.getBien().getDescripcion() : null)
-				.filter(Objects::nonNull)
-				.distinct()
-				.collect(Collectors.joining(", "));
-
-		// Fallback: si no hay descripción en los bienes, usa el nombre de la subcategoría
-		if (descripcion.isBlank() && resultante.getSubcategoria() != null) {
+		if ((descripcion == null || descripcion.isBlank()) && resultante.getSubcategoria() != null) {
 			descripcion = resultante.getSubcategoria().getNombre();
 		}
 
@@ -192,6 +192,10 @@ public class DonacionService {
 				"Ruta asignada por el planificador de rutas"));
 	}
 
+	/* ----------------------------------------------------------------------------------------
+	   --------------------------------VALIDACIONES--------------------------------------------
+	   ---------------------------------------------------------------------------------------- */
+
 	public void validarDonacionBody(DonacionRequest donacion) {
 		if (donacion.getDonanteId() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
@@ -199,6 +203,12 @@ public class DonacionService {
 
 		if(donacion.getItems().size() <= 0 || donacion.getItems() == null){
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La cantidad de items a donar debe ser mayor a cero");
+		}
+	}
+
+	private void validarId(UUID id) {
+		if (id == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la donacion debe ser mayor a cero");
 		}
 	}
 

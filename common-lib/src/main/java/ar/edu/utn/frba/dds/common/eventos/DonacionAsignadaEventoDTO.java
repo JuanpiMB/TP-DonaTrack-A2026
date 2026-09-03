@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DonacionAsignadaEventoDTO {
 
+  private UUID donacionId;
+
   private UUID donanteId;
 
   private DestinatarioNotificacionDTO destinatario;
