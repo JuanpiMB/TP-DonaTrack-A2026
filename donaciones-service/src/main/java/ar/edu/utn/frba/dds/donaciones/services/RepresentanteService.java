@@ -31,7 +31,8 @@ public class RepresentanteService {
     }
 
     public List<Representante> obtenerRepresentantes(UUID idEntidad){
-        return representanteRepository.buscarPorEntidad(idEntidad).getRepresentantes();
+        EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(idEntidad);
+        return entidad.getRepresentantes();
     }
 
     @Transactional
