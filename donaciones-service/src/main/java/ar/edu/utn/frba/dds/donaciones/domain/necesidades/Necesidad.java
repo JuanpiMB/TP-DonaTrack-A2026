@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.domain.necesidades;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienPedido;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienPedido;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Periodo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -35,7 +35,8 @@ public class Necesidad {
     @JoinColumn(name = "id_subcategoria")
     private Subcategoria subcategoria;
 
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "id_necesidad")
     private List<BienPedido> bienesPedidos = new ArrayList<>();
 

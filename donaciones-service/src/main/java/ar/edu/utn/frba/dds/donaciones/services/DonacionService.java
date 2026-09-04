@@ -2,6 +2,9 @@ package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.*;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
@@ -10,7 +13,7 @@ import ar.edu.utn.frba.dds.donaciones.dto.DonacionAsignadaDTO;
 import ar.edu.utn.frba.dds.donaciones.events.DonacionRegistradaEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.*;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
-import java.util.Objects;
+
 import java.util.stream.Collectors;
 
 import jakarta.transaction.Transactional;
@@ -20,20 +23,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class DonacionService {
 	private final ApplicationEventPublisher eventPublisher;
 	private final DonacionRepository donacionRepository;
 	private final DonanteRepository donanteRepository;
-	private final PropuestaRepository propuestaRepository;
 	private final SubcategoriaRepository subcategoriaRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, PropuestaRepository propuestaRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
-        this.propuestaRepository = propuestaRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
 		this.eventPublisher = publisher;
 	}
@@ -96,8 +96,8 @@ public class DonacionService {
 		return donacion;
 	}
 
-	public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
-		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaRepository.obtenerPropuestas().stream()
+	/*public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
+		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaService.obtenerPropuestas().stream()
 				.filter(propuesta -> propuesta.getEstado() == EstadoPropuesta.CONFIRMADA)
 				.filter(propuesta -> propuesta.getEntidadFinal() != null)
 				.collect(Collectors.toMap(
@@ -112,6 +112,7 @@ public class DonacionService {
 				.map(resultante -> aDonacionAsignadaDTO(resultante, entidadPorDonacion.get(resultante.getId_donacion_resultante())))
 				.toList();
 	}
+	*/
 
 
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {

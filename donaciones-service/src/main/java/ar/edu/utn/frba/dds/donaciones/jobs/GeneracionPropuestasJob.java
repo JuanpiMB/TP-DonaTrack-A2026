@@ -29,8 +29,6 @@ public class GeneracionPropuestasJob {
     public void ejecutarAsignacion() {
         System.out.println("⏰ [GENERACION PROPUESTAS JOB] Iniciando generación de propuestas de asignación...");
 
-        List<Algoritmo> algoritmos = List.of(new CompatibilidadSemantica(), new PrioridadSubAtendidos());
-
         List<Donacion> pendientes = donacionRepository.findAll().stream()
                 .filter(this::tieneBienesEnDeposito)
                 .toList();
@@ -42,7 +40,7 @@ public class GeneracionPropuestasJob {
 
         System.out.println("🔍 [GENERACION PROPUESTAS JOB] Se procesarán " + pendientes.size() + " donaciones.");
         for (Donacion donacion : pendientes) {
-            matchmakingService.ejecutarMatchmaking(algoritmos, donacion);
+            matchmakingService.ejecutarMatchmaking(donacion);
             System.out.println("📦 Propuestas generadas para la donación " + donacion.getIdDonacion());
         }
 

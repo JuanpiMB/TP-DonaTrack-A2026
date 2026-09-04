@@ -1,14 +1,12 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienPedido;
-import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienPedido;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
-import ar.edu.utn.frba.dds.donaciones.repositories.SubcategoriaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
-import java.util.ArrayList;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -33,6 +31,7 @@ public class NecesidadService {
 		return necesidadRepository.buscarPorEntidad(idEntidad);
 	}
 
+	@Transactional
 	public Necesidad crearNecesidad(UUID idEntidad, NecesidadRequest request) {
 		this.validarNecesidadBody(request);
 

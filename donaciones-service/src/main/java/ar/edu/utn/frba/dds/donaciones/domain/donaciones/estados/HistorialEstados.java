@@ -1,11 +1,10 @@
-package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
+package ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados;
 
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.util.Date;

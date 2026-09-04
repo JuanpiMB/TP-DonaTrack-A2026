@@ -1,11 +1,8 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.BienADonar;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnNotWarDeployment;
 
 import java.util.List;
 import java.util.UUID;

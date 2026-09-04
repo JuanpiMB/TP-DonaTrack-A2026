@@ -1,12 +1,10 @@
-package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
+package ar.edu.utn.frba.dds.donaciones.domain.bienes;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
-import lombok.NonNull;
-import org.hibernate.annotations.Cache;
 
 import java.time.LocalDate;
 import java.util.UUID;

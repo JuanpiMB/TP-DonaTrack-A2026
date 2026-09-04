@@ -29,7 +29,7 @@ public class MatchmakingDonaciones {
                                 && n.getSubcategoria().equals(donacion.getSubcategoria()))
                         .toList();
 
-        // 2. Evaluamos usando los algoritmos (los cuales ya actualizamos para soportar el nuevo diseño)
+        // 2. Evaluamos los algoritmos
         for (Algoritmo algoritmo : algoritmosAUtilizar) {
             List<NecesidadPuntuada> resultados = algoritmo.evaluarDonacion(donacion, necesidadesCompatibles, entidades);
             rankings.add(new RankingAlgoritmo(algoritmo, resultados));

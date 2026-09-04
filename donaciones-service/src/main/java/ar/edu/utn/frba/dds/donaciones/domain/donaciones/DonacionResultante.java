@@ -1,11 +1,12 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
