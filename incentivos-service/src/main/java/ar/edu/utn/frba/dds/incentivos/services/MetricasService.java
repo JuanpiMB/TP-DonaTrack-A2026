@@ -1,8 +1,11 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
+import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricaPorPeriodo;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
+import ar.edu.utn.frba.dds.incentivos.repositories.RankingRepository;
 import java.time.YearMonth;
 import java.util.Comparator;
 import java.util.List;
@@ -15,76 +18,184 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class MetricasService {
 
-  private final ProveedorActividadDonante proveedorActividad;
-  private final MisionRepository misionRepository;
+    private final ProveedorActividadDonante proveedorActividad;
+    private final MisionRepository misionRepository;
+    private final DonanteRepository donanteRepository;
+    private final RankingRepository rankingRepository;
 
-  public MetricasService(
-          ProveedorActividadDonante proveedorActividad,
-          MisionRepository misionRepository
-  ) {
-    this.proveedorActividad = proveedorActividad;
-    this.misionRepository = misionRepository;
-  }
+    public MetricasService(
+            ProveedorActividadDonante proveedorActividad,
+            MisionRepository misionRepository,
+            DonanteRepository donanteRepository,
+            RankingRepository rankingRepository
+    ) {
 
-  public MetricasDonante calcular(UUID donanteId) {
-    if (donanteId == null) {
-      throw new ResponseStatusException(
-              HttpStatus.BAD_REQUEST,
-              "El id del donante no puede estar vacío"
-      );
+        this.proveedorActividad =
+                proveedorActividad;
+
+        this.misionRepository =
+                misionRepository;
+
+        this.donanteRepository =
+                donanteRepository;
+
+        this.rankingRepository =
+                rankingRepository;
     }
 
-    List<ActividadDonacion> actividad =
-            proveedorActividad.obtenerActividad(donanteId);
+    public MetricasDonante calcular(
+            UUID donanteId
+    ) {
 
-    YearMonth mesActual = YearMonth.now();
+        if (donanteId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "El id del donante no puede estar vacío"
+            );
+        }
 
-    int totalHistorico = actividad.size();
+        Donante donante =
+                donanteRepository
+                        .obtenerPorId(donanteId)
+                        .orElseThrow(
+                                () ->
+                                        new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "El donante no existe en el Servicio de Incentivos"
+                                        )
+                        );
 
-    int totalPeriodoActual = (int) actividad.stream()
-            .filter(a -> YearMonth.from(a.fecha()).equals(mesActual))
-            .count();
+        List<ActividadDonacion> actividad =
+                proveedorActividad.obtenerActividad(
+                        donanteId
+                );
 
-    int organizacionesAyudadas = (int) actividad.stream()
-            .flatMap(a -> a.entidadesAsignadas().stream())
-            .distinct()
-            .count();
+        YearMonth mesActual =
+                YearMonth.now();
 
-    List<MetricaPorPeriodo> historicoPorPeriodo = actividad.stream()
-            .collect(Collectors.groupingBy(
-                    a -> YearMonth.from(a.fecha())
-            ))
-            .entrySet()
-            .stream()
-            .map(entrada -> new MetricaPorPeriodo(
-                    entrada.getKey().getMonthValue(),
-                    entrada.getKey().getYear(),
-                    entrada.getValue().size(),
-                    entrada.getValue()
-                            .stream()
-                            .mapToInt(ActividadDonacion::totalBienes)
-                            .sum()
-            ))
-            .sorted(
-                    Comparator.comparingInt(MetricaPorPeriodo::getAnio)
-                            .thenComparingInt(MetricaPorPeriodo::getMes)
-            )
-            .toList();
+        int totalHistorico =
+                actividad.size();
 
-    // TODO job ranking
-    int posicionRanking = 0;
+        int totalPeriodoActual =
+                (int) actividad.stream()
+                        .filter(
+                                actividadDonacion ->
+                                        YearMonth
+                                                .from(
+                                                        actividadDonacion.fecha()
+                                                )
+                                                .equals(
+                                                        mesActual
+                                                )
+                        )
+                        .count();
 
-    MetricasDonante metricas = new MetricasDonante(
-            donanteId,
-            totalHistorico,
-            totalPeriodoActual,
-            organizacionesAyudadas,
-            posicionRanking,
-            historicoPorPeriodo
-    );
+        int organizacionesAyudadas =
+                (int) actividad.stream()
+                        .flatMap(
+                                actividadDonacion ->
+                                        actividadDonacion
+                                                .entidadesAsignadas()
+                                                .stream()
+                        )
+                        .distinct()
+                        .count();
 
-    misionRepository.guardarMetricas(metricas);
+        List<MetricaPorPeriodo> historicoPorPeriodo =
+                actividad.stream()
+                        .collect(
+                                Collectors.groupingBy(
+                                        actividadDonacion ->
+                                                YearMonth.from(
+                                                        actividadDonacion.fecha()
+                                                )
+                                )
+                        )
+                        .entrySet()
+                        .stream()
+                        .map(
+                                entrada ->
+                                        new MetricaPorPeriodo(
+                                                entrada
+                                                        .getKey()
+                                                        .getMonthValue(),
 
-    return metricas;
-  }
+                                                entrada
+                                                        .getKey()
+                                                        .getYear(),
+
+                                                entrada
+                                                        .getValue()
+                                                        .size(),
+
+                                                entrada
+                                                        .getValue()
+                                                        .stream()
+                                                        .mapToInt(
+                                                                ActividadDonacion::totalBienes
+                                                        )
+                                                        .sum()
+                                        )
+                        )
+                        .sorted(
+                                Comparator
+                                        .comparingInt(
+                                                MetricaPorPeriodo::getAnio
+                                        )
+                                        .thenComparingInt(
+                                                MetricaPorPeriodo::getMes
+                                        )
+                        )
+                        .toList();
+
+        int posicionRanking =
+                obtenerPosicionEnUltimoRanking(
+                        donanteId
+                );
+
+        MetricasDonante metricas =
+                new MetricasDonante(
+                        donante,
+                        totalHistorico,
+                        totalPeriodoActual,
+                        organizacionesAyudadas,
+                        posicionRanking,
+                        historicoPorPeriodo
+                );
+
+        misionRepository.guardarMetricas(
+                metricas
+        );
+
+        return metricas;
+    }
+
+    private int obtenerPosicionEnUltimoRanking(
+            UUID donanteId
+    ) {
+
+        return rankingRepository
+                .obtenerUltimo()
+                .flatMap(
+                        ranking ->
+                                ranking
+                                        .getEntradas()
+                                        .stream()
+                                        .filter(
+                                                entrada ->
+                                                        entrada
+                                                                .getDonante()
+                                                                .getId()
+                                                                .equals(
+                                                                        donanteId
+                                                                )
+                                        )
+                                        .findFirst()
+                )
+                .map(
+                        entrada ->
+                                entrada.getPosicion()
+                )
+                .orElse(0);
+    }
 }

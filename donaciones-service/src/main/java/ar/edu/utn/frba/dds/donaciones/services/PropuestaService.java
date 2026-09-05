@@ -86,7 +86,8 @@ public class PropuestaService {
 
         // Broker de Notificaciones (Eventos de Dominio / Notificación)
         publicarNotificacionEntidad(entidad, propuestaAsignacion);
-        DestinatarioNotificacionDTO destinatarioDonante = publicarNotificacionDonante(donante, propuestaAsignacion);
+        DestinatarioNotificacionDTO destinatarioDonante =
+                publicarNotificacionDonante(donante, propuestaAsignacion);
 
         // Broker de Integración
         publicarEventoIncentivos(donante, entidad, propuestaAsignacion.getDonacion(), destinatarioDonante);
@@ -112,8 +113,12 @@ public class PropuestaService {
                 destinatario,
                 donante.getUsuarioBluesky(),
                 categoriaNombreDe(donacion),
-                donacion.getBienADonar() != null ? donacion.getBienADonar().getCantidad() : null,
-                donacion.getEstado() != null ? donacion.getEstado().name() : null,
+                donacion.getBienADonar() != null
+                        ? donacion.getBienADonar().getCantidad()
+                        : null,
+                donacion.getEstado() != null
+                        ? donacion.getEstado().name()
+                        : null,
                 fechaEpochMillisDe(donacion),
                 entidad.getId_entidad_beneficiaria()
         );
@@ -171,7 +176,8 @@ public class PropuestaService {
     }
 
     private Long fechaEpochMillisDe(DonacionResultante donacion) {
-        if (donacion.getHistorialEstados() == null || donacion.getHistorialEstados().isEmpty()) {
+        if (donacion.getHistorialEstados() == null
+                || donacion.getHistorialEstados().isEmpty()) {
             return null;
         }
 
@@ -213,21 +219,32 @@ public class PropuestaService {
         evento.agregarDato("donacion", descripcionDonacion);
         evento.agregarDato("entidad", entidad.getRazonSocial());
 
-        publicadorEventos.publicarEventoDeDonaciones("donacion.asignada", evento);
+        publicadorEventos.publicarEventoDeDonaciones(
+                "donacion.asignada",
+                evento
+        );
     }
 
     private DestinatarioNotificacionDTO publicarNotificacionDonante(Donante donante, PropuestaAsignacion propuesta) {
         DestinatarioNotificacionDTO destinatario = destinatarioDeDonante(donante);
         EventoNotificacionDTO evento = new EventoNotificacionDTO("donacion.asignada.donante", destinatario);
 
-        evento.agregarDato("entidad", propuesta.getEntidadFinal().getRazonSocial());
+        evento.agregarDato(
+                "entidad",
+                propuesta.getEntidadFinal().getRazonSocial()
+        );
 
-        publicadorEventos.publicarEventoDeDonaciones("donacion.asignada", evento);
+        publicadorEventos.publicarEventoDeDonaciones(
+                "donacion.asignada",
+                evento
+        );
 
         return destinatario;
     }
 
-    private DestinatarioNotificacionDTO destinatarioDeDonante(Donante donante) {
+    private DestinatarioNotificacionDTO destinatarioDeDonante(
+            Donante donante
+    ) {
         PerfilDeContacto perfil = donante.getPerfilDeContacto();
         Contacto contactoPreferido = (perfil != null) ? perfil.getContactoPredeterminado() : null;
 
@@ -236,11 +253,15 @@ public class PropuestaService {
                 contactoPorTipo(perfil, TipoContacto.EMAIL),
                 contactoPorTipo(perfil, TipoContacto.SMS),
                 contactoPorTipo(perfil, TipoContacto.WHATSAPP),
-                contactoPreferido != null ? contactoPreferido.getTipo().name() : null
+                contactoPreferido != null
+                        ? contactoPreferido.getTipo().name()
+                        : null
         );
     }
 
-    private DestinatarioNotificacionDTO destinatarioDeEntidad(EntidadBeneficiaria entidad) {
+    private DestinatarioNotificacionDTO destinatarioDeEntidad(
+            EntidadBeneficiaria entidad
+    ) {
         Representante representante = entidad.getRepresentantes().get(0);
         PerfilDeContacto perfil = representante.getMedioContacto();
         Contacto contactoPreferido = (perfil != null) ? perfil.getContactoPredeterminado() : null;
@@ -250,11 +271,16 @@ public class PropuestaService {
                 contactoPorTipo(perfil, TipoContacto.EMAIL),
                 contactoPorTipo(perfil, TipoContacto.SMS),
                 contactoPorTipo(perfil, TipoContacto.WHATSAPP),
-                contactoPreferido != null ? contactoPreferido.getTipo().name() : null
+                contactoPreferido != null
+                        ? contactoPreferido.getTipo().name()
+                        : null
         );
     }
 
-    private String contactoPorTipo(PerfilDeContacto perfil, TipoContacto tipo) {
+    private String contactoPorTipo(
+            PerfilDeContacto perfil,
+            TipoContacto tipo
+    ) {
         if (perfil == null || perfil.getContactos() == null) {
             return null;
         }

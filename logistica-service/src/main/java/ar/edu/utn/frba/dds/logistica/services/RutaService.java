@@ -5,10 +5,12 @@ import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.Ruta;
+import ar.edu.utn.frba.dds.logistica.domain.camion.PosicionCamion;
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoRuta;
+import ar.edu.utn.frba.dds.logistica.repositories.PosicionCamionRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
@@ -19,6 +21,7 @@ import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -30,6 +33,7 @@ public class RutaService {
 	private final RutaRepository rutaRepository;
 	private final EntregaRepository entregaRepository;
 	private final SimpMessagingTemplate messagingTemplate;
+	private final PosicionCamionRepository posicionCamionRepository;
 	private final CamionRepository camionRepository;
 	private final DonacionesAsignadasStore donacionesAsignadas;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
@@ -38,6 +42,7 @@ public class RutaService {
 			RutaRepository rutaRepository,
 			EntregaRepository entregaRepository,
 			CamionRepository camionRepository,
+			PosicionCamionRepository posicionCamionRepository,
 			DonacionesAsignadasStore donacionesAsignadas,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			SimpMessagingTemplate messagingTemplate
@@ -45,32 +50,28 @@ public class RutaService {
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
 		this.camionRepository = camionRepository;
+		this.posicionCamionRepository = posicionCamionRepository;
 		this.donacionesAsignadas = donacionesAsignadas;
 		this.publicadorEventos = publicadorEventos;
 		this.messagingTemplate = messagingTemplate;
 	}
 
 	public List<Ruta> obtenerRutas() {
-		return rutaRepository.obtenerRutas();
+		List<Ruta> rutas = rutaRepository.obtenerRutas();
+		rutas.forEach(this::completarUltimaPosicion);
+		return rutas;
 	}
 
-	public Ruta obtenerRuta(Long idRuta) {
+	public Ruta obtenerRuta(UUID idRuta) {
 		validarId(idRuta);
-		return rutaRepository.buscarRutaPorId(idRuta);
+		return completarUltimaPosicion(rutaRepository.buscarRutaPorId(idRuta));
 	}
 
 	public Ruta crearRuta(RutaRequest request) {
 		validarRequestCreacion(request);
 
-		if (rutaRepository.existeRutaConId(request.idRuta())) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"Ya existe una ruta con ese id"
-			);
-		}
-
 		Ruta ruta = new Ruta(
-				request.idRuta(),
+				null,
 				request.fecha(),
 				request.estadoRuta(),
 				request.posicionCamion(),
@@ -81,7 +82,7 @@ public class RutaService {
 		return rutaRepository.guardarRuta(ruta);
 	}
 
-	public Ruta modificarRuta(Long idRuta, RutaRequest request) {
+	public Ruta modificarRuta(UUID idRuta, RutaRequest request) {
 		validarId(idRuta);
 		validarRequestModificacion(request);
 
@@ -97,19 +98,19 @@ public class RutaService {
 		return rutaRepository.modificarRuta(ruta);
 	}
 
-	public Ruta eliminarRuta(Long idRuta) {
+	public Ruta eliminarRuta(UUID idRuta) {
 		validarId(idRuta);
 		return rutaRepository.eliminarRuta(idRuta);
 	}
 
-	public Ruta cambiarEstado(Long idRuta, CambioEstadoRutaRequest request) {
+	public Ruta cambiarEstado(UUID idRuta, CambioEstadoRutaRequest request) {
 		if (request.estadoRuta() == EstadoRuta.EN_CURSO) {
 			return iniciarRuta(idRuta);
 		}
 		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Transición de estado no soportada");
 	}
 
-	public Ruta iniciarRuta(Long idRuta) {
+	public Ruta iniciarRuta(UUID idRuta) {
 		validarId(idRuta);
 		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
 
@@ -122,9 +123,9 @@ public class RutaService {
 		ruta.iniciar();
 		rutaRepository.modificarRuta(ruta);
 
-		for (Entrega entrega : entregaRepository.obtenerEntregas().stream()
-				.filter(e -> idRuta.equals(e.getIdRuta())).toList()) {
+		for (Entrega entrega : entregaRepository.buscarPorIdRuta(idRuta)) {
 			entrega.iniciarTraslado();
+			entregaRepository.modificarEntrega(entrega);
 			publicarNotificacionInicioRutaParaEntidad(ruta, entrega);
 			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega);
 		}
@@ -132,7 +133,7 @@ public class RutaService {
 		return ruta;
 	}
 
-	public Ruta actualizarPosicion(Long idRuta, PosicionRequest request) {
+	public Ruta actualizarPosicion(UUID idRuta, PosicionRequest request) {
 		validarId(idRuta);
 		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
 
@@ -143,9 +144,22 @@ public class RutaService {
 			);
 		}
 
-		ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
-		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", ruta.getPosicionCamion());
+		PosicionCamion posicion = ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
+		posicionCamionRepository.guardar(posicion);
+		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", posicion);
+
 		return ruta;
+	}
+
+	private Ruta completarUltimaPosicion(Ruta ruta) {
+		ruta.setPosicionCamion(posicionCamionRepository.ultimaPosicion(ruta.getIdRuta()));
+		return ruta;
+	}
+
+	public List<PosicionCamion> obtenerRecorrido(UUID idRuta) {
+		validarId(idRuta);
+		rutaRepository.buscarRutaPorId(idRuta);
+		return posicionCamionRepository.buscarPorIdRuta(idRuta);
 	}
 
 		private List<Entrega> obtenerEntregasPendientesDeLaRuta (Ruta ruta){
@@ -173,9 +187,9 @@ public class RutaService {
 		}
 
 		private void publicarNotificacionesInicioRutaParaDonantes (Ruta ruta, Entrega entrega){
-			Set<Long> idsDonantesNotificados = new HashSet<>();
+			Set<UUID> idsDonantesNotificados = new HashSet<>();
 
-			for (Long idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
+			for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 				DonacionAsignadaLogistica datos = datosDe(idDonacionResultante);
 
 				if (idsDonantesNotificados.contains(datos.donanteId())) {
@@ -197,7 +211,7 @@ public class RutaService {
 			}
 		}
 
-		private DonacionAsignadaLogistica datosDe (Long idDonacionResultante){
+		private DonacionAsignadaLogistica datosDe (UUID idDonacionResultante){
 			return donacionesAsignadas.buscarPorId(idDonacionResultante)
 					.orElseThrow(() -> new ResponseStatusException(
 							HttpStatus.NOT_FOUND,
@@ -216,7 +230,7 @@ public class RutaService {
 			return datosDe(entrega.getIdsDonacionesResultantes().get(0)).entidadDestinatario();
 		}
 
-	public String obtenerPatenteCamion (Long idCamion){
+	public String obtenerPatenteCamion (UUID idCamion){
 		try {
 			Camion camion = camionRepository.buscarCamionPorId(idCamion);
 			return camion.getPatente();
@@ -225,8 +239,8 @@ public class RutaService {
 		}
 	}
 
-	public void validarId (Long idRuta){
-		if (idRuta == null || idRuta <= 0) {
+	public void validarId (UUID idRuta){
+		if (idRuta == null) {
 			throw new ResponseStatusException(
 					HttpStatus.BAD_REQUEST,
 					"El id de la ruta debe ser mayor a cero"
@@ -244,7 +258,7 @@ public class RutaService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El estado de la ruta es obligatorio");
 		}
 
-		if (request.idCamion() == null || request.idCamion() <= 0) {
+		if (request.idCamion() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del camión debe ser mayor a cero");
 		}
 
@@ -253,16 +267,10 @@ public class RutaService {
 		}
 	}
 	public void validarRequestCreacion (RutaRequest request){
-		if (request.idRuta() == null || request.idRuta() <= 0) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El id de la ruta debe ser mayor a cero"
-			);
-		}
 		validarRequestModificacion(request);
 	}
 
-	public String generarMapaUrl (Long idRuta){
+	public String generarMapaUrl (UUID idRuta){
 		return "http://localhost:8083/rutas/" + idRuta + "/mapa";
 	}
 }

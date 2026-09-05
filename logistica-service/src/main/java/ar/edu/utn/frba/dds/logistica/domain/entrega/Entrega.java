@@ -1,32 +1,36 @@
 package ar.edu.utn.frba.dds.logistica.domain.entrega;
 
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
+import dev.morphia.annotations.Entity;
+import dev.morphia.annotations.Id;
+import dev.morphia.annotations.Indexed;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Document(collection = "entrega")
+@Entity("entrega")
 public class Entrega {
     @Id
-    private Long idEntrega;
+    private UUID idEntrega;
+    @Indexed
     private EstadoEntrega estadoEntrega;
     private String direccionEntrega;
     private LocalDateTime fechaEntrega;
     private String justificacion;
     private List<String> fotos;
     private Integer orden;
-    private List<Long> idsDonacionesResultantes;
-    private Long idCamion;
-    private Long idRuta;
-    private Long idEntidadBeneficiaria;
+    private List<UUID> idsDonacionesResultantes;
+    private UUID idCamion;
+    @Indexed
+    private UUID idRuta;
+    private UUID idEntidadBeneficiaria;
     private List<HistorialEstadoEntrega> historial;
 
     public void confirmarRecepcion(List<String> fotos) {

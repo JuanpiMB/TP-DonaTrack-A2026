@@ -1,20 +1,21 @@
 package ar.edu.utn.frba.dds.logistica.domain;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
+import java.util.UUID;
 
 public record DonacionAsignadaLogistica(
-    Long idDonacionResultante,
+    UUID idDonacionResultante,
     String descripcionBien,
     Integer cantidad,
     Double pesoTotalKg,
     Double volumenTotalM3,
-    Long entidadId,
+    UUID entidadId,
     String entidadRazonSocial,
     String direccionEntidad,
     Double latitudEntidad,
     Double longitudEntidad,
     DestinatarioNotificacionDTO entidadDestinatario,
-    Long donanteId,
+    UUID donanteId,
     DestinatarioNotificacionDTO donanteDestinatario
 ) {
 }

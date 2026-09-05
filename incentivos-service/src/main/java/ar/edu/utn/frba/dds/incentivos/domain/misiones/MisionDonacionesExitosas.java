@@ -6,14 +6,21 @@ import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
 import lombok.Getter;
 
 @Entity
+@Table(name = "mision_donaciones_exitosas")
+@PrimaryKeyJoinColumn(name = "id_mision")
 @DiscriminatorValue("DONACIONES_EXITOSAS")
 @Getter
 public class MisionDonacionesExitosas extends Mision {
 
-  @Column(name = "donaciones_requeridas")
+  @Column(
+          name = "donaciones_requeridas",
+          nullable = false
+  )
   private int donacionesRequeridas;
 
   protected MisionDonacionesExitosas() {
@@ -28,6 +35,7 @@ public class MisionDonacionesExitosas extends Mision {
           int objetivoMision,
           int donacionesRequeridas
   ) {
+
     super(
             titulo,
             nombre,
@@ -36,7 +44,9 @@ public class MisionDonacionesExitosas extends Mision {
             insignia,
             objetivoMision
     );
-    this.donacionesRequeridas = donacionesRequeridas;
+
+    this.donacionesRequeridas =
+            donacionesRequeridas;
   }
 
   @Override
@@ -44,9 +54,16 @@ public class MisionDonacionesExitosas extends Mision {
           DonacionAsignadaEventoDTO donacion,
           ProgresoMision progreso
   ) {
-    if ("ENTREGADA".equals(donacion.getEstado())) {
+
+    if (
+            "ENTREGADA".equals(
+                    donacion.getEstado()
+            )
+    ) {
+
       progreso.setObjetivosActuales(
-              progreso.getObjetivosActuales() + 1
+              progreso.getObjetivosActuales()
+                      + 1
       );
     }
   }

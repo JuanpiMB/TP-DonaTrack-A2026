@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -112,7 +113,7 @@ public class PlanificacionRutasService {
 
   private void registrarRuta(SolicitudPlanificacion solicitud,
                              CallbackPlanificacionRequest.Route route) {
-    Long idCamion = Long.parseLong(route.truckId());
+    UUID idCamion = UUID.fromString(route.truckId());
     camionRepository.buscarCamionPorId(idCamion);
 
     List<CallbackPlanificacionRequest.Stop> stopsOrdenados = route.stops().stream()
@@ -120,12 +121,12 @@ public class PlanificacionRutasService {
         .toList();
 
     List<String> destinos = stopsOrdenados.stream()
-        .map(stop -> buscarEntregaPlanificable(solicitud, Long.parseLong(stop.deliveryCode())))
+        .map(stop -> buscarEntregaPlanificable(solicitud, UUID.fromString(stop.deliveryCode())))
         .filter(entregaPlanificable -> entregaPlanificable != null)
         .map(EntregaPlanificable::direccionDestino)
         .toList();
 
-    Ruta ruta = new Ruta(siguienteIdRuta(), solicitud.getFechaJornada(), EstadoRuta.PLANIFICADA,
+    Ruta ruta = new Ruta(null, solicitud.getFechaJornada(), EstadoRuta.PLANIFICADA,
         null, destinos, idCamion);
     rutaRepository.guardarRuta(ruta);
 
@@ -135,8 +136,8 @@ public class PlanificacionRutasService {
   }
 
   private void registrarEntrega(SolicitudPlanificacion solicitud,
-                                CallbackPlanificacionRequest.Stop stop, Long idCamion, Long idRuta) {
-    Long idDonacion = Long.parseLong(stop.deliveryCode());
+                                CallbackPlanificacionRequest.Stop stop, UUID idCamion, UUID idRuta) {
+    UUID idDonacion = UUID.fromString(stop.deliveryCode());
     EntregaPlanificable entregaPlanificable = buscarEntregaPlanificable(solicitud, idDonacion);
     if (entregaPlanificable == null) {
       System.out.println("[PLANIFICACION RUTAS] Stop con deliveryCode desconocido: "
@@ -147,7 +148,7 @@ public class PlanificacionRutasService {
     List<HistorialEstadoEntrega> historial = new ArrayList<>();
     historial.add(new HistorialEstadoEntrega(EstadoEntrega.PENDIENTE, LocalDateTime.now()));
 
-    Entrega entrega = new Entrega(siguienteIdEntrega(), EstadoEntrega.PENDIENTE,
+    Entrega entrega = new Entrega(null, EstadoEntrega.PENDIENTE,
         entregaPlanificable.direccionDestino(), null, null, null, stop.stopNumber(),
         List.of(idDonacion), idCamion, idRuta, entregaPlanificable.idEntidadBeneficiaria(), historial);
     entregaRepository.guardarEntrega(entrega);
@@ -156,25 +157,11 @@ public class PlanificacionRutasService {
   }
 
   private EntregaPlanificable buscarEntregaPlanificable(SolicitudPlanificacion solicitud,
-                                                         Long idDonacion) {
+                                                         UUID idDonacion) {
     return solicitud.getEntregas().stream()
         .filter(entregaPlanificable -> entregaPlanificable.idDonacion().equals(idDonacion))
         .findFirst()
         .orElse(null);
-  }
-
-  private Long siguienteIdRuta() {
-    return rutaRepository.obtenerRutas().stream()
-        .mapToLong(Ruta::getIdRuta)
-        .max()
-        .orElse(0L) + 1;
-  }
-
-  private Long siguienteIdEntrega() {
-    return entregaRepository.obtenerEntregas().stream()
-        .mapToLong(Entrega::getIdEntrega)
-        .max()
-        .orElse(0L) + 1;
   }
 
   static List<List<EntregaPlanificable>> particionarEnLotes(List<EntregaPlanificable> entregas,

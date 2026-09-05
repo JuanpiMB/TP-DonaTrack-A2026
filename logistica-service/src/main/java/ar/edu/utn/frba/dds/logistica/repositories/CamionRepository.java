@@ -1,7 +1,11 @@
 package ar.edu.utn.frba.dds.logistica.repositories;
+import static dev.morphia.query.experimental.filters.Filters.eq;
+
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
+import dev.morphia.Datastore;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import lombok.Data;
 import lombok.NonNull;
 import org.springframework.http.HttpStatus;
@@ -11,38 +15,50 @@ import org.springframework.web.server.ResponseStatusException;
 @Repository
 @Data
 public class CamionRepository {
-	@NonNull List<Camion> camiones =  new ArrayList<>();
+
+	private final Datastore datastore;
+
+	public CamionRepository(Datastore datastore) {
+		this.datastore = datastore;
+	}
 
 	public List<Camion> obtenerCamiones(){
-		return camiones;
+		return datastore.find(Camion.class).iterator().toList();
 	}
 
-	public Camion buscarCamionPorId(Long idCamion){
-		return camiones.stream()
-				.filter(camion -> camion.getIdCamion().equals(idCamion))
-				.findFirst()
-				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "El camion no fue encontrado"));
-	}
+	public Camion buscarCamionPorId(UUID idCamion) {
+		Camion camion = datastore.find(Camion.class)
+				.filter(eq("idCamion", idCamion))
+				.first();
 
-	public Camion guardarCamion (Camion camion){
-		camiones.add(camion);
+		if (camion == null) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "El camion no fue encontrado");
+		}
+
 		return camion;
 	}
 
-	public Camion modificarCamion (Camion camion){
-		Camion camionAModificar = buscarCamionPorId(camion.getIdCamion());
-		camiones.remove(camionAModificar);
-		camiones.add(camion);
-		return camion;
+
+	public Camion guardarCamion(Camion camion) {
+		if (camion.getIdCamion() == null) {
+			camion.setIdCamion(UUID.randomUUID());
+		}
+		return datastore.save(camion);
 	}
 
-	public Camion eliminarCamion (Long idCamion){
+
+	public Camion modificarCamion(Camion camion) {
+		buscarCamionPorId(camion.getIdCamion());
+		return datastore.save(camion);
+	}
+
+	public Camion eliminarCamion (UUID idCamion){
 		Camion camionAEliminar = buscarCamionPorId(idCamion);
-		camiones.remove(camionAEliminar);
+		datastore.delete(camionAEliminar);
 		return camionAEliminar;
 	}
 
-	public boolean existeCamionConId(Long idCamion) {
-		return camiones.stream().anyMatch(camion -> camion.getIdCamion().equals(idCamion));
+	public boolean existeCamionConId(UUID idCamion) {
+		return datastore.find(Camion.class).filter(eq("idCamion", idCamion)).count() > 0;
 	}
 }

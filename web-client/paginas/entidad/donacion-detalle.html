@@ -3,9 +3,1115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Confirmar recepción · DonaTrack</title>
+  <title>Detalle de la donación · DonaTrack</title>
   <link rel="stylesheet" href="../../css/main.css">
 </head>
-<body>
+
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" href="../../index.html">
+    <img
+            class="barra_sesion_logo"
+            src="../../img/logoDonaTrack.jpg"
+            alt="Logo DonaTrack"
+    >
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+
+    <a
+            class="entidad_notificaciones_acceso"
+            href="notificaciones.html"
+            aria-label="Notificaciones, 2 sin leer"
+    >
+      <svg
+              class="entidad_notificaciones_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+
+      <span
+              class="entidad_notificaciones_contador"
+              aria-hidden="true"
+      >
+        2
+      </span>
+    </a>
+
+
+    <a class="barra_sesion_perfil" href="perfil.html">
+      <span class="barra_sesion_avatar" aria-hidden="true">ES</span>
+
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">Escobar Sonrisas</span>
+        <span class="barra_sesion_rol">Entidad beneficiaria</span>
+      </span>
+    </a>
+
+
+    <a
+            class="boton boton_secundario barra_sesion_salir"
+            href="../auth/ingresar.html"
+            aria-label="Salir de la sesión"
+    >
+      <svg
+              class="barra_sesion_salir_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+
+  </div>
+</header>
+
+
+<nav class="sidebar" aria-label="Secciones">
+    <ul class="sidebar_lista">
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="dashboard.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+                    <path d="M9.5 21v-5h5v5"/>
+                </svg>
+
+                <span class="sidebar_texto">Inicio</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="necesidades.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M6 4h12a1 1 0 0 1 1 1v16H5V5a1 1 0 0 1 1-1z"/>
+                    <path d="M9 8h6"/>
+                    <path d="M9 12h6"/>
+                    <path d="M9 16h4"/>
+                </svg>
+
+                <span class="sidebar_texto">Necesidades</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace sidebar_enlace_activo"
+                    href="donaciones.html"
+                    aria-current="page"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                    <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+                </svg>
+
+                <span class="sidebar_texto">Donaciones</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a
+                    class="sidebar_enlace"
+                    href="seguimiento.html"
+            >
+                <svg
+                        class="sidebar_icono"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                >
+                    <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+                    <path d="M13 10h4l3 3v3h-7z"/>
+                    <circle cx="7.5" cy="17.5" r="1.8"/>
+                    <circle cx="17" cy="17.5" r="1.8"/>
+                </svg>
+
+                <span class="sidebar_texto">Seguimiento</span>
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="sidebar_pie">
+        <a
+                class="sidebar_enlace sidebar_salir"
+                href="../auth/ingresar.html"
+        >
+            <svg
+                    class="sidebar_icono"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+            >
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+
+            <span class="sidebar_texto">Salir</span>
+        </a>
+    </div>
+</nav>
+
+
+<main class="panel_principal" id="contenido">
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+
+      <li class="jerarquia_item">
+        <a
+                class="jerarquia_enlace"
+                href="dashboard.html"
+        >
+          Inicio
+        </a>
+      </li>
+
+      <li class="jerarquia_item">
+        <a
+                class="jerarquia_enlace"
+                href="donaciones.html"
+        >
+          Donaciones
+        </a>
+      </li>
+
+      <li class="jerarquia_item">
+        <span
+                class="jerarquia_actual"
+                aria-current="page"
+        >
+          Fideos secos
+        </span>
+      </li>
+
+    </ol>
+  </nav>
+
+
+  <div class="entidad_detalle_encabezado">
+
+    <div>
+
+      <p class="entidad_detalle_identificador">
+        Donación DT-2026-00841
+      </p>
+
+      <h1 class="panel_titulo">
+        Fideos secos
+      </h1>
+
+    </div>
+
+    <p class="badge_estado badge_estado_traslado">
+      En traslado
+    </p>
+
+  </div>
+
+
+  <p class="entidad_detalle_bajada">
+    Alimentos · 30 paquetes · Asignada a tu organización el
+    <time datetime="2026-08-23">23/08/2026</time>
+  </p>
+
+
+  <div
+          class="banner banner_exito entidad_detalle_resultado"
+          id="recepcion-confirmada"
+          role="status"
+  >
+
+    <svg
+            class="banner_icono"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12.5 2.5 2.5 5-5"/>
+    </svg>
+
+    <div class="banner_contenido">
+
+      <p class="banner_titulo">
+        Recepción confirmada
+      </p>
+
+      <p class="banner_texto">
+        Registramos la recepción de la donación y las fotos que cargaste.
+        La donación pasará a estado Entregada.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div
+          class="banner banner_info entidad_detalle_resultado"
+          id="recepcion-no-confirmada"
+          role="status"
+  >
+
+    <svg
+            class="banner_icono"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 8v5"/>
+      <path d="M12 16.5v.5"/>
+    </svg>
+
+    <div class="banner_contenido">
+
+      <p class="banner_titulo">
+        Informamos que no recibiste la entrega
+      </p>
+
+      <p class="banner_texto">
+        El caso quedó registrado para que pueda ser revisado antes de
+        actualizar el estado definitivo de la entrega.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="entidad_detalle">
+
+    <div class="entidad_detalle_principal">
+
+
+      <section
+              class="entidad_detalle_bloque"
+              aria-labelledby="titulo_trazabilidad"
+      >
+
+        <h2
+                class="entidad_detalle_bloque_titulo"
+                id="titulo_trazabilidad"
+        >
+          Trazabilidad de la donación
+        </h2>
+
+
+        <ol class="linea_tiempo">
+
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+
+            <span class="linea_tiempo_marca">
+
+              <svg
+                      class="linea_tiempo_icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+              >
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+
+            </span>
+
+
+            <div class="linea_tiempo_cuerpo">
+
+              <h3 class="linea_tiempo_titulo">
+                En depósito
+              </h3>
+
+              <p class="linea_tiempo_texto">
+                La donación fue registrada y quedó disponible para ser
+                asignada a una entidad beneficiaria.
+              </p>
+
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-22T10:15">
+                  22/08/2026 · 10:15
+                </time>
+              </p>
+
+            </div>
+
+          </li>
+
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+
+            <span class="linea_tiempo_marca">
+
+              <svg
+                      class="linea_tiempo_icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+              >
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+
+            </span>
+
+
+            <div class="linea_tiempo_cuerpo">
+
+              <h3 class="linea_tiempo_titulo">
+                Asignación realizada
+              </h3>
+
+              <p class="linea_tiempo_texto">
+                La donación fue asignada a Escobar Sonrisas para cubrir
+                parcialmente la necesidad recurrente de fideos secos.
+              </p>
+
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-23T03:10">
+                  23/08/2026 · 03:10
+                </time>
+              </p>
+
+            </div>
+
+          </li>
+
+
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+
+            <span class="linea_tiempo_marca">
+
+              <svg
+                      class="linea_tiempo_icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+              >
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+
+            </span>
+
+
+            <div class="linea_tiempo_cuerpo">
+
+              <h3 class="linea_tiempo_titulo">
+                Lista para entregar
+              </h3>
+
+              <p class="linea_tiempo_texto">
+                La donación fue incluida en una ruta de reparto y quedó
+                preparada para salir del depósito.
+              </p>
+
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-24T18:40">
+                  24/08/2026 · 18:40
+                </time>
+              </p>
+
+            </div>
+
+          </li>
+
+
+          <li class="linea_tiempo_item linea_tiempo_item_actual">
+
+            <span class="linea_tiempo_marca">
+
+              <svg
+                      class="linea_tiempo_icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+
+            </span>
+
+
+            <div class="linea_tiempo_cuerpo">
+
+              <h3 class="linea_tiempo_titulo">
+                En traslado
+              </h3>
+
+              <p class="linea_tiempo_texto">
+                El camión AB 123 CD inició el recorrido hacia tu organización.
+              </p>
+
+              <p class="linea_tiempo_meta">
+                <time datetime="2026-08-25T09:05">
+                  25/08/2026 · 09:05
+                </time>
+              </p>
+
+              <p class="linea_tiempo_progreso">
+
+                <a
+                        class="entidad_enlace"
+                        href="seguimiento.html"
+                >
+                  Seguir la entrega en el mapa
+                </a>
+
+              </p>
+
+            </div>
+
+          </li>
+
+
+          <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
+
+            <span class="linea_tiempo_marca">
+
+              <svg
+                      class="linea_tiempo_icono"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+              >
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+
+            </span>
+
+
+            <div class="linea_tiempo_cuerpo">
+
+              <h3 class="linea_tiempo_titulo">
+                Entregada
+              </h3>
+
+              <p class="linea_tiempo_texto">
+                Este estado se alcanzará cuando confirmes que recibiste la
+                donación.
+              </p>
+
+            </div>
+
+          </li>
+
+        </ol>
+
+      </section>
+
+
+      <section
+              class="entidad_detalle_bloque"
+              aria-labelledby="titulo_bienes"
+      >
+
+        <h2
+                class="entidad_detalle_bloque_titulo"
+                id="titulo_bienes"
+        >
+          Bienes de la donación
+        </h2>
+
+
+        <dl class="ficha_datos ficha_datos_columnas">
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Descripción
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Paquetes de fideos secos de 500 g
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Categoría
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Alimentos
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Subcategoría
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Fideos secos
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Cantidad
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              30 paquetes
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Fecha de vencimiento
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              <time datetime="2027-03-15">
+                15/03/2027
+              </time>
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Estado de los bienes
+            </dt>
+
+            <dd class="ficha_datos_valor ficha_datos_valor_apagado">
+              No aplica
+            </dd>
+          </div>
+
+        </dl>
+
+
+        <div class="entidad_detalle_grupo">
+
+          <h3 class="entidad_detalle_grupo_titulo">
+            Fotos registradas al ingresar al depósito
+          </h3>
+
+
+          <ul class="galeria_fotos">
+
+            <li>
+
+              <figure class="galeria_fotos_item">
+
+                <div class="galeria_fotos_imagen"></div>
+
+                <figcaption class="galeria_fotos_epigrafe">
+                  Cajas recibidas en el depósito
+
+                  <span class="galeria_fotos_fecha">
+                    <time datetime="2026-08-22">
+                      22/08/2026
+                    </time>
+                  </span>
+                </figcaption>
+
+              </figure>
+
+            </li>
+
+
+            <li>
+
+              <figure class="galeria_fotos_item">
+
+                <div class="galeria_fotos_imagen"></div>
+
+                <figcaption class="galeria_fotos_epigrafe">
+                  Control de los paquetes recibidos
+
+                  <span class="galeria_fotos_fecha">
+                    <time datetime="2026-08-22">
+                      22/08/2026
+                    </time>
+                  </span>
+                </figcaption>
+
+              </figure>
+
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+
+      <section
+              class="entidad_detalle_bloque entidad_detalle_recepcion"
+              aria-labelledby="titulo_recepcion"
+      >
+
+        <h2
+                class="entidad_detalle_bloque_titulo"
+                id="titulo_recepcion"
+        >
+          Recepción de la entrega
+        </h2>
+
+
+        <p class="entidad_detalle_texto">
+          Cuando el camión llegue, indicá si recibiste correctamente la
+          donación. Para confirmar la recepción vas a tener que cargar
+          fotos de los bienes recibidos.
+        </p>
+
+
+        <div class="entidad_detalle_recepcion_acciones">
+
+          <a
+                  class="boton boton_primario"
+                  href="#confirmar-recepcion"
+          >
+            Confirmar recepción
+          </a>
+
+          <a
+                  class="boton boton_secundario"
+                  href="#informar-no-recepcion"
+          >
+            Informar que no la recibí
+          </a>
+
+        </div>
+
+
+        <div
+                class="entidad_detalle_recepcion_formulario"
+                id="confirmar-recepcion"
+        >
+
+          <div class="entidad_detalle_form_encabezado">
+
+            <h3 class="entidad_detalle_form_titulo">
+              Confirmar que recibiste la donación
+            </h3>
+
+            <p class="entidad_detalle_form_ayuda">
+              Cargá al menos una foto donde se vean los bienes que recibió
+              tu organización.
+            </p>
+
+          </div>
+
+
+          <form
+                  class="entidad_detalle_form"
+                  method="get"
+                  action="#recepcion-confirmada"
+          >
+
+            <div class="campo_archivo">
+
+              <label
+                      class="campo_archivo_etiqueta"
+                      for="fotos_recepcion"
+              >
+                Fotos de la recepción
+                <span
+                        class="campo_texto_obligatorio"
+                        aria-hidden="true"
+                >*</span>
+              </label>
+
+
+              <input
+                      class="campo_archivo_control"
+                      type="file"
+                      id="fotos_recepcion"
+                      name="fotos"
+                      accept="image/*"
+                      multiple
+                      required
+                      aria-describedby="ayuda_fotos_recepcion"
+              >
+
+
+              <p
+                      class="campo_archivo_ayuda"
+                      id="ayuda_fotos_recepcion"
+              >
+                Podés seleccionar varias imágenes. Usá fotos claras donde
+                pueda verificarse el estado de lo recibido.
+              </p>
+
+            </div>
+
+
+            <div class="campo_texto">
+
+              <label
+                      class="campo_texto_etiqueta"
+                      for="observaciones_recepcion"
+              >
+                Observaciones
+                <span class="campo_texto_opcional">
+                  Opcional
+                </span>
+              </label>
+
+
+              <textarea
+                      class="campo_texto_control entidad_form_textarea"
+                      id="observaciones_recepcion"
+                      name="observaciones"
+                      rows="4"
+                      maxlength="500"
+                      placeholder="Ej.: Recibimos los 30 paquetes en buenas condiciones."
+              ></textarea>
+
+            </div>
+
+
+            <div class="entidad_detalle_form_acciones">
+
+              <a
+                      class="boton boton_secundario"
+                      href="#titulo_recepcion"
+              >
+                Cancelar
+              </a>
+
+              <button
+                      class="boton boton_primario"
+                      type="submit"
+              >
+                Confirmar recepción
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+
+        <div
+                class="entidad_detalle_recepcion_formulario"
+                id="informar-no-recepcion"
+        >
+
+          <div class="entidad_detalle_form_encabezado">
+
+            <h3 class="entidad_detalle_form_titulo">
+              Informar que no recibiste la entrega
+            </h3>
+
+            <p class="entidad_detalle_form_ayuda">
+              Contanos qué ocurrió para que el caso pueda ser revisado.
+            </p>
+
+          </div>
+
+
+          <form
+                  class="entidad_detalle_form"
+                  method="get"
+                  action="#recepcion-no-confirmada"
+          >
+
+            <div class="campo_texto">
+
+              <label
+                      class="campo_texto_etiqueta"
+                      for="motivo_no_recepcion"
+              >
+                Motivo
+                <span
+                        class="campo_texto_obligatorio"
+                        aria-hidden="true"
+                >*</span>
+              </label>
+
+
+              <textarea
+                      class="campo_texto_control entidad_form_textarea"
+                      id="motivo_no_recepcion"
+                      name="motivo"
+                      rows="5"
+                      maxlength="500"
+                      placeholder="Ej.: El camión no llegó a nuestra sede durante el horario informado."
+                      required
+                      aria-describedby="ayuda_no_recepcion"
+              ></textarea>
+
+
+              <p
+                      class="campo_texto_ayuda"
+                      id="ayuda_no_recepcion"
+              >
+                La información será utilizada para revisar lo sucedido con
+                la entrega.
+              </p>
+
+            </div>
+
+
+            <div class="entidad_detalle_form_acciones">
+
+              <a
+                      class="boton boton_secundario"
+                      href="#titulo_recepcion"
+              >
+                Cancelar
+              </a>
+
+              <button
+                      class="boton boton_primario"
+                      type="submit"
+              >
+                Informar que no la recibí
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <aside class="entidad_detalle_lateral">
+
+
+      <section
+              class="entidad_detalle_bloque"
+              aria-labelledby="titulo_entrega"
+      >
+
+        <h2
+                class="entidad_detalle_bloque_titulo"
+                id="titulo_entrega"
+        >
+          Entrega
+        </h2>
+
+
+        <dl class="ficha_datos">
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Estado
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              En traslado
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Camión
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              AB 123 CD
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Ruta iniciada
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              <time datetime="2026-08-25T09:05">
+                25/08/2026 · 09:05
+              </time>
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Última actualización
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              <time datetime="2026-08-25T13:35">
+                25/08/2026 · 13:35
+              </time>
+            </dd>
+          </div>
+
+        </dl>
+
+
+        <p class="entidad_detalle_nota">
+
+          <a
+                  class="entidad_enlace"
+                  href="seguimiento.html"
+          >
+            Ver ubicación del camión
+          </a>
+
+        </p>
+
+      </section>
+
+
+      <section
+              class="entidad_detalle_bloque"
+              aria-labelledby="titulo_necesidad_relacionada"
+      >
+
+        <h2
+                class="entidad_detalle_bloque_titulo"
+                id="titulo_necesidad_relacionada"
+        >
+          Necesidad relacionada
+        </h2>
+
+
+        <dl class="ficha_datos">
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Subcategoría
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Fideos secos
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Tipo
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Recurrente
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Objetivo
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              100 paquetes por semana
+            </dd>
+          </div>
+
+        </dl>
+
+
+        <div class="barra_progreso entidad_detalle_cobertura">
+
+          <div class="barra_progreso_encabezado">
+
+            <span class="barra_progreso_rotulo">
+              Cobertura actual
+            </span>
+
+            <span class="barra_progreso_valor">
+              70 de 100
+            </span>
+
+          </div>
+
+
+          <progress
+                  class="barra_progreso_control"
+                  value="70"
+                  max="100"
+                  aria-label="Necesidad de fideos secos: 70 de 100 paquetes cubiertos"
+          ></progress>
+
+        </div>
+
+
+        <p class="entidad_detalle_nota">
+          Esta donación aporta los 30 paquetes restantes. Al confirmar la
+          recepción, el objetivo de esta semana quedará cubierto.
+        </p>
+
+      </section>
+
+
+      <section
+              class="entidad_detalle_bloque"
+              aria-labelledby="titulo_destino"
+      >
+
+        <h2
+                class="entidad_detalle_bloque_titulo"
+                id="titulo_destino"
+        >
+          Destino
+        </h2>
+
+
+        <dl class="ficha_datos">
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Entidad beneficiaria
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Escobar Sonrisas
+            </dd>
+          </div>
+
+
+          <div>
+            <dt class="ficha_datos_rotulo">
+              Dirección de entrega
+            </dt>
+
+            <dd class="ficha_datos_valor">
+              Av. Tapia de Cruz 1280, Belén de Escobar
+            </dd>
+          </div>
+
+        </dl>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</main>
+
 </body>
 </html>

@@ -116,6 +116,132 @@
 </section>
 
 <section class="guia_seccion">
+  <h2 class="guia_seccion_titulo">campo_archivo</h2>
+
+  <p class="guia_seccion_nota">
+    componentes/campo-archivo.css · bloque
+    <code>.campo_archivo</code>
+  </p>
+
+
+  <div class="guia_variante">
+
+    <p class="guia_variante_rotulo">
+      Carga múltiple de imágenes
+    </p>
+
+    <div class="campo_archivo">
+
+      <label
+              class="campo_archivo_etiqueta"
+              for="demo_archivo"
+      >
+        Fotos de la recepción
+
+        <span
+                class="campo_texto_obligatorio"
+                aria-hidden="true"
+        >*</span>
+      </label>
+
+
+      <input
+              class="campo_archivo_control"
+              type="file"
+              id="demo_archivo"
+              name="demo_archivo"
+              accept="image/*"
+              multiple
+              required
+              aria-describedby="demo_archivo_ayuda"
+      >
+
+
+      <p
+              class="campo_archivo_ayuda"
+              id="demo_archivo_ayuda"
+      >
+        Podés seleccionar varias imágenes. Usá fotos claras donde
+        pueda verificarse el estado de lo recibido.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="guia_variante">
+
+    <p class="guia_variante_rotulo">
+      Error · aria-invalid
+    </p>
+
+    <div class="campo_archivo">
+
+      <label
+              class="campo_archivo_etiqueta"
+              for="demo_archivo_error"
+      >
+        Fotos de la recepción
+      </label>
+
+
+      <input
+              class="campo_archivo_control"
+              type="file"
+              id="demo_archivo_error"
+              aria-invalid="true"
+              aria-describedby="demo_archivo_error_ayuda"
+      >
+
+
+      <p
+              class="campo_archivo_ayuda"
+              id="demo_archivo_error_ayuda"
+      >
+        Seleccioná al menos una imagen antes de confirmar la recepción.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="guia_variante">
+
+    <p class="guia_variante_rotulo">
+      Deshabilitado
+    </p>
+
+    <div class="campo_archivo">
+
+      <label
+              class="campo_archivo_etiqueta"
+              for="demo_archivo_deshabilitado"
+      >
+        Fotos
+      </label>
+
+
+      <input
+              class="campo_archivo_control"
+              type="file"
+              id="demo_archivo_deshabilitado"
+              disabled
+      >
+
+
+      <p class="campo_archivo_ayuda">
+        La carga de archivos no está disponible en este momento.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="guia_seccion">
   <h2 class="guia_seccion_titulo">campo_opcion</h2>
   <p class="guia_seccion_nota">componentes/campo-opcion.css · bloque <code>.campo_opcion</code></p>
 

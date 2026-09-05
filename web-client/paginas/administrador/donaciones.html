@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donaciones disponibles · DonaTrack</title>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body class="panel layout_con_sidebar">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+    <a class="barra_sesion_marca" href="../../index.html">
+        <img class="barra_sesion_logo" src="../../img/logoDonaTrack.jpg" alt="Logo DonaTrack">
+        <span class="barra_sesion_nombre">DonaTrack</span>
+    </a>
+
+    <div class="barra_sesion_cuenta">
+        <a class="barra_sesion_perfil" href="perfil.html">
+            <span class="barra_sesion_avatar" aria-hidden="true">F</span>
+            <span class="barra_sesion_datos">
+          <span class="barra_sesion_persona">Fernando</span>
+          <span class="barra_sesion_rol">Administrador</span>
+        </span>
+        </a>
+
+        <a class="boton boton_secundario barra_sesion_salir" href="../auth/ingresar.html" aria-label="Salir de la sesión">
+            <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+            <span class="barra_sesion_salir_texto">Salir</span>
+        </a>
+    </div>
+</header>
+
+<nav class="sidebar" aria-label="Secciones">
+    <ul class="sidebar_lista">
+        <li>
+            <a class="sidebar_enlace" href="dashboard.html">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+                    <path d="M9.5 21v-5h5v5"/>
+                </svg>
+                <span class="sidebar_texto">Panel General</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidebar_enlace sidebar_enlace_activo" href="donaciones.html" aria-current="page">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                    <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+                </svg>
+                <span class="sidebar_texto">Donaciones Disponibles</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidebar_enlace" href="camiones.html">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/>
+                    <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                <span class="sidebar_texto">Administrar Camiones</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidebar_enlace" href="ranking.html">
+                <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M4 20V10M12 20V4M20 20v-7"/>
+                </svg>
+                <span class="sidebar_texto">Ranking Donantes</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar_pie">
+        <a class="sidebar_enlace sidebar_salir" href="../auth/ingresar.html">
+            <svg class="sidebar_icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+                <path d="M10 8l-4 4 4 4M6 12h9"/>
+            </svg>
+            <span class="sidebar_texto">Salir</span>
+        </a>
+    </div>
+</nav>
+
+<main class="panel_principal" id="contenido">
+
+    <h1 class="panel_titulo">Donaciones disponibles</h1>
+    <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final.</p>
+
+    <ul class="donacion_lista">
+
+        <li class="donacion_tarjeta">
+            <div class="donacion_tarjeta_encabezado">
+                <p class="donacion_id">#DON-8472</p>
+                <span class="badge_estado badge_estado_deposito">En depósito</span>
+            </div>
+
+            <h2 class="donacion_titulo">Fideos secos</h2>
+
+            <dl class="donacion_datos">
+                <div class="donacion_dato">
+                    <dt>Donante</dt>
+                    <dd>Arcos Plateados S.A.</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Cantidad</dt>
+                    <dd>100 paquetes</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Vencimiento</dt>
+                    <dd>01/01/2027</dd>
+                </div>
+            </dl>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="entidad_8472">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8472" name="entidad_8472">
+                    <option value="">Seleccioná una entidad…</option>
+                    <option value="1">Comedor Escobar Sonrisas — score 0.92</option>
+                    <option value="2">Escuela Rural N°10 — score 0.87</option>
+                    <option value="3">Hogar de Niños Belén — score 0.74</option>
+                </select>
+            </div>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="estado_8472">Estado</label>
+                <select class="campo_select_control" id="estado_8472" name="estado_8472">
+                    <option value="deposito" selected>En depósito</option>
+                    <option value="vencida">Vencida</option>
+                </select>
+            </div>
+
+            <div class="donacion_acciones">
+                <a href="donacion-detalle.html" class="boton boton_secundario">Ver detalle</a>
+                <a href="donaciones.html" class="boton boton_primario">Confirmar</a>
+            </div>
+        </li>
+
+        <li class="donacion_tarjeta">
+            <div class="donacion_tarjeta_encabezado">
+                <p class="donacion_id">#DON-8471</p>
+                <span class="badge_estado badge_estado_asignada">Asignación realizada</span>
+            </div>
+
+            <h2 class="donacion_titulo">Camperas de abrigo</h2>
+
+            <dl class="donacion_datos">
+                <div class="donacion_dato">
+                    <dt>Donante</dt>
+                    <dd>Ana Pérez</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Cantidad</dt>
+                    <dd>25 unidades (usadas)</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Asignada a</dt>
+                    <dd>Escuela Rural N°10</dd>
+                </div>
+            </dl>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="entidad_8471">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8471" name="entidad_8471">
+                    <option value="2" selected>Escuela Rural N°10 — score 0.91</option>
+                    <option value="1">Comedor Escobar Sonrisas — score 0.68</option>
+                    <option value="3">Hogar de Niños Belén — score 0.55</option>
+                </select>
+            </div>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="estado_8471">Estado</label>
+                <select class="campo_select_control" id="estado_8471" name="estado_8471">
+                    <option value="asignada" selected>Asignación realizada</option>
+                    <option value="deposito">En depósito</option>
+                    <option value="vencida">Vencida</option>
+                </select>
+            </div>
+
+            <div class="donacion_acciones">
+                <a href="donacion-detalle.html" class="boton boton_secundario">Ver detalle</a>
+                <a href="donaciones.html" class="boton boton_primario">Confirmar</a>
+            </div>
+        </li>
+
+        <li class="donacion_tarjeta">
+            <div class="donacion_tarjeta_encabezado">
+                <p class="donacion_id">#DON-8469</p>
+                <span class="badge_estado badge_estado_vencida">Vencida</span>
+            </div>
+
+            <h2 class="donacion_titulo">Tomate en tetra-pack</h2>
+
+            <dl class="donacion_datos">
+                <div class="donacion_dato">
+                    <dt>Donante</dt>
+                    <dd>Pastas del Sur S.R.L.</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Cantidad</dt>
+                    <dd>50 unidades</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Vencimiento</dt>
+                    <dd>10/08/2026</dd>
+                </div>
+            </dl>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="entidad_8469">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8469" name="entidad_8469" disabled>
+                    <option value="">No asignable — donación vencida</option>
+                </select>
+            </div>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="estado_8469">Estado</label>
+                <select class="campo_select_control" id="estado_8469" name="estado_8469">
+                    <option value="vencida" selected>Vencida</option>
+                    <option value="deposito">En depósito</option>
+                </select>
+            </div>
+
+            <div class="donacion_acciones">
+                <a href="donacion-detalle.html" class="boton boton_secundario">Ver detalle</a>
+                <a href="donaciones.html" class="boton boton_primario">Confirmar</a>
+            </div>
+        </li>
+
+    </ul>
+
+</main>
+
+</body>
+</html>

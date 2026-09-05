@@ -1,13 +1,17 @@
 package ar.edu.utn.frba.dds.logistica.domain.camion;
 
+import dev.morphia.annotations.Entity;
+import dev.morphia.annotations.Id;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+import lombok.NoArgsConstructor;
+
 
 @Data
+@NoArgsConstructor
 @AllArgsConstructor
-@Document(collection = "camion")
+@Entity("camion")
 public class Camion {
     String patente;
     Double capacidadVolumenM3;
@@ -16,7 +20,7 @@ public class Camion {
     Boolean activo;
 
     @Id
-    Long idCamion; //
+    UUID idCamion; //
 
     public boolean estaDisponible(){
         return true;

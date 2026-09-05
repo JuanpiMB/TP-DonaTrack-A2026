@@ -7,31 +7,44 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
-public class RabbitPublicadorDonacionAsignada implements PublicadorDonacionAsignada {
+public class RabbitPublicadorDonacionAsignada
+        implements PublicadorDonacionAsignada {
+
+    private static final String ROUTING_KEY_INCENTIVOS =
+            "incentivos.donacion.asignada";
 
     private final RabbitTemplate rabbitTemplate;
-    private final String exchange;
-    private static final String ROUTING_KEY_INCENTIVOS = "incentivos.donacion.asignada";
+    private final String exchangeIntegracion;
 
     public RabbitPublicadorDonacionAsignada(
             RabbitTemplate rabbitTemplate,
-            @Value("${donatrack.rabbit.exchange}") String exchange
+            @Value("${donatrack.rabbit.exchange.integracion}")
+            String exchangeIntegracion
     ) {
         this.rabbitTemplate = rabbitTemplate;
-        this.exchange = exchange;
+        this.exchangeIntegracion = exchangeIntegracion;
     }
 
     @Override
     public void publicar(DonacionAsignadaEventoDTO evento) {
         if (evento == null) {
-            throw new IllegalArgumentException("El evento de donación asignada no puede ser null");
+            throw new IllegalArgumentException(
+                    "El evento de donación asignada no puede ser null"
+            );
         }
 
-        rabbitTemplate.convertAndSend(exchange, ROUTING_KEY_INCENTIVOS, evento);
+        rabbitTemplate.convertAndSend(
+                exchangeIntegracion,
+                ROUTING_KEY_INCENTIVOS,
+                evento
+        );
 
         System.out.println(
-                "[RABBITMQ] Evento de Incentivos publicado. routingKey="
+                "[RABBITMQ] Evento de Incentivos publicado."
+                        + " routingKey="
                         + ROUTING_KEY_INCENTIVOS
+                        + ", idDonacion="
+                        + evento.getDonacionId()
                         + ", idDonante="
                         + evento.getDonanteId()
         );
