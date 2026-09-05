@@ -187,9 +187,9 @@ public class DonacionService {
 						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
 
 		EstadoDonacion estadoAnterior = resultante.getEstado();
-		resultante.setEstado(EstadoDonacion.LISTA_PARA_EMTREGAR);
+		resultante.setEstado(EstadoDonacion.LISTA_PARA_ENTREGAR);
 		resultante.agregarEstadoAlHistorial(new HistorialEstados(
-				estadoAnterior, EstadoDonacion.LISTA_PARA_EMTREGAR, new Date(),usuario,
+				estadoAnterior, EstadoDonacion.LISTA_PARA_ENTREGAR, new Date(),usuario,
 				"Ruta asignada por el planificador de rutas"));
 	}
 

@@ -52,7 +52,7 @@ public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
   public void marcarListaParaEntregar(Long idDonacion) {
     publicadorCambioEstado.publicar(new CambioEstadoDonacionEventoDTO(
         idDonacion,
-        "LISTA_PARA_EMTREGAR",
+        "LISTA_PARA_ENTREGAR",
         "Ruta asignada por el planificador de rutas"));
   }
 }

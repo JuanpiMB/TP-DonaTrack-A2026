@@ -263,6 +263,6 @@ public class RutaService {
 	}
 
 	public String generarMapaUrl (Long idRuta){
-		return "http://localhost:8080/rutas/" + idRuta + "/mapa";
+		return "http://localhost:8083/rutas/" + idRuta + "/mapa";
 	}
 }
