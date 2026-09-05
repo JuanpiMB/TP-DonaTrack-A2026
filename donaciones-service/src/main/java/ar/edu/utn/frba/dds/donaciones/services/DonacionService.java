@@ -33,12 +33,14 @@ public class DonacionService {
 	private final DonanteRepository donanteRepository;
 	private final SubcategoriaRepository subcategoriaRepository;
 	private final DonacionResultanteRepository donacionResultanteRepository;
+	private final PropuestaRepository propuestaRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, DonacionResultanteRepository donacionResultanteRepository, ApplicationEventPublisher publisher){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, DonacionResultanteRepository donacionResultanteRepository, PropuestaRepository propuestaRepository, ApplicationEventPublisher publisher){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
 		this.donacionResultanteRepository = donacionResultanteRepository;
+		this.propuestaRepository = propuestaRepository;
 		this.eventPublisher = publisher;
 	}
 
@@ -100,8 +102,9 @@ public class DonacionService {
 		return donacion;
 	}
 
-	/*public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
-		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaService.obtenerPropuestas().stream()
+	@Transactional
+	public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
+		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaRepository.findAll().stream()
 				.filter(propuesta -> propuesta.getEstado() == EstadoPropuesta.CONFIRMADA)
 				.filter(propuesta -> propuesta.getEntidadFinal() != null)
 				.collect(Collectors.toMap(
@@ -116,7 +119,6 @@ public class DonacionService {
 				.map(resultante -> aDonacionAsignadaDTO(resultante, entidadPorDonacion.get(resultante.getId_donacion_resultante())))
 				.toList();
 	}
-	*/
 
 
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {
