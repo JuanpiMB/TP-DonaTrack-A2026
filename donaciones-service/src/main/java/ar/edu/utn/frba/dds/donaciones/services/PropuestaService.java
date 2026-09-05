@@ -7,6 +7,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionInvalidaException;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
@@ -74,7 +75,11 @@ public class PropuestaService {
         EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(idEntidad);
         validarEntidadTieneRepresentantes(entidad); // Invocación agregada para evitar IndexOutOfBounds
 
-        propuestaAsignacion.propuestaResuelta(entidad);
+        try {
+            propuestaAsignacion.propuestaResuelta(entidad);
+        } catch (TransicionInvalidaException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
+        }
 
         Donacion donacion = donacionService.buscarDonacionPorId(
                 propuestaAsignacion.getDonacion().getDonacionAsociada().getIdDonacion()
