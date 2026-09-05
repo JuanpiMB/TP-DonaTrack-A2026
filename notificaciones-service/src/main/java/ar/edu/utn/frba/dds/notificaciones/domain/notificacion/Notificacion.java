@@ -11,8 +11,7 @@ import lombok.*;
 import jakarta.persistence.*;
 
 @Entity
-@Data
-@Table(name = "Notificacion")
+@Table(name = "notificacion")
 @Getter @Setter
 @NoArgsConstructor
 public class Notificacion {
@@ -21,29 +20,39 @@ public class Notificacion {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID idNotificacion;
 
+    @Column(name = "destinatario_nombre")
+    private String destinatarioNombre;
+
+    @Column(name = "destinatario_contacto")
+    private String destinatarioContacto;
+
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_destinatario", referencedColumnName = "id_destinatario")
     private Destinatario destinatario;
 
-    @Column
+    @Column(nullable = false,columnDefinition = "TEXT")
     private String mensaje;
 
     @Enumerated(EnumType.STRING)
-    @Column
+    @Column(nullable = false)
     private EstadoNotificacion estado;
 
     @Enumerated(EnumType.STRING)
-    @Column
+    @Column(name = "medio_elegido", nullable = false)
     private TipoContacto medioElegido;
 
-    @Column
+    @Column(name = "fecha_creacion", nullable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column
+    @Column(name = "fecha_envio")
     private LocalDateTime fechaEnvio;
 
-    @Column
+    @Column(name = "clave_evento")
     private String claveEvento;
+
+    @Column(name = "motivo_fallo")
+    private String motivoFallo;
 
     public Notificacion(Destinatario destinatario,String mensaje,TipoContacto medioElegido, String claveEvento) {
         this.destinatario = destinatario;
