@@ -1,28 +1,16 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
 
-import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-@Data
-@NoArgsConstructor
+@Component
 public class SeparadorDonaciones {
+
     public List<DonacionResultante> separarDonacion(Donacion donacion) {
-        List<DonacionResultante> donaciones = new ArrayList<>();
-
-        donacion.getBienesDonados().forEach(bienADonar -> {
-            DonacionResultante donacionResultante= new DonacionResultante(donacion, bienADonar);
-
-            donacionResultante.setEstado(EstadoDonacion.EN_DEPOSITO);
-            donacionResultante.setHistorialEstados(new ArrayList<>());
-
-                    donaciones.add(donacionResultante);
-                    donacion.getDonacionesResultantes().add(donacionResultante);
-                }
-        );
-        return donaciones;
+        return donacion.getBienesDonados().stream()
+                .map(bien -> new DonacionResultante(donacion, bien))
+                .collect(Collectors.toList());
     }
 }

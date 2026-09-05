@@ -20,30 +20,32 @@ public class EntidadBeneficiariaService {
         this.entidadBeneficiariaRepository = entidadBeneficiariaRepository;
     }
 
-    public List<EntidadBeneficiaria> obtenerEntidades() { return entidadBeneficiariaRepository.obtenerEntidades(); }
+    public List<EntidadBeneficiaria> obtenerEntidades() {
+        return entidadBeneficiariaRepository.findAll();
+    }
 
     public EntidadBeneficiaria obtenerEntidad(UUID id) {
         validarId(id);
-        return entidadBeneficiariaRepository.buscarEntidadPorId(id);
+        return entidadBeneficiariaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "La entidad beneficiaria no fue encontrada"));
     }
 
     public EntidadBeneficiaria crearEntidad(EntidadBeneficiariaRequest request) {
         EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>());
-        return entidadBeneficiariaRepository.guardarEntidad(entidad);
+        return entidadBeneficiariaRepository.save(entidad);
     }
 
 
-    public EntidadBeneficiaria modificarEntidad(UUID id, EntidadBeneficiariaRequest request){
+    /*public EntidadBeneficiaria modificarEntidad(UUID id, EntidadBeneficiariaRequest request){
         this.validarId(id);
 
-        EntidadBeneficiaria entidad = entidadBeneficiariaRepository.;
-        entidad.setIdEntidadBeneficiaria(id);
-        return entidadBeneficiariaRepository.modificarEntidad(entidad);
-    }
+        return entidadBeneficiariaRepository.(entidad);
+    }*/
 
     public void eliminarEntidad(UUID id) {
         validarId(id);
-        entidadBeneficiariaRepository.eliminarEntidad(id);
+        entidadBeneficiariaRepository.delete(obtenerEntidad(id));
     }
 
     private void validarId(UUID id) {

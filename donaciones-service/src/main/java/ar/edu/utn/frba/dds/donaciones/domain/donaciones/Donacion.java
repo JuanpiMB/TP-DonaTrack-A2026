@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,7 +26,7 @@ public class Donacion {
     @Column
     private String descripcionGeneral;
 
-    @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacion", cascade = CascadeType.ALL)
+    @OneToMany( fetch =FetchType.EAGER, mappedBy = "donacion", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BienADonar> bienesDonados = new ArrayList<>();
 
     @OneToMany(fetch=FetchType.EAGER, mappedBy = "donacionAsociada", cascade = CascadeType.ALL)

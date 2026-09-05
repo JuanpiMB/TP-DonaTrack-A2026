@@ -38,20 +38,21 @@ public class EntidadController {
 
     @PostMapping
     public ResponseEntity<?> crearEntidad(@Valid @RequestBody EntidadBeneficiariaRequest entidad){
-        entidadBeneficiariaService.crearEntidad(entidad);
-        return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidad));
+        EntidadBeneficiaria entidadCreada = entidadBeneficiariaService.crearEntidad(entidad);
+        return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidadCreada));
     }
 
-    @PutMapping("/{id}")
+    /*@PutMapping("/{id}")
     public ResponseEntity<?> actualizarEntidad(@PathVariable UUID id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
         entidadBeneficiariaService.modificarEntidad(id, entidad);
         return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
-    }
+    }*/
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarEntidad(@PathVariable UUID id){
         entidadBeneficiariaService.eliminarEntidad(id);
         return ResponseEntity.ok(Map.of("status", "success", "message", "Entidad eliminada"));
     }
+
 
 }

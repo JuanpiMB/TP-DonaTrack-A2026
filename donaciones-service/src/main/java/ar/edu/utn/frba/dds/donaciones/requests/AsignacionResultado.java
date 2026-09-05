@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.services;
+package ar.edu.utn.frba.dds.donaciones.requests;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;

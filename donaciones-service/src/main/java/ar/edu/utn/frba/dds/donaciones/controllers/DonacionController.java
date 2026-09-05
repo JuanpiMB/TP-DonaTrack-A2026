@@ -40,14 +40,14 @@ public class DonacionController {
 		));
 	}
 
-	@PatchMapping
+	/*@PatchMapping
 	public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonacionRequest request){
 		Donacion donacionModificada = donacionService.modificarDonacion(request);
 		return ResponseEntity.status(HttpStatus.OK).body(Map.of(
 				"status", "success",
 				"data", donacionModificada
 		));
-	}
+	}*/
 
 	@DeleteMapping("/{id}")
 	public ResponseEntity<?> eliminarDonacion(@PathVariable UUID id){

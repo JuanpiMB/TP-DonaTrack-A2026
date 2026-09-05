@@ -10,10 +10,10 @@ import java.util.List;
 @Getter
 @Setter
 @Embeddable
-@NoArgsConstructor(access = AccessLevel.PROTECTED) // solo para JPA/Hibernate
+@NoArgsConstructor
 public class PerfilDeContacto {
 
-  @ElementCollection
+  @ElementCollection(fetch = FetchType.EAGER)
   private List<Contacto> contactos = new ArrayList<>();
 
   @Embedded

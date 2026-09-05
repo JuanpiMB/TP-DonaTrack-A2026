@@ -1,13 +1,10 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Bien;
+import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotNull;
-import lombok.NonNull;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record ItemDonacionRequest (

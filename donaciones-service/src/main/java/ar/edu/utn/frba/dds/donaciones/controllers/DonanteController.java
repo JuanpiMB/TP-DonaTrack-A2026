@@ -33,20 +33,21 @@ public class DonanteController {
   @PostMapping
   public ResponseEntity<?> crearDonante(@Valid @RequestBody DonanteRequest request) {
     Donante donanteCreado = donanteService.crearDonante(request);
+
     return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
             "status", "success",
             "data", donanteCreado
     ));
   }
 
-  @PatchMapping
-  public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonanteRequest request){
-    Donante donanteModificado = donanteService.modificarDonante(request);
+  /*@PatchMapping
+  public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonanteRequest request, @PathVariable UUID id){
+    Donante donanteModificado = donanteService.modificarDonante(request, id);
     return ResponseEntity.status(HttpStatus.OK).body(Map.of(
             "status", "success",
             "data", donanteModificado
     ));
-  }
+  }*/
 
   @DeleteMapping("/{id}")
   public ResponseEntity<?> eliminarDonante(@PathVariable UUID id){

@@ -146,7 +146,7 @@ public class RutaService {
 
 		PosicionCamion posicion = ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
 		posicionCamionRepository.guardar(posicion);
-		messagingTemplate.convertAndSend("/topic/rutas" + idRuta + "/posicion", posicion);
+		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", posicion);
 
 		return ruta;
 	}
@@ -271,6 +271,6 @@ public class RutaService {
 	}
 
 	public String generarMapaUrl (UUID idRuta){
-		return "http://localhost:8080/rutas/" + idRuta + "/mapa";
+		return "http://localhost:8083/rutas/" + idRuta + "/mapa";
 	}
 }

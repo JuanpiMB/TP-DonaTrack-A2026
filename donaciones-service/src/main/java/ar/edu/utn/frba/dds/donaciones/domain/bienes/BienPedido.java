@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.donaciones.domain.donaciones;
+package ar.edu.utn.frba.dds.donaciones.domain.bienes;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -7,15 +7,16 @@ import lombok.Setter;
 import java.util.UUID;
 
 @Entity
+@Table(name = "bien_pedido")
 @Getter
 @Setter
 public class BienPedido {
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id_bien_pedido;
 
-    @ManyToOne
-    @JoinColumn(name="id_bien")
+    @Embedded
     private Bien bienSolicitado;
 
     @Column(nullable = false)

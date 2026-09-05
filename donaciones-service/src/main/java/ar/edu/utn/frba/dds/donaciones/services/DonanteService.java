@@ -28,30 +28,42 @@ public class DonanteService {
   }
 
   public List<Donante> obtenerDonantes() {
-    return donanteRepository.obtenerDonantes();
+    return donanteRepository.findAll();
   }
 
   public Donante crearDonante(DonanteRequest request){
     validarDonanteBody(request);
     Donante donante = request.toEntity();
-    return donanteRepository.guardarDonante(donante);
+    return donanteRepository.save(donante);
   }
 
-  public Donante obtenerDonante(UUID id) {
+  /*public Donante modificarDonante(DonanteRequest request, UUID id){
+    this.validarDonanteBody(request);
+    this.validarId(id);
+    Donante donante = obtenerDonantePorId(id);
+    Donante donanteNuevo = request.toEntity();
+    return donanteRepository.(donante, donanteNuevo);
+  }*/
+
+  public Donante obtenerDonantePorId(UUID id) {
     validarId(id);
-    return donanteRepository.buscarDonantePorId(id);
+    return donanteRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "El donante no fue encontrado"));
   }
 
-    public Donante eliminarDonante(UUID id) {
+  public Donante eliminarDonante(UUID id) {
       validarId(id);
-      return donanteRepository.eliminarDonante(id);
+      Donante donanteEliminado = obtenerDonantePorId(id);
+      donanteRepository.delete(donanteEliminado);
+      return donanteEliminado;
     }
 
   public List<Donante> obtenerDonantesInactivos() {
 
     LocalDate hoy = LocalDate.now();
 
-    return donanteRepository.obtenerDonantes()
+    return donanteRepository.findAll()
             .stream()
             .filter(donante -> donante.getUltimaDonacion() != null)
             .filter(donante -> {
@@ -65,12 +77,16 @@ public class DonanteService {
             .toList();
   }
 
+
+    private void validarId(UUID id) {
+      if (id == null) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
+      }
+    }
+
   private void validarDonanteBody(DonanteRequest request) {
     if (request == null) {
       throw new IllegalArgumentException("El cuerpo de la petición no puede ser nulo");
-    }
-    if (request.getContacto() == null) {
-      throw new IllegalArgumentException("El email de contacto es obligatorio");
     }
 
     switch (request) {
@@ -93,20 +109,4 @@ public class DonanteService {
       default -> throw new IllegalArgumentException("Tipo de donante no soportado");
     }
   }
-
-  public Donante modificarDonante(DonanteRequest request){
-    this.validarDonanteBody(request);
-    Donante donante = request.toEntity();
-    return donanteRepository.modificarDonante(donante);
-  }
-
-    private void validarId(UUID id) {
-      if (id == null) {
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
-      }
-    }
-
-    // TODO
-   // FALTA CREAR Y MODIFICAR
-
 }
