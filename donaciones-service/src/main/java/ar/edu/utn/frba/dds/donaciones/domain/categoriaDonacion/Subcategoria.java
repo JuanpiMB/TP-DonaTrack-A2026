@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -27,6 +28,22 @@ public class Subcategoria {
     @JoinColumn(name = "id_categoria", nullable = false)
     @JsonBackReference
     private Categoria categoria;
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Subcategoria otra)) {
+            return false;
+        }
+        return id_subcategoria != null && id_subcategoria.equals(otra.id_subcategoria);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
 
     public Subcategoria(String nombre, Categoria categoria) {
         this.nombre = nombre;

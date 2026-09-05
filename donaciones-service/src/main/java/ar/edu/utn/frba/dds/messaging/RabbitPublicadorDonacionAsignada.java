@@ -2,28 +2,21 @@ package ar.edu.utn.frba.dds.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
 import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+@RequiredArgsConstructor
 @Component
-public class RabbitPublicadorDonacionAsignada
-        implements PublicadorDonacionAsignada {
+public class RabbitPublicadorDonacionAsignada implements PublicadorDonacionAsignada {
 
-    private static final String ROUTING_KEY_INCENTIVOS =
-            "incentivos.donacion.asignada";
+    private static final String ROUTING_KEY_INCENTIVOS = "incentivos.donacion.asignada";
 
+    @NonNull
     private final RabbitTemplate rabbitTemplate;
-    private final String exchangeIntegracion;
-
-    public RabbitPublicadorDonacionAsignada(
-            RabbitTemplate rabbitTemplate,
-            @Value("${donatrack.rabbit.exchange.integracion}")
-            String exchangeIntegracion
-    ) {
-        this.rabbitTemplate = rabbitTemplate;
-        this.exchangeIntegracion = exchangeIntegracion;
-    }
+    private final String exchangeIntegracion = "${donatrack.rabbit.exchange.integracion}";
 
     @Override
     public void publicar(DonacionAsignadaEventoDTO evento) {

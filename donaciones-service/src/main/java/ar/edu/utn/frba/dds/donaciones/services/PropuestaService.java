@@ -193,9 +193,7 @@ public class PropuestaService {
     private void validarEntidadEsCandidata(PropuestaAsignacion propuesta, UUID idEntidad) {
         boolean esCandidata = propuesta.getPosiblesRankings().stream()
                 .flatMap(ranking -> ranking.getNecesidades().stream())
-                .anyMatch(np -> np.necesidad() != null
-                        && np.necesidad().getEntidad() != null
-                        && idEntidad.equals(np.necesidad().getEntidad().getId_entidad_beneficiaria()));
+                .anyMatch(np -> np.idEntidad() != null && idEntidad.equals(np.idEntidad()));
 
         if (!esCandidata) {
             throw new ResponseStatusException(

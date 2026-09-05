@@ -32,7 +32,6 @@ public class PropuestaAsignacion {
     @JoinColumn(name = "id_donacion_resultante", nullable = false)
     private DonacionResultante donacion;
 
-    // Mapea a una columna JSON
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "json", nullable = false)
     private List<RankingAlgoritmo> posiblesRankings;
