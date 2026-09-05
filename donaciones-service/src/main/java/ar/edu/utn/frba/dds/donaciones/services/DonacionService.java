@@ -5,6 +5,8 @@ import ar.edu.utn.frba.dds.donaciones.domain.donaciones.*;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.HistorialEstados;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionInvalidaException;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
@@ -166,16 +168,13 @@ public class DonacionService {
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
 
-		EstadoDonacion estadoAnterior = resultante.getEstado();
 		EstadoDonacion estadoNuevo = parsearEstado(nuevoEstado);
 
-		resultante.setEstado(estadoNuevo);
-
-		if (resultante.getHistorialEstados() == null) {
-			resultante.setHistorialEstados(new ArrayList<>());
+		try {
+			TransicionadorEstados.transicionar(resultante, estadoNuevo, idUsuario, motivo);
+		} catch (TransicionInvalidaException e) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
 		}
-		resultante.agregarEstadoAlHistorial(new HistorialEstados(
-				estadoAnterior, estadoNuevo, new Date(), idUsuario, motivo));
 
 		return resultante;
 	}
