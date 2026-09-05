@@ -32,4 +32,20 @@ public class Subcategoria {
         this.nombre = nombre;
         this.categoria = categoria;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Subcategoria otra)) {
+            return false;
+        }
+        return id_subcategoria != null && id_subcategoria.equals(otra.id_subcategoria);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
 }
