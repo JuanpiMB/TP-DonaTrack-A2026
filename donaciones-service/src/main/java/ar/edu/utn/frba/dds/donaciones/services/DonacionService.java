@@ -30,11 +30,13 @@ public class DonacionService {
 	private final DonacionRepository donacionRepository;
 	private final DonanteRepository donanteRepository;
 	private final SubcategoriaRepository subcategoriaRepository;
+	private final DonacionResultanteRepository donacionResultanteRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, DonacionResultanteRepository donacionResultanteRepository, ApplicationEventPublisher publisher){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
+		this.donacionResultanteRepository = donacionResultanteRepository;
 		this.eventPublisher = publisher;
 	}
 
@@ -158,16 +160,14 @@ public class DonacionService {
 		);
 	}
 
-	public void aplicarCambioEstado(UUID idDonacionResultante,UUID idUsuario, String nuevoEstado, String motivo) {
-		DonacionResultante resultante = donacionRepository.findAll().stream()
-				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
-				.filter(candidata -> candidata.getId_donacion_resultante().equals(idDonacionResultante))
-				.findFirst()
+	@Transactional
+	public DonacionResultante aplicarCambioEstado(UUID idDonacionResultante, UUID idUsuario, String nuevoEstado, String motivo) {
+		DonacionResultante resultante = donacionResultanteRepository.findById(idDonacionResultante)
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
 
 		EstadoDonacion estadoAnterior = resultante.getEstado();
-		EstadoDonacion estadoNuevo = EstadoDonacion.valueOf(nuevoEstado);
+		EstadoDonacion estadoNuevo = parsearEstado(nuevoEstado);
 
 		resultante.setEstado(estadoNuevo);
 
@@ -176,6 +176,19 @@ public class DonacionService {
 		}
 		resultante.agregarEstadoAlHistorial(new HistorialEstados(
 				estadoAnterior, estadoNuevo, new Date(), idUsuario, motivo));
+
+		return resultante;
+	}
+
+	private EstadoDonacion parsearEstado(String nuevoEstado) {
+		try {
+			return EstadoDonacion.valueOf(nuevoEstado.trim().toUpperCase());
+		} catch (IllegalArgumentException | NullPointerException e) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"El estado '" + nuevoEstado + "' no es válido. Estados posibles: "
+							+ Arrays.toString(EstadoDonacion.values()));
+		}
 	}
 
 	public void marcarListaParaEntregar(UUID idDonacion, UUID usuario) {
