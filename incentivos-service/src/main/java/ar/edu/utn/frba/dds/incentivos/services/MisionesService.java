@@ -163,12 +163,9 @@ public class MisionesService {
                 donante
         );
 
-        misionRepository.removerProgreso(
-                progreso
-        );
-
         desbloquearSiguienteMisionOAscender(
                 donante,
+                progreso,
                 misionCompletada,
                 evento.getDestinatario()
         );
@@ -284,6 +281,7 @@ public class MisionesService {
 
     private void desbloquearSiguienteMisionOAscender(
             Donante donante,
+            ProgresoMision progreso,
             Mision misionCompletada,
             DestinatarioNotificacionDTO destinatario
     ) {
@@ -296,25 +294,10 @@ public class MisionesService {
 
         if (siguienteMision.isPresent()) {
 
-            Mision nuevaMision =
-                    siguienteMision.get();
-
-            donante.asignarMisionActiva(
-                    nuevaMision
-            );
-
-            donanteRepository.guardar(
-                    donante
-            );
-
-            ProgresoMision nuevoProgreso =
-                    new ProgresoMision(
-                            nuevaMision,
-                            donante
-                    );
-
-            misionRepository.guardarProgreso(
-                    nuevoProgreso
+            activarMision(
+                    donante,
+                    progreso,
+                    siguienteMision.get()
             );
 
             return;
@@ -322,13 +305,38 @@ public class MisionesService {
 
         ascenderCategoria(
                 donante,
+                progreso,
                 misionCompletada.getCategoria(),
                 destinatario
         );
     }
 
+    private void activarMision(
+            Donante donante,
+            ProgresoMision progreso,
+            Mision nuevaMision
+    ) {
+
+        donante.asignarMisionActiva(
+                nuevaMision
+        );
+
+        donanteRepository.guardar(
+                donante
+        );
+
+        progreso.reiniciarPara(
+                nuevaMision
+        );
+
+        misionRepository.guardarProgreso(
+                progreso
+        );
+    }
+
     private void ascenderCategoria(
             Donante donante,
+            ProgresoMision progreso,
             Categoria categoriaActual,
             DestinatarioNotificacionDTO destinatario
     ) {
@@ -345,6 +353,10 @@ public class MisionesService {
 
             donanteRepository.guardar(
                     donante
+            );
+
+            misionRepository.removerProgreso(
+                    progreso
             );
 
             return;
@@ -376,22 +388,10 @@ public class MisionesService {
                                         )
                         );
 
-        donante.asignarMisionActiva(
+        activarMision(
+                donante,
+                progreso,
                 primeraMisionNuevaCategoria
-        );
-
-        donanteRepository.guardar(
-                donante
-        );
-
-        ProgresoMision nuevoProgreso =
-                new ProgresoMision(
-                        primeraMisionNuevaCategoria,
-                        donante
-                );
-
-        misionRepository.guardarProgreso(
-                nuevoProgreso
         );
     }
 

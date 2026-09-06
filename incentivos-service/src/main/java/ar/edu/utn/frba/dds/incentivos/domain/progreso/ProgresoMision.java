@@ -116,6 +116,21 @@ public class ProgresoMision {
             >= mision.getObjetivoMision();
   }
 
+  public void reiniciarPara(Mision nuevaMision) {
+
+    if (nuevaMision == null) {
+      throw new IllegalArgumentException(
+              "La misión no puede ser null"
+      );
+    }
+
+    this.mision = nuevaMision;
+    this.progresoActual = 0.0;
+    this.objetivosActuales = 0;
+    this.ultimoMesRacha = null;
+    this.categoriasDonadas.clear();
+  }
+
   @Converter
   public static class YearMonthConverter
           implements AttributeConverter<YearMonth, String> {
