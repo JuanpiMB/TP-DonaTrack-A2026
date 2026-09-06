@@ -32,14 +32,16 @@ public class DonacionService {
 	private final SubcategoriaRepository subcategoriaRepository;
 	private final DonacionResultanteRepository donacionResultanteRepository;
 	private final TransicionadorEstados transicionador;
+	private final PropuestaRepository propuestaRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher, DonacionResultanteRepository donacionResultanteRepository, TransicionadorEstados transicionador){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher, DonacionResultanteRepository donacionResultanteRepository, TransicionadorEstados transicionador, PropuestaRepository propuestaRepository){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
 		this.eventPublisher = publisher;
 		this.donacionResultanteRepository = donacionResultanteRepository;
 		this.transicionador = transicionador;
+		this.propuestaRepository = propuestaRepository;
 	}
 
 	public List<Donacion> obtenerDonaciones() {
@@ -100,7 +102,7 @@ public class DonacionService {
 		return donacion;
 	}
 
-	/*@Transactional
+	@Transactional
 	public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
 		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaRepository.findAll().stream()
 				.filter(propuesta -> propuesta.getEstado() == EstadoPropuesta.CONFIRMADA)
@@ -116,7 +118,7 @@ public class DonacionService {
 				.filter(resultante -> entidadPorDonacion.containsKey(resultante.getId_donacion_resultante()))
 				.map(resultante -> aDonacionAsignadaDTO(resultante, entidadPorDonacion.get(resultante.getId_donacion_resultante())))
 				.toList();
-	}*/
+	}
 
 
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {
