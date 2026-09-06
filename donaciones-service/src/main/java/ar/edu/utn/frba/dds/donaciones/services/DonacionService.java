@@ -5,8 +5,6 @@ import ar.edu.utn.frba.dds.donaciones.domain.donaciones.*;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.HistorialEstados;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionInvalidaException;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
@@ -33,15 +31,15 @@ public class DonacionService {
 	private final DonanteRepository donanteRepository;
 	private final SubcategoriaRepository subcategoriaRepository;
 	private final DonacionResultanteRepository donacionResultanteRepository;
-	private final PropuestaRepository propuestaRepository;
+	private final TransicionadorEstados transicionador;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, DonacionResultanteRepository donacionResultanteRepository, PropuestaRepository propuestaRepository, ApplicationEventPublisher publisher){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher, DonacionResultanteRepository donacionResultanteRepository, TransicionadorEstados transicionador){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
-		this.donacionResultanteRepository = donacionResultanteRepository;
-		this.propuestaRepository = propuestaRepository;
 		this.eventPublisher = publisher;
+		this.donacionResultanteRepository = donacionResultanteRepository;
+		this.transicionador = transicionador;
 	}
 
 	public List<Donacion> obtenerDonaciones() {
@@ -170,12 +168,10 @@ public class DonacionService {
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
 
-		EstadoDonacion estadoNuevo = parsearEstado(nuevoEstado);
-
 		try {
-			TransicionadorEstados.transicionar(resultante, estadoNuevo, idUsuario, motivo);
-		} catch (TransicionInvalidaException e) {
-			throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
+			transicionador.transicionar(resultante, parsearEstado(nuevoEstado), idUsuario, motivo);
+		} catch (TransicionInvalidaException excepcion) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, excepcion.getMessage());
 		}
 
 		return resultante;
@@ -183,28 +179,11 @@ public class DonacionService {
 
 	private EstadoDonacion parsearEstado(String nuevoEstado) {
 		try {
-			return EstadoDonacion.valueOf(nuevoEstado.trim().toUpperCase());
-		} catch (IllegalArgumentException | NullPointerException e) {
+			return EstadoDonacion.valueOf(nuevoEstado);
+		} catch (IllegalArgumentException | NullPointerException excepcion) {
 			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"El estado '" + nuevoEstado + "' no es válido. Estados posibles: "
-							+ Arrays.toString(EstadoDonacion.values()));
+					HttpStatus.BAD_REQUEST, "El estado " + nuevoEstado + " no existe");
 		}
-	}
-
-	public void marcarListaParaEntregar(UUID idDonacion, UUID usuario) {
-		DonacionResultante resultante = donacionRepository.findAll().stream()
-				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
-				.filter(candidata -> candidata.getId_donacion_resultante().equals(idDonacion))
-				.findFirst()
-				.orElseThrow(() -> new ResponseStatusException(
-						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
-
-		EstadoDonacion estadoAnterior = resultante.getEstado();
-		resultante.setEstado(EstadoDonacion.LISTA_PARA_ENTREGAR);
-		resultante.agregarEstadoAlHistorial(new HistorialEstados(
-				estadoAnterior, EstadoDonacion.LISTA_PARA_ENTREGAR, new Date(),usuario,
-				"Ruta asignada por el planificador de rutas"));
 	}
 
 	/* ----------------------------------------------------------------------------------------

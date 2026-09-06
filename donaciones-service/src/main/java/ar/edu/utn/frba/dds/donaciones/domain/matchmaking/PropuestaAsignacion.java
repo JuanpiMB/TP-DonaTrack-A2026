@@ -1,9 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.domain.matchmaking;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
@@ -30,7 +28,6 @@ public class PropuestaAsignacion {
     @JoinColumn(name = "id_donacion_resultante", nullable = false)
     private DonacionResultante donacion;
 
-    // Mapea a una columna JSON
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "json", nullable = false)
     private List<RankingAlgoritmo> posiblesRankings;
@@ -53,11 +50,5 @@ public class PropuestaAsignacion {
     public void propuestaResuelta(EntidadBeneficiaria entidadFinal) {
         this.estado = EstadoPropuesta.CONFIRMADA;
         this.entidadFinal = entidadFinal;
-
-        TransicionadorEstados.transicionar(
-                this.donacion,
-                EstadoDonacion.ASIGNACION_REALIZADA,
-                null,
-                "Asignación confirmada por propuesta");
     }
 }

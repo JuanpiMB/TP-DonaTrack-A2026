@@ -72,6 +72,7 @@ public class PlanificacionRutasService {
       String requestId = planificadorPort.solicitarPlanificacion(
           new LotePlanificacion(fechaJornada, lote, camionesDisponibles));
       solicitud.setRequestId(requestId);
+      solicitudRepository.guardar(solicitud);
       solicitudes.add(solicitud);
     }
 
@@ -98,6 +99,7 @@ public class PlanificacionRutasService {
 
     if (callback.esFallo()) {
       solicitud.setEstado(EstadoSolicitud.FALLIDA);
+      solicitudRepository.guardar(solicitud);
       return true;
     }
 
@@ -108,6 +110,7 @@ public class PlanificacionRutasService {
     }
 
     solicitud.setEstado(callback.tieneNoAsignadas() ? EstadoSolicitud.PARCIAL : EstadoSolicitud.COMPLETADA);
+    solicitudRepository.guardar(solicitud);
     return true;
   }
 

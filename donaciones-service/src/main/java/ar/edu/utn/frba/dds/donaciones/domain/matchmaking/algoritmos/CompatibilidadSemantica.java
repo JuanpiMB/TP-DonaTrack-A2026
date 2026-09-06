@@ -10,6 +10,7 @@ import lombok.NonNull;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 
 @Component
 @Data
@@ -31,8 +32,18 @@ public class CompatibilidadSemantica implements Algoritmo {
             List<EntidadBeneficiaria> entidades
     ) {
         return necesidades.stream()
+                // Mantenemos el filtro por subcategoría intacto
                 .filter(n -> n.getSubcategoria() != null && n.getSubcategoria().equals(donacionResultante.getSubcategoria()))
-                .map(necesidad -> new NecesidadPuntuada(necesidad, calcularScore(donacionResultante, necesidad)))
+                .map(necesidad -> {
+                    UUID idNecesidad = necesidad.getId_necesidad();
+                    UUID idEntidad = necesidad.getEntidad().getId_entidad_beneficiaria();
+
+                    return new NecesidadPuntuada(
+                            idNecesidad,
+                            idEntidad,
+                            calcularScore(donacionResultante, necesidad)
+                    );
+                })
                 .filter(np -> np.score() > 0)
                 .sorted()
                 .limit(10)

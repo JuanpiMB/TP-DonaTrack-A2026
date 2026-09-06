@@ -357,13 +357,6 @@ public class EntregaService {
 		);
 	}
 
-	private Entrega marcarNoRecibida(UUID idEntrega, String justificacion) {
-		validarId(idEntrega);
-		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
-		entrega.marcarNoRecibida(justificacion);
-		return entrega;
-	}
-
 	public Entrega cambiarEstado(UUID idEntrega, CambioEstadoEntregaRequest request) {
 		if (request.estadoEntrega() == EstadoEntrega.RECIBIDA) {
 			if (request.fotos() == null || request.fotos().isEmpty()) {
@@ -382,7 +375,7 @@ public class EntregaService {
 						"La justificación es obligatoria"
 				);
 			}
-			return marcarNoRecibida(idEntrega, request.justificacion());
+			return marcarEntregaNoSatisfactoria(idEntrega, request.justificacion(), null);
 		}
 
 		throw new ResponseStatusException(

@@ -30,7 +30,7 @@ public class EntidadBeneficiaria {
     private List<Necesidad> necesidades = new ArrayList<>();
 
     @JsonIgnore
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "id_entidad_beneficiaria")
     @NonNull private List<Representante> representantes = new ArrayList<>();
 
