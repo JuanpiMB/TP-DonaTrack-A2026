@@ -1,7 +1,9 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
+import ar.edu.utn.frba.dds.donaciones.requests.CambioEstadoDonacionRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -59,6 +61,20 @@ public class DonacionController {
 		));
 	}
 
+
+	@PatchMapping("/resultantes/{idResultante}/estado")
+	public ResponseEntity<?> cambiarEstadoDonacionResultante(
+			@PathVariable UUID idResultante,
+			@Valid @RequestBody CambioEstadoDonacionRequest request) {
+
+		DonacionResultante resultante = donacionService.aplicarCambioEstado(
+				idResultante, null, request.estado(), request.motivo());
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", resultante
+		));
+	}
 
 	@GetMapping("/mensaje")
 	public String obtenerMensaje(){

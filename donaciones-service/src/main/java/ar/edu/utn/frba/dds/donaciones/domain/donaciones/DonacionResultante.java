@@ -41,6 +41,7 @@ public class DonacionResultante {
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
+    @Setter(AccessLevel.PACKAGE)
     private EstadoDonacion estado;
 
     @ElementCollection(fetch = FetchType.EAGER)

@@ -11,6 +11,8 @@ import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
 import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
 import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
@@ -35,6 +37,7 @@ public class PropuestaService {
     private final PublicadorEventosDeNotificacion publicadorEventos;
     private final PublicadorDonacionAsignada publicadorDonacionAsignada;
     private final PublicadorDonacionParaLogistica publicadorDonacionParaLogistica;
+    private final TransicionadorEstados transicionador;
 
     public PropuestaService(
             PropuestaRepository propuestaRepository,
@@ -43,7 +46,8 @@ public class PropuestaService {
             DonanteRepository donanteRepository,
             PublicadorEventosDeNotificacion publicadorEventos,
             PublicadorDonacionAsignada publicadorDonacionAsignada,
-            PublicadorDonacionParaLogistica publicadorDonacionParaLogistica
+            PublicadorDonacionParaLogistica publicadorDonacionParaLogistica,
+            TransicionadorEstados transicionador
     ) {
         this.propuestaRepository = propuestaRepository;
         this.entidadBeneficiariaService = entidadBeneficiariaService;
@@ -52,6 +56,7 @@ public class PropuestaService {
         this.publicadorEventos = publicadorEventos;
         this.publicadorDonacionAsignada = publicadorDonacionAsignada;
         this.publicadorDonacionParaLogistica = publicadorDonacionParaLogistica;
+        this.transicionador = transicionador;
     }
 
     @Transactional(readOnly = true)
@@ -75,6 +80,8 @@ public class PropuestaService {
         validarEntidadTieneRepresentantes(entidad); // Invocación agregada para evitar IndexOutOfBounds
 
         propuestaAsignacion.propuestaResuelta(entidad);
+
+        transicionador.transicionar(propuestaAsignacion.getDonacion(), EstadoDonacion.ASIGNACION_REALIZADA, null, "Asignación confirmada por propuesta");
 
         Donacion donacion = donacionService.buscarDonacionPorId(
                 propuestaAsignacion.getDonacion().getDonacionAsociada().getIdDonacion()

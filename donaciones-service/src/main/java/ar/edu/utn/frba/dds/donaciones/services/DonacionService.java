@@ -30,12 +30,16 @@ public class DonacionService {
 	private final DonacionRepository donacionRepository;
 	private final DonanteRepository donanteRepository;
 	private final SubcategoriaRepository subcategoriaRepository;
+	private final DonacionResultanteRepository donacionResultanteRepository;
+	private final TransicionadorEstados transicionador;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher){
+	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher, DonacionResultanteRepository donacionResultanteRepository, TransicionadorEstados transicionador){
 		this.donacionRepository = donacionRepository;
         this.donanteRepository = donanteRepository;
 		this.subcategoriaRepository = subcategoriaRepository;
 		this.eventPublisher = publisher;
+		this.donacionResultanteRepository = donacionResultanteRepository;
+		this.transicionador = transicionador;
 	}
 
 	public List<Donacion> obtenerDonaciones() {
@@ -158,39 +162,28 @@ public class DonacionService {
 		);
 	}
 
-	public void aplicarCambioEstado(UUID idDonacionResultante,UUID idUsuario, String nuevoEstado, String motivo) {
-		DonacionResultante resultante = donacionRepository.findAll().stream()
-				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
-				.filter(candidata -> candidata.getId_donacion_resultante().equals(idDonacionResultante))
-				.findFirst()
+	@Transactional
+	public DonacionResultante aplicarCambioEstado(UUID idDonacionResultante, UUID idUsuario, String nuevoEstado, String motivo) {
+		DonacionResultante resultante = donacionResultanteRepository.findById(idDonacionResultante)
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
 
-		EstadoDonacion estadoAnterior = resultante.getEstado();
-		EstadoDonacion estadoNuevo = EstadoDonacion.valueOf(nuevoEstado);
-
-		resultante.setEstado(estadoNuevo);
-
-		if (resultante.getHistorialEstados() == null) {
-			resultante.setHistorialEstados(new ArrayList<>());
+		try {
+			transicionador.transicionar(resultante, parsearEstado(nuevoEstado), idUsuario, motivo);
+		} catch (TransicionInvalidaException excepcion) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, excepcion.getMessage());
 		}
-		resultante.agregarEstadoAlHistorial(new HistorialEstados(
-				estadoAnterior, estadoNuevo, new Date(), idUsuario, motivo));
+
+		return resultante;
 	}
 
-	public void marcarListaParaEntregar(UUID idDonacion, UUID usuario) {
-		DonacionResultante resultante = donacionRepository.findAll().stream()
-				.flatMap(donacion -> donacion.getDonacionesResultantes().stream())
-				.filter(candidata -> candidata.getId_donacion_resultante().equals(idDonacion))
-				.findFirst()
-				.orElseThrow(() -> new ResponseStatusException(
-						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
-
-		EstadoDonacion estadoAnterior = resultante.getEstado();
-		resultante.setEstado(EstadoDonacion.LISTA_PARA_ENTREGAR);
-		resultante.agregarEstadoAlHistorial(new HistorialEstados(
-				estadoAnterior, EstadoDonacion.LISTA_PARA_ENTREGAR, new Date(),usuario,
-				"Ruta asignada por el planificador de rutas"));
+	private EstadoDonacion parsearEstado(String nuevoEstado) {
+		try {
+			return EstadoDonacion.valueOf(nuevoEstado);
+		} catch (IllegalArgumentException | NullPointerException excepcion) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST, "El estado " + nuevoEstado + " no existe");
+		}
 	}
 
 	/* ----------------------------------------------------------------------------------------
