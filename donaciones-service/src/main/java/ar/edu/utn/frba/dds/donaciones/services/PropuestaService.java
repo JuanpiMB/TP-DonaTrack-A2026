@@ -7,7 +7,8 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionInvalidaException;
+/*import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionInvalidaException;*/
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionInvalidaException;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
@@ -70,6 +71,7 @@ public class PropuestaService {
         propuestaRepository.saveAll(propuestas);
     }
 
+
     @Transactional // Garantiza que los cambios de estado e historial se persistan atómicamente
     public AsignacionResultado asignarEntidad(UUID idPropuesta, UUID idEntidad) {
         PropuestaAsignacion propuestaAsignacion = propuestaRepository.encontrarPropuestaPorId(idPropuesta);
@@ -112,6 +114,7 @@ public class PropuestaService {
                 donante.getUsuarioBluesky()
         );
     }
+
 
     private void publicarEventoIncentivos(
             Donante donante,

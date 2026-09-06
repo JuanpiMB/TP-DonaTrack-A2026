@@ -9,6 +9,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,6 +18,7 @@ import lombok.*;
 @Setter
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class DonacionResultante {
 
     @Id

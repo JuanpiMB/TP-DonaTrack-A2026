@@ -100,7 +100,7 @@ public class DonacionService {
 		return donacion;
 	}
 
-	@Transactional
+	/*@Transactional
 	public List<DonacionAsignadaDTO> obtenerDonacionesAsignadas() {
 		Map<UUID, EntidadBeneficiaria> entidadPorDonacion = propuestaRepository.findAll().stream()
 				.filter(propuesta -> propuesta.getEstado() == EstadoPropuesta.CONFIRMADA)
@@ -116,7 +116,7 @@ public class DonacionService {
 				.filter(resultante -> entidadPorDonacion.containsKey(resultante.getId_donacion_resultante()))
 				.map(resultante -> aDonacionAsignadaDTO(resultante, entidadPorDonacion.get(resultante.getId_donacion_resultante())))
 				.toList();
-	}
+	}*/
 
 
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {

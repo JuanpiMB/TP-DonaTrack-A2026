@@ -76,16 +76,16 @@ public class DonacionController {
 		));
 	}
 
-	@GetMapping("/asignadas")
+	/*@GetMapping("/asignadas")
 	public ResponseEntity<?> obtenerDonacionesAsignadas() {
 		List<DonacionAsignadaDTO> asignadas = donacionService.obtenerDonacionesAsignadas();
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
 				"data", asignadas
 		));
-	}
+	}*/
 
-	@PatchMapping("/resultantes/{idResultante}/estado")
+	/*@PatchMapping("/resultantes/{idResultante}/estado")
 	public ResponseEntity<?> cambiarEstadoDonacionResultante(
 			@PathVariable UUID idResultante,
 			@Valid @RequestBody CambioEstadoRequest request) {
@@ -96,7 +96,7 @@ public class DonacionController {
 				"status", "success",
 				"data", resultante
 		));
-	}
+	}*/
 
 
 	@GetMapping("/mensaje")
