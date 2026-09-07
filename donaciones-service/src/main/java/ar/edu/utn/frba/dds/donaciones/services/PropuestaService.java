@@ -254,6 +254,7 @@ public class PropuestaService {
         Contacto contactoPreferido = (perfil != null) ? perfil.getContactoPredeterminado() : null;
 
         return new DestinatarioNotificacionDTO(
+                donante.getId(),
                 nombreDonante(donante),
                 contactoPorTipo(perfil, TipoContacto.EMAIL),
                 contactoPorTipo(perfil, TipoContacto.SMS),
@@ -272,6 +273,7 @@ public class PropuestaService {
         Contacto contactoPreferido = (perfil != null) ? perfil.getContactoPredeterminado() : null;
 
         return new DestinatarioNotificacionDTO(
+                entidad.getId_entidad_beneficiaria(),
                 entidad.getRazonSocial(),
                 contactoPorTipo(perfil, TipoContacto.EMAIL),
                 contactoPorTipo(perfil, TipoContacto.SMS),

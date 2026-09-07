@@ -52,11 +52,29 @@ public class RabbitMQConfig {
         return rabbitAdmin;
     }
 
+    /*
     @Bean
     public ApplicationRunner inicializarRabbitAdmin(RabbitAdmin rabbitAdmin) {
         return args -> {
             rabbitAdmin.initialize();
             System.out.println("[RABBITMQ] Exchanges, colas y bindings declarados correctamente.");
+        };
+    }
+    funciona pero dejo el try catch para probar solamente la persistencia de JPA
+    */
+
+    //con try catch para probar solamente la persistencia de JPA
+    @Bean
+    public ApplicationRunner inicializarRabbitAdmin(RabbitAdmin rabbitAdmin) {
+        return args -> {
+            try {
+                rabbitAdmin.initialize();
+                System.out.println("[RABBITMQ] Exchanges, colas y bindings declarados correctamente.");
+            } catch (Exception e) {
+                System.out.println("[RABBITMQ] No se pudo conectar al broker. "
+                        + "La app sigue arrancando, pero sin colas/exchanges declarados: "
+                        + e.getMessage());
+            }
         };
     }
 
