@@ -27,6 +27,11 @@ public class NotificacionesFallbackConfig {
                         };
                     }
 
+                    System.out.println(
+                            "[SIN PUBLICADOR] Evento de notificación descartado."
+                                    + " metodo=" + method.getName()
+                    );
+
                     return valorPorDefecto(method.getReturnType());
                 }
         );

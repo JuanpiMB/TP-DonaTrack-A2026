@@ -21,6 +21,7 @@ import java.time.YearMonth;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -57,6 +58,7 @@ public class ProgresoMision {
   )
   private Donante donante;
 
+  @Setter(AccessLevel.NONE)
   @Column(
           name = "progreso_actual",
           nullable = false
@@ -111,9 +113,58 @@ public class ProgresoMision {
     this.donante = donante;
   }
 
+  public void setObjetivosActuales(int objetivosActuales) {
+    this.objetivosActuales = objetivosActuales;
+    this.progresoActual = porcentajeCompletado();
+  }
+
   public boolean estaCompletada() {
     return objetivosActuales
             >= mision.getObjetivoMision();
+  }
+
+  public int distanciaRestante() {
+    return Math.max(
+            0,
+            objetivoDeLaMision() - objetivosActuales
+    );
+  }
+
+  public double porcentajeCompletado() {
+
+    int objetivo = objetivoDeLaMision();
+
+    if (objetivo <= 0) {
+      return 0.0;
+    }
+
+    double avance = Math.min(
+            1.0,
+            (double) objetivosActuales / objetivo
+    );
+
+    return Math.round(avance * 100.0) / 100.0;
+  }
+
+  public void reiniciarPara(Mision nuevaMision) {
+
+    if (nuevaMision == null) {
+      throw new IllegalArgumentException(
+              "La misión no puede ser null"
+      );
+    }
+
+    this.mision = nuevaMision;
+    this.ultimoMesRacha = null;
+    this.categoriasDonadas.clear();
+
+    setObjetivosActuales(0);
+  }
+
+  private int objetivoDeLaMision() {
+    return mision != null
+            ? mision.getObjetivoMision()
+            : 0;
   }
 
   @Converter

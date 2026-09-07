@@ -3,60 +3,74 @@ package ar.edu.utn.frba.dds.donaciones.services;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.MatchmakingDonaciones;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
-import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.RankingAlgoritmo;
-import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.Algoritmo;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
-import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
-import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
+import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class MatchmakingService {
 
-    private final EntidadBeneficiariaRepository entidadBeneficiariaRepository;
-    private final NecesidadRepository necesidadRepository;
+    private final EntidadBeneficiariaService entidadBeneficiariaService;
+    private final NecesidadService necesidadService;
     private final PropuestaService propuestaService;
+    private final PropuestaRepository propuestaRepository;
     private final List<Algoritmo> algoritmos;
 
     public MatchmakingService(
-            EntidadBeneficiariaRepository entidadBeneficiariaRepository,
-            NecesidadRepository necesidadRepository,
+            EntidadBeneficiariaService entidadBeneficiariaService,
+            NecesidadService necesidadService,
             PropuestaService propuestaService,
+            PropuestaRepository propuestaRepository,
             List<Algoritmo> algoritmos
     ) {
-        this.entidadBeneficiariaRepository = entidadBeneficiariaRepository;
-        this.necesidadRepository = necesidadRepository;
+        this.entidadBeneficiariaService = entidadBeneficiariaService;
+        this.necesidadService = necesidadService;
         this.propuestaService = propuestaService;
+        this.propuestaRepository = propuestaRepository;
         this.algoritmos = algoritmos;
     }
 
-    @Transactional
     public void ejecutarMatchmaking(Donacion donacion) {
-        List<PropuestaAsignacion> propuestas = new ArrayList<>();
+        List<Necesidad> necesidadesTotales = necesidadService.obtenerNecesidadesActivas();
+        List<EntidadBeneficiaria> entidades = entidadBeneficiariaService.obtenerEntidades();
 
-        List<EntidadBeneficiaria> entidades = entidadBeneficiariaRepository.findAll();
-        List<Necesidad> necesidades = necesidadRepository.findAll();
+        for (DonacionResultante resultante : donacion.getDonacionesResultantes()) {
+            if (resultante.getEstado() != EstadoDonacion.EN_DEPOSITO) continue;
 
-        for (DonacionResultante donacionResultante : donacion.getDonacionesResultantes()) {
-            List<RankingAlgoritmo> rankings = new ArrayList<>();
+            List<Necesidad> necesidadesPendientes = necesidadesTotales.stream()
+                    .filter(n -> !existePropuestaPara(resultante.getId_donacion_resultante(), n.getId_necesidad()))
+                    .toList();
 
-            // Evaluamos la donación resultante con cada algoritmo inyectado
-            for (Algoritmo algoritmo : algoritmos) {
-                List<NecesidadPuntuada> resultados = algoritmo.evaluarDonacion(donacionResultante, necesidades, entidades);
-                rankings.add(new RankingAlgoritmo(algoritmo, resultados));
+            if (necesidadesPendientes.isEmpty()) continue;
+
+            MatchmakingDonaciones matchmakingDonaciones = new MatchmakingDonaciones(
+                    this.algoritmos,
+                    necesidadesPendientes,
+                    entidades
+            );
+
+            PropuestaAsignacion propuesta = matchmakingDonaciones.procesarDonacion(resultante);
+
+            if (propuesta != null) {
+                propuestaRepository.save(propuesta);
             }
-
-            PropuestaAsignacion propuesta = new PropuestaAsignacion(donacionResultante, rankings, EstadoPropuesta.PENDIENTE);
-            propuestas.add(propuesta);
         }
-
-        propuestaService.añadirPropuestas(propuestas);
     }
+
+    public boolean existePropuestaPara(UUID idDonacionResultante, UUID idNecesidad) {
+        List<PropuestaAsignacion> propuestas = propuestaService.obtenerPropuestasPorIdDonacion(idDonacionResultante);
+
+        return propuestas.stream()
+                .flatMap(p -> p.getPosiblesRankings().stream())
+                .flatMap(ranking -> ranking.getNecesidades().stream())
+                .anyMatch(np -> idNecesidad.equals(np.idNecesidad()));
+    }
+
 }

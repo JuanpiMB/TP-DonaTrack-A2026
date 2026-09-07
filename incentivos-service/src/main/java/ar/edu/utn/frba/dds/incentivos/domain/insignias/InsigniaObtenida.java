@@ -124,4 +124,8 @@ public class InsigniaObtenida {
   public void marcarComoPublicada() {
     this.publicada = true;
   }
+
+  public void configurarVisibilidad(boolean esVisible) {
+    this.esVisible = esVisible;
+  }
 }

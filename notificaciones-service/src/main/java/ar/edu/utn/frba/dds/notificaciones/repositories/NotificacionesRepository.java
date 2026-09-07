@@ -4,6 +4,8 @@ import ar.edu.utn.frba.dds.notificaciones.domain.enums.EstadoNotificacion;
 import ar.edu.utn.frba.dds.notificaciones.domain.notificacion.Notificacion;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -15,8 +17,6 @@ public interface NotificacionesRepository extends JpaRepository<Notificacion, UU
     List<Notificacion> findByEstado (EstadoNotificacion estado);
     List<Notificacion> findByClaveEvento(String claveEvento);
 
-    List<Notificacion> findByDestinatario_Id(UUID destinatarioId);
+    @Query("SELECT n FROM Notificacion n WHERE n.destinatario.id_destinatario = :idDestinatario")
+    List<Notificacion> buscarPorDestinatario(@Param("idDestinatario") UUID idDestinatario);
 }
-
-//Probablemente sea necesario desarrollar findByEstado en el service y lo mismo con findByClaveEvento, pero tampoco
-//creo que sean tan necesarias, por eso no lo hice.

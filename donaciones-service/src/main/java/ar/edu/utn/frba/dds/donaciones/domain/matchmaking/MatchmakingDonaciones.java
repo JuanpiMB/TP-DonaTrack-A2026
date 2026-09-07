@@ -2,14 +2,15 @@ package ar.edu.utn.frba.dds.donaciones.domain.matchmaking;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.Algoritmo;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.algoritmos.CompatibilidadSemantica;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import lombok.Data;
 import lombok.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Data
 public class MatchmakingDonaciones {
@@ -19,25 +20,34 @@ public class MatchmakingDonaciones {
 
     public PropuestaAsignacion procesarDonacion(DonacionResultante donacion) {
 
-        List<RankingAlgoritmo> rankings = new ArrayList<>();
+        List<Necesidad> necesidadesCompatibles = necesidades.stream()
+                .filter(n -> n.getSubcategoria() != null
+                        && donacion.getSubcategoria() != null
+                        && n.getSubcategoria().equals(donacion.getSubcategoria()))
+                .toList();
 
-        // 1. Filtramos comparando directamente con la subcategoría asignada a la DonacionResultante
-        List<Necesidad> necesidadesCompatibles =
-                necesidades.stream()
-                        .filter(n -> n.getSubcategoria() != null
-                                && donacion.getSubcategoria() != null
-                                && n.getSubcategoria().equals(donacion.getSubcategoria()))
-                        .toList();
-
-        // 2. Evaluamos los algoritmos
-        for (Algoritmo algoritmo : algoritmosAUtilizar) {
-            List<NecesidadPuntuada> resultados = algoritmo.evaluarDonacion(donacion, necesidadesCompatibles, entidades);
-            rankings.add(new RankingAlgoritmo(algoritmo, resultados));
+        if (necesidadesCompatibles.isEmpty() || algoritmosAUtilizar.isEmpty()) {
+            return null;
         }
 
-        // 3. Generamos la propuesta
-        PropuestaAsignacion propuesta = new PropuestaAsignacion(donacion, rankings, EstadoPropuesta.PENDIENTE);
+        List<List<NecesidadPuntuada>> resultadosPorAlgoritmo = algoritmosAUtilizar.stream()
+                .map(algoritmo -> algoritmo.evaluarDonacion(donacion, necesidadesCompatibles, entidades))
+                .toList();
 
-        return propuesta;
+        List<NecesidadPuntuada> base = resultadosPorAlgoritmo.get(0);
+        List<NecesidadPuntuada> rankingInterseccion = base.stream()
+                .filter(necesidadBase ->
+                        resultadosPorAlgoritmo.stream().skip(1).allMatch(listaResultados ->
+                                listaResultados.stream().anyMatch(np -> np.idNecesidad().equals(necesidadBase.idNecesidad()))
+                        )
+                )
+                .collect(Collectors.toList());
+
+        if (rankingInterseccion.isEmpty()) {
+            return null;
+        }
+
+        RankingAlgoritmo rankingFinal = new RankingAlgoritmo(new CompatibilidadSemantica(), rankingInterseccion);
+        return new PropuestaAsignacion(donacion, List.of(rankingFinal));
     }
 }

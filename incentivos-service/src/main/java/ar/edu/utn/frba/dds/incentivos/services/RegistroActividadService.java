@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.incentivos.messaging;
+package ar.edu.utn.frba.dds.incentivos.services;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
 import ar.edu.utn.frba.dds.incentivos.domain.actividad.ActividadDonacion;
@@ -6,23 +6,24 @@ import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionDonacionesExitosas;
 import ar.edu.utn.frba.dds.incentivos.repositories.ActividadDonacionRepository;
 import ar.edu.utn.frba.dds.incentivos.repositories.DonanteRepository;
-import ar.edu.utn.frba.dds.incentivos.services.MisionesService;
 import jakarta.transaction.Transactional;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Optional;
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.stereotype.Component;
+import java.util.UUID;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
-@Component
-public class DonacionAsignadaConsumer {
+@Service
+public class RegistroActividadService {
 
     private final ActividadDonacionRepository actividadDonacionRepository;
     private final DonanteRepository donanteRepository;
     private final MisionesService misionesService;
 
-    public DonacionAsignadaConsumer(
+    public RegistroActividadService(
             ActividadDonacionRepository actividadDonacionRepository,
             DonanteRepository donanteRepository,
             MisionesService misionesService
@@ -33,10 +34,7 @@ public class DonacionAsignadaConsumer {
     }
 
     @Transactional
-    @RabbitListener(
-            queues = "${donatrack.rabbit.incentivos.queue}"
-    )
-    public void recibir(DonacionAsignadaEventoDTO evento) {
+    public void registrar(DonacionAsignadaEventoDTO evento) {
 
         validarEvento(evento);
 
@@ -131,7 +129,7 @@ public class DonacionAsignadaConsumer {
     }
 
     private void obtenerOCrearDonante(
-            java.util.UUID donanteId
+            UUID donanteId
     ) {
 
         if (donanteRepository.existePorId(donanteId)) {
@@ -165,19 +163,13 @@ public class DonacionAsignadaConsumer {
                         evento.getEntidadId()
                 );
 
-        actividadDonacionRepository.guardar(
-                actividad
-        );
+        actividadDonacionRepository.guardar(actividad);
     }
 
-    private void actualizarActividad(
-            ActividadDonacion actividad,
-            DonacionAsignadaEventoDTO evento
-    ) {
+    private void actualizarActividad(ActividadDonacion actividad, DonacionAsignadaEventoDTO evento) {
 
         if (evento.getEstado() != null) {
-            actividad.actualizarEstado(
-                    evento.getEstado()
+            actividad.actualizarEstado(evento.getEstado()
             );
         }
 
@@ -213,19 +205,22 @@ public class DonacionAsignadaConsumer {
     ) {
 
         if (evento == null) {
-            throw new IllegalArgumentException(
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "El evento de donación asignada no puede ser null"
             );
         }
 
         if (evento.getDonacionId() == null) {
-            throw new IllegalArgumentException(
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "El evento debe tener donacionId"
             );
         }
 
         if (evento.getDonanteId() == null) {
-            throw new IllegalArgumentException(
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "El evento debe tener donanteId"
             );
         }

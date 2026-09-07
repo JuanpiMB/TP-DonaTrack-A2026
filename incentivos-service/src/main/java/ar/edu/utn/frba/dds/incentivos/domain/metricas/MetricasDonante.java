@@ -124,4 +124,28 @@ public class MetricasDonante {
             )
                     : new ArrayList<>();
   }
+
+  public void actualizar(
+          int totalHistorico,
+          int totalPeriodoActual,
+          int organizacionesAyudadas,
+          int posicionRanking,
+          List<MetricaPorPeriodo> historicoPorPeriodo
+  ) {
+
+    this.totalHistorico = totalHistorico;
+    this.totalPeriodoActual = totalPeriodoActual;
+    this.organizacionesAyudadas =
+            organizacionesAyudadas;
+    this.posicionRanking =
+            posicionRanking;
+
+    this.historicoPorPeriodo.clear();
+
+    if (historicoPorPeriodo != null) {
+      this.historicoPorPeriodo.addAll(
+              historicoPorPeriodo
+      );
+    }
+  }
 }

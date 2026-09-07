@@ -31,6 +31,12 @@ public class NecesidadService {
 		return necesidadRepository.buscarPorEntidad(idEntidad);
 	}
 
+	public List<Necesidad> obtenerNecesidadesActivas() {
+		return necesidadRepository.findAll().stream()
+				.filter(necesidad -> !necesidad.estaSatisfecha())
+				.toList();
+	}
+
 	@Transactional
 	public Necesidad crearNecesidad(UUID idEntidad, NecesidadRequest request) {
 		this.validarNecesidadBody(request);
@@ -40,7 +46,6 @@ public class NecesidadService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No existe una entidad con ese ID");
 		}
 
-		// Buscamos la subcategoría principal de la necesidad
 		String nombreSubcatPrincipal = request.subcategoria().getNombre();
 		UUID idCategoriaPrincipal = request.subcategoria().getCategoria().getId_categoria();
 

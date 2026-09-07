@@ -348,13 +348,34 @@ public class MisionRepository {
     return Optional.empty();
   }
 
-  public void guardarMetricas(
+  public MetricasDonante guardarMetricas(
           MetricasDonante metricasDonante
   ) {
 
-    entityManager.merge(
-            metricasDonante
+    MetricasDonante existente =
+            entityManager.find(
+                    MetricasDonante.class,
+                    metricasDonante.getDonanteId()
+            );
+
+    if (existente == null) {
+
+      entityManager.persist(
+              metricasDonante
+      );
+
+      return metricasDonante;
+    }
+
+    existente.actualizar(
+            metricasDonante.getTotalHistorico(),
+            metricasDonante.getTotalPeriodoActual(),
+            metricasDonante.getOrganizacionesAyudadas(),
+            metricasDonante.getPosicionRanking(),
+            metricasDonante.getHistoricoPorPeriodo()
     );
+
+    return existente;
   }
 
   public Optional<MetricasDonante>

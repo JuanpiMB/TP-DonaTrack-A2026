@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
 import ar.edu.utn.frba.dds.incentivos.repositories.RankingRepository;
+import jakarta.transaction.Transactional;
 import java.time.YearMonth;
 import java.util.Comparator;
 import java.util.List;
@@ -43,6 +44,7 @@ public class MetricasService {
                 rankingRepository;
     }
 
+    @Transactional
     public MetricasDonante calcular(
             UUID donanteId
     ) {
@@ -163,11 +165,9 @@ public class MetricasService {
                         historicoPorPeriodo
                 );
 
-        misionRepository.guardarMetricas(
+        return misionRepository.guardarMetricas(
                 metricas
         );
-
-        return metricas;
     }
 
     private int obtenerPosicionEnUltimoRanking(

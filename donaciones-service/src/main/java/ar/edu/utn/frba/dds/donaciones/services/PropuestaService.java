@@ -16,16 +16,18 @@ import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
-import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionAsignada;
+import ar.edu.utn.frba.dds.donaciones.events.DonacionAsignadaEvent;
 import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.AsignacionResultado;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,7 +39,7 @@ public class PropuestaService {
     private final DonacionService donacionService;
     private final DonanteRepository donanteRepository;
     private final PublicadorEventosDeNotificacion publicadorEventos;
-    private final PublicadorDonacionAsignada publicadorDonacionAsignada;
+    private final ApplicationEventPublisher eventPublisher;
     private final PublicadorDonacionParaLogistica publicadorDonacionParaLogistica;
     private final TransicionadorEstados transicionador;
 
@@ -47,7 +49,7 @@ public class PropuestaService {
             DonacionService donacionService,
             DonanteRepository donanteRepository,
             PublicadorEventosDeNotificacion publicadorEventos,
-            PublicadorDonacionAsignada publicadorDonacionAsignada,
+            ApplicationEventPublisher eventPublisher,
             PublicadorDonacionParaLogistica publicadorDonacionParaLogistica,
             TransicionadorEstados transicionador
     ) {
@@ -56,7 +58,7 @@ public class PropuestaService {
         this.donacionService = donacionService;
         this.donanteRepository = donanteRepository;
         this.publicadorEventos = publicadorEventos;
-        this.publicadorDonacionAsignada = publicadorDonacionAsignada;
+        this.eventPublisher = eventPublisher;
         this.publicadorDonacionParaLogistica = publicadorDonacionParaLogistica;
         this.transicionador = transicionador;
     }
@@ -67,10 +69,14 @@ public class PropuestaService {
     }
 
     @Transactional
+    public List<PropuestaAsignacion> obtenerPropuestasPorIdDonacion(UUID idDonacionResultante) {
+        return propuestaRepository.findByIdDonacionResultante(idDonacionResultante);
+    }
+
+    @Transactional
     public void añadirPropuestas(List<PropuestaAsignacion> propuestas) {
         propuestaRepository.saveAll(propuestas);
     }
-
 
     @Transactional // Garantiza que los cambios de estado e historial se persistan atómicamente
     public AsignacionResultado asignarEntidad(UUID idPropuesta, UUID idEntidad) {
@@ -138,7 +144,7 @@ public class PropuestaService {
                 entidad.getId_entidad_beneficiaria()
         );
 
-        publicadorDonacionAsignada.publicar(evento);
+        eventPublisher.publishEvent(new DonacionAsignadaEvent(evento));
     }
 
     private void publicarEventoLogistica(
@@ -191,12 +197,16 @@ public class PropuestaService {
     }
 
     private Long fechaEpochMillisDe(DonacionResultante donacion) {
-        if (donacion.getHistorialEstados() == null
-                || donacion.getHistorialEstados().isEmpty()) {
+        if (donacion.getDonacionAsociada() == null
+                || donacion.getDonacionAsociada().getFechaDonacion() == null) {
             return null;
         }
 
-        return donacion.getHistorialEstados().get(0).getFechaCambio().getTime();
+        return donacion.getDonacionAsociada()
+                .getFechaDonacion()
+                .atStartOfDay(ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli();
     }
 
     private void validarPropuestaNoAsignada(PropuestaAsignacion propuesta) {

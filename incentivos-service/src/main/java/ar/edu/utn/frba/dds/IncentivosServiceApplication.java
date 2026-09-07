@@ -6,11 +6,11 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-public class IncentivosApplication {
+public class IncentivosServiceApplication {
 
   public static void main(String[] args) {
     SpringApplication.run(
-            IncentivosApplication.class,
+            IncentivosServiceApplication.class,
             args
     );
   }

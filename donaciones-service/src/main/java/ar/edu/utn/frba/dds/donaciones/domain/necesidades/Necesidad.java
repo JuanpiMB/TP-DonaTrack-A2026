@@ -57,8 +57,18 @@ public class Necesidad {
         this.esExtraordinaria = esExtraordinaria;
     }
 
-    public boolean estaSatisfecha(){
-        return true;
+    public boolean estaSatisfecha() {
+        if (!Boolean.TRUE.equals(this.esExtraordinaria)) {
+            return false;
+        }
+
+        if (this.bienesPedidos == null || this.bienesPedidos.isEmpty()) {
+            return false;
+        }
+
+        // Una necesidad extraordinaria está satisfecha si TODOS los bienes pedidos fueron cubiertos
+        return this.bienesPedidos.stream()
+                .allMatch(BienPedido::estaSatisfecho);
     }
 
 }

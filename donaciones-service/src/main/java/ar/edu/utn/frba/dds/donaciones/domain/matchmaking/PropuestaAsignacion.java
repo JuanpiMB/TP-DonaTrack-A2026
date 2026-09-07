@@ -41,10 +41,10 @@ public class PropuestaAsignacion {
     private EntidadBeneficiaria entidadFinal;
 
 
-    public PropuestaAsignacion(DonacionResultante donacion, List<RankingAlgoritmo> rankings, EstadoPropuesta estado){
+    public PropuestaAsignacion(DonacionResultante donacion, List<RankingAlgoritmo> rankings){
         this.donacion = donacion;
         this.posiblesRankings = rankings;
-        this.estado = estado;
+        this.estado = EstadoPropuesta.PENDIENTE;
     }
 
     public void propuestaResuelta(EntidadBeneficiaria entidadFinal) {
