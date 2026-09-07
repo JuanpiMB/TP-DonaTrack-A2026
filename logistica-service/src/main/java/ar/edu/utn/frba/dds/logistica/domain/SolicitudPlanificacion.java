@@ -8,6 +8,7 @@ import dev.morphia.annotations.Indexed;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,6 +25,7 @@ public class SolicitudPlanificacion {
   private List<EntregaPlanificable> entregas;
   private EstadoSolicitud estado;
   private LocalDateTime enviadaEn;
+  private Map<String, String> noAsignadas;
 
   public SolicitudPlanificacion(LocalDate fechaJornada, List<EntregaPlanificable> entregas) {
     this.fechaJornada = fechaJornada;
