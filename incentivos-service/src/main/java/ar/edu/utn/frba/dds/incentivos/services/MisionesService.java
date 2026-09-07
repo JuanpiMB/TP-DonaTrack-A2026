@@ -25,6 +25,8 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class MisionesService {
 
+    private static final boolean INSIGNIA_VISIBLE_AL_OBTENERSE = true;
+
     private final MisionRepository misionRepository;
     private final DonanteRepository donanteRepository;
     private final PublicadorEventosDeNotificacion publicadorEventos;
@@ -154,7 +156,7 @@ public class MisionesService {
                         .getNombre(),
                 evento.getHandleBluesky(),
                 misionCompletada.getInsignia(),
-                true
+                INSIGNIA_VISIBLE_AL_OBTENERSE
         );
 
         donante.completarMisionActiva();

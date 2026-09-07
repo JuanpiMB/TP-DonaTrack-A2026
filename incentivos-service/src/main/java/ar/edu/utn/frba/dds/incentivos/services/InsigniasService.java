@@ -5,10 +5,13 @@ import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 import ar.edu.utn.frba.dds.incentivos.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.incentivos.repositories.InsigniaRepository;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -110,5 +113,34 @@ public class InsigniasService {
             .obtenerPorDonanteId(
                     donanteId
             );
+  }
+
+  @Transactional
+  public InsigniaObtenida configurarVisibilidad(
+          UUID donanteId,
+          String insigniaId,
+          boolean esVisible
+  ) {
+
+    InsigniaObtenida insigniaObtenida =
+            insigniaRepository
+                    .obtenerDeDonante(
+                            donanteId,
+                            insigniaId
+                    )
+                    .orElseThrow(
+                            () ->
+                                    new ResponseStatusException(
+                                            HttpStatus.NOT_FOUND,
+                                            "El donante no tiene obtenida la insignia "
+                                                    + insigniaId
+                                    )
+                    );
+
+    insigniaObtenida.configurarVisibilidad(esVisible);
+
+    return insigniaRepository.guardar(
+            insigniaObtenida
+    );
   }
 }

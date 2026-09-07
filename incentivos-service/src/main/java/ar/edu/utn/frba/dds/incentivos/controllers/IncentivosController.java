@@ -11,12 +11,12 @@ import ar.edu.utn.frba.dds.incentivos.responses.ProgresoMisionResponse;
 import ar.edu.utn.frba.dds.incentivos.services.InsigniasService;
 import ar.edu.utn.frba.dds.incentivos.services.MetricasService;
 import ar.edu.utn.frba.dds.incentivos.services.MisionesService;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -24,7 +24,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/incentivos")
@@ -53,15 +52,8 @@ public class IncentivosController {
   public ResponseEntity<?> configurarVisibilidadDeInsignia(
           @PathVariable UUID donanteId,
           @PathVariable String insigniaId,
-          @RequestBody ConfigurarVisibilidadRequest request
+          @Valid @RequestBody ConfigurarVisibilidadRequest request
   ) {
-
-    if (request == null || request.esVisible() == null) {
-      throw new ResponseStatusException(
-              HttpStatus.BAD_REQUEST,
-              "Debe indicarse el campo esVisible"
-      );
-    }
 
     InsigniaObtenida insigniaObtenida =
             insigniasService.configurarVisibilidad(
