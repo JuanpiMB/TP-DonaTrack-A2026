@@ -8,7 +8,9 @@ import ar.edu.utn.frba.dds.donaciones.requests.SubcategoriaRequest;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -37,6 +39,13 @@ public class SubcategoriaService {
         Categoria categoria = categoriaRepository.findById(idCategoria)
                 .orElseThrow(() -> new EntityNotFoundException("Categoría no encontrada con ID: " + idCategoria));
 
+        if (subcategoriaRepository.existsByNombre(request.nombre())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Ya existe una subcategoría con el nombre '" + request.nombre() + "'"
+            );
+        }
+
         Subcategoria nuevaSubcategoria = new Subcategoria(request.nombre(), categoria);
         return subcategoriaRepository.save(nuevaSubcategoria);
     }
@@ -44,8 +53,21 @@ public class SubcategoriaService {
     public Subcategoria actualizar(UUID idSubcategoria, SubcategoriaRequest request) {
         Subcategoria existente = this.obtenerPorId(idSubcategoria);
 
+        validarNombreDisponible(request.nombre(), idSubcategoria);
+
         existente.setNombre(request.nombre());
         return subcategoriaRepository.save(existente);
+    }
+
+    private void validarNombreDisponible(String nombre, UUID idActual) {
+        subcategoriaRepository.findByNombre(nombre)
+                .filter(otra -> !otra.getId_subcategoria().equals(idActual))
+                .ifPresent(otra -> {
+                    throw new ResponseStatusException(
+                            HttpStatus.CONFLICT,
+                            "Ya existe otra subcategoría con el nombre '" + nombre + "'"
+                    );
+                });
     }
 
     @Transactional
