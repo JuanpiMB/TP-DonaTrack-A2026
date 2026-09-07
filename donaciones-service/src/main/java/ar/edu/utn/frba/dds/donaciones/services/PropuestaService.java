@@ -69,10 +69,14 @@ public class PropuestaService {
     }
 
     @Transactional
+    public List<PropuestaAsignacion> obtenerPropuestasPorIdDonacion(UUID idDonacionResultante) {
+        return propuestaRepository.findByIdDonacionResultante(idDonacionResultante);
+    }
+
+    @Transactional
     public void añadirPropuestas(List<PropuestaAsignacion> propuestas) {
         propuestaRepository.saveAll(propuestas);
     }
-
 
     @Transactional // Garantiza que los cambios de estado e historial se persistan atómicamente
     public AsignacionResultado asignarEntidad(UUID idPropuesta, UUID idEntidad) {
