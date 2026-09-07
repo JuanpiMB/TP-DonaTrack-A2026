@@ -76,6 +76,6 @@ public class NotificacionService {
     }
 
     public List<Notificacion> obtenerNotificacionesPorDestinatario(UUID idDestinatario) {
-        return notificacionesRepository.findByDestinatario_Id((idDestinatario));
+        return notificacionesRepository.buscarPorDestinatario(idDestinatario);
     }
 }
