@@ -1,6 +1,8 @@
 package ar.edu.utn.frba.dds.logistica.services;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
+import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
+import ar.edu.utn.frba.dds.logistica.messaging.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
@@ -37,6 +39,7 @@ public class RutaService {
 	private final CamionRepository camionRepository;
 	private final DonacionesAsignadasStore donacionesAsignadas;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
+	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 
 	public RutaService(
 			RutaRepository rutaRepository,
@@ -45,6 +48,7 @@ public class RutaService {
 			PosicionCamionRepository posicionCamionRepository,
 			DonacionesAsignadasStore donacionesAsignadas,
 			PublicadorEventosDeNotificacion publicadorEventos,
+			PublicadorCambioEstadoDonacion publicadorCambioEstado,
 			SimpMessagingTemplate messagingTemplate
 	) {
 		this.rutaRepository = rutaRepository;
@@ -54,6 +58,7 @@ public class RutaService {
 		this.donacionesAsignadas = donacionesAsignadas;
 		this.publicadorEventos = publicadorEventos;
 		this.messagingTemplate = messagingTemplate;
+		this.publicadorCambioEstado = publicadorCambioEstado;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -126,6 +131,13 @@ public class RutaService {
 		for (Entrega entrega : entregaRepository.buscarPorIdRuta(idRuta)) {
 			entrega.iniciarTraslado();
 			entregaRepository.modificarEntrega(entrega);
+			for(UUID idDonacion : entrega.getIdsDonacionesResultantes()){
+				publicadorCambioEstado.publicar(new CambioEstadoDonacionEventoDTO(
+						idDonacion,
+						"EN_TRASLADO",
+						"El chofer inicio el recorrido"
+				));
+			}
 			publicarNotificacionInicioRutaParaEntidad(ruta, entrega);
 			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega);
 		}
