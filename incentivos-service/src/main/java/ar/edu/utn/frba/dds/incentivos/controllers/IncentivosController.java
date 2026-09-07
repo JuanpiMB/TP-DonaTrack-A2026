@@ -3,7 +3,9 @@ package ar.edu.utn.frba.dds.incentivos.controllers;
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
+import ar.edu.utn.frba.dds.incentivos.requests.ConfigurarVisibilidadRequest;
 import ar.edu.utn.frba.dds.incentivos.responses.InsigniaObtenidaResponse;
+import ar.edu.utn.frba.dds.incentivos.responses.MetricasDonanteResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.MisionCumplidaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.ProgresoMisionResponse;
 import ar.edu.utn.frba.dds.incentivos.services.InsigniasService;
@@ -14,11 +16,15 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/incentivos")
@@ -41,6 +47,33 @@ public class IncentivosController {
     return ResponseEntity.ok(
             Map.of("status", "success", "data", data)
     );
+  }
+
+  @PatchMapping("/donantes/{donanteId}/insignias/{insigniaId}")
+  public ResponseEntity<?> configurarVisibilidadDeInsignia(
+          @PathVariable UUID donanteId,
+          @PathVariable String insigniaId,
+          @RequestBody ConfigurarVisibilidadRequest request
+  ) {
+
+    if (request == null || request.esVisible() == null) {
+      throw new ResponseStatusException(
+              HttpStatus.BAD_REQUEST,
+              "Debe indicarse el campo esVisible"
+      );
+    }
+
+    InsigniaObtenida insigniaObtenida =
+            insigniasService.configurarVisibilidad(
+                    donanteId,
+                    insigniaId,
+                    request.esVisible()
+            );
+
+    return ResponseEntity.ok(Map.of(
+            "status", "success",
+            "data", InsigniaObtenidaResponse.from(insigniaObtenida)
+    ));
   }
 
   @GetMapping("/donantes/{donanteId}/misiones-completadas")
@@ -83,7 +116,7 @@ public class IncentivosController {
             metricasService.calcular(donanteId);
 
     return ResponseEntity.ok(
-            Map.of("status", "success", "data", metricas)
+            Map.of("status", "success", "data", MetricasDonanteResponse.from(metricas))
     );
   }
 }
