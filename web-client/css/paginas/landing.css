@@ -116,6 +116,20 @@
     color: var(--blanco);
 }
 
+.portada {
+    margin: clamp(36px, 5vw, 64px) 0 0;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    background-color: var(--color-superficie-hundida);
+}
+
+.portada__imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    IMPACTO
    ═══════════════════════════════════════════════════════════════ */
@@ -216,6 +230,24 @@
 
 .galeria-card--grande .galeria-card__imagen {
     min-height: 100%;
+}
+
+/* Fotos reales de la galeria. Las tarjetas fijan la altura por aspect-ratio:
+   cuando la grilla las estira (desktop) el ratio se ignora y llenan la fila;
+   cuando quedan en una sola columna, el ratio evita que colapsen. */
+
+.galeria-card--grande {
+    aspect-ratio: 4 / 3;
+}
+
+.galeria-card--chica {
+    aspect-ratio: 3 / 2;
+}
+
+.galeria-card__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .galeria-card__overlay {
