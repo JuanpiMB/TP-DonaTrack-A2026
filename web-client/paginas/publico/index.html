@@ -6,15 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad beneficiaria confirma que lo recibió. Transparencia radical para un impacto real.">
   <title>DonaTrack · Transparencia radical para un impacto real</title>
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="../../css/main.css">
 </head>
 
-<body>
+<body class="landing">
 <header class="header" id="header">
   <div class="header_contenido">
-    <button class="header_hamburguesa" aria-label="Abrir menú" id="btn-menu">
+    <button class="header_hamburguesa" aria-label="Abrir menú" id="btn-menu"
+            aria-expanded="false" aria-controls="nav-principal">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
         <line x1="4" y1="6" x2="20" y2="6"></line>
         <line x1="4" y1="12" x2="20" y2="12"></line>
         <line x1="4" y1="18" x2="20" y2="18"></line>
@@ -22,66 +24,54 @@
     </button>
 
     <div class="header_marca">
-      <img class="header_logo" src="img/logoDonaTrack.jpg" alt="Logo DonaTrack">
+      <img class="header_logo" src="../../img/logoDonaTrack.jpg" alt="">
       <div class="header_marca-texto">
         <span class="header_titulo">DonaTrack</span>
         <span class="header_subtitulo-marca">RASTREO CONFIABLE</span>
       </div>
     </div>
 
-    <nav class="header_nav" id="nav-principal">
+    <nav class="header_nav" id="nav-principal" aria-label="Secciones de la página">
       <a href="#impacto" class="header_nav-link">Impacto</a>
       <a href="#donaciones" class="header_nav-link">Donaciones entregadas</a>
       <a href="#como-funciona" class="header_nav-link">Cómo funciona</a>
     </nav>
 
-    <nav class="header_acciones">
-      <a href="paginas/auth/ingresar.html">
-        <button class="login_button">Ingresar</button>
-      </a>
-      <a href="paginas/auth/registro.html">
-        <button class="registry_button">Registrarse</button>
-      </a>
+    <nav class="header_acciones" aria-label="Acceso">
+      <a class="login_button" href="../auth/ingresar.html">Ingresar</a>
+      <a class="registry_button" href="../auth/registro.html">Registrarse</a>
     </nav>
 
   </div>
 </header>
 
-<section class="titulo" id="hero">
-  <div class="titulo_main">
-    <div aria-hidden="true" class="barrita_titulo_central"></div>
-    <div class="titulo_contenido">
-      <span class="tag">UTN SOLIDARIA · TRAZABILIDAD DE DONACIONES</span>
-      <h1 class="titulo_central">Transformá <br> Realidades</h1>
-      <p class="subtitulo_central">
-        DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad
-        beneficiaria confirma que lo recibió. Vas a ver el estado, el camión que lo lleva y
-        la foto de la entrega. Sin intermediarios, sin promesas: evidencia.
-      </p>
-      <div class="botones_titulo">
-        <button class="donar_button"> Doná Ahora
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2.75" stroke-linecap="round"
-               stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path>
-            <path d="m13 6 6 6-6 6"></path>
-          </svg>
-        </button>
-        <button class="saber_mas_button"> Saber más </button>
-      </div>
-    </div>
+<section class="heroe" id="hero">
+  <div class="heroe_texto">
+    <h1 class="heroe_titulo">Transformá realidades</h1>
+    <p class="heroe_bajada">
+      DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad
+      beneficiaria confirma que lo recibió. Sin intermediarios, sin promesas: evidencia.
+    </p>
   </div>
 
-  <div class="placeholder-imagen">
-    <svg class="placeholder-imagen__icono" width="32" height="32" viewBox="0 0 24 24"
-         fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-      <path d="m21 15-5-5L5 21"></path>
-    </svg>
-    <p class="placeholder-imagen__texto">Foto de portada — descarga en el depósito</p>
+  <div class="heroe_escena">
+    <img class="heroe_mano" src="../../img/manos-izq.png" width="1256" height="456" alt="">
+    <a class="heroe_accion" href="#como-funciona">
+      Doná ahora
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    </a>
+    <img class="heroe_mano" src="../../img/manos-der.png" width="1260" height="456" alt="">
   </div>
+
+  <a class="heroe_bajar" href="#impacto" aria-label="Ver el impacto de este mes">
+    <svg class="heroe_bajar_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </a>
 </section>
 
 <section class="impacto" id="impacto">
@@ -117,16 +107,9 @@
 
   <div class="galeria-entregas">
     <div class="galeria-card galeria-card--grande">
-      <div class="galeria-card__imagen">
-        <svg class="placeholder-imagen__icono" width="32" height="32" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <path d="m21 15-5-5L5 21"></path>
-        </svg>
-        <p class="placeholder-imagen__texto">Foto de la entrega</p>
-      </div>
+      <img class="galeria-card__foto" src="../../img/entrega-alimentos.jpg"
+           width="1200" height="800" loading="lazy"
+           alt="Manos con guantes clasifican latas de conserva, bananas y paquetes de alimentos sobre una mesa de acopio.">
       <div class="galeria-card__overlay">
         <span class="galeria-card__badge">ENTREGADA</span>
         <p class="galeria-card__titulo-entrega">240 kg de alimentos no perecederos</p>
@@ -136,16 +119,9 @@
 
     <div class="galeria-stack">
       <div class="galeria-card galeria-card--chica">
-        <div class="galeria-card__imagen">
-          <svg class="placeholder-imagen__icono" width="32" height="32" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-               stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <path d="m21 15-5-5L5 21"></path>
-          </svg>
-          <p class="placeholder-imagen__texto">Foto de la entrega</p>
-        </div>
+        <img class="galeria-card__foto" src="../../img/entrega-abrigo.jpg"
+             width="1200" height="800" loading="lazy"
+             alt="Manoplas, gorros y bolsos de lana tejidos a mano, colgados en hileras de colores.">
         <div class="galeria-card__overlay">
           <p class="galeria-card__titulo-entrega">55 camperas de abrigo</p>
           <p class="galeria-card__lugar">Refugio Norte, San Isidro</p>
@@ -154,16 +130,9 @@
 
       <!-- Card inferior derecha -->
       <div class="galeria-card galeria-card--chica">
-        <div class="galeria-card__imagen">
-          <svg class="placeholder-imagen__icono" width="32" height="32" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-               stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <path d="m21 15-5-5L5 21"></path>
-          </svg>
-          <p class="placeholder-imagen__texto">Foto de la entrega</p>
-        </div>
+        <img class="galeria-card__foto" src="../../img/entrega-mobiliario.jpg"
+             width="1200" height="800" loading="lazy"
+             alt="Aula con hileras de bancos de madera y sillas metálicas frente a una pared verde con un árbol pintado.">
         <div class="galeria-card__overlay">
           <p class="galeria-card__titulo-entrega">30 sillas y 8 mesas</p>
           <p class="galeria-card__lugar">Escuela Rural Nº 14, La Matanza</p>
@@ -295,6 +264,7 @@
       </svg>
     </a>
   </div>
+  </div>
 </section>
 
 <section class="como-funciona" id="como-funciona">
@@ -373,18 +343,18 @@
   </div>
 </section>
 
-<section class="cta-final" id="cta">
+<section class="cta-final" id="cta" aria-labelledby="titulo_cta">
   <div class="cta-final__contenido">
     <div class="cta-final__texto">
-      <h2 class="cta-final__titulo">TRANSPARENCIA RADICAL PARA UN IMPACTO REAL</h2>
+      <h2 class="cta-final__titulo" id="titulo_cta">Transparencia radical para un impacto real</h2>
       <p class="cta-final__descripcion">
         Creá tu cuenta como donante o registrá tu entidad
         beneficiaria. Toma dos minutos.
       </p>
     </div>
     <div class="cta-final__botones">
-      <a href="paginas/auth/registro.html" class="cta-btn cta-btn--outline">REGISTRARSE</a>
-      <a href="#" class="cta-btn cta-btn--solid">IR A ELEGIR</a>
+      <a href="../auth/registro.html" class="cta-btn cta-btn--solid">REGISTRARSE</a>
+      <a href="#donaciones" class="cta-btn cta-btn--outline">VER LAS ENTREGAS</a>
     </div>
   </div>
 </section>
@@ -394,8 +364,8 @@
   <div class="pie__contenido">
     <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
     <nav class="pie__links">
-      <a href="paginas/publico/privacidad.html" class="pie__link">Política de Privacidad</a>
-      <a href="paginas/publico/terminos.html" class="pie__link">Términos de Uso</a>
+      <a href="../legal/privacidad.html" class="pie__link">Política de Privacidad</a>
+      <a href="../legal/terminos.html" class="pie__link">Términos de Uso</a>
     </nav>
   </div>
 </footer>
