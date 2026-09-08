@@ -287,13 +287,9 @@
 }
 
 .incentivos_guardado {
-    display: none;
     margin-bottom: var(--espaciado-md);
 }
 
-.incentivos_guardado:target {
-    display: flex;
-}
 
 .donaciones_filtros {
     margin-top: var(--espaciado-lg);
@@ -512,111 +508,6 @@
 @media (min-width: 64em) {
     .entidades_lista {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.perfil {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-xl);
-    margin-top: var(--espaciado-xl);
-}
-
-.perfil_principal,
-.perfil_lateral {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-xl);
-    min-width: 0;
-}
-
-.perfil_form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaciado-xl);
-}
-
-.perfil_bloque {
-    padding: var(--espaciado-lg);
-    border-radius: var(--radio-md);
-    background-color: var(--color-superficie);
-    box-shadow: var(--sombra-tarjeta);
-}
-
-.perfil_bloque_titulo {
-    margin-bottom: var(--espaciado-md);
-    font-size: var(--texto-lg);
-    color: var(--color-texto-primario);
-}
-
-.perfil_grilla {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--espaciado-md);
-}
-
-.perfil_grilla_completa {
-    grid-column: 1 / -1;
-}
-
-.perfil_form .campo_texto_control[readonly] {
-    background-color: var(--color-fondo);
-    color: var(--color-texto-secundario);
-}
-
-.perfil_medio {
-    margin-top: var(--espaciado-lg);
-    padding-top: var(--espaciado-lg);
-    border-top: var(--grosor-borde) solid var(--color-borde-header);
-}
-
-.perfil_nota {
-    margin-top: var(--espaciado-md);
-    max-width: none;
-    font-size: var(--texto-sm);
-    line-height: var(--interlineado-normal);
-    color: var(--color-texto-secundario);
-}
-
-.perfil_acciones {
-    display: flex;
-    margin-top: var(--espaciado-lg);
-}
-
-.perfil_acciones .boton {
-    width: 100%;
-}
-
-.perfil_guardado {
-    display: none;
-}
-
-.perfil_guardado:target {
-    display: flex;
-}
-
-@media (min-width: 48em) {
-    .perfil_grilla {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .perfil_acciones .boton {
-        width: auto;
-    }
-}
-
-@media (min-width: 64em) {
-    .perfil {
-        flex-direction: row;
-        align-items: flex-start;
-    }
-
-    .perfil_principal {
-        flex: 2 1 0;
-    }
-
-    .perfil_lateral {
-        flex: 1 1 0;
     }
 }
 
