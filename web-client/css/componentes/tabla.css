@@ -1,0 +1,39 @@
+.tabla_contenedor {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-sm);
+}
+
+.tabla caption {
+    margin-bottom: var(--espaciado-sm);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    text-align: left;
+    color: var(--color-texto-secundario);
+}
+
+.tabla th,
+.tabla td {
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border-bottom: var(--grosor-borde) solid var(--color-borde-header);
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.tabla th {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    letter-spacing: var(--tracking-mayusculas);
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+}
+
+.tabla tbody tr:last-child th,
+.tabla tbody tr:last-child td {
+    border-bottom: 0;
+}

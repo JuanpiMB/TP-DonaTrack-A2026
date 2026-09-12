@@ -469,3 +469,73 @@
 .selector_tipo_opcion:hover {
     border-color: var(--color-marca);
 }
+.admin_boton_peligro {
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.admin_boton_peligro:hover {
+    background-color: var(--color-error-fondo);
+}
+
+.admin_boton_peligro_solido {
+    background-color: var(--color-error);
+    border-color: var(--color-error);
+    color: var(--blanco);
+}
+
+.admin_boton_peligro_solido:hover {
+    background-color: var(--rojo-error);
+    filter: brightness(0.9);
+}
+
+.admin_ranking_lista_contenedor {
+    margin-top: var(--espaciado-md);
+}
+
+.admin_ranking_lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: puesto;
+}
+
+.admin_ranking_fila {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-md);
+    padding: var(--espaciado-sm);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie-hundida);
+    counter-increment: puesto;
+}
+
+.admin_ranking_fila .insignia_medalla {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-bold);
+}
+
+.admin_ranking_fila .insignia_medalla::before {
+    content: counter(puesto);
+}
+
+.admin_ranking_datos {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-primario);
+}
+
+.admin_ranking_misiones {
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}

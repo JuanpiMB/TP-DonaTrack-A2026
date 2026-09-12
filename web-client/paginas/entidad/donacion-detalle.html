@@ -12,7 +12,7 @@
 <a class="panel_salto" href="#contenido">Ir al contenido</a>
 
 <header class="barra_sesion">
-  <a class="barra_sesion_marca" href="../../index.html">
+  <a class="barra_sesion_marca" href="../publico/index.html">
     <img
             class="barra_sesion_logo"
             src="../../img/logoDonaTrack.jpg"
@@ -751,8 +751,9 @@
                       accept="image/*"
                       multiple
                       required
-                      aria-describedby="ayuda_fotos_recepcion"
+                      aria-describedby="ayuda_fotos_recepcion fotos_recepcion_error"
               >
+              <p class="mensaje_error" id="fotos_recepcion_error">Seleccioná al menos una imagen.</p>
 
 
               <p
@@ -860,8 +861,9 @@
                       maxlength="500"
                       placeholder="Ej.: El camión no llegó a nuestra sede durante el horario informado."
                       required
-                      aria-describedby="ayuda_no_recepcion"
-              ></textarea>
+                      aria-describedby="ayuda_no_recepcion motivo_no_recepcion_error"
+              >
+              <p class="mensaje_error" id="motivo_no_recepcion_error">Este campo es obligatorio.</p></textarea>
 
 
               <p

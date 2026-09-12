@@ -9,7 +9,7 @@
 <body class="auth">
 
 <aside class="auth_panel">
-  <a class="auth_panel_marca" href="../../index.html">
+  <a class="auth_panel_marca" href="../publico/index.html">
     <img class="auth_panel_logo" src="../../img/logoDonaTrack.jpg" alt="Logo DonaTrack">
     <span class="auth_panel_nombre">DonaTrack</span>
   </a>
@@ -57,16 +57,18 @@
             </label>
             <input class="campo_texto_control" type="email" id="correo" name="correo"
                    autocomplete="email" placeholder="correo@ejemplo.com"
-                   aria-required="true">
+                   required aria-required="true" aria-describedby="correo_error">
           </div>
+          <p class="mensaje_error" id="correo_error">Ingresá un correo válido, con arroba y dominio.</p>
 
           <div class="campo_texto">
             <label class="campo_texto_etiqueta" for="clave">
               Contraseña <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
             </label>
             <input class="campo_texto_control" type="password" id="clave" name="clave"
-                   autocomplete="new-password" aria-required="true" aria-describedby="ayuda_clave">
+                   autocomplete="new-password" required aria-required="true" aria-describedby="ayuda_clave clave_error">
             <p class="campo_texto_ayuda" id="ayuda_clave">Mínimo 8 caracteres.</p>
+            <p class="mensaje_error" id="clave_error">Ingresá una contraseña de al menos 8 caracteres.</p>
           </div>
 
           <div class="campo_texto">
@@ -74,8 +76,9 @@
               Repetir contraseña <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
             </label>
             <input class="campo_texto_control" type="password" id="clave_repetida"
-                   name="clave_repetida" autocomplete="new-password" aria-required="true">
+                   name="clave_repetida" autocomplete="new-password" required aria-required="true" aria-describedby="clave_repetida_error">
           </div>
+          <p class="mensaje_error" id="clave_repetida_error">Repetí exactamente la misma contraseña.</p>
         </div>
       </fieldset>
 
@@ -125,8 +128,9 @@
               </label>
               <input class="campo_texto_control" type="text" id="humana_nombre"
                      name="humana_nombre" autocomplete="given-name" placeholder="Ej.: María Elena"
-                     aria-required="true">
+                     required aria-required="true" aria-describedby="humana_nombre_error">
             </div>
+            <p class="mensaje_error" id="humana_nombre_error">Este campo es obligatorio.</p>
 
             <div class="campo_texto">
               <label class="campo_texto_etiqueta" for="humana_apellido">
@@ -134,8 +138,9 @@
               </label>
               <input class="campo_texto_control" type="text" id="humana_apellido"
                      name="humana_apellido" autocomplete="family-name" placeholder="Ej.: García"
-                     aria-required="true">
+                     required aria-required="true" aria-describedby="humana_apellido_error">
             </div>
+            <p class="mensaje_error" id="humana_apellido_error">Este campo es obligatorio.</p>
 
             <div class="campo_texto">
               <label class="campo_texto_etiqueta" for="humana_edad">
@@ -143,8 +148,9 @@
               </label>
               <input class="campo_texto_control campo_texto_documento" type="number"
                      id="humana_edad" name="humana_edad" min="18" max="120" placeholder="34"
-                     aria-required="true">
+                     required aria-required="true" aria-describedby="humana_edad_error">
             </div>
+            <p class="mensaje_error" id="humana_edad_error">Ingresá una edad entre 18 y 120.</p>
 
             <div class="campo_texto">
               <label class="campo_texto_etiqueta" for="humana_documento">
@@ -152,8 +158,9 @@
               </label>
               <input class="campo_texto_control campo_texto_documento" type="text"
                      id="humana_documento" name="humana_documento" inputmode="numeric"
-                     placeholder="30123456" aria-required="true">
+                     placeholder="30123456" required aria-required="true" aria-describedby="humana_documento_error">
             </div>
+            <p class="mensaje_error" id="humana_documento_error">Ingresá el número sin puntos ni espacios.</p>
 
             <div class="campo_select">
               <label class="campo_select_etiqueta" for="humana_genero">
@@ -175,8 +182,9 @@
               </label>
               <input class="campo_texto_control" type="text" id="humana_direccion"
                      name="humana_direccion" autocomplete="street-address"
-                     placeholder="Av. Medrano 951, CABA" aria-required="true">
+                     placeholder="Av. Medrano 951, CABA" required aria-required="true" aria-describedby="humana_direccion_error">
             </div>
+            <p class="mensaje_error" id="humana_direccion_error">Ingresá la dirección completa, con calle y número.</p>
 
             <div class="campo_texto">
               <label class="campo_texto_etiqueta" for="humana_telefono">
@@ -225,8 +233,9 @@
               </label>
               <input class="campo_texto_control" type="text" id="juridica_razon"
                      name="juridica_razon" placeholder="Ej.: Arcos Plateados S.A."
-                     aria-required="true">
+                     required aria-required="true" aria-describedby="juridica_razon_error">
             </div>
+            <p class="mensaje_error" id="juridica_razon_error">Ingresá la razón social tal como figura en el CUIT.</p>
 
             <div class="campo_texto">
               <label class="campo_texto_etiqueta" for="juridica_cuit">
@@ -243,7 +252,8 @@
                 Tipo de organización <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
               </label>
               <select class="campo_select_control" id="juridica_tipo" name="juridica_tipo"
-                      aria-required="true">
+                      required aria-required="true" aria-describedby="juridica_tipo_error">
+              <p class="mensaje_error" id="juridica_tipo_error">Elegí una opción de la lista.</p>
                 <option value="">Elegí una opción</option>
                 <option value="GUBERNAMENTAL">Gubernamental</option>
                 <option value="ONG">ONG</option>
@@ -258,8 +268,9 @@
               </label>
               <input class="campo_texto_control" type="text" id="juridica_rubro"
                      name="juridica_rubro" placeholder="Ej.: Gastronomía"
-                     aria-required="true">
+                     required aria-required="true" aria-describedby="juridica_rubro_error">
             </div>
+            <p class="mensaje_error" id="juridica_rubro_error">Este campo es obligatorio.</p>
 
             <div class="campo_texto registro_grilla_completa">
               <label class="campo_texto_etiqueta" for="juridica_telefono">
@@ -267,8 +278,9 @@
               </label>
               <input class="campo_texto_control campo_texto_documento" type="tel"
                      id="juridica_telefono" name="juridica_telefono"
-                     placeholder="+54 11 4444-4444" aria-required="true">
+                     placeholder="+54 11 4444-4444" required aria-required="true" aria-describedby="juridica_telefono_error">
             </div>
+            <p class="mensaje_error" id="juridica_telefono_error">Ingresá un teléfono con código de área.</p>
           </div>
 
           <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal">
@@ -299,8 +311,9 @@
               </label>
               <input class="campo_texto_control" type="text" id="entidad_razon"
                      name="entidad_razon" placeholder="Ej.: Comedor infantil Escobar Sonrisas"
-                     aria-required="true">
+                     required aria-required="true" aria-describedby="entidad_razon_error">
             </div>
+            <p class="mensaje_error" id="entidad_razon_error">Ingresá la razón social tal como figura en el CUIT.</p>
 
             <div class="campo_texto registro_grilla_completa">
               <label class="campo_texto_etiqueta" for="entidad_direccion">
@@ -309,10 +322,11 @@
               <input class="campo_texto_control" type="text" id="entidad_direccion"
                      name="entidad_direccion" autocomplete="street-address"
                      placeholder="Belgrano 2450, Escobar, Buenos Aires"
-                     aria-required="true" aria-describedby="ayuda_entidad_direccion">
+                     required aria-required="true" aria-describedby="ayuda_entidad_direccion entidad_direccion_error">
               <p class="campo_texto_ayuda" id="ayuda_entidad_direccion">
                 Acá llegan los camiones con las donaciones.
               </p>
+              <p class="mensaje_error" id="entidad_direccion_error">Ingresá la dirección completa, con calle y número.</p>
             </div>
 
             <div class="campo_texto">
@@ -321,8 +335,9 @@
               </label>
               <input class="campo_texto_control campo_texto_documento" type="tel"
                      id="entidad_telefono" name="entidad_telefono"
-                     placeholder="+54 11 4444-4444" aria-required="true">
+                     placeholder="+54 11 4444-4444" required aria-required="true" aria-describedby="entidad_telefono_error">
             </div>
+            <p class="mensaje_error" id="entidad_telefono_error">Ingresá un teléfono con código de área.</p>
           </div>
 
           <fieldset class="registro_bloque">
@@ -334,8 +349,9 @@
                   Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_nombre"
-                       name="entidad_rep_nombre" placeholder="Ej.: Laura" aria-required="true">
+                       name="entidad_rep_nombre" placeholder="Ej.: Laura" required aria-required="true" aria-describedby="entidad_rep_nombre_error">
               </div>
+              <p class="mensaje_error" id="entidad_rep_nombre_error">Este campo es obligatorio.</p>
 
               <div class="campo_texto">
                 <label class="campo_texto_etiqueta" for="entidad_rep_apellido">
@@ -343,8 +359,9 @@
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_apellido"
                        name="entidad_rep_apellido" placeholder="Ej.: Domínguez"
-                       aria-required="true">
+                       required aria-required="true" aria-describedby="entidad_rep_apellido_error">
               </div>
+              <p class="mensaje_error" id="entidad_rep_apellido_error">Este campo es obligatorio.</p>
 
               <div class="campo_texto registro_grilla_completa">
                 <label class="campo_texto_etiqueta" for="entidad_rep_correo">
@@ -353,8 +370,9 @@
                 </label>
                 <input class="campo_texto_control" type="email" id="entidad_rep_correo"
                        name="entidad_rep_correo" placeholder="laura@escobarsonrisas.org"
-                       aria-required="true">
+                       required aria-required="true" aria-describedby="entidad_rep_correo_error">
               </div>
+              <p class="mensaje_error" id="entidad_rep_correo_error">Ingresá un correo válido, con arroba y dominio.</p>
             </div>
           </fieldset>
         </div>
@@ -362,17 +380,17 @@
 
       <label class="registro_terminos" for="terminos">
         <input class="campo_opcion_control" type="checkbox" id="terminos" name="terminos"
-               aria-required="true">
+               required aria-required="true">
         <span class="campo_opcion_texto">
-          Leí y acepto los <a class="auth_enlace" href="../publico/terminos.html">términos del
-          servicio</a> y la <a class="auth_enlace" href="../publico/privacidad.html">política de
+          Leí y acepto los <a class="auth_enlace" href="../legal/terminos.html">términos del
+          servicio</a> y la <a class="auth_enlace" href="../legal/privacidad.html">política de
           privacidad</a>.
         </span>
       </label>
 
       <div class="registro_acciones">
         <p class="campo_texto_ayuda">Los campos con * son obligatorios.</p>
-        <button class="boton boton_primario" type="submit">Completar registro</button>
+        <a class="boton boton_primario" href="../donante/dashboard.html">Completar registro</a>
       </div>
 
     </form>

@@ -9,7 +9,7 @@
 <body class="auth">
 
 <aside class="auth_panel">
-  <a class="auth_panel_marca" href="../../index.html">
+  <a class="auth_panel_marca" href="../publico/index.html">
     <img class="auth_panel_logo" src="../../img/logoDonaTrack.jpg" alt="Logo DonaTrack">
     <span class="auth_panel_nombre">DonaTrack</span>
   </a>
@@ -36,6 +36,16 @@
       <p class="auth_bajada">Qué bueno tenerte de vuelta.</p>
     </div>
 
+    <div class="banner banner_error revelable" id="error-credenciales" role="alert">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">No pudimos iniciar sesión</p>
+        <p class="banner_texto">Revisá el correo y la contraseña, y volvé a intentar.</p>
+      </div>
+    </div>
+
     <form class="login_form" action="#" method="post">
 
       <div class="campo_texto">
@@ -49,8 +59,9 @@
           </svg>
           <input class="campo_texto_control campo_texto_control_con_icono" type="email"
                  id="correo" name="correo" autocomplete="email"
-                 placeholder="correo@ejemplo.com" aria-required="true">
+                 placeholder="correo@ejemplo.com" required aria-required="true" aria-describedby="correo_error">
         </div>
+        <p class="mensaje_error" id="correo_error">Ingresá un correo válido, con arroba y dominio.</p>
       </div>
 
       <div class="campo_texto">
@@ -64,12 +75,13 @@
           </svg>
           <input class="campo_texto_control campo_texto_control_con_icono" type="password"
                  id="clave" name="clave" autocomplete="current-password"
-                 placeholder="Ingresá tu contraseña" aria-required="true">
+                 placeholder="Ingresá tu contraseña" required aria-required="true" aria-describedby="clave_error">
         </div>
+        <p class="mensaje_error" id="clave_error">Ingresá una contraseña de al menos 8 caracteres.</p>
       </div>
 
       <div class="login_acciones">
-        <button class="boton boton_primario boton_ancho_completo" type="submit">Ingresar</button>
+        <a class="boton boton_primario boton_ancho_completo" href="../donante/dashboard.html">Ingresar</a>
         <p class="login_recuperar">
           <a class="auth_enlace" href="#">¿Olvidaste tu contraseña?</a>
         </p>
