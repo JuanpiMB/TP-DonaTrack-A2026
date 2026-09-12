@@ -78,3 +78,8 @@
     line-height: var(--interlineado-normal);
     color: var(--color-texto-secundario);
 }
+@supports selector(:user-invalid) {
+    .campo_archivo_control:user-invalid {
+        border-color: var(--color-error);
+    }
+}

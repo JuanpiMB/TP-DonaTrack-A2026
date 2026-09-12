@@ -141,29 +141,33 @@
                         <label class="campo_texto_etiqueta" for="humana_nombre">
                             Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control" type="text" id="humana_nombre" name="humana_nombre" placeholder="Ej.: María Elena" aria-required="true">
+                        <input class="campo_texto_control" type="text" id="humana_nombre" name="humana_nombre" placeholder="Ej.: María Elena" required aria-required="true" aria-describedby="humana_nombre_error">
                     </div>
+                      <p class="mensaje_error" id="humana_nombre_error">Este campo es obligatorio.</p>
 
                     <div class="campo_texto">
                         <label class="campo_texto_etiqueta" for="humana_apellido">
                             Apellido <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control" type="text" id="humana_apellido" name="humana_apellido" placeholder="Ej.: García" aria-required="true">
+                        <input class="campo_texto_control" type="text" id="humana_apellido" name="humana_apellido" placeholder="Ej.: García" required aria-required="true" aria-describedby="humana_apellido_error">
                     </div>
+                      <p class="mensaje_error" id="humana_apellido_error">Este campo es obligatorio.</p>
 
                     <div class="campo_texto">
                         <label class="campo_texto_etiqueta" for="humana_edad">
                             Edad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control campo_texto_documento" type="number" id="humana_edad" name="humana_edad" min="18" max="120" placeholder="34" aria-required="true">
+                        <input class="campo_texto_control campo_texto_documento" type="number" id="humana_edad" name="humana_edad" min="18" max="120" placeholder="34" required aria-required="true" aria-describedby="humana_edad_error">
                     </div>
+                      <p class="mensaje_error" id="humana_edad_error">Ingresá una edad entre 18 y 120.</p>
 
                     <div class="campo_texto">
                         <label class="campo_texto_etiqueta" for="humana_documento">
                             Número de documento <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control campo_texto_documento" type="text" id="humana_documento" name="humana_documento" inputmode="numeric" placeholder="30123456" aria-required="true">
+                        <input class="campo_texto_control campo_texto_documento" type="text" id="humana_documento" name="humana_documento" inputmode="numeric" placeholder="30123456" required aria-required="true" aria-describedby="humana_documento_error">
                     </div>
+                      <p class="mensaje_error" id="humana_documento_error">Ingresá el número sin puntos ni espacios.</p>
 
                     <div class="campo_select">
                         <label class="campo_select_etiqueta" for="humana_genero">
@@ -183,8 +187,9 @@
                         <label class="campo_texto_etiqueta" for="humana_direccion">
                             Dirección <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control" type="text" id="humana_direccion" name="humana_direccion" placeholder="Av. Medrano 951, CABA" aria-required="true">
+                        <input class="campo_texto_control" type="text" id="humana_direccion" name="humana_direccion" placeholder="Av. Medrano 951, CABA" required aria-required="true" aria-describedby="humana_direccion_error">
                     </div>
+                      <p class="mensaje_error" id="humana_direccion_error">Ingresá la dirección completa, con calle y número.</p>
 
                     <div class="campo_texto">
                         <label class="campo_texto_etiqueta" for="humana_telefono">
@@ -224,8 +229,9 @@
                         <label class="campo_texto_etiqueta" for="juridica_razon">
                             Razón social <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control" type="text" id="juridica_razon" name="juridica_razon" placeholder="Ej.: Arcos Plateados S.A." aria-required="true">
+                        <input class="campo_texto_control" type="text" id="juridica_razon" name="juridica_razon" placeholder="Ej.: Arcos Plateados S.A." required aria-required="true" aria-describedby="juridica_razon_error">
                     </div>
+                      <p class="mensaje_error" id="juridica_razon_error">Ingresá la razón social tal como figura en el CUIT.</p>
 
                     <div class="campo_texto">
                         <label class="campo_texto_etiqueta" for="juridica_cuit">
@@ -239,7 +245,8 @@
                         <label class="campo_select_etiqueta" for="juridica_tipo">
                             Tipo de organización <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <select class="campo_select_control" id="juridica_tipo" name="juridica_tipo" aria-required="true">
+                        <select class="campo_select_control" id="juridica_tipo" name="juridica_tipo" required aria-required="true" aria-describedby="juridica_tipo_error">
+                        <p class="mensaje_error" id="juridica_tipo_error">Elegí una opción de la lista.</p>
                             <option value="">Elegí una opción</option>
                             <option value="GUBERNAMENTAL">Gubernamental</option>
                             <option value="ONG">ONG</option>
@@ -252,15 +259,17 @@
                         <label class="campo_texto_etiqueta" for="juridica_rubro">
                             Rubro <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control" type="text" id="juridica_rubro" name="juridica_rubro" placeholder="Ej.: Gastronomía" aria-required="true">
+                        <input class="campo_texto_control" type="text" id="juridica_rubro" name="juridica_rubro" placeholder="Ej.: Gastronomía" required aria-required="true" aria-describedby="juridica_rubro_error">
                     </div>
+                      <p class="mensaje_error" id="juridica_rubro_error">Este campo es obligatorio.</p>
 
                     <div class="campo_texto registro_grilla_completa">
                         <label class="campo_texto_etiqueta" for="juridica_telefono">
                             Teléfono <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                         </label>
-                        <input class="campo_texto_control campo_texto_documento" type="tel" id="juridica_telefono" name="juridica_telefono" placeholder="+54 11 4444-4444" aria-required="true">
+                        <input class="campo_texto_control campo_texto_documento" type="tel" id="juridica_telefono" name="juridica_telefono" placeholder="+54 11 4444-4444" required aria-required="true" aria-describedby="juridica_telefono_error">
                     </div>
+                      <p class="mensaje_error" id="juridica_telefono_error">Ingresá un teléfono con código de área.</p>
                 </div>
 
                 <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal">

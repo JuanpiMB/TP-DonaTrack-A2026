@@ -87,3 +87,9 @@
 .campo_texto_documento {
     font-feature-settings: var(--numeros-tabulares);
 }
+
+@supports selector(:user-invalid) {
+    .campo_texto_control:user-invalid {
+        border-color: var(--color-error);
+    }
+}

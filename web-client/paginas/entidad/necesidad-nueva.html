@@ -281,8 +281,8 @@
                   id="necesidad_subcategoria"
                   name="subcategoria"
                   required
-                  aria-required="true"
-          >
+                  aria-required="true" aria-describedby="necesidad_subcategoria_error">
+          <p class="mensaje_error" id="necesidad_subcategoria_error">Elegí una opción de la lista.</p>
             <option value="">
               Elegí una subcategoría
             </option>
@@ -374,8 +374,9 @@
                   placeholder="Ej.: 30"
                   required
                   aria-required="true"
-                  aria-describedby="ayuda_cantidad"
+                  aria-describedby="ayuda_cantidad necesidad_cantidad_error"
           >
+          <p class="mensaje_error" id="necesidad_cantidad_error">Ingresá una cantidad mayor a cero.</p>
 
           <p
                   class="campo_texto_ayuda"
@@ -405,8 +406,8 @@
                   id="necesidad_unidad"
                   name="unidad"
                   required
-                  aria-required="true"
-          >
+                  aria-required="true" aria-describedby="necesidad_unidad_error">
+          <p class="mensaje_error" id="necesidad_unidad_error">Elegí una opción de la lista.</p>
             <option value="">
               Elegí una unidad
             </option>
@@ -449,8 +450,9 @@
                   placeholder="Ej.: Necesitamos reemplazar las sillas del salón principal que quedaron inutilizables después de una filtración de agua."
                   required
                   aria-required="true"
-                  aria-describedby="ayuda_descripcion"
-          ></textarea>
+                  aria-describedby="ayuda_descripcion necesidad_descripcion_error"
+          >
+          <p class="mensaje_error" id="necesidad_descripcion_error">Escribí una descripción, aunque sea breve.</p></textarea>
 
           <p
                   class="campo_texto_ayuda"

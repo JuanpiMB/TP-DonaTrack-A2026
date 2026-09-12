@@ -40,3 +40,13 @@
     font-size: var(--texto-xs);
     color: var(--color-texto-secundario);
 }
+
+.campo_select_control[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+@supports selector(:user-invalid) {
+    .campo_select_control:user-invalid {
+        border-color: var(--color-error);
+    }
+}
