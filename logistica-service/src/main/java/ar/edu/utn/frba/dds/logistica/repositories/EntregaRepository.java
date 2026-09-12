@@ -60,7 +60,7 @@ public class EntregaRepository {
 		return entrega;
 	}
 
-	public boolean existeEntregaConId(Long idEntrega) {
+	public boolean existeEntregaConId(UUID idEntrega) {
 		return datastore.find(Entrega.class).filter(eq("idEntrega", idEntrega)).count() > 0;
 	}
 }

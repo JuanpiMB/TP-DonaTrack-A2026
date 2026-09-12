@@ -21,7 +21,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 
@@ -67,8 +69,6 @@ public class PlanificacionRutasService {
 
     for (List<EntregaPlanificable> lote : particionarEnLotes(entregas, TAMANIO_MAXIMO_LOTE)) {
       SolicitudPlanificacion solicitud = new SolicitudPlanificacion(fechaJornada, lote);
-      solicitudRepository.guardar(solicitud);
-
       String requestId = planificadorPort.solicitarPlanificacion(
           new LotePlanificacion(fechaJornada, lote, camionesDisponibles));
       solicitud.setRequestId(requestId);
@@ -104,6 +104,7 @@ public class PlanificacionRutasService {
     }
 
     if (callback.data() != null) {
+      registrarNoAsignadas(solicitud, callback);
       for (CallbackPlanificacionRequest.Route route : callback.data().routes()) {
         registrarRuta(solicitud, route);
       }
@@ -136,6 +137,27 @@ public class PlanificacionRutasService {
     for (CallbackPlanificacionRequest.Stop stop : stopsOrdenados) {
       registrarEntrega(solicitud, stop, idCamion, ruta.getIdRuta());
     }
+  }
+
+  private void registrarNoAsignadas(SolicitudPlanificacion solicitud,
+                                    CallbackPlanificacionRequest callback){
+    List <CallbackPlanificacionRequest.UnassignedDelivery> sinAsignar  = callback.data().unassignedDeliveries();
+
+    if(sinAsignar == null || sinAsignar.isEmpty()){
+      return;
+    }
+
+    Map<String, String> motivosPorDonacion = new HashMap<>();
+
+    for (CallbackPlanificacionRequest.UnassignedDelivery noAsignada : sinAsignar) {
+      motivosPorDonacion.put(noAsignada.deliveryCode(), noAsignada.reason());
+
+      System.out.println("[PLANIFICACION RUTAS] Donación sin asignar: "
+          + noAsignada.deliveryCode() + " (" + noAsignada.reason() + "). "
+          + "Sigue en Asignación Realizada, se replanifica en la próxima corrida.");
+    }
+
+    solicitud.setNoAsignadas(motivosPorDonacion);
   }
 
   private void registrarEntrega(SolicitudPlanificacion solicitud,

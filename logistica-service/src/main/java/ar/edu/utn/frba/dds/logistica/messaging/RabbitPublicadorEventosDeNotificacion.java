@@ -2,21 +2,35 @@ package ar.edu.utn.frba.dds.logistica.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
-import org.springframework.stereotype.Component;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
-@Component
-public class LogPublicadorEventosDeNotificacion implements PublicadorEventosDeNotificacion {
+@Service
+public class RabbitPublicadorEventosDeNotificacion implements PublicadorEventosDeNotificacion {
 
   private static final String PREFIJO_DONACIONES = "donaciones.";
   private static final String PREFIJO_INCENTIVOS = "incentivos.";
   private static final String PREFIJO_LOGISTICA = "logistica.";
 
+  private final RabbitTemplate  rabbitTemplate;
+  private final String exchange;
+
+  public RabbitPublicadorEventosDeNotificacion(
+      RabbitTemplate rabbitTemplate,
+      @Value("${donatrack.rabbit.exchange}") String exchange) {
+    this.rabbitTemplate = rabbitTemplate;
+    this.exchange = exchange;
+  }
+
   @Override
   public void publicar(String routingKey, EventoNotificacionDTO evento) {
     validarEvento(routingKey, evento);
 
+    rabbitTemplate.convertAndSend(exchange, routingKey, evento);
+
     System.out.println(
-        "[SIN RABBIT] Evento de notificación pendiente de publicar. routingKey="
+        "[RABBITMQ] Evento publicado. routingKey="
             + routingKey
             + ", claveEvento="
             + evento.getClaveEvento()

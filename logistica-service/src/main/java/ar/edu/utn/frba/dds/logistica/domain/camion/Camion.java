@@ -20,9 +20,9 @@ public class Camion {
     Boolean activo;
 
     @Id
-    UUID idCamion; //
+    UUID idCamion;
 
     public boolean estaDisponible(){
-        return true;
+        return Boolean.TRUE.equals(this.activo);
     }
 }
