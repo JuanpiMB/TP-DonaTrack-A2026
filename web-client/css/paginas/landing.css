@@ -202,7 +202,7 @@
     text-transform: uppercase;
 }
 
-.galeria_fotos{
+.impacto-galeria{
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -216,7 +216,7 @@
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-.galeria_fotos:hover {
+.impacto-galeria:hover {
     background: var(--verde-oscuro-alto);
     color: var(--blanco);
 }

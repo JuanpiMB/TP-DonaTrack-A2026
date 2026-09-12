@@ -3,9 +3,338 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Todas las donaciones entregadas y confirmadas por las entidades beneficiarias de DonaTrack, con la foto con la que dejaron constancia. Acceso público, sin necesidad de cuenta.">
   <title>Galería de donaciones entregadas · DonaTrack</title>
   <link rel="stylesheet" href="../../css/main.css">
 </head>
-<body>
+<body class="publico">
+
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
+
+<header class="publico_barra">
+  <a class="publico_marca" href="index.html">
+    <img class="publico_marca_logo" src="../../img/logoDonaTrack.jpg" alt="">
+    <span class="publico_marca_nombre">DonaTrack</span>
+  </a>
+</header>
+
+<main class="publico_contenido" id="contenido">
+
+  <div class="publico_cabecera">
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" href="index.html">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Donaciones entregadas</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="publico_titulo">Donaciones entregadas</h1>
+    <p class="publico_bajada">
+      Todas las entregas confirmadas por la entidad beneficiaria que las recibió, con la foto
+      con la que dejaron constancia. No hace falta tener cuenta para verlas.
+    </p>
+  </div>
+
+  <section class="filtros galeria_publica_filtros" aria-label="Filtros de la galería">
+
+    <ul class="filtros_rapidos">
+      <li>
+        <a class="filtros_rapido filtros_rapido_activo" href="galeria.html" aria-current="true">Todas</a>
+      </li>
+      <li>
+        <a class="filtros_rapido" href="galeria.html">Alimentos</a>
+      </li>
+      <li>
+        <a class="filtros_rapido" href="galeria.html">Vestimenta</a>
+      </li>
+      <li>
+        <a class="filtros_rapido" href="galeria.html">Mobiliario</a>
+      </li>
+      <li>
+        <a class="filtros_rapido" href="galeria.html">Abrigo</a>
+      </li>
+    </ul>
+
+    <details class="filtros_detalle">
+      <summary class="filtros_detalle_titulo">
+        <svg class="filtros_detalle_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M7 12h10M10 18h4"/>
+        </svg>
+        <span class="filtros_detalle_nombre">Filtro detallado</span>
+        <svg class="filtros_detalle_flecha" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </summary>
+
+      <form class="filtros_form" method="get" action="galeria.html">
+
+        <div class="filtros_campos">
+          <div class="campo_select filtros_campo">
+            <label class="campo_select_etiqueta" for="filtro_bien">Categoría o subcategoría</label>
+            <select class="campo_select_control" id="filtro_bien" name="bien"
+                    aria-describedby="filtro_bien_ayuda">
+              <option value="">Todas las categorías</option>
+              <optgroup label="Alimentos">
+                <option value="categoria:alimentos">Toda la categoría Alimentos</option>
+                <option value="subcategoria:fideos-secos">Fideos secos</option>
+                <option value="subcategoria:arroz">Arroz</option>
+                <option value="subcategoria:legumbres-secas">Legumbres secas</option>
+                <option value="subcategoria:aceite-vegetal">Aceite vegetal</option>
+              </optgroup>
+              <optgroup label="Vestimenta">
+                <option value="categoria:vestimenta">Toda la categoría Vestimenta</option>
+                <option value="subcategoria:camperas-abrigo">Camperas de abrigo</option>
+                <option value="subcategoria:ropa-infantil">Ropa infantil</option>
+              </optgroup>
+              <optgroup label="Mobiliario">
+                <option value="categoria:mobiliario">Toda la categoría Mobiliario</option>
+                <option value="subcategoria:sillas">Sillas</option>
+                <option value="subcategoria:mesas">Mesas</option>
+                <option value="subcategoria:bancos">Bancos escolares</option>
+              </optgroup>
+              <optgroup label="Abrigo">
+                <option value="categoria:abrigo">Toda la categoría Abrigo</option>
+                <option value="subcategoria:frazadas">Frazadas</option>
+                <option value="subcategoria:colchones">Colchones</option>
+              </optgroup>
+            </select>
+            <p class="campo_select_ayuda" id="filtro_bien_ayuda">
+              Elegí una categoría entera o una subcategoría puntual.
+            </p>
+          </div>
+
+          <div class="campo_select filtros_campo">
+            <label class="campo_select_etiqueta" for="filtro_periodo">Período</label>
+            <select class="campo_select_control" id="filtro_periodo" name="periodo">
+              <option value="">Todos los períodos</option>
+              <option value="2026-08" selected>Agosto 2026</option>
+              <option value="2026-07">Julio 2026</option>
+              <option value="2026-06">Junio 2026</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filtros_acciones">
+          <button class="boton boton_primario filtros_accion" type="submit">Filtrar</button>
+          <a class="boton boton_secundario filtros_accion" href="galeria.html">Limpiar</a>
+        </div>
+      </form>
+    </details>
+  </section>
+
+  <section class="publico_seccion" aria-labelledby="titulo_entregas">
+    <h2 class="publico_seccion_titulo" id="titulo_entregas">14 entregas en agosto de 2026</h2>
+
+    <ul class="galeria_fotos galeria_publica">
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">90 remeras de ropa infantil</a>
+            <span class="galeria_publica_lugar">Hogar de Niños Belén · Almirante Brown</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-20">20/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">18 colchones</a>
+            <span class="galeria_publica_lugar">Refugio Norte · San Isidro</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-19">19/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">200 paquetes de fideos secos</a>
+            <span class="galeria_publica_lugar">Comedor Escolar Centro · Avellaneda</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-18">18/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">100 paquetes de fideos secos</a>
+            <span class="galeria_publica_lugar">Comedor infantil Escobar Sonrisas · Escobar</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-14">14/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">80 kg de arroz</a>
+            <span class="galeria_publica_lugar">Comedor Las Palmas · Hurlingham</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-12">12/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">45 frazadas</a>
+            <span class="galeria_publica_lugar">Hogar de Niños Alborada · Lanús</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-11">11/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">6 sillas usadas</a>
+            <span class="galeria_publica_lugar">Merendero El Gallo · Tigre</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-10">10/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">60 litros de aceite vegetal</a>
+            <span class="galeria_publica_lugar">Comunidad San José · Morón</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-09">09/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">120 kg de legumbres secas</a>
+            <span class="galeria_publica_lugar">Centro Comunitario Sur · Quilmes</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-08">08/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">30 bancos escolares</a>
+            <span class="galeria_publica_lugar">Escuela Rural Nº 14 · La Matanza</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-07">07/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">240 kg de alimentos no perecederos</a>
+            <span class="galeria_publica_lugar">Comedor Escolar Centro · Avellaneda</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-06">06/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">55 camperas de abrigo</a>
+            <span class="galeria_publica_lugar">Refugio Norte · San Isidro</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-05">05/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">30 sillas y 8 mesas</a>
+            <span class="galeria_publica_lugar">Escuela Rural Nº 14 · La Matanza</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-04">04/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <figure class="galeria_fotos_item">
+          <div class="galeria_fotos_imagen"></div>
+          <figcaption class="galeria_fotos_epigrafe">
+            <p class="badge_estado badge_estado_entregada">Entregada</p>
+            <a class="galeria_publica_enlace" href="donacion-publica.html">24 camperas de abrigo usadas</a>
+            <span class="galeria_publica_lugar">Escuela rural N.º 10 · Cañuelas</span>
+            <span class="galeria_fotos_fecha">
+              Recepción confirmada el <time datetime="2026-08-02">02/08/2026</time>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="pie__contenido">
+    <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
+    <nav class="pie__links" aria-label="Información legal">
+      <a href="../legal/privacidad.html" class="pie__link">Política de Privacidad</a>
+      <a href="../legal/terminos.html" class="pie__link">Términos de Uso</a>
+    </nav>
+  </div>
+</footer>
+
 </body>
 </html>
