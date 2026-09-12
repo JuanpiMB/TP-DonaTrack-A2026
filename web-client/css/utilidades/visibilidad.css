@@ -24,3 +24,11 @@
 .oculto {
     display: none;
 }
+
+.revelable {
+    display: none;
+}
+
+.revelable:target {
+    display: flex;
+}

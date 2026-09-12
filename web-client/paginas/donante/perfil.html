@@ -111,7 +111,7 @@
 
     <div class="perfil_principal">
 
-      <div class="banner banner_exito perfil_guardado" id="datos-guardados" role="status">
+      <div class="banner banner_exito revelable" id="datos-guardados" role="status">
         <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
           <path d="m8 12.5 2.5 2.5 5-5"/>
@@ -137,7 +137,7 @@
               </label>
               <input class="campo_texto_control" type="text" id="perfil_nombre"
                      name="perfil_nombre" autocomplete="given-name" value="María Elena"
-                     aria-required="true">
+                     required aria-required="true">
             </div>
 
             <div class="campo_texto">
@@ -146,7 +146,7 @@
               </label>
               <input class="campo_texto_control" type="text" id="perfil_apellido"
                      name="perfil_apellido" autocomplete="family-name" value="García"
-                     aria-required="true">
+                     required aria-required="true">
             </div>
 
             <div class="campo_texto">
@@ -155,7 +155,7 @@
               </label>
               <input class="campo_texto_control campo_texto_documento" type="number"
                      id="perfil_edad" name="perfil_edad" min="18" max="120" value="47"
-                     aria-required="true">
+                     required aria-required="true">
             </div>
 
             <div class="campo_texto">
@@ -190,7 +190,7 @@
               </label>
               <input class="campo_texto_control" type="text" id="perfil_direccion"
                      name="perfil_direccion" autocomplete="street-address"
-                     value="Av. Rivadavia 4820, CABA" aria-required="true">
+                     value="Av. Rivadavia 4820, CABA" required aria-required="true">
             </div>
           </div>
         </section>
@@ -205,7 +205,7 @@
               </label>
               <input class="campo_texto_control" type="email" id="perfil_correo"
                      name="perfil_correo" autocomplete="email"
-                     value="maria.garcia@gmail.com" aria-required="true"
+                     value="maria.garcia@gmail.com" required aria-required="true"
                      aria-describedby="ayuda_correo">
               <p class="campo_texto_ayuda" id="ayuda_correo">
                 Es el correo con el que entrás a DonaTrack.
@@ -257,13 +257,13 @@
           </p>
 
           <div class="perfil_acciones">
-            <button class="boton boton_primario" type="submit">Guardar cambios</button>
+            <a class="boton boton_primario" href="perfil.html#datos-guardados">Guardar cambios</a>
           </div>
         </section>
 
       </form>
 
-      <div class="banner banner_exito perfil_guardado" id="clave-guardada" role="status">
+      <div class="banner banner_exito revelable" id="clave-guardada" role="status">
         <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
           <path d="m8 12.5 2.5 2.5 5-5"/>
@@ -288,7 +288,7 @@
               </label>
               <input class="campo_texto_control" type="password" id="perfil_clave_actual"
                      name="perfil_clave_actual" autocomplete="current-password"
-                     aria-required="true">
+                     required aria-required="true">
             </div>
 
             <div class="campo_texto">
@@ -297,7 +297,7 @@
               </label>
               <input class="campo_texto_control" type="password" id="perfil_clave_nueva"
                      name="perfil_clave_nueva" autocomplete="new-password"
-                     aria-required="true" aria-describedby="ayuda_clave_nueva">
+                     required aria-required="true" aria-describedby="ayuda_clave_nueva">
               <p class="campo_texto_ayuda" id="ayuda_clave_nueva">Mínimo 8 caracteres.</p>
             </div>
 
@@ -307,12 +307,12 @@
               </label>
               <input class="campo_texto_control" type="password" id="perfil_clave_repetida"
                      name="perfil_clave_repetida" autocomplete="new-password"
-                     aria-required="true">
+                     required aria-required="true">
             </div>
           </div>
 
           <div class="perfil_acciones">
-            <button class="boton boton_secundario" type="submit">Cambiar contraseña</button>
+            <a class="boton boton_secundario" href="perfil.html#clave-guardada">Cambiar contraseña</a>
           </div>
         </section>
 
