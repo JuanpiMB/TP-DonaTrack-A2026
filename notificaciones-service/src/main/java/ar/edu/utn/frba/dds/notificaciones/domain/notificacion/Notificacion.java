@@ -20,15 +20,8 @@ public class Notificacion {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID idNotificacion;
 
-    @Column(name = "destinatario_nombre")
-    private String destinatarioNombre;
-
-    @Column(name = "destinatario_contacto")
-    private String destinatarioContacto;
-
-
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_destinatario", referencedColumnName = "id_destinatario")
+    @JoinColumn(name = "id_destinatario")
     private Destinatario destinatario;
 
     @Column(nullable = false,columnDefinition = "TEXT")
@@ -51,7 +44,7 @@ public class Notificacion {
     @Column(name = "clave_evento")
     private String claveEvento;
 
-    @Column(name = "motivo_fallo")
+    @Column(name = "motivo_fallo", nullable = true)
     private String motivoFallo;
 
     public Notificacion(Destinatario destinatario,String mensaje,TipoContacto medioElegido, String claveEvento) {
@@ -73,7 +66,8 @@ public class Notificacion {
         this.fechaEnvio = LocalDateTime.now();
     }
 
-    public void marcarComoFallida() {
+    public void marcarComoFallida(String motivo) {
         this.estado = EstadoNotificacion.FALLIDA;
+        this.motivoFallo = motivo;
     }
 }

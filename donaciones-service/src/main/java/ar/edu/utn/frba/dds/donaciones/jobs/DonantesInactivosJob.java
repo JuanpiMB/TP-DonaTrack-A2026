@@ -66,6 +66,7 @@ public class DonantesInactivosJob {
         TipoContacto tipo = contactoPreferido.getTipo();
 
         return new DestinatarioNotificacionDTO(
+                donante.getId(),
                 donante.getNombre(),
                 tipo == TipoContacto.EMAIL ? valor : null,
                 tipo == TipoContacto.SMS ? valor : null,

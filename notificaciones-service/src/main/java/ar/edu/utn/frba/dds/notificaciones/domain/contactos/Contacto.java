@@ -12,14 +12,11 @@ import java.util.UUID;
 @Getter @Setter
 @Embeddable
 public class Contacto {
-/*    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id_contacto;*/
 
-//  @Column
+    @Column(name = "contacto", nullable = false)
     @NonNull private String contacto;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_contacto", nullable = false)
     @NonNull private TipoContacto tipo;
 }

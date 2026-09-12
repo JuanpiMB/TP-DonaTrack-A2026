@@ -27,6 +27,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class EntregaService {
@@ -325,7 +326,12 @@ public class EntregaService {
 	}
 
 	private DestinatarioNotificacionDTO destinatarioAdmin() {
+		UUID adminId = UUID.nameUUIDFromBytes(
+				("admin:" + adminEmail).getBytes(StandardCharsets.UTF_8)
+		);
+
 		return new DestinatarioNotificacionDTO(
+				adminId,
 				adminNombre,
 				adminEmail,
 				null,
