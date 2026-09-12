@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Necesidades · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" th:href="@{/}">
+    <img
+            class="barra_sesion_logo"
+            th:src="@{/img/logoDonaTrack.jpg}"
+            alt="Logo DonaTrack"
+    >
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+
+    <a
+            class="entidad_notificaciones_acceso"
+            th:href="@{/entidad/notificaciones}"
+            aria-label="Notificaciones, 2 sin leer"
+    >
+      <svg
+              class="entidad_notificaciones_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </svg>
+
+      <span
+              class="entidad_notificaciones_contador"
+              aria-hidden="true"
+      >
+        2
+      </span>
+    </a>
+
+
+    <a class="barra_sesion_perfil" th:href="@{/entidad/perfil}">
+      <span class="barra_sesion_avatar" aria-hidden="true">ES</span>
+
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">Escobar Sonrisas</span>
+        <span class="barra_sesion_rol">Entidad beneficiaria</span>
+      </span>
+    </a>
+
+
+    <a
+            class="boton boton_secundario barra_sesion_salir"
+            th:href="@{/ingresar}"
+            aria-label="Salir de la sesión"
+    >
+      <svg
+              class="barra_sesion_salir_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+
+  </div>
+</header>
+
+
+<nav class="sidebar" aria-label="Secciones">
+  <ul class="sidebar_lista">
+
+    <li>
+      <a
+              class="sidebar_enlace"
+              th:href="@{/entidad}"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+          <path d="M9.5 21v-5h5v5"/>
+        </svg>
+
+        <span class="sidebar_texto">Inicio</span>
+      </a>
+    </li>
+
+
+    <li>
+      <a
+              class="sidebar_enlace sidebar_enlace_activo"
+              th:href="@{/entidad/necesidades}"
+              aria-current="page"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M6 4h12a1 1 0 0 1 1 1v16H5V5a1 1 0 0 1 1-1z"/>
+          <path d="M9 8h6"/>
+          <path d="M9 12h6"/>
+          <path d="M9 16h4"/>
+        </svg>
+
+        <span class="sidebar_texto">Necesidades</span>
+      </a>
+    </li>
+
+
+    <li>
+      <a
+              class="sidebar_enlace"
+              th:href="@{/entidad/donaciones}"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+          <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+        </svg>
+
+        <span class="sidebar_texto">Donaciones</span>
+      </a>
+    </li>
+
+
+    <li>
+      <a
+              class="sidebar_enlace"
+              th:href="@{/entidad/seguimiento}"
+      >
+        <svg
+                class="sidebar_icono"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+        >
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+
+        <span class="sidebar_texto">Seguimiento</span>
+      </a>
+    </li>
+
+  </ul>
+
+
+  <div class="sidebar_pie">
+    <a
+            class="sidebar_enlace sidebar_salir"
+            th:href="@{/ingresar}"
+    >
+      <svg
+              class="sidebar_icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+      >
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+
+      <span class="sidebar_texto">Salir</span>
+    </a>
+  </div>
+</nav>
+
+
+<main class="panel_principal" id="contenido">
+
+  <div class="entidad_pagina_encabezado">
+
+    <div class="entidad_pagina_presentacion">
+      <h1 class="panel_titulo">Necesidades</h1>
+
+      <p class="panel_bajada">
+        Consultá el avance de las necesidades materiales de tu organización.
+      </p>
+    </div>
+
+
+    <a
+            class="boton boton_primario entidad_pagina_accion"
+            th:href="@{/entidad/necesidades/nueva}"
+    >
+      Publicar necesidad
+    </a>
+
+  </div>
+
+
+  <section
+          class="panel_seccion"
+          aria-labelledby="titulo_activas"
+  >
+
+    <div class="entidad_seccion_encabezado">
+
+      <h2
+              class="panel_seccion_titulo"
+              id="titulo_activas"
+      >
+        Necesidades activas
+      </h2>
+
+      <p class="entidad_seccion_conteo">
+        3 activas
+      </p>
+
+    </div>
+
+
+    <ul class="entidad_necesidades_lista">
+
+
+      <li>
+        <article class="entidad_necesidad_card">
+
+          <div class="necesidad">
+
+            <span class="necesidad_cuerpo">
+
+              <span class="necesidad_subcategoria">
+                Fideos secos
+              </span>
+
+              <span class="necesidad_cantidad">
+                100 paquetes por semana
+              </span>
+
+            </span>
+
+            <span class="necesidad_tipo">
+              recurrente
+            </span>
+
+          </div>
+
+
+          <p class="entidad_necesidad_descripcion">
+            Se utilizan para preparar las viandas que se entregan durante
+            las actividades semanales del comedor.
+          </p>
+
+
+          <div class="barra_progreso entidad_necesidad_progreso">
+
+            <div class="barra_progreso_encabezado">
+
+              <span class="barra_progreso_rotulo">
+                Cobertura de esta semana
+              </span>
+
+              <span class="barra_progreso_valor">
+                70 de 100
+              </span>
+
+            </div>
+
+            <progress
+                    class="barra_progreso_control"
+                    value="70"
+                    max="100"
+                    aria-label="Fideos secos: 70 de 100 paquetes cubiertos esta semana"
+            ></progress>
+
+          </div>
+
+
+          <p class="entidad_necesidad_nota">
+            Faltan 30 paquetes para completar el objetivo de esta semana.
+          </p>
+
+        </article>
+      </li>
+
+
+      <li>
+        <article class="entidad_necesidad_card">
+
+          <div class="necesidad">
+
+            <span class="necesidad_cuerpo">
+
+              <span class="necesidad_subcategoria">
+                Sillas
+              </span>
+
+              <span class="necesidad_cantidad">
+                30 unidades
+              </span>
+
+            </span>
+
+            <span class="necesidad_tipo">
+              extraordinaria
+            </span>
+
+          </div>
+
+
+          <p class="entidad_necesidad_descripcion">
+            Necesitamos reemplazar las sillas del salón principal que
+            quedaron inutilizables después de una filtración de agua.
+          </p>
+
+
+          <div class="barra_progreso entidad_necesidad_progreso">
+
+            <div class="barra_progreso_encabezado">
+
+              <span class="barra_progreso_rotulo">
+                Cobertura total
+              </span>
+
+              <span class="barra_progreso_valor">
+                22 de 30
+              </span>
+
+            </div>
+
+            <progress
+                    class="barra_progreso_control"
+                    value="22"
+                    max="30"
+                    aria-label="Sillas: 22 de 30 unidades cubiertas"
+            ></progress>
+
+          </div>
+
+
+          <p class="entidad_necesidad_nota">
+            Faltan 8 sillas para completar esta necesidad.
+          </p>
+
+        </article>
+      </li>
+
+
+      <li>
+        <article class="entidad_necesidad_card">
+
+          <div class="necesidad">
+
+            <span class="necesidad_cuerpo">
+
+              <span class="necesidad_subcategoria">
+                Leche larga vida
+              </span>
+
+              <span class="necesidad_cantidad">
+                60 litros por mes
+              </span>
+
+            </span>
+
+            <span class="necesidad_tipo">
+              recurrente
+            </span>
+
+          </div>
+
+
+          <p class="entidad_necesidad_descripcion">
+            Se utiliza en los desayunos y meriendas que brinda el comedor
+            durante el mes.
+          </p>
+
+
+          <div class="barra_progreso entidad_necesidad_progreso">
+
+            <div class="barra_progreso_encabezado">
+
+              <span class="barra_progreso_rotulo">
+                Cobertura de agosto
+              </span>
+
+              <span class="barra_progreso_valor">
+                40 de 60
+              </span>
+
+            </div>
+
+            <progress
+                    class="barra_progreso_control"
+                    value="40"
+                    max="60"
+                    aria-label="Leche larga vida: 40 de 60 litros cubiertos durante agosto"
+            ></progress>
+
+          </div>
+
+
+          <p class="entidad_necesidad_nota">
+            Faltan 20 litros para completar el objetivo de agosto.
+          </p>
+
+        </article>
+      </li>
+
+    </ul>
+
+  </section>
+
+
+  <section
+          class="panel_seccion"
+          aria-labelledby="titulo_cubiertas"
+  >
+
+    <div class="entidad_seccion_encabezado">
+
+      <h2
+              class="panel_seccion_titulo"
+              id="titulo_cubiertas"
+      >
+        Necesidades cubiertas
+      </h2>
+
+      <p class="entidad_seccion_conteo">
+        1 reciente
+      </p>
+
+    </div>
+
+
+    <ul class="entidad_necesidades_lista">
+
+      <li>
+        <article class="entidad_necesidad_card entidad_necesidad_card_cubierta">
+
+          <div class="necesidad">
+
+            <span class="necesidad_cuerpo">
+
+              <span class="necesidad_subcategoria">
+                Frazadas
+              </span>
+
+              <span class="necesidad_cantidad">
+                20 unidades
+              </span>
+
+            </span>
+
+            <span class="necesidad_tipo">
+              extraordinaria
+            </span>
+
+          </div>
+
+
+          <p class="entidad_necesidad_descripcion">
+            Frazadas solicitadas para reforzar la asistencia durante las
+            noches de bajas temperaturas.
+          </p>
+
+
+          <div class="barra_progreso entidad_necesidad_progreso">
+
+            <div class="barra_progreso_encabezado">
+
+              <span class="barra_progreso_rotulo">
+                Cobertura total
+              </span>
+
+              <span class="barra_progreso_valor">
+                20 de 20
+              </span>
+
+            </div>
+
+            <progress
+                    class="barra_progreso_control"
+                    value="20"
+                    max="20"
+                    aria-label="Frazadas: necesidad cubierta, 20 de 20 unidades"
+            ></progress>
+
+          </div>
+
+
+          <p class="entidad_necesidad_nota entidad_necesidad_nota_cubierta">
+            ✓ Necesidad cubierta el
+            <time datetime="2026-08-10">10/08/2026</time>.
+          </p>
+
+        </article>
+      </li>
+
+    </ul>
+
+  </section>
+
+</main>
+
+</body>
+</html>

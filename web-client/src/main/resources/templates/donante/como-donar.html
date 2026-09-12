@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo donar · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" th:href="@{/}">
+    <img class="barra_sesion_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="Logo DonaTrack">
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+    <a class="barra_sesion_perfil" th:href="@{/donante/perfil}">
+      <span class="barra_sesion_avatar" aria-hidden="true">ME</span>
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">María Elena García</span>
+        <span class="barra_sesion_rol">Persona donante · Sostenedor</span>
+      </span>
+    </a>
+
+    <a class="boton boton_secundario barra_sesion_salir" th:href="@{/ingresar}" aria-label="Salir de la sesión">
+      <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+  </div>
+</header>
+
+<nav class="sidebar" aria-label="Secciones">
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+          <path d="M9.5 21v-5h5v5"/>
+        </svg>
+        <span class="sidebar_texto">Inicio</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/donaciones}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+          <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+        </svg>
+        <span class="sidebar_texto">Donaciones</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/seguimiento}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+        <span class="sidebar_texto">Seguimiento</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/entidades}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 21h18"/>
+          <path d="M6 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17"/>
+          <path d="M15 10h3a1 1 0 0 1 1 1v10"/>
+          <path d="M9 7h3M9 11h3M9 15h3"/>
+        </svg>
+        <span class="sidebar_texto">Entidades</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/incentivos}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="5"/>
+          <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+        </svg>
+        <span class="sidebar_texto">Incentivos</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar_pie">
+    <a class="sidebar_enlace sidebar_salir" th:href="@{/ingresar}">
+      <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="sidebar_texto">Salir</span>
+    </a>
+  </div>
+</nav>
+
+<main class="panel_principal" id="contenido">
+
+  <h1 class="panel_titulo">Cómo donar</h1>
+  <p class="panel_bajada">
+    Las donaciones se reciben en el depósito. Acercate con los bienes y una persona
+    administradora los registra a tu nombre en el momento.
+  </p>
+
+  <section class="tablero_bloque tablero_aviso" aria-labelledby="titulo_donde">
+    <h2 class="tablero_bloque_titulo" id="titulo_donde">Dónde y cuándo</h2>
+
+    <dl class="card_donacion_datos">
+      <div>
+        <dt class="card_donacion_rotulo">Dirección del depósito</dt>
+        <dd class="card_donacion_valor">Av. Medrano 951, Ciudad Autónoma de Buenos Aires</dd>
+      </div>
+      <div>
+        <dt class="card_donacion_rotulo">Días y horarios</dt>
+        <dd class="card_donacion_valor">Lunes a viernes de 10 a 18 · Sábados de 10 a 14</dd>
+      </div>
+      <div>
+        <dt class="card_donacion_rotulo">Qué llevar</dt>
+        <dd class="card_donacion_valor">Tu documento y los bienes que quieras donar</dd>
+      </div>
+      <div>
+        <dt class="card_donacion_rotulo">Cuánto tarda</dt>
+        <dd class="card_donacion_valor">El registro lleva unos 10 minutos</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="tablero">
+
+    <div class="tablero_principal">
+
+      <section aria-labelledby="titulo_proceso">
+        <div class="tablero_seccion_encabezado">
+          <h2 class="tablero_seccion_titulo" id="titulo_proceso">Qué pasa después</h2>
+        </div>
+        <p class="incentivos_nota">
+          Desde que dejás los bienes hasta que la entidad beneficiaria confirma que los
+          recibió, cada paso queda registrado y lo podés seguir desde tu cuenta.
+        </p>
+
+        <div class="tablero_bloque">
+          <ol class="linea_tiempo">
+            <li class="linea_tiempo_item linea_tiempo_item_cumplido">
+              <span class="linea_tiempo_marca">
+                <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 12.5 4 4 8-8"/>
+                </svg>
+              </span>
+              <div class="linea_tiempo_cuerpo">
+                <h3 class="linea_tiempo_titulo">Se registra en el depósito</h3>
+                <p class="linea_tiempo_texto">
+                  La persona administradora carga la descripción, la categoría, la cantidad
+                  y, si corresponde, la fecha de vencimiento. La donación queda
+                  <strong>En depósito</strong>.
+                </p>
+              </div>
+            </li>
+
+            <li class="linea_tiempo_item linea_tiempo_item_actual">
+              <span class="linea_tiempo_marca">
+                <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                </svg>
+              </span>
+              <div class="linea_tiempo_cuerpo">
+                <h3 class="linea_tiempo_titulo">Se asigna a una entidad beneficiaria</h3>
+                <p class="linea_tiempo_texto">
+                  Al día siguiente el sistema cruza tu donación con las necesidades
+                  publicadas y propone los mejores destinos. Una persona administradora
+                  confirma cuál.
+                </p>
+              </div>
+            </li>
+
+            <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
+              <span class="linea_tiempo_marca">
+                <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+                  <path d="M13 10h4l3 3v3h-7z"/>
+                </svg>
+              </span>
+              <div class="linea_tiempo_cuerpo">
+                <h3 class="linea_tiempo_titulo">Viaja en camión</h3>
+                <p class="linea_tiempo_texto">
+                  Cuando se planifica la ruta podés seguir el camión en el mapa y ver su
+                  última ubicación reportada.
+                </p>
+              </div>
+            </li>
+
+            <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
+              <span class="linea_tiempo_marca">
+                <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/>
+                  <path d="m8 12.5 2.5 2.5 5-5"/>
+                </svg>
+              </span>
+              <div class="linea_tiempo_cuerpo">
+                <h3 class="linea_tiempo_titulo">La entidad confirma que la recibió</h3>
+                <p class="linea_tiempo_texto">
+                  Carga las fotos de lo recibido y te llega el comprobante con fecha, hora y
+                  camión responsable.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="tablero_lateral">
+
+      <section class="tablero_bloque" aria-labelledby="titulo_si">
+        <h2 class="tablero_bloque_titulo" id="titulo_si">Qué se recibe</h2>
+        <ul class="legal_lista">
+          <li><strong>Alimentos</strong> no perecederos, sin abrir y con vencimiento legible</li>
+          <li><strong>Vestimenta</strong> en condiciones de uso, nueva o usada</li>
+          <li><strong>Mobiliario</strong> completo y funcional</li>
+          <li><strong>Medicinas</strong> cerradas y sin vencer</li>
+        </ul>
+      </section>
+
+      <section class="tablero_bloque" aria-labelledby="titulo_no">
+        <h2 class="tablero_bloque_titulo" id="titulo_no">Qué no se recibe</h2>
+        <ul class="legal_lista">
+          <li>Bienes vencidos o en mal estado</li>
+          <li>Alimentos abiertos o que necesiten cadena de frío</li>
+          <li>Medicamentos vencidos o sin envase original</li>
+          <li>Bienes peligrosos o que requieran habilitación para transportarse</li>
+        </ul>
+        <p class="como_donar_contacto">
+          Ante la duda, escribinos antes de acercarte.
+        </p>
+
+        <a class="como_donar_contacto_enlace" href="mailto:solidaria@frba.utn.edu.ar">
+          solidaria@frba.utn.edu.ar
+        </a>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>

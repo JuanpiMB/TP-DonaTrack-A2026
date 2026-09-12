@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu perfil · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header class="barra_sesion">
+  <a class="barra_sesion_marca" th:href="@{/}">
+    <img class="barra_sesion_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="Logo DonaTrack">
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+    <a class="barra_sesion_perfil" th:href="@{/donante/perfil}">
+      <span class="barra_sesion_avatar" aria-hidden="true">ME</span>
+      <span class="barra_sesion_datos">
+        <span class="barra_sesion_persona">María Elena García</span>
+        <span class="barra_sesion_rol">Persona donante · Sostenedor</span>
+      </span>
+    </a>
+
+    <a class="boton boton_secundario barra_sesion_salir" th:href="@{/ingresar}" aria-label="Salir de la sesión">
+      <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="barra_sesion_salir_texto">Salir</span>
+    </a>
+  </div>
+</header>
+
+<nav class="sidebar" aria-label="Secciones">
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+          <path d="M9.5 21v-5h5v5"/>
+        </svg>
+        <span class="sidebar_texto">Inicio</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/donaciones}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+          <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+        </svg>
+        <span class="sidebar_texto">Donaciones</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/seguimiento}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+          <path d="M13 10h4l3 3v3h-7z"/>
+          <circle cx="7.5" cy="17.5" r="1.8"/>
+          <circle cx="17" cy="17.5" r="1.8"/>
+        </svg>
+        <span class="sidebar_texto">Seguimiento</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/entidades}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 21h18"/>
+          <path d="M6 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17"/>
+          <path d="M15 10h3a1 1 0 0 1 1 1v10"/>
+          <path d="M9 7h3M9 11h3M9 15h3"/>
+        </svg>
+        <span class="sidebar_texto">Entidades</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/incentivos}">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="5"/>
+          <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+        </svg>
+        <span class="sidebar_texto">Incentivos</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar_pie">
+    <a class="sidebar_enlace sidebar_salir" th:href="@{/ingresar}">
+      <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="sidebar_texto">Salir</span>
+    </a>
+  </div>
+</nav>
+
+<main class="panel_principal" id="contenido">
+
+  <h1 class="panel_titulo">Tu perfil</h1>
+
+  <div class="perfil">
+
+    <div class="perfil_principal">
+
+      <div class="banner banner_exito revelable" id="datos-guardados" role="status">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12.5 2.5 2.5 5-5"/>
+        </svg>
+        <div class="banner_contenido">
+          <p class="banner_titulo">Datos guardados</p>
+          <p class="banner_texto">
+            Tus cambios ya están activos. Si cambiaste el medio de contacto, las próximas
+            notificaciones te van a llegar por ahí.
+          </p>
+        </div>
+      </div>
+
+      <form class="perfil_form" method="get" action="#datos-guardados">
+
+        <section class="perfil_bloque" aria-labelledby="titulo_datos">
+          <h2 class="perfil_bloque_titulo" id="titulo_datos">Datos personales</h2>
+
+          <div class="perfil_grilla">
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_nombre">
+                Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_nombre"
+                     name="perfil_nombre" autocomplete="given-name" value="María Elena"
+                     required aria-required="true">
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_apellido">
+                Apellido <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_apellido"
+                     name="perfil_apellido" autocomplete="family-name" value="García"
+                     required aria-required="true">
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_edad">
+                Edad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="number"
+                     id="perfil_edad" name="perfil_edad" min="18" max="120" value="47"
+                     required aria-required="true">
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_documento">
+                Número de documento
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="text"
+                     id="perfil_documento" name="perfil_documento" value="27438190"
+                     readonly aria-describedby="ayuda_documento">
+              <p class="campo_texto_ayuda" id="ayuda_documento">
+                No se puede editar. Si está mal, avisale a una persona administradora en el depósito.
+              </p>
+            </div>
+
+            <div class="campo_select">
+              <label class="campo_select_etiqueta" for="perfil_genero">
+                Género <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <select class="campo_select_control" id="perfil_genero" name="perfil_genero">
+                <option value="">Elegí una opción</option>
+                <option value="femenino" selected>Femenino</option>
+                <option value="masculino">Masculino</option>
+                <option value="no-binario">No binario</option>
+                <option value="otro">Otro</option>
+                <option value="sin-especificar">Prefiero no especificar</option>
+              </select>
+            </div>
+
+            <div class="campo_texto perfil_grilla_completa">
+              <label class="campo_texto_etiqueta" for="perfil_direccion">
+                Dirección <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_direccion"
+                     name="perfil_direccion" autocomplete="street-address"
+                     value="Av. Rivadavia 4820, CABA" required aria-required="true">
+            </div>
+          </div>
+        </section>
+
+        <section class="perfil_bloque" aria-labelledby="titulo_contacto">
+          <h2 class="perfil_bloque_titulo" id="titulo_contacto">Medios de contacto</h2>
+
+          <div class="perfil_grilla">
+            <div class="campo_texto perfil_grilla_completa">
+              <label class="campo_texto_etiqueta" for="perfil_correo">
+                Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="email" id="perfil_correo"
+                     name="perfil_correo" autocomplete="email"
+                     value="maria.garcia@gmail.com" required aria-required="true"
+                     aria-describedby="ayuda_correo">
+              <p class="campo_texto_ayuda" id="ayuda_correo">
+                Es el correo con el que entrás a DonaTrack.
+              </p>
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_telefono">
+                Teléfono <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="tel"
+                     id="perfil_telefono" name="perfil_telefono" autocomplete="tel"
+                     value="+54 11 4903-2288">
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_whatsapp">
+                WhatsApp <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="tel"
+                     id="perfil_whatsapp" name="perfil_whatsapp"
+                     value="+54 9 11 5017-6634">
+            </div>
+          </div>
+
+          <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal perfil_medio">
+            <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
+            <label class="campo_opcion" for="perfil_medio_correo">
+              <input class="campo_opcion_control" type="radio" id="perfil_medio_correo"
+                     name="perfil_medio" value="EMAIL">
+              <span class="campo_opcion_texto">Correo electrónico</span>
+            </label>
+            <label class="campo_opcion" for="perfil_medio_sms">
+              <input class="campo_opcion_control" type="radio" id="perfil_medio_sms"
+                     name="perfil_medio" value="SMS">
+              <span class="campo_opcion_texto">SMS</span>
+            </label>
+            <label class="campo_opcion" for="perfil_medio_whatsapp">
+              <input class="campo_opcion_control" type="radio" id="perfil_medio_whatsapp"
+                     name="perfil_medio" value="WHATSAPP" checked>
+              <span class="campo_opcion_texto">WhatsApp</span>
+            </label>
+          </fieldset>
+
+          <p class="perfil_nota">
+            Por este medio te llegan los avisos de cada donación tuya: cuando se asigna a una
+            entidad beneficiaria, cuando sale el camión y cuando la entidad confirma que la
+            recibió. Si borrás el teléfono y el WhatsApp, todo vuelve al correo.
+          </p>
+
+          <div class="perfil_acciones">
+            <a class="boton boton_primario" href="perfil.html#datos-guardados">Guardar cambios</a>
+          </div>
+        </section>
+
+      </form>
+
+      <div class="banner banner_exito revelable" id="clave-guardada" role="status">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="m8 12.5 2.5 2.5 5-5"/>
+        </svg>
+        <div class="banner_contenido">
+          <p class="banner_titulo">Contraseña actualizada</p>
+          <p class="banner_texto">
+            La próxima vez que entres, usá la nueva.
+          </p>
+        </div>
+      </div>
+
+      <form class="perfil_form" method="get" action="#clave-guardada">
+
+        <section class="perfil_bloque" aria-labelledby="titulo_clave">
+          <h2 class="perfil_bloque_titulo" id="titulo_clave">Contraseña</h2>
+
+          <div class="perfil_grilla">
+            <div class="campo_texto perfil_grilla_completa">
+              <label class="campo_texto_etiqueta" for="perfil_clave_actual">
+                Contraseña actual <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="password" id="perfil_clave_actual"
+                     name="perfil_clave_actual" autocomplete="current-password"
+                     required aria-required="true">
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_clave_nueva">
+                Contraseña nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="password" id="perfil_clave_nueva"
+                     name="perfil_clave_nueva" autocomplete="new-password"
+                     required aria-required="true" aria-describedby="ayuda_clave_nueva">
+              <p class="campo_texto_ayuda" id="ayuda_clave_nueva">Mínimo 8 caracteres.</p>
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_clave_repetida">
+                Repetir la nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="password" id="perfil_clave_repetida"
+                     name="perfil_clave_repetida" autocomplete="new-password"
+                     required aria-required="true">
+            </div>
+          </div>
+
+          <div class="perfil_acciones">
+            <a class="boton boton_secundario" href="perfil.html#clave-guardada">Cambiar contraseña</a>
+          </div>
+        </section>
+
+      </form>
+
+    </div>
+
+    <div class="perfil_lateral">
+
+      <section class="perfil_bloque" aria-labelledby="titulo_cuenta">
+        <h2 class="perfil_bloque_titulo" id="titulo_cuenta">Tu cuenta</h2>
+
+        <dl class="ficha_datos">
+          <div>
+            <dt class="ficha_datos_rotulo">Tipo de cuenta</dt>
+            <dd class="ficha_datos_valor">Persona humana donante</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Categoría</dt>
+            <dd class="ficha_datos_valor">Sostenedor</dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Donante desde</dt>
+            <dd class="ficha_datos_valor"><time datetime="2026-03">Marzo de 2026</time></dd>
+          </div>
+          <div>
+            <dt class="ficha_datos_rotulo">Entidades ayudadas</dt>
+            <dd class="ficha_datos_valor">6</dd>
+          </div>
+        </dl>
+
+        <p class="perfil_nota">
+          La categoría sube sola al completar misiones. No se edita a mano.
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
