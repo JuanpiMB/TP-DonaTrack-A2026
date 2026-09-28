@@ -42,6 +42,10 @@
     padding: var(--espaciado-lg) var(--espaciado-md) 6rem;
 }
 
+.panel_mensaje {
+    margin-bottom: var(--espaciado-lg);
+}
+
 .panel_titulo {
     font-size: var(--texto-2xl);
     color: var(--color-texto-primario);
