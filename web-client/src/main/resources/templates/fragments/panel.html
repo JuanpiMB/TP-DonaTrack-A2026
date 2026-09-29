@@ -14,9 +14,9 @@
       <th:block th:case="'admin'">
         <a class="barra_sesion_perfil" th:href="@{/admin/perfil}"
            th:aria-current="${activo == 'perfil'} ? 'page'">
-          <span class="barra_sesion_avatar" aria-hidden="true">F</span>
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">F</span>
           <span class="barra_sesion_datos">
-            <span class="barra_sesion_persona">Fernando</span>
+            <span class="barra_sesion_persona" th:text="${session.nombre}">Fernando</span>
             <span class="barra_sesion_rol">Administrador</span>
           </span>
         </a>
@@ -25,9 +25,9 @@
       <th:block th:case="'donante'">
         <a class="barra_sesion_perfil" th:href="@{/donante/perfil}"
            th:aria-current="${activo == 'perfil'} ? 'page'">
-          <span class="barra_sesion_avatar" aria-hidden="true">ME</span>
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">ME</span>
           <span class="barra_sesion_datos">
-            <span class="barra_sesion_persona">María Elena García</span>
+            <span class="barra_sesion_persona" th:text="${session.nombre}">María Elena García</span>
             <span class="barra_sesion_rol">Persona donante · Sostenedor</span>
           </span>
         </a>
@@ -45,9 +45,9 @@
 
         <a class="barra_sesion_perfil" th:href="@{/entidad/perfil}"
            th:aria-current="${activo == 'perfil'} ? 'page'">
-          <span class="barra_sesion_avatar" aria-hidden="true">ES</span>
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">ES</span>
           <span class="barra_sesion_datos">
-            <span class="barra_sesion_persona">Escobar Sonrisas</span>
+            <span class="barra_sesion_persona" th:text="${session.nombre}">Escobar Sonrisas</span>
             <span class="barra_sesion_rol">Entidad beneficiaria</span>
           </span>
         </a>
@@ -55,13 +55,15 @@
 
     </th:block>
 
-    <a class="boton boton_secundario barra_sesion_salir" th:href="@{/ingresar}" aria-label="Salir de la sesión">
-      <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
-        <path d="M10 8l-4 4 4 4M6 12h9"/>
-      </svg>
-      <span class="barra_sesion_salir_texto">Salir</span>
-    </a>
+    <form class="barra_sesion_salir_formulario" th:action="@{/salir}" method="post">
+      <button type="submit" class="boton boton_secundario barra_sesion_salir" aria-label="Salir de la sesión">
+        <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+          <path d="M10 8l-4 4 4 4M6 12h9"/>
+        </svg>
+        <span class="barra_sesion_salir_texto">Salir</span>
+      </button>
+    </form>
   </div>
 </header>
 
@@ -249,13 +251,15 @@
 </nav>
 
 <div th:fragment="sidebar_salir" class="sidebar_pie">
-  <a class="sidebar_enlace sidebar_salir" th:href="@{/ingresar}">
-    <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
-      <path d="M10 8l-4 4 4 4M6 12h9"/>
-    </svg>
-    <span class="sidebar_texto">Salir</span>
-  </a>
+  <form class="sidebar_salir_formulario" th:action="@{/salir}" method="post">
+    <button type="submit" class="sidebar_enlace sidebar_salir">
+      <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+        <path d="M10 8l-4 4 4 4M6 12h9"/>
+      </svg>
+      <span class="sidebar_texto">Salir</span>
+    </button>
+  </form>
 </div>
 
 <div th:fragment="mensaje" th:if="${mensaje != null}"
