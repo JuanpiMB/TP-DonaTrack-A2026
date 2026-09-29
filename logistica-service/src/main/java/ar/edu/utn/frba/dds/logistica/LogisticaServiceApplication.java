@@ -6,9 +6,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @EnableScheduling
 @SpringBootApplication
-public class LogisticaApplication {
+public class LogisticaServiceApplication {
   public static void main(String[] args) {
-    SpringApplication.run(LogisticaApplication.class, args);
+    SpringApplication.run(LogisticaServiceApplication.class, args);
   }
 
 }

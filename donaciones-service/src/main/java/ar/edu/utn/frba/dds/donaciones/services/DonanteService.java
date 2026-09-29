@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.events.DonanteRegistradoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 
 import java.time.LocalDate;
@@ -10,31 +10,38 @@ import java.time.temporal.Temporal;
 import java.util.List;
 import java.util.UUID;
 
-import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteHumanoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteJuridicoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
+import jakarta.transaction.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
 
 @Service
 public class DonanteService {
 
   private final DonanteRepository donanteRepository;
+  private final ApplicationEventPublisher publisherDonante;
 
-  public DonanteService(DonanteRepository donanteRepository) {
+  public DonanteService(DonanteRepository donanteRepository, ApplicationEventPublisher publisherDonante) {
     this.donanteRepository = donanteRepository;
+    this.publisherDonante = publisherDonante;
   }
 
   public List<Donante> obtenerDonantes() {
     return donanteRepository.findAll();
   }
 
+  @Transactional
   public Donante crearDonante(DonanteRequest request){
     validarDonanteBody(request);
     Donante donante = request.toEntity();
-    return donanteRepository.save(donante);
+    donanteRepository.save(donante);
+    publisherDonante.publishEvent(new DonanteRegistradoEvent(donante));
+    return donante;
   }
 
   /*public Donante modificarDonante(DonanteRequest request, UUID id){
