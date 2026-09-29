@@ -29,6 +29,13 @@
     box-shadow: var(--sombra-tarjeta);
 }
 
+.modal_formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    margin: 0;
+}
+
 .modal_encabezado {
     display: flex;
     align-items: flex-start;
