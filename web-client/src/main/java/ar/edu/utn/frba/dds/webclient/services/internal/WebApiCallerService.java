@@ -4,15 +4,18 @@ import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import java.util.List;
 import java.util.function.Supplier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.springframework.web.reactive.function.client.WebClientRequestException;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 @Service
 public class WebApiCallerService {
+
+  private static final Logger log = LoggerFactory.getLogger(WebApiCallerService.class);
 
   private final WebClient webClient;
 
@@ -24,7 +27,7 @@ public class WebApiCallerService {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
         respuestaDe(ResolvableType.forClass(tipo));
 
-    return datos(ejecutar(() -> webClient
+    return datos(ejecutar(url, () -> webClient
         .get()
         .uri(url)
         .retrieve()
@@ -36,7 +39,7 @@ public class WebApiCallerService {
     ParameterizedTypeReference<ApiRespuesta<List<T>>> tipoRespuesta =
         respuestaDe(ResolvableType.forClassWithGenerics(List.class, tipo));
 
-    List<T> lista = datos(ejecutar(() -> webClient
+    List<T> lista = datos(ejecutar(url, () -> webClient
         .get()
         .uri(url)
         .retrieve()
@@ -50,7 +53,7 @@ public class WebApiCallerService {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
         respuestaDe(ResolvableType.forClass(tipo));
 
-    return datos(ejecutar(() -> webClient
+    return datos(ejecutar(url, () -> webClient
         .post()
         .uri(url)
         .bodyValue(cuerpo)
@@ -63,7 +66,7 @@ public class WebApiCallerService {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
         respuestaDe(ResolvableType.forClass(tipo));
 
-    return datos(ejecutar(() -> webClient
+    return datos(ejecutar(url, () -> webClient
         .put()
         .uri(url)
         .bodyValue(cuerpo)
@@ -82,12 +85,14 @@ public class WebApiCallerService {
     return respuesta != null ? respuesta.getData() : null;
   }
 
-  private <R> R ejecutar(Supplier<R> llamada) {
+  private <R> R ejecutar(String url, Supplier<R> llamada) {
     try {
       return llamada.get();
     } catch (WebClientResponseException e) {
+      log.error("La API respondió {} en {}", e.getStatusCode(), url);
       throw new ServicioException("Error en llamada al API: " + e.getStatusCode(), e);
-    } catch (WebClientRequestException e) {
+    } catch (Exception e) {
+      log.error("No se pudo completar la llamada a {}", url, e);
       throw new ServicioException("Error de conexión con el servicio: " + e.getMessage(), e);
     }
   }
