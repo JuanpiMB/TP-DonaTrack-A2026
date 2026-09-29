@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad beneficiaria confirma que lo recibió. Transparencia radical para un impacto real.">
+  <title>DonaTrack · Transparencia radical para un impacto real</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body class="landing">
+<header class="header" id="header">
+  <div class="header_contenido">
+    <button class="header_hamburguesa" aria-label="Abrir menú" id="btn-menu"
+            aria-expanded="false" aria-controls="nav-principal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="header_marca">
+      <img class="header_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
+      <div class="header_marca-texto">
+        <span class="header_titulo">DonaTrack</span>
+        <span class="header_subtitulo-marca">RASTREO CONFIABLE</span>
+      </div>
+    </div>
+
+    <nav class="header_nav" id="nav-principal" aria-label="Secciones de la página">
+      <a href="#impacto" class="header_nav-link">Impacto</a>
+      <a href="#donaciones" class="header_nav-link">Donaciones entregadas</a>
+      <a href="#como-funciona" class="header_nav-link">Cómo funciona</a>
+    </nav>
+
+    <nav class="header_acciones" aria-label="Acceso">
+      <a class="login_button" th:href="@{/ingresar}">Ingresar</a>
+      <a class="registry_button" th:href="@{/registro}">Registrarse</a>
+    </nav>
+
+  </div>
+</header>
+
+<section class="heroe" id="hero">
+  <div class="heroe_texto">
+    <h1 class="heroe_titulo">Transformá realidades</h1>
+    <p class="heroe_bajada">
+      DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad
+      beneficiaria confirma que lo recibió. Sin intermediarios, sin promesas: evidencia.
+    </p>
+  </div>
+
+  <div class="heroe_escena">
+    <img class="heroe_mano" th:src="@{/img/manos-izq.png}" width="1256" height="456" alt="">
+    <a class="heroe_accion" href="#como-funciona">
+      Doná ahora
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    </a>
+    <img class="heroe_mano" th:src="@{/img/manos-der.png}" width="1260" height="456" alt="">
+  </div>
+
+  <a class="heroe_bajar" href="#impacto" aria-label="Ver el impacto de este mes">
+    <svg class="heroe_bajar_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </a>
+</section>
+
+<section class="impacto" id="impacto">
+  <div class="impacto-titulo">
+    <div>
+      <p class="impacto-etiqueta">AGOSTO 2026 · DATOS VERIFICADOS</p>
+      <h2 class="impacto-h2">EL IMPACTO DE ESTE MES</h2>
+    </div>
+    <a th:href="@{/galeria}" class="impacto-galeria">Ver galería completa
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    </a>
+  </div>
+
+  <dl class="estadisticas">
+    <div class="estadisticas-card">
+      <dt class="estadisticas-titulo">BIENES ENTREGADOS</dt>
+      <dd class="estadisticas-valor">1.284</dd>
+    </div>
+    <div class="estadisticas-card">
+      <dt class="estadisticas-titulo">ENTIDADES ALCANZADAS</dt>
+      <dd class="estadisticas-valor">37</dd>
+    </div>
+    <div class="estadistica-destacada">
+      <dt class="estadisticas-titulo">CON CONSTANCIA FOTOGRÁFICA</dt>
+      <dd class="estadisticas-valor">100%</dd>
+    </div>
+  </dl>
+
+  <div class="galeria-entregas">
+    <div class="galeria-card galeria-card--grande">
+      <img class="galeria-card__foto" th:src="@{/img/entrega-alimentos.jpg}"
+           width="1200" height="800" loading="lazy"
+           alt="Manos con guantes clasifican latas de conserva, bananas y paquetes de alimentos sobre una mesa de acopio.">
+      <div class="galeria-card__overlay">
+        <span class="galeria-card__badge">ENTREGADA</span>
+        <p class="galeria-card__titulo-entrega">240 kg de alimentos no perecederos</p>
+        <p class="galeria-card__lugar">Comedor Escolar Centro, Avellaneda · 6 agosto 2026</p>
+      </div>
+    </div>
+
+    <div class="galeria-stack">
+      <div class="galeria-card galeria-card--chica">
+        <img class="galeria-card__foto" th:src="@{/img/entrega-abrigo.jpg}"
+             width="1200" height="800" loading="lazy"
+             alt="Manoplas, gorros y bolsos de lana tejidos a mano, colgados en hileras de colores.">
+        <div class="galeria-card__overlay">
+          <p class="galeria-card__titulo-entrega">55 camperas de abrigo</p>
+          <p class="galeria-card__lugar">Refugio Norte, San Isidro</p>
+        </div>
+      </div>
+
+      <!-- Card inferior derecha -->
+      <div class="galeria-card galeria-card--chica">
+        <img class="galeria-card__foto" th:src="@{/img/entrega-mobiliario.jpg}"
+             width="1200" height="800" loading="lazy"
+             alt="Aula con hileras de bancos de madera y sillas metálicas frente a una pared verde con un árbol pintado.">
+        <div class="galeria-card__overlay">
+          <p class="galeria-card__titulo-entrega">30 sillas y 8 mesas</p>
+          <p class="galeria-card__lugar">Escuela Rural Nº 14, La Matanza</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="galeria-nota">La galería es pública: no hace falta tener cuenta para ver qué se entregó, a quién y cuándo.</p>
+</section>
+
+<section id="donaciones">
+  <div class="donaciones">
+  <div class="donaciones__encabezado">
+    <p class="donaciones__etiqueta">ÁREA METROPOLITANA DE BUENOS AIRES</p>
+    <h2 class="donaciones__titulo">DONACIONES ENTREGADAS</h2>
+    <p class="donaciones__descripcion">
+      Cada punto en el mapa es una entrega verificada por la entidad beneficiaria. <a href="#" class="donaciones__link">Tocá uno</a>
+      para ver el detalle y su <a href="#" class="donaciones__link">línea de tiempo</a>.
+    </p>
+  </div>
+
+  <div class="donaciones__mapa" id="mapa">
+    <div class="mapa-placeholder">
+      <div class="mapa-controles">
+        <button class="mapa-control" aria-label="Acercar">+</button>
+        <button class="mapa-control" aria-label="Alejar">−</button>
+      </div>
+
+      <div class="mapa-marcador mapa-marcador--verde" style="top:22%;left:42%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-marcador mapa-marcador--verde" style="top:18%;left:46%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-marcador mapa-marcador--verde" style="top:35%;left:38%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-marcador mapa-marcador--verde" style="top:38%;left:43%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-marcador mapa-marcador--verde" style="top:40%;left:46%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-marcador mapa-marcador--naranja" style="top:37%;left:52%;" aria-label="En tránsito"></div>
+      <div class="mapa-marcador mapa-marcador--verde" style="top:42%;left:55%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-marcador mapa-marcador--naranja" style="top:44%;left:50%;" aria-label="En tránsito"></div>
+      <div class="mapa-marcador mapa-marcador--verde" style="top:45%;left:57%;" aria-label="Entrega verificada"></div>
+      <div class="mapa-leyenda">
+        <span class="mapa-leyenda__item">
+          <span class="mapa-leyenda__dot mapa-leyenda__dot--verde"></span> Entrega confirmada con foto
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="donaciones__chips">
+    <button class="chip">
+      <span class="chip__dot chip__dot--verde"></span>
+      Comedor Las Palmas · Hurlingham
+    </button>
+    <button class="chip">
+      <span class="chip__dot chip__dot--verde"></span>
+      Merendero El Gallo · Tigre
+    </button>
+    <button class="chip">
+      <span class="chip__dot chip__dot--verde"></span>
+      Comunidad San José · Morón
+    </button>
+    <button class="chip">
+      <span class="chip__dot chip__dot--verde"></span>
+      Escuela Rural Nº 14 · La Matanza
+    </button>
+    <button class="chip">
+      <span class="chip__dot chip__dot--verde"></span>
+      Refugio Norte · San Isidro
+    </button>
+    <button class="chip chip--activo">
+      <span class="chip__dot chip__dot--verde"></span>
+      Comedor Escolar Centro · Avellaneda
+    </button>
+    <button class="chip">
+      <span class="chip__dot chip__dot--naranja"></span>
+      Hogar de Niños Alborada · Lanús
+    </button>
+    <button class="chip">
+      <span class="chip__dot chip__dot--verde"></span>
+      Centro Comunitario Sur · Quilmes
+    </button>
+  </div>
+
+  <div class="donacion-detalle">
+    <p class="donacion-detalle__label">DETALLE DE LA ENTREGA</p>
+    <div class="donacion-detalle__header">
+      <span class="galeria-card__badge">ENTREGADA</span>
+    </div>
+    <h3 class="donacion-detalle__titulo">240 kg de alimentos no perecederos</h3>
+
+    <div class="donacion-detalle__foto">
+      <svg class="placeholder-imagen__icono" width="28" height="28" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <path d="m21 15-5-5L5 21"></path>
+      </svg>
+      <p class="placeholder-imagen__texto" style="font-size: 13px;">Foto de la constancia de entrega</p>
+    </div>
+
+    <table class="donacion-detalle__tabla">
+      <tr>
+        <td class="donacion-detalle__campo">Entidad</td>
+        <td class="donacion-detalle__valor">Comedor Escolar Centro</td>
+      </tr>
+      <tr>
+        <td class="donacion-detalle__campo">Localidad</td>
+        <td class="donacion-detalle__valor donacion-detalle__valor--verde">Avellaneda</td>
+      </tr>
+      <tr>
+        <td class="donacion-detalle__campo">Categoría</td>
+        <td class="donacion-detalle__valor">Alimentos · Secos</td>
+      </tr>
+      <tr>
+        <td class="donacion-detalle__campo">Cantidad</td>
+        <td class="donacion-detalle__valor">240 kg</td>
+      </tr>
+      <tr>
+        <td class="donacion-detalle__campo">Recepción confirmada</td>
+        <td class="donacion-detalle__valor">6 agosto 2026, 11:35</td>
+      </tr>
+    </table>
+
+    <a href="#" class="donacion-detalle__boton">
+      Ver trazabilidad
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path>
+        <path d="m13 6 6 6-6 6"></path>
+      </svg>
+    </a>
+  </div>
+  </div>
+</section>
+
+<section class="como-funciona" id="como-funciona">
+  <div class="como-funciona__encabezado">
+    <p class="como-funciona__etiqueta">CÓMO FUNCIONA</p>
+    <h2 class="como-funciona__titulo">CINCO ESTADOS, UNO <br>POR CADA PASO</h2>
+    <p class="como-funciona__descripcion">
+      Cada transición queda registrada con fecha, hora y responsable. Con eso no es lo mismo
+      que en el depósito.
+    </p>
+  </div>
+
+  <div class="pasos-grid">
+    <div class="paso-card">
+      <span class="paso-card__numero paso-card__numero--verde">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </span>
+      <h3 class="paso-card__titulo">En depósito</h3>
+      <p class="paso-card__texto">Se registra el bien con categoría, cantidad, y foto. Todo queda en el depósito.</p>
+    </div>
+
+    <div class="paso-card">
+      <span class="paso-card__numero paso-card__numero--verde">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </span>
+      <h3 class="paso-card__titulo"><strong>Asignación realizada</strong></h3>
+      <p class="paso-card__texto">El sistema propone enviarla a una entidad beneficiaria; la ONG define el destino.</p>
+    </div>
+
+    <div class="paso-card">
+      <span class="paso-card__numero paso-card__numero--verde">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
+      </span>
+      <h3 class="paso-card__titulo">Lista para entregar</h3>
+      <p class="paso-card__texto">Queda cargada en el lote de carga del próximo viaje de logística.</p>
+    </div>
+
+    <div class="paso-card">
+      <span class="paso-card__numero paso-card__numero--naranja">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </span>
+      <h3 class="paso-card__titulo">En tránsito</h3>
+      <p class="paso-card__texto">Seguimiento en vivo del camión; el la entrega avanzando al destino.</p>
+    </div>
+
+    <div class="paso-card">
+      <span class="paso-card__numero paso-card__numero--verde-oscuro">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </span>
+      <h3 class="paso-card__titulo">Entregada</h3>
+      <p class="paso-card__texto">La entidad confirma; recepción con la evidencia en foto o registro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="cta" aria-labelledby="titulo_cta">
+  <div class="cta-final__contenido">
+    <div class="cta-final__texto">
+      <h2 class="cta-final__titulo" id="titulo_cta">Transparencia radical para un impacto real</h2>
+      <p class="cta-final__descripcion">
+        Creá tu cuenta como donante o registrá tu entidad
+        beneficiaria. Toma dos minutos.
+      </p>
+    </div>
+    <div class="cta-final__botones">
+      <a th:href="@{/registro}" class="cta-btn cta-btn--solid">REGISTRARSE</a>
+      <a href="#donaciones" class="cta-btn cta-btn--outline">VER LAS ENTREGAS</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="pie" id="footer">
+  <div class="pie__contenido">
+    <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
+    <nav class="pie__links">
+      <a th:href="@{/legal/privacidad}" class="pie__link">Política de Privacidad</a>
+      <a th:href="@{/legal/terminos}" class="pie__link">Términos de Uso</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

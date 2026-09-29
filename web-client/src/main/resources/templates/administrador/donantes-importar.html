@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Importar donantes · DonaTrack', rol='admin', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Importar personas donantes</h1>
+    <p class="panel_bajada">Migrá el histórico de donantes desde un archivo CSV para otorgarles usuario en la plataforma.</p>
+
+    <div class="banner banner_info" role="status">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 7.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_texto">
+                Si el correo electrónico ya está registrado, se actualizarán sus datos.
+                Si no existe, se creará el usuario y se le enviarán sus credenciales de acceso.
+            </p>
+        </div>
+    </div>
+
+    <div class="formulario">
+
+        <fieldset class="formulario_grupo">
+            <legend class="formulario_leyenda">Archivo a importar</legend>
+
+            <div class="campo_archivo">
+                <label for="archivo_csv">Seleccioná el archivo CSV</label>
+                <input type="file" id="archivo_csv" name="archivo_csv" accept=".csv">
+            </div>
+        </fieldset>
+
+        <section class="panel_seccion" aria-labelledby="titulo_formato">
+            <h2 class="panel_seccion_titulo" id="titulo_formato">Formato esperado del archivo</h2>
+
+            <div class="tabla_contenedor">
+                <table class="tabla">
+                    <caption class = "oculto_visual">Columnas requeridas, en este orden</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">TipoPersona</th>
+                        <th scope="col">TipoDoc</th>
+                        <th scope="col">Documento</th>
+                        <th scope="col">Nombre/Razón Social</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Teléfono</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>HUMANA</td>
+                        <td>DNI</td>
+                        <td>12345678</td>
+                        <td>Ana Pérez</td>
+                        <td>ana@mail.com</td>
+                        <td>+54 11 5555-5555</td>
+                    </tr>
+                    <tr>
+                        <td>JURIDICA</td>
+                        <td>CUIT</td>
+                        <td>30-12345678-9</td>
+                        <td>Arcos Plateados S.A.</td>
+                        <td>contacto@empresa.com</td>
+                        <td>+54 11 4444-4444</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="formulario_acciones">
+            <a th:href="@{/admin}" class="boton boton_secundario">Cancelar</a>
+            <a th:href="@{/admin}" class="boton boton_primario">Importar archivo</a>
+        </div>
+
+    </div>
+
+</th:block>
+
+</body>
+</html>

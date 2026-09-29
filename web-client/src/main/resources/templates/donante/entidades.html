@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Entidades beneficiarias · DonaTrack', rol='donante', activo='entidades', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <h1 class="panel_titulo">Entidades beneficiarias</h1>
+  <p class="panel_bajada">8 entidades registradas</p>
+
+  <section class="panel_seccion" aria-labelledby="titulo_entidades">
+    <h2 class="panel_seccion_titulo" id="titulo_entidades">Todas las entidades</h2>
+
+    <ul class="entidades_lista">
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Comedor</p>
+            <h3 class="card_entidad_nombre">Comedor infantil Escobar Sonrisas</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Belgrano 1245, Escobar</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 0348 442-1180</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Fideos secos</span>
+                    <span class="necesidad_cantidad">100 paquetes por semana</span>
+                  </span>
+                  <span class="necesidad_tipo">recurrente</span>
+                </li>
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Arroz</span>
+                    <span class="necesidad_cantidad">60 kg por semana</span>
+                  </span>
+                  <span class="necesidad_tipo">recurrente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Escuela</p>
+            <h3 class="card_entidad_nombre">Escuela rural N.º 10</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Ruta Provincial 6 km 42, Cañuelas</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 02226 43-2015</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Bancos</span>
+                    <span class="necesidad_cantidad">30 unidades</span>
+                  </span>
+                  <span class="necesidad_tipo">extraordinaria</span>
+                </li>
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Sillas</span>
+                    <span class="necesidad_cantidad">30 unidades</span>
+                  </span>
+                  <span class="necesidad_tipo">extraordinaria</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Merendero</p>
+            <h3 class="card_entidad_nombre">Merendero Manos Abiertas</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Cnel. Dorrego 88, Lomas de Zamora</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 011 4292-3310</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Aceite vegetal</span>
+                    <span class="necesidad_cantidad">20 botellas por mes</span>
+                  </span>
+                  <span class="necesidad_tipo">recurrente</span>
+                </li>
+            </ul>
+              </div>
+            </div>
+          </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Hogar de niños</p>
+            <h3 class="card_entidad_nombre">Hogar de niños Los Aromos</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Los Aromos 340, Moreno</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 0237 462-7744</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Ropa infantil</span>
+                    <span class="necesidad_cantidad">40 unidades por mes</span>
+                  </span>
+                  <span class="necesidad_tipo">recurrente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Hospital</p>
+            <h3 class="card_entidad_nombre">Hospital Gandulfo</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Balcarce 351, Lomas de Zamora</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 011 4239-9700</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Frazadas</span>
+                    <span class="necesidad_cantidad">50 unidades</span>
+                  </span>
+                  <span class="necesidad_tipo">extraordinaria</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Centro comunitario</p>
+            <h3 class="card_entidad_nombre">Centro comunitario San Cayetano</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>San Cayetano 2170, La Matanza</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 011 4657-2201</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Estanterías</span>
+                    <span class="necesidad_cantidad">6 unidades</span>
+                  </span>
+                  <span class="necesidad_tipo">extraordinaria</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Espacio de tutorías</p>
+            <h3 class="card_entidad_nombre">Espacio de tutorías Crecer</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Rivadavia 780, Merlo</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 0220 486-5512</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Mesas</span>
+                    <span class="necesidad_cantidad">8 unidades</span>
+                  </span>
+                  <span class="necesidad_tipo">extraordinaria</span>
+                </li>
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Conservas</span>
+                    <span class="necesidad_cantidad">40 unidades por mes</span>
+                  </span>
+                  <span class="necesidad_tipo">recurrente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <p class="card_entidad_tipo">Comedor</p>
+            <h3 class="card_entidad_nombre">Comedor Los Robles</h3>
+
+            <ul class="card_entidad_contacto">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span>Los Robles 45, Florencio Varela</span>
+              </li>
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A15 15 0 0 1 5 5a1 1 0 0 1 1-1z"/>
+                </svg>
+                <span>Tel. 011 4255-6690</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+              <ul class="necesidad_lista">
+                <li class="necesidad">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria">Arroz</span>
+                    <span class="necesidad_cantidad">80 kg por mes</span>
+                  </span>
+                  <span class="necesidad_tipo">recurrente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </li>
+
+    </ul>
+
+  </section>
+
+</th:block>
+
+</body>
+</html>

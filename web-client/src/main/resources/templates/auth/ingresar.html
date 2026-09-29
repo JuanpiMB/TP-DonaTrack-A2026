@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body class="auth">
+
+<aside class="auth_panel">
+  <a class="auth_panel_marca" th:href="@{/}">
+    <img class="auth_panel_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="Logo DonaTrack">
+    <span class="auth_panel_nombre">DonaTrack</span>
+  </a>
+
+  <div class="auth_panel_texto">
+    <p class="auth_panel_claim">Seguí el rastro de lo que donaste.</p>
+    <p class="auth_panel_bajada">
+      Entrá para ver en qué estado está cada donación, qué camión la lleva y la foto
+      con la que la entidad beneficiaria confirmó que la recibió.
+    </p>
+  </div>
+
+  <p class="auth_panel_pie">© 2026 DonaTrack</p>
+</aside>
+
+<main class="auth_contenido">
+  <div class="auth_tarjeta auth_tarjeta_angosta">
+
+    <div class="auth_encabezado">
+      <span class="auth_insignia">
+        <img class="auth_insignia_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="DonaTrack">
+      </span>
+      <h1 class="auth_titulo">Iniciar sesión</h1>
+      <p class="auth_bajada">Qué bueno tenerte de vuelta.</p>
+    </div>
+
+    <div class="banner banner_error revelable" id="error-credenciales" role="alert">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">No pudimos iniciar sesión</p>
+        <p class="banner_texto">Revisá el correo y la contraseña, y volvé a intentar.</p>
+      </div>
+    </div>
+
+    <form class="login_form" action="#" method="post">
+
+      <div class="campo_texto">
+        <label class="campo_texto_etiqueta" for="correo">
+          Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+        </label>
+        <div class="campo_texto_envoltorio">
+          <svg class="campo_texto_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+          </svg>
+          <input class="campo_texto_control campo_texto_control_con_icono" type="email"
+                 id="correo" name="correo" autocomplete="email"
+                 placeholder="correo@ejemplo.com" required aria-required="true" aria-describedby="correo_error">
+        </div>
+        <p class="mensaje_error" id="correo_error">Ingresá un correo válido, con arroba y dominio.</p>
+      </div>
+
+      <div class="campo_texto">
+        <label class="campo_texto_etiqueta" for="clave">
+          Contraseña <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+        </label>
+        <div class="campo_texto_envoltorio">
+          <svg class="campo_texto_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <input class="campo_texto_control campo_texto_control_con_icono" type="password"
+                 id="clave" name="clave" autocomplete="current-password"
+                 placeholder="Ingresá tu contraseña" required aria-required="true" aria-describedby="clave_error">
+        </div>
+        <p class="mensaje_error" id="clave_error">Ingresá una contraseña de al menos 8 caracteres.</p>
+      </div>
+
+      <div class="login_acciones">
+        <a class="boton boton_primario boton_ancho_completo" th:href="@{/donante}">Ingresar</a>
+        <p class="login_recuperar">
+          <a class="auth_enlace" href="#">¿Olvidaste tu contraseña?</a>
+        </p>
+      </div>
+
+    </form>
+
+    <div class="auth_acceso_rapido">
+      <p class="divisor">o</p>
+
+      <button class="boton_social" type="button">
+        <img class="boton_social_logo" th:src="@{/icons/google.svg}" alt="">
+        Continuar con Google
+      </button>
+    </div>
+
+    <p class="auth_pie">
+      ¿No tenés cuenta? <a class="auth_enlace" th:href="@{/registro}">Registrate</a>
+    </p>
+
+  </div>
+</main>
+
+</body>
+</html>

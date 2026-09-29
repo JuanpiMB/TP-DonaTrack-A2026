@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/error :: layout(titulo='Página no encontrada · DonaTrack', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+  <div class="estado_vacio">
+    <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m16 16 5 5"/>
+    </svg>
+    <h1 class="estado_vacio_titulo">No encontramos esta página</h1>
+    <p class="estado_vacio_texto">
+      Puede que el enlace esté mal escrito o que la página ya no exista.
+    </p>
+    <p class="estado_vacio_accion">
+      <a class="boton boton_primario" th:href="@{/}">Volver al inicio</a>
+    </p>
+  </div>
+</th:block>
+
+</body>
+</html>

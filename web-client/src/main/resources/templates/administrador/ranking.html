@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Ranking de donantes · DonaTrack', rol='admin', activo='ranking', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Ranking mensual de donantes</h1>
+    <p class="panel_bajada">Donantes más activos según misiones cumplidas en el período.</p>
+
+    <div class="ranking_layout">
+
+        <aside class="ranking_historial" aria-labelledby="titulo_historial">
+            <h2 class="ranking_historial_titulo" id="titulo_historial">Historial de rankings</h2>
+            <ul class="ranking_historial_lista">
+                <li><a class="ranking_historial_enlace ranking_historial_enlace_activo" th:href="@{/admin/ranking}" aria-current="page">Abril 2026</a></li>
+                <li><a class="ranking_historial_enlace" th:href="@{/admin/ranking}">Marzo 2026</a></li>
+                <li><a class="ranking_historial_enlace" th:href="@{/admin/ranking}">Febrero 2026</a></li>
+                <li><a class="ranking_historial_enlace" th:href="@{/admin/ranking}">Enero 2026</a></li>
+                <li><a class="ranking_historial_enlace" th:href="@{/admin/ranking}">Diciembre 2025</a></li>
+                <li><a class="ranking_historial_enlace" th:href="@{/admin/ranking}">Noviembre 2025</a></li>
+            </ul>
+        </aside>
+
+        <section class="ranking_periodo" aria-labelledby="titulo_periodo">
+            <h2 class="ranking_periodo_titulo" id="titulo_periodo">Abril 2026</h2>
+
+            <div class="ranking_grafico">
+                <ol class="ranking_barras">
+                    <li class="ranking_barra_item">
+                        <span class="ranking_barra" style="--altura-barra: 100%"></span>
+                        <span class="ranking_barra_nombre">Ana Pérez</span>
+                    </li>
+                    <li class="ranking_barra_item">
+                        <span class="ranking_barra" style="--altura-barra: 75%"></span>
+                        <span class="ranking_barra_nombre">Arcos Plateados</span>
+                    </li>
+                    <li class="ranking_barra_item">
+                        <span class="ranking_barra" style="--altura-barra: 48%"></span>
+                        <span class="ranking_barra_nombre">Juan Gómez</span>
+                    </li>
+                    <li class="ranking_barra_item">
+                        <span class="ranking_barra" style="--altura-barra: 31%"></span>
+                        <span class="ranking_barra_nombre">Pastas del Sur</span>
+                    </li>
+                    <li class="ranking_barra_item">
+                        <span class="ranking_barra" style="--altura-barra: 22%"></span>
+                        <span class="ranking_barra_nombre">Lucía Fernández</span>
+                    </li>
+                </ol>
+            </div>
+
+            <ol class="ranking_detalle">
+                <li class="ranking_detalle_fila ranking_detalle_fila_podio">
+                    <span class="ranking_posicion">1</span>
+                    <span class="ranking_nombre">Ana Pérez</span>
+                    <span class="ranking_valor">100 donaciones</span>
+                </li>
+                <li class="ranking_detalle_fila ranking_detalle_fila_podio">
+                    <span class="ranking_posicion">2</span>
+                    <span class="ranking_nombre">Arcos Plateados S.A.</span>
+                    <span class="ranking_valor">75 donaciones</span>
+                </li>
+                <li class="ranking_detalle_fila ranking_detalle_fila_podio">
+                    <span class="ranking_posicion">3</span>
+                    <span class="ranking_nombre">Juan Gómez</span>
+                    <span class="ranking_valor">48 donaciones</span>
+                </li>
+                <li class="ranking_detalle_fila">
+                    <span class="ranking_posicion">4</span>
+                    <span class="ranking_nombre">Pastas del Sur S.R.L.</span>
+                    <span class="ranking_valor">31 donaciones</span>
+                </li>
+                <li class="ranking_detalle_fila">
+                    <span class="ranking_posicion">5</span>
+                    <span class="ranking_nombre">Lucía Fernández</span>
+                    <span class="ranking_valor">22 donaciones</span>
+                </li>
+            </ol>
+        </section>
+
+    </div>
+
+</th:block>
+
+</body>
+</html>

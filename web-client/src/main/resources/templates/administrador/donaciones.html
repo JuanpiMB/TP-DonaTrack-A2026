@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Donaciones disponibles · DonaTrack', rol='admin', activo='donaciones', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Donaciones disponibles</h1>
+    <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final.</p>
+
+    <ul class="donacion_lista">
+
+        <li class="donacion_tarjeta">
+            <div class="donacion_tarjeta_encabezado">
+                <p class="donacion_id">#DON-8472</p>
+                <span class="badge_estado badge_estado_deposito">En depósito</span>
+            </div>
+
+            <h2 class="donacion_titulo">Fideos secos</h2>
+
+            <dl class="donacion_datos">
+                <div class="donacion_dato">
+                    <dt>Donante</dt>
+                    <dd>Arcos Plateados S.A.</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Cantidad</dt>
+                    <dd>100 paquetes</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Vencimiento</dt>
+                    <dd>01/01/2027</dd>
+                </div>
+            </dl>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="entidad_8472">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8472" name="entidad_8472">
+                    <option value="">Seleccioná una entidad…</option>
+                    <option value="1">Comedor Escobar Sonrisas — score 0.92</option>
+                    <option value="2">Escuela Rural N°10 — score 0.87</option>
+                    <option value="3">Hogar de Niños Belén — score 0.74</option>
+                </select>
+            </div>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="estado_8472">Estado</label>
+                <select class="campo_select_control" id="estado_8472" name="estado_8472">
+                    <option value="deposito" selected>En depósito</option>
+                    <option value="vencida">Vencida</option>
+                </select>
+            </div>
+
+            <div class="donacion_acciones">
+                <a th:href="@{/admin/donaciones/detalle}" class="boton boton_secundario">Ver detalle</a>
+                <a th:href="@{/admin/donaciones}" class="boton boton_primario">Confirmar</a>
+            </div>
+        </li>
+
+        <li class="donacion_tarjeta">
+            <div class="donacion_tarjeta_encabezado">
+                <p class="donacion_id">#DON-8471</p>
+                <span class="badge_estado badge_estado_asignada">Asignación realizada</span>
+            </div>
+
+            <h2 class="donacion_titulo">Camperas de abrigo</h2>
+
+            <dl class="donacion_datos">
+                <div class="donacion_dato">
+                    <dt>Donante</dt>
+                    <dd>Ana Pérez</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Cantidad</dt>
+                    <dd>25 unidades (usadas)</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Asignada a</dt>
+                    <dd>Escuela Rural N°10</dd>
+                </div>
+            </dl>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="entidad_8471">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8471" name="entidad_8471">
+                    <option value="2" selected>Escuela Rural N°10 — score 0.91</option>
+                    <option value="1">Comedor Escobar Sonrisas — score 0.68</option>
+                    <option value="3">Hogar de Niños Belén — score 0.55</option>
+                </select>
+            </div>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="estado_8471">Estado</label>
+                <select class="campo_select_control" id="estado_8471" name="estado_8471">
+                    <option value="asignada" selected>Asignación realizada</option>
+                    <option value="deposito">En depósito</option>
+                    <option value="vencida">Vencida</option>
+                </select>
+            </div>
+
+            <div class="donacion_acciones">
+                <a th:href="@{/admin/donaciones/detalle}" class="boton boton_secundario">Ver detalle</a>
+                <a th:href="@{/admin/donaciones}" class="boton boton_primario">Confirmar</a>
+            </div>
+        </li>
+
+        <li class="donacion_tarjeta">
+            <div class="donacion_tarjeta_encabezado">
+                <p class="donacion_id">#DON-8469</p>
+                <span class="badge_estado badge_estado_vencida">Vencida</span>
+            </div>
+
+            <h2 class="donacion_titulo">Tomate en tetra-pack</h2>
+
+            <dl class="donacion_datos">
+                <div class="donacion_dato">
+                    <dt>Donante</dt>
+                    <dd>Pastas del Sur S.R.L.</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Cantidad</dt>
+                    <dd>50 unidades</dd>
+                </div>
+                <div class="donacion_dato">
+                    <dt>Vencimiento</dt>
+                    <dd>10/08/2026</dd>
+                </div>
+            </dl>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="entidad_8469">Entidad beneficiaria</label>
+                <select class="campo_select_control" id="entidad_8469" name="entidad_8469" disabled>
+                    <option value="">No asignable — donación vencida</option>
+                </select>
+            </div>
+
+            <div class="campo_select donacion_campo">
+                <label class="campo_select_etiqueta" for="estado_8469">Estado</label>
+                <select class="campo_select_control" id="estado_8469" name="estado_8469">
+                    <option value="vencida" selected>Vencida</option>
+                    <option value="deposito">En depósito</option>
+                </select>
+            </div>
+
+            <div class="donacion_acciones">
+                <a th:href="@{/admin/donaciones/detalle}" class="boton boton_secundario">Ver detalle</a>
+                <a th:href="@{/admin/donaciones}" class="boton boton_primario">Confirmar</a>
+            </div>
+        </li>
+
+    </ul>
+
+</th:block>
+
+</body>
+</html>

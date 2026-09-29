@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Seguimiento de entregas · DonaTrack', rol='donante', activo='seguimiento', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <h1 class="panel_titulo">Seguimiento de entregas</h1>
+  <p class="panel_bajada">
+    2 entregas activas · Última actualización a las 11:42 del
+    <time datetime="2026-08-14">14/08/2026</time>
+  </p>
+
+  <figure class="mapa seguimiento_mapa">
+    <div class="mapa_lienzo"></div>
+    <figcaption class="mapa_epigrafe">
+      Recorrido de los camiones que llevan tus donaciones, desde el depósito de
+      Av. Medrano 951 hasta cada entidad beneficiaria.
+      <span class="mapa_actualizacion">
+        <span class="spinner" role="status">
+          Actualizando la posición mientras la ruta esté activa
+        </span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <section class="seguimiento_seccion" aria-labelledby="titulo_activas">
+
+    <h2 class="seguimiento_titulo" id="titulo_activas">Entregas activas</h2>
+    <p class="seguimiento_conteo">
+      1 donación en traslado y 1 lista para entregar
+    </p>
+
+    <ul class="seguimiento_lista">
+
+      <li>
+        <article class="card_donacion">
+          <div class="card_donacion_encabezado">
+            <div>
+              <p class="card_donacion_categoria">Alimentos</p>
+              <h3 class="card_donacion_titulo">Fideos secos</h3>
+            </div>
+            <p class="badge_estado badge_estado_traslado">En traslado</p>
+          </div>
+
+          <dl class="card_donacion_datos">
+            <div>
+              <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+              <dd class="card_donacion_valor">Comedor infantil Escobar Sonrisas</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Camión</dt>
+              <dd class="card_donacion_valor">AB 123 CD</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Última ubicación reportada</dt>
+              <dd class="card_donacion_valor">Av. Rivadavia y Nazca, CABA</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Cantidad</dt>
+              <dd class="card_donacion_valor">100 paquetes</dd>
+            </div>
+          </dl>
+
+          <div class="card_donacion_pie">
+            <p class="card_donacion_fecha">
+              Actualizada a las <time datetime="2026-08-14T11:42">11:42</time>
+            </p>
+            <a class="card_donacion_enlace" th:href="@{/donante/donaciones/detalle}">Ver detalle</a>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="card_donacion">
+          <div class="card_donacion_encabezado">
+            <div>
+              <p class="card_donacion_categoria">Alimentos</p>
+              <h3 class="card_donacion_titulo">Arroz</h3>
+            </div>
+            <p class="badge_estado badge_estado_lista">Lista para entregar</p>
+          </div>
+
+          <dl class="card_donacion_datos">
+            <div>
+              <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+              <dd class="card_donacion_valor">Merendero Manos Abiertas</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Camión</dt>
+              <dd class="card_donacion_valor">Se asigna al iniciar la ruta</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Última ubicación reportada</dt>
+              <dd class="card_donacion_valor">En el depósito, todavía no salió</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Cantidad</dt>
+              <dd class="card_donacion_valor">40 kg</dd>
+            </div>
+          </dl>
+
+          <div class="card_donacion_pie">
+            <p class="card_donacion_fecha">
+              Sale el <time datetime="2026-08-15">15/08/2026</time>
+            </p>
+            <a class="card_donacion_enlace" th:href="@{/donante/donaciones/detalle}">Ver detalle</a>
+          </div>
+        </article>
+      </li>
+
+    </ul>
+
+    <p class="seguimiento_nota">
+      Cuando la entidad beneficiaria confirme que recibió la donación, te llega el
+      comprobante con la fecha, la hora y el camión responsable. Las donaciones que
+      todavía no tienen ruta planificada no aparecen acá.
+      <a class="tablero_enlace" th:href="@{/donante/donaciones}">Ver todas tus donaciones</a>
+    </p>
+
+  </section>
+
+</th:block>
+
+</body>
+</html>
