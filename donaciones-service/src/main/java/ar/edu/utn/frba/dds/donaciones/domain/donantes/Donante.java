@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 @Entity
@@ -78,6 +79,14 @@ public class Donante {
     @Column
     private LocalDate ultimaDonacion;
 
+    @Column
+    private LocalDate fechaAlta;
+
+    // Fecha en que se le avisó que está inactivo. Se limpia cuando vuelve a donar,
+    // así se le avisa una sola vez por período de inactividad.
+    @Column
+    private LocalDate inactividadNotificadaEl;
+
     public Donante(String nombre, String genero, Date fechaNacimiento, String direccion, PerfilDeContacto contacto){
         this.tipo = TipoDonante.HUMANO;
         this.nombre = nombre;
@@ -86,6 +95,7 @@ public class Donante {
         this.direccion = direccion;
         this.perfilDeContacto = contacto;
         this.ultimaDonacion = null;
+        this.fechaAlta = LocalDate.now();
     }
 
     public Donante(String razonSocial, Organizacion organizacion, String rubro, PerfilDeContacto contacto, List<Representante> representantes){
@@ -95,9 +105,33 @@ public class Donante {
         this.rubro = rubro;
         this.perfilDeContacto = contacto;
         this.representantes = representantes;
+        this.fechaAlta = LocalDate.now();
     }
 
     //----------------------------- METODOS --------------------------------------------
+
+    public void registrarDonacion(LocalDate fecha) {
+        this.ultimaDonacion = fecha;
+        this.inactividadNotificadaEl = null;
+    }
+
+    public boolean debeNotificarseInactividad(LocalDate hoy, int diasDeInactividad) {
+        if (inactividadNotificadaEl != null) {
+            return false;
+        }
+
+        // Si nunca donó, la inactividad se cuenta desde el alta
+        LocalDate desde = ultimaDonacion != null ? ultimaDonacion : fechaAlta;
+        if (desde == null) {
+            return false;
+        }
+
+        return ChronoUnit.DAYS.between(desde, hoy) >= diasDeInactividad;
+    }
+
+    public void marcarInactividadNotificada(LocalDate hoy) {
+        this.inactividadNotificadaEl = hoy;
+    }
 
     public void agregarContacto(Contacto contacto){
         perfilDeContacto.agregarContacto(contacto);

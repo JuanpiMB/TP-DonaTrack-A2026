@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.domain.misiones;
 
-import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.incentivos.domain.donaciones.DonacionEvaluable;
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import jakarta.persistence.DiscriminatorValue;
@@ -65,24 +65,14 @@ public class MisionCompletitud extends Mision {
 
   @Override
   public void evaluarConDonacion(
-          DonacionAsignadaEventoDTO donacion,
+          DonacionEvaluable donacion,
           ProgresoMision progreso
   ) {
 
-    String categoria =
-            donacion.getCategoriaNombre();
-
-    if (
-            categoria == null
-                    || categoria.isBlank()
-    ) {
-      return;
-    }
-
     progreso
             .getCategoriasDonadas()
-            .add(
-                    categoria
+            .addAll(
+                    donacion.categorias()
             );
 
     progreso.setObjetivosActuales(

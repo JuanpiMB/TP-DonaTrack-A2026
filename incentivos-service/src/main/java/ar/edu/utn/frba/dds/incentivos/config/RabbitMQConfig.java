@@ -26,17 +26,33 @@ public class RabbitMQConfig {
     @Value("${donatrack.rabbit.exchange}")
     private String exchangeName;
 
-    @Value("${donatrack.rabbit.incentivos.queue}")
-    private String incentivosQueueName;
+    // ---------- Donación asignada ----------
 
-    @Value("${donatrack.rabbit.incentivos.dlq}")
-    private String incentivosDeadLetterQueueName;
+    @Value("${donatrack.rabbit.incentivos.asignada.queue}")
+    private String asignadaQueueName;
 
-    @Value("${donatrack.rabbit.incentivos.dlx}")
-    private String incentivosDeadLetterExchangeName;
+    @Value("${donatrack.rabbit.incentivos.asignada.dlq}")
+    private String asignadaDeadLetterQueueName;
 
-    @Value("${donatrack.rabbit.routing.integracion-incentivos}")
-    private String integracionIncentivosRoutingPattern;
+    @Value("${donatrack.rabbit.incentivos.asignada.dlx}")
+    private String asignadaDeadLetterExchangeName;
+
+    @Value("${donatrack.rabbit.routing.incentivos-asignada}")
+    private String asignadaRoutingKey;
+
+    // ---------- Donación registrada ----------
+
+    @Value("${donatrack.rabbit.incentivos.registrada.queue}")
+    private String registradaQueueName;
+
+    @Value("${donatrack.rabbit.incentivos.registrada.dlq}")
+    private String registradaDeadLetterQueueName;
+
+    @Value("${donatrack.rabbit.incentivos.registrada.dlx}")
+    private String registradaDeadLetterExchangeName;
+
+    @Value("${donatrack.rabbit.routing.incentivos-registrada}")
+    private String registradaRoutingKey;
 
     @Bean
     public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
@@ -53,51 +69,103 @@ public class RabbitMQConfig {
                 .build();
     }
 
+    // ---------- Donación asignada ----------
+
     @Bean
-    public DirectExchange incentivosDeadLetterExchange() {
+    public DirectExchange asignadaDeadLetterExchange() {
         return ExchangeBuilder
-                .directExchange(incentivosDeadLetterExchangeName)
+                .directExchange(asignadaDeadLetterExchangeName)
                 .durable(true)
                 .build();
     }
 
     @Bean
-    public Queue incentivosQueue() {
+    public Queue asignadaQueue() {
         return QueueBuilder
-                .durable(incentivosQueueName)
-                .deadLetterExchange(incentivosDeadLetterExchangeName)
-                .deadLetterRoutingKey(deadLetterRoutingKey())
+                .durable(asignadaQueueName)
+                .deadLetterExchange(asignadaDeadLetterExchangeName)
+                .deadLetterRoutingKey(deadLetterRoutingKey(asignadaQueueName))
                 .build();
     }
 
     @Bean
-    public Queue incentivosDeadLetterQueue() {
+    public Queue asignadaDeadLetterQueue() {
         return QueueBuilder
-                .durable(incentivosDeadLetterQueueName)
+                .durable(asignadaDeadLetterQueueName)
                 .build();
     }
 
     @Bean
-    public Binding integracionIncentivosBinding(
-            @Qualifier("incentivosQueue") Queue incentivosQueue,
+    public Binding asignadaBinding(
+            @Qualifier("asignadaQueue") Queue asignadaQueue,
             @Qualifier("donatrackExchange") TopicExchange donatrackExchange
     ) {
         return BindingBuilder
-                .bind(incentivosQueue)
+                .bind(asignadaQueue)
                 .to(donatrackExchange)
-                .with(integracionIncentivosRoutingPattern);
+                .with(asignadaRoutingKey);
     }
 
     @Bean
-    public Binding incentivosDeadLetterBinding(
-            @Qualifier("incentivosDeadLetterQueue") Queue incentivosDeadLetterQueue,
-            @Qualifier("incentivosDeadLetterExchange") DirectExchange incentivosDeadLetterExchange
+    public Binding asignadaDeadLetterBinding(
+            @Qualifier("asignadaDeadLetterQueue") Queue asignadaDeadLetterQueue,
+            @Qualifier("asignadaDeadLetterExchange") DirectExchange asignadaDeadLetterExchange
     ) {
         return BindingBuilder
-                .bind(incentivosDeadLetterQueue)
-                .to(incentivosDeadLetterExchange)
-                .with(deadLetterRoutingKey());
+                .bind(asignadaDeadLetterQueue)
+                .to(asignadaDeadLetterExchange)
+                .with(deadLetterRoutingKey(asignadaQueueName));
     }
+
+    // ---------- Donación registrada ----------
+
+    @Bean
+    public DirectExchange registradaDeadLetterExchange() {
+        return ExchangeBuilder
+                .directExchange(registradaDeadLetterExchangeName)
+                .durable(true)
+                .build();
+    }
+
+    @Bean
+    public Queue registradaQueue() {
+        return QueueBuilder
+                .durable(registradaQueueName)
+                .deadLetterExchange(registradaDeadLetterExchangeName)
+                .deadLetterRoutingKey(deadLetterRoutingKey(registradaQueueName))
+                .build();
+    }
+
+    @Bean
+    public Queue registradaDeadLetterQueue() {
+        return QueueBuilder
+                .durable(registradaDeadLetterQueueName)
+                .build();
+    }
+
+    @Bean
+    public Binding registradaBinding(
+            @Qualifier("registradaQueue") Queue registradaQueue,
+            @Qualifier("donatrackExchange") TopicExchange donatrackExchange
+    ) {
+        return BindingBuilder
+                .bind(registradaQueue)
+                .to(donatrackExchange)
+                .with(registradaRoutingKey);
+    }
+
+    @Bean
+    public Binding registradaDeadLetterBinding(
+            @Qualifier("registradaDeadLetterQueue") Queue registradaDeadLetterQueue,
+            @Qualifier("registradaDeadLetterExchange") DirectExchange registradaDeadLetterExchange
+    ) {
+        return BindingBuilder
+                .bind(registradaDeadLetterQueue)
+                .to(registradaDeadLetterExchange)
+                .with(deadLetterRoutingKey(registradaQueueName));
+    }
+
+    // ---------- Conversión JSON y listeners (compartido por ambas colas) ----------
 
     @Bean
     public MessageConverter jsonMessageConverter() {
@@ -126,7 +194,7 @@ public class RabbitMQConfig {
         return factory;
     }
 
-    private String deadLetterRoutingKey() {
-        return incentivosQueueName + ".dlq";
+    private String deadLetterRoutingKey(String queueName) {
+        return queueName + ".dlq";
     }
 }
