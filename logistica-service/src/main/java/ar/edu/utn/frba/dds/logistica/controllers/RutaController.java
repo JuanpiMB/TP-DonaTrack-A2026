@@ -11,10 +11,12 @@ import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/rutas")
+@PreAuthorize("hasRole('ADMIN')")
 public class RutaController {
 
 	private final RutaService rutaService;
@@ -34,6 +36,7 @@ public class RutaController {
 	}
 
 	@GetMapping("/{idRuta}")
+	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
 	public ResponseEntity<?> obtenerRuta(@PathVariable UUID idRuta) {
 		Ruta ruta = rutaService.obtenerRuta(idRuta);
 
@@ -44,6 +47,7 @@ public class RutaController {
 	}
 
 	@GetMapping("/{idRuta}/mapa")
+	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
 	public ResponseEntity<?> obtenerMapaRuta(@PathVariable UUID idRuta) {
 		Ruta ruta = rutaService.obtenerRuta(idRuta);
 
@@ -65,6 +69,7 @@ public class RutaController {
 	}
 
 	@PostMapping("/{idRuta}/iniciar")
+	@PreAuthorize("permitAll()")
 	public ResponseEntity<?> iniciarRuta(@PathVariable UUID idRuta) {
 		Ruta rutaIniciada = rutaService.iniciarRuta(idRuta);
 
@@ -112,6 +117,7 @@ public class RutaController {
 	}
 
 	@PostMapping("/{idRuta}/posicion")
+	@PreAuthorize("permitAll()")
 	public ResponseEntity<?> actualizarPosicion(
 			@PathVariable UUID idRuta,
 			@Valid @RequestBody PosicionRequest request
