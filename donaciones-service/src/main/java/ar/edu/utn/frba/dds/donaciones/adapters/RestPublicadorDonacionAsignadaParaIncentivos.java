@@ -10,6 +10,9 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Component
 public class RestPublicadorDonacionAsignadaParaIncentivos implements PublicadorDonacionAsignadaParaIncentivos {
@@ -52,14 +55,26 @@ public class RestPublicadorDonacionAsignadaParaIncentivos implements PublicadorD
     private HttpResponse<String> enviar(DonacionAsignadaEventoDTO evento) throws Exception {
         String json = objectMapper.writeValueAsString(evento);
 
-        HttpRequest request = HttpRequest.newBuilder()
+        HttpRequest.Builder request = HttpRequest.newBuilder()
                 .uri(URI.create(urlDe(evento)))
                 .header("Content-Type", "application/json")
                 .timeout(Duration.ofSeconds(10))
-                .PUT(HttpRequest.BodyPublishers.ofString(json))
-                .build();
+                .PUT(HttpRequest.BodyPublishers.ofString(json));
 
-        return httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        String autorizacion = autorizacionDelPedidoActual();
+        if (autorizacion != null) {
+            request.header("Authorization", autorizacion);
+        }
+
+        return httpClient.send(request.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private String autorizacionDelPedidoActual() {
+        RequestAttributes atributos = RequestContextHolder.getRequestAttributes();
+        if (atributos instanceof ServletRequestAttributes pedido) {
+            return pedido.getRequest().getHeader("Authorization");
+        }
+        return null;
     }
 
     private String urlDe(DonacionAsignadaEventoDTO evento) {
