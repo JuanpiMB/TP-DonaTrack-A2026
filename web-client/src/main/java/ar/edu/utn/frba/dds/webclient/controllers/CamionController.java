@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.CamionService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/admin/camiones")
+@PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class CamionController {
 
