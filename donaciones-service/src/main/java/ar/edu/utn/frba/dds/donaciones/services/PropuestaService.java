@@ -16,6 +16,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
+import ar.edu.utn.frba.dds.donaciones.dto.PropuestaAsignacionDTO;
 import ar.edu.utn.frba.dds.donaciones.events.DonacionAsignadaEvent;
 import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
@@ -63,9 +64,26 @@ public class PropuestaService {
         this.transicionador = transicionador;
     }
 
+    // El mapeo a DTO se hace dentro de la transacción: entidadFinal y donacion son LAZY
+    // y fuera de la sesión de Hibernate no se pueden inicializar.
     @Transactional(readOnly = true)
-    public List<PropuestaAsignacion> obtenerPropuestas() {
-        return propuestaRepository.findAll();
+    public List<PropuestaAsignacionDTO> obtenerPropuestas() {
+        return propuestaRepository.findAll().stream()
+                .map(this::aPropuestaAsignacionDTO)
+                .toList();
+    }
+
+    private PropuestaAsignacionDTO aPropuestaAsignacionDTO(PropuestaAsignacion propuesta) {
+        EntidadBeneficiaria entidadFinal = propuesta.getEntidadFinal();
+
+        return new PropuestaAsignacionDTO(
+                propuesta.getId_propuesta(),
+                propuesta.getDonacion().getId_donacion_resultante(),
+                propuesta.getEstado(),
+                propuesta.getPosiblesRankings(),
+                entidadFinal != null ? entidadFinal.getId_entidad_beneficiaria() : null,
+                entidadFinal != null ? entidadFinal.getRazonSocial() : null
+        );
     }
 
     @Transactional
