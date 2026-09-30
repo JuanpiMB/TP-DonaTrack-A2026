@@ -2,12 +2,20 @@ package ar.edu.utn.frba.dds.autenticacion.controllers;
 
 import ar.edu.utn.frba.dds.autenticacion.requests.LoginRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RefreshRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.RegistroRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.VincularDominioRequest;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.services.LoginService;
+import ar.edu.utn.frba.dds.autenticacion.services.RegistroService;
 import jakarta.validation.Valid;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,6 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
   private final LoginService loginService;
+  private final RegistroService registroService;
 
   @PostMapping
   public ResponseEntity<?> ingresar(@Valid @RequestBody LoginRequest request) {
@@ -30,5 +39,27 @@ public class AuthController {
   public ResponseEntity<?> refrescar(@Valid @RequestBody RefreshRequest request) {
     TokensResponse tokens = loginService.refrescar(request.getRefreshToken());
     return ResponseEntity.ok(Map.of("status", "success", "data", tokens));
+  }
+
+  @PostMapping("/registro")
+  public ResponseEntity<?> registrar(@Valid @RequestBody RegistroRequest request) {
+    TokensResponse tokens = registroService.registrar(request);
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(Map.of("status", "success", "data", tokens));
+  }
+
+  @PatchMapping("/usuario/dominio")
+  @PreAuthorize("hasAnyRole('DONANTE', 'ENTIDAD')")
+  public ResponseEntity<Void> vincularDominio(Authentication autenticacion,
+                                              @Valid @RequestBody VincularDominioRequest request) {
+    registroService.vincularDominio(autenticacion.getName(), request.getIdDominio());
+    return ResponseEntity.noContent().build();
+  }
+
+  @DeleteMapping("/usuario")
+  @PreAuthorize("hasAnyRole('DONANTE', 'ENTIDAD')")
+  public ResponseEntity<Void> borrarCuenta(Authentication autenticacion) {
+    registroService.borrarCuenta(autenticacion.getName());
+    return ResponseEntity.noContent().build();
   }
 }
