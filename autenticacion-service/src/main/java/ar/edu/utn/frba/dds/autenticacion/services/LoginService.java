@@ -22,7 +22,7 @@ public class LoginService {
   private final JwtUtil jwtUtil;
 
   public TokensResponse ingresar(String correo, String clave) {
-    Usuario usuario = usuarioRepository.findByCorreo(correo)
+    Usuario usuario = usuarioRepository.findByCorreo(Usuario.normalizarCorreo(correo))
         .filter(encontrado -> passwordEncoder.matches(clave, encontrado.getClave()))
         .orElseThrow(() -> new ResponseStatusException(
             HttpStatus.UNAUTHORIZED, "El correo o la clave no coinciden"));

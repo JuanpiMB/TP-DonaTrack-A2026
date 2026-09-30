@@ -23,12 +23,13 @@ public class RegistroService {
 
   public TokensResponse registrar(RegistroRequest request) {
     validarRol(request);
-    if (usuarioRepository.findByCorreo(request.getCorreo()).isPresent()) {
+    String correo = Usuario.normalizarCorreo(request.getCorreo());
+    if (usuarioRepository.findByCorreo(correo).isPresent()) {
       throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado");
     }
 
     Usuario usuario = new Usuario();
-    usuario.setCorreo(request.getCorreo());
+    usuario.setCorreo(correo);
     usuario.setClave(passwordEncoder.encode(request.getClave()));
     usuario.setNombre(request.getNombre());
     usuario.setRol(request.getRol());

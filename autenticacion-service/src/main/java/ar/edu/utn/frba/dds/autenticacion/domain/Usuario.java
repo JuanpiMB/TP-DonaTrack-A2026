@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.util.Locale;
 import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,4 +48,8 @@ public class Usuario {
   @JdbcTypeCode(SqlTypes.CHAR)
   @Column(length = 36)
   private UUID idDominio;
+
+  public static String normalizarCorreo(String correo) {
+    return correo.trim().toLowerCase(Locale.ROOT);
+  }
 }

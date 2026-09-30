@@ -14,6 +14,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -155,7 +156,7 @@ public class RegistroService {
 
   private static DonanteNuevoDTO donanteNuevo(RegistroForm form, boolean humana) {
     DonanteNuevoDTO donante = new DonanteNuevoDTO();
-    String correo = form.getCorreo().trim();
+    String correo = form.getCorreo().trim().toLowerCase(Locale.ROOT);
     if (humana) {
       donante.setTipo("HUMANO");
       donante.setNombre(nombreParaMostrar(form, true));
