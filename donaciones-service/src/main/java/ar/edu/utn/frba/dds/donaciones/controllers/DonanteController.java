@@ -12,10 +12,12 @@ import java.util.UUID;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/donantes")
+@PreAuthorize("hasRole('ADMIN')")
 public class DonanteController {
 
   private final DonanteService donanteService;
@@ -31,6 +33,7 @@ public class DonanteController {
   }
 
   @PostMapping
+  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
   public ResponseEntity<?> crearDonante(@Valid @RequestBody DonanteRequest request) {
     Donante donanteCreado = donanteService.crearDonante(request);
 

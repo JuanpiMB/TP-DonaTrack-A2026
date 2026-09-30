@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.donaciones.services.PropuestaService;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/administrador")
+@PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class AdministradorController {
     @NonNull
