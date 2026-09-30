@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:replace="~{layout/panel :: layout(titulo='Inicio · DonaTrack', rol='donante', activo='inicio', contenido=~{::contenido})}">
 <body>
 
@@ -7,7 +8,7 @@
 
   <h1 class="panel_titulo">Hola, María Elena</h1>
   <p class="panel_bajada">Donás desde marzo de 2026 · 6 entidades beneficiarias ayudadas</p>
-  <p class="tablero_categoria">
+  <p class="tablero_categoria" sec:authorize="hasAuthority('DONANTE_HUMANO')">
     <svg class="tablero_categoria_icono" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="9" r="5"/>
       <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
@@ -236,7 +237,8 @@
 
     <div class="tablero_lateral">
 
-      <section class="tablero_bloque" aria-labelledby="titulo_progreso">
+      <section class="tablero_bloque" aria-labelledby="titulo_progreso"
+               sec:authorize="hasAuthority('DONANTE_HUMANO')">
         <h2 class="tablero_bloque_titulo" id="titulo_progreso">Tu progreso</h2>
 
         <div class="tablero_progreso">
@@ -268,7 +270,8 @@
         </div>
       </section>
 
-      <section class="tablero_bloque" aria-labelledby="titulo_insignias">
+      <section class="tablero_bloque" aria-labelledby="titulo_insignias"
+               sec:authorize="hasAuthority('DONANTE_HUMANO')">
         <h2 class="tablero_bloque_titulo" id="titulo_insignias">Tus insignias</h2>
 
         <ul class="insignia_lista">

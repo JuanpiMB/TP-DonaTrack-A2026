@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 
 <header th:fragment="barra_sesion(rol, activo)" class="barra_sesion">
@@ -28,7 +29,7 @@
           <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">ME</span>
           <span class="barra_sesion_datos">
             <span class="barra_sesion_persona" th:text="${session.nombre}">María Elena García</span>
-            <span class="barra_sesion_rol">Persona donante · Sostenedor</span>
+            <span class="barra_sesion_rol">Persona donante<th:block sec:authorize="hasAuthority('DONANTE_HUMANO')"> · Sostenedor</th:block></span>
           </span>
         </a>
       </th:block>
@@ -176,7 +177,7 @@
       </a>
     </li>
 
-    <li>
+    <li sec:authorize="hasAuthority('DONANTE_HUMANO')">
       <a class="sidebar_enlace" th:href="@{/donante/incentivos}"
          th:classappend="${activo == 'incentivos'} ? 'sidebar_enlace_activo'"
          th:aria-current="${activo == 'incentivos'} ? 'page'">
