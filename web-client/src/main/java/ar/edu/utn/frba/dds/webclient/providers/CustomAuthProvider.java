@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -20,6 +21,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 @Component
 @RequiredArgsConstructor
@@ -37,7 +39,11 @@ public class CustomAuthProvider implements AuthenticationProvider {
     try {
       tokens = autenticacionApiService.ingresar(correo, clave);
     } catch (ServicioException e) {
-      throw new BadCredentialsException("No se pudo iniciar sesión", e);
+      if (e.getCause() instanceof WebClientResponseException respuesta
+          && respuesta.getStatusCode().is4xxClientError()) {
+        throw new BadCredentialsException("El correo o la clave no coinciden", e);
+      }
+      throw new AuthenticationServiceException("El servicio de autenticación no responde", e);
     }
 
     Claims claims = jwtClaimsReader.leerClaims(tokens.getAccessToken());
