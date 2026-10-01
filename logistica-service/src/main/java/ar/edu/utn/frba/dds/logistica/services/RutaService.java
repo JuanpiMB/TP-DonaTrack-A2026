@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -40,6 +41,7 @@ public class RutaService {
 	private final DonacionesAsignadasStore donacionesAsignadas;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
+	private final String baseUrl;
 
 	public RutaService(
 			RutaRepository rutaRepository,
@@ -49,7 +51,8 @@ public class RutaService {
 			DonacionesAsignadasStore donacionesAsignadas,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
-			SimpMessagingTemplate messagingTemplate
+			SimpMessagingTemplate messagingTemplate,
+			@Value("${logistica.base-url}") String baseUrl
 	) {
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
@@ -59,6 +62,7 @@ public class RutaService {
 		this.publicadorEventos = publicadorEventos;
 		this.messagingTemplate = messagingTemplate;
 		this.publicadorCambioEstado = publicadorCambioEstado;
+		this.baseUrl = baseUrl;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -283,6 +287,6 @@ public class RutaService {
 	}
 
 	public String generarMapaUrl (UUID idRuta){
-		return "http://localhost:8083/rutas/" + idRuta + "/mapa";
+		return baseUrl + "/rutas/" + idRuta + "/mapa";
 	}
 }

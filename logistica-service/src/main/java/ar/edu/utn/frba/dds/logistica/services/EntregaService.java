@@ -46,8 +46,8 @@ public class EntregaService {
 			DonacionesAsignadasStore donacionesAsignadas,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
-			@Value("${donatrack.admin.email:fernandocab912@gmail.com}") String adminEmail,
-			@Value("${donatrack.admin.nombre:Administración DonaTrack}") String adminNombre
+			@Value("${donatrack.admin.email}") String adminEmail,
+			@Value("${donatrack.admin.nombre}") String adminNombre
 	) {
 		this.entregaRepository = entregaRepository;
 		this.camionRepository = camionRepository;

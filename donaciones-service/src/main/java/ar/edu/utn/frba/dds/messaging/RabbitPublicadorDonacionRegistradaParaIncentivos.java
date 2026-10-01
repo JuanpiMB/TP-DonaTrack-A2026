@@ -9,14 +9,16 @@ import org.springframework.stereotype.Component;
 public class RabbitPublicadorDonacionRegistradaParaIncentivos implements PublicadorDonacionRegistradaParaIncentivos {
     private final RabbitTemplate rabbitTemplate;
     private final String exchange;
-    private static final String ROUTING_KEY_INCENTIVOS = "integracion.incentivos.donacion.registrada";
+    private final String routingKey;
 
     public RabbitPublicadorDonacionRegistradaParaIncentivos(
             RabbitTemplate rabbitTemplate,
-            @Value("${donatrack.rabbit.exchange}") String exchange
+            @Value("${donatrack.rabbit.exchange}") String exchange,
+            @Value("${donatrack.rabbit.routing.incentivos-registrada}") String routingKey
     ) {
         this.rabbitTemplate = rabbitTemplate;
         this.exchange = exchange;
+        this.routingKey = routingKey;
     }
     @Override
     public void publicar(DonacionRegistradaEventoDTO evento) {
@@ -24,11 +26,11 @@ public class RabbitPublicadorDonacionRegistradaParaIncentivos implements Publica
             throw new IllegalArgumentException("El evento de incentivos no puede ser null");
         }
 
-        rabbitTemplate.convertAndSend(exchange, ROUTING_KEY_INCENTIVOS, evento);
+        rabbitTemplate.convertAndSend(exchange, routingKey, evento);
 
         System.out.println(
                 "[RABBITMQ] Donacion Registrada publicada. routingKey="
-                        + ROUTING_KEY_INCENTIVOS
+                        + routingKey
                         + ", idDonacion="
                         + evento.getDonacionId()
         );

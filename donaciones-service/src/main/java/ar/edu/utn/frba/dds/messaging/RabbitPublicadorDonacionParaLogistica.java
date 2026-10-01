@@ -11,14 +11,16 @@ public class RabbitPublicadorDonacionParaLogistica implements PublicadorDonacion
 
     private final RabbitTemplate rabbitTemplate;
     private final String exchange;
-    private static final String ROUTING_KEY_LOGISTICA = "logistica.donacion.asignada";
+    private final String routingKey;
 
     public RabbitPublicadorDonacionParaLogistica(
             RabbitTemplate rabbitTemplate,
-            @Value("${donatrack.rabbit.exchange}") String exchange
+            @Value("${donatrack.rabbit.exchange}") String exchange,
+            @Value("${donatrack.rabbit.routing.logistica-entrantes}") String routingKey
     ) {
         this.rabbitTemplate = rabbitTemplate;
         this.exchange = exchange;
+        this.routingKey = routingKey;
     }
 
     @Override
@@ -27,11 +29,11 @@ public class RabbitPublicadorDonacionParaLogistica implements PublicadorDonacion
             throw new IllegalArgumentException("El evento de logística no puede ser null");
         }
 
-        rabbitTemplate.convertAndSend(exchange, ROUTING_KEY_LOGISTICA, evento);
+        rabbitTemplate.convertAndSend(exchange, routingKey, evento);
 
         System.out.println(
                 "[RABBITMQ] Evento de Logística publicado. routingKey="
-                        + ROUTING_KEY_LOGISTICA
+                        + routingKey
                         + ", idDonacion="
                         + evento.getIdDonacionResultante()
         );

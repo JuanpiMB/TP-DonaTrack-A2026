@@ -25,12 +25,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PlanificacionRutasService {
-
-  private static final int TAMANIO_MAXIMO_LOTE = 100;
 
   private final IntegracionDonaciones integracionDonaciones;
   private final PlanificadorDeRutasPort planificadorPort;
@@ -38,13 +37,16 @@ public class PlanificacionRutasService {
   private final SolicitudPlanificacionRepository solicitudRepository;
   private final RutaRepository rutaRepository;
   private final EntregaRepository entregaRepository;
+  private final int tamanioMaximoLote;
 
   public PlanificacionRutasService(IntegracionDonaciones integracionDonaciones,
                                    PlanificadorDeRutasPort planificadorPort,
                                    CamionRepository camionRepository,
                                    SolicitudPlanificacionRepository solicitudRepository,
                                    RutaRepository rutaRepository,
-                                   EntregaRepository entregaRepository) {
+                                   EntregaRepository entregaRepository,
+                                   @Value("${planificacion.rutas.tamanio-maximo-lote}") int tamanioMaximoLote) {
+    this.tamanioMaximoLote = tamanioMaximoLote;
     this.integracionDonaciones = integracionDonaciones;
     this.planificadorPort = planificadorPort;
     this.camionRepository = camionRepository;
@@ -67,7 +69,7 @@ public class PlanificacionRutasService {
     LocalDate fechaJornada = LocalDate.now().plusDays(1);
     List<SolicitudPlanificacion> solicitudes = new ArrayList<>();
 
-    for (List<EntregaPlanificable> lote : particionarEnLotes(entregas, TAMANIO_MAXIMO_LOTE)) {
+    for (List<EntregaPlanificable> lote : particionarEnLotes(entregas, tamanioMaximoLote)) {
       SolicitudPlanificacion solicitud = new SolicitudPlanificacion(fechaJornada, lote);
       String requestId = planificadorPort.solicitarPlanificacion(
           new LotePlanificacion(fechaJornada, lote, camionesDisponibles));

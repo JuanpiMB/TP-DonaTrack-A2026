@@ -16,7 +16,7 @@ public class GeneracionPropuestasJob {
         this.matchmakingService = matchmakingService;
     }
 
-   @Scheduled(fixedRate = 60000)
+   @Scheduled(fixedRateString = "${asignacion.job.fixed-rate-ms}")
    //@Scheduled(cron = "${asignacion.job.cron:0 0 3 * * *}")
     public void ejecutarAsignacion() {
         System.out.println("⏰ [GENERACION PROPUESTAS JOB] Iniciando generación de propuestas de asignación...");

@@ -18,7 +18,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class GeneradorDeRutasAdapter implements PlanificadorDeRutasPort {
 
-  private static final int MAXIMO_CAMIONES_POR_PEDIDO = 10;
+  @Value("${route-generator.maximo-camiones-por-pedido}")
+  private int maximoCamionesPorPedido;
 
   @Value("${route-generator.base-url}")
   private String baseUrl;
@@ -86,7 +87,7 @@ public class GeneradorDeRutasAdapter implements PlanificadorDeRutasPort {
         .toList();
 
     List<SolicitudPlanRouteRequest.Truck> trucks = lote.camiones().stream()
-        .limit(MAXIMO_CAMIONES_POR_PEDIDO)
+        .limit(maximoCamionesPorPedido)
         .map(this::aTruck)
         .toList();
 

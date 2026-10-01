@@ -12,6 +12,7 @@ import ar.edu.utn.frba.dds.donaciones.requests.DonanteHumanoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteJuridicoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -21,14 +22,16 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class DonanteService {
 
-  private static final int DIAS_INACTIVIDAD = 20;
-
   private final DonanteRepository donanteRepository;
   private final ApplicationEventPublisher publisherDonante;
+  private final int diasInactividad;
 
-  public DonanteService(DonanteRepository donanteRepository, ApplicationEventPublisher publisherDonante) {
+  public DonanteService(DonanteRepository donanteRepository,
+                        ApplicationEventPublisher publisherDonante,
+                        @Value("${donantes.inactivos.dias}") int diasInactividad) {
     this.donanteRepository = donanteRepository;
     this.publisherDonante = publisherDonante;
+    this.diasInactividad = diasInactividad;
   }
 
   public List<Donante> obtenerDonantes() {
@@ -66,7 +69,7 @@ public class DonanteService {
       return donanteEliminado;
     }
 
-  // Donantes que llevan DIAS_INACTIVIDAD sin donar (o desde el alta si nunca donaron)
+  // Donantes que llevan diasInactividad sin donar (o desde el alta si nunca donaron)
   // y a los que todavía no se les avisó en este período de inactividad.
   public List<Donante> obtenerDonantesInactivos() {
 
@@ -74,7 +77,7 @@ public class DonanteService {
 
     return donanteRepository.findAll()
             .stream()
-            .filter(donante -> donante.debeNotificarseInactividad(hoy, DIAS_INACTIVIDAD))
+            .filter(donante -> donante.debeNotificarseInactividad(hoy, diasInactividad))
             .toList();
   }
 
