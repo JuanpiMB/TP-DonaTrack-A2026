@@ -18,42 +18,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig {
 
-	@Value("${donatrack.rabbit.exchange}")
-	private String exchangeName;
-
-	@Value("${donatrack.rabbit.logistica.queue}")
-	private String logisticaQueueName;
-
-	@Value("${donatrack.rabbit.routing.logistica-entrantes}")
-	private String logisticaRoutingPattern;
-
-
 	@Bean
 	public MessageConverter jsonMessageConverter() {
 		return new Jackson2JsonMessageConverter();
 	}
-
-	@Bean
-	public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
-		return new RabbitAdmin(connectionFactory);
-	}
-
-	@Bean
-	public TopicExchange donatrackExchange() {
-		return ExchangeBuilder.topicExchange(exchangeName).durable(true).build();
-	}
-
-	@Bean
-	public Queue logisticaQueue() {
-		return QueueBuilder.durable(logisticaQueueName).build();
-	}
-
-	@Bean
-	public Binding logisticaBinding(
-			@Qualifier("logisticaQueue") Queue logisticaQueue,
-			@Qualifier("donatrackExchange") TopicExchange donatrackExchange
-	) {
-		return BindingBuilder.bind(logisticaQueue).to(donatrackExchange).with(logisticaRoutingPattern);
-	}
-
 }
