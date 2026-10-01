@@ -1,7 +1,10 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.common.eventos.DonacionRegistradaEventoDTO;
 import ar.edu.utn.frba.dds.incentivos.domain.actividad.ActividadDonacion;
+import ar.edu.utn.frba.dds.incentivos.domain.donaciones.DonacionEvaluable;
+import ar.edu.utn.frba.dds.incentivos.domain.donaciones.ItemEvaluable;
 import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionDonacionesExitosas;
 import ar.edu.utn.frba.dds.incentivos.repositories.ActividadDonacionRepository;
@@ -10,6 +13,7 @@ import jakarta.transaction.Transactional;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -79,9 +83,9 @@ public class RegistroActividadService {
             return;
         }
 
+        // Las misiones ya no se evalúan al asignar: se evalúan al registrar la donación
+        // (ver registrarDonacion). Acá solo se registra la actividad.
         crearActividad(evento);
-
-        misionesService.evaluarMisiones(evento);
 
         System.out.println(
                 "[INCENTIVOS] Nueva actividad procesada."
@@ -123,9 +127,69 @@ public class RegistroActividadService {
                 .ifPresent(
                         progreso ->
                                 misionesService.evaluarMisiones(
-                                        evento
+                                        donacionEntregada(evento),
+                                        evento.getDestinatario(),
+                                        evento.getHandleBluesky()
                                 )
                 );
+    }
+
+    @Transactional
+    public void registrarDonacion(DonacionRegistradaEventoDTO evento) {
+
+        validarEventoRegistrada(evento);
+
+        obtenerOCrearDonante(
+                evento.getDonanteId()
+        );
+
+        misionesService.evaluarMisiones(
+                donacionRegistrada(evento),
+                evento.getDestinatario(),
+                evento.getHandleBluesky()
+        );
+
+        System.out.println(
+                "[INCENTIVOS] Donación registrada evaluada para misiones."
+                        + " donacionId="
+                        + evento.getDonacionId()
+                        + ", donanteId="
+                        + evento.getDonanteId()
+        );
+    }
+
+    // ---------- Traducción de eventos (contrato) a DonacionEvaluable (dominio) ----------
+
+    private DonacionEvaluable donacionRegistrada(DonacionRegistradaEventoDTO evento) {
+        List<ItemEvaluable> items = evento.getItems() == null
+                ? List.of()
+                : evento.getItems().stream()
+                        .map(item -> new ItemEvaluable(
+                                item.getCategoriaNombre(),
+                                item.getCantidad() != null ? item.getCantidad() : 0
+                        ))
+                        .toList();
+
+        return new DonacionEvaluable(
+                evento.getDonanteId(),
+                convertirFecha(evento.getFechaEpochMillis()),
+                items,
+                false
+        );
+    }
+
+    private DonacionEvaluable donacionEntregada(DonacionAsignadaEventoDTO evento) {
+        ItemEvaluable item = new ItemEvaluable(
+                evento.getCategoriaNombre(),
+                evento.getCantidad() != null ? evento.getCantidad() : 0
+        );
+
+        return new DonacionEvaluable(
+                evento.getDonanteId(),
+                convertirFecha(evento.getFechaEpochMillis()),
+                List.of(item),
+                true
+        );
     }
 
     private void obtenerOCrearDonante(
@@ -222,6 +286,23 @@ public class RegistroActividadService {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "El evento debe tener donanteId"
+            );
+        }
+    }
+
+    private void validarEventoRegistrada(
+            DonacionRegistradaEventoDTO evento
+    ) {
+
+        if (evento == null) {
+            throw new IllegalArgumentException(
+                    "El evento de donación registrada no puede ser null"
+            );
+        }
+
+        if (evento.getDonanteId() == null) {
+            throw new IllegalArgumentException(
+                    "El evento de donación registrada debe tener donanteId"
             );
         }
     }

@@ -14,7 +14,7 @@ public class DonacionAsignadaConsumer {
         this.registroActividadService = registroActividadService;
     }
 
-    @RabbitListener(queues = "${donatrack.rabbit.incentivos.queue}")
+    @RabbitListener(queues = "${donatrack.rabbit.incentivos.asignada.queue}")
     public void recibir(DonacionAsignadaEventoDTO evento) {
         registroActividadService.registrar(evento);
 

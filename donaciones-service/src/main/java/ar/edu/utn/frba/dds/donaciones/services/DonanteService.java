@@ -5,8 +5,6 @@ import ar.edu.utn.frba.dds.donaciones.events.DonanteRegistradoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.time.temporal.Temporal;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,6 +20,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class DonanteService {
+
+  private static final int DIAS_INACTIVIDAD = 20;
 
   private final DonanteRepository donanteRepository;
   private final ApplicationEventPublisher publisherDonante;
@@ -66,22 +66,22 @@ public class DonanteService {
       return donanteEliminado;
     }
 
+  // Donantes que llevan DIAS_INACTIVIDAD sin donar (o desde el alta si nunca donaron)
+  // y a los que todavía no se les avisó en este período de inactividad.
   public List<Donante> obtenerDonantesInactivos() {
 
     LocalDate hoy = LocalDate.now();
 
     return donanteRepository.findAll()
             .stream()
-            .filter(donante -> donante.getUltimaDonacion() != null)
-            .filter(donante -> {
-              long dias = ChronoUnit.DAYS.between(
-                      (Temporal) donante.getUltimaDonacion(),
-                      hoy
-              );
-
-              return dias >= 20;
-            })
+            .filter(donante -> donante.debeNotificarseInactividad(hoy, DIAS_INACTIVIDAD))
             .toList();
+  }
+
+  @Transactional
+  public void marcarInactividadNotificada(Donante donante) {
+    donante.marcarInactividadNotificada(LocalDate.now());
+    donanteRepository.save(donante);
   }
 
 

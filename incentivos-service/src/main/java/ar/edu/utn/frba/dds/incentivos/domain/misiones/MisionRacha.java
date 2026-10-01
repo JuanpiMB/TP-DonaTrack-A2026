@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.domain.misiones;
 
-import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.incentivos.domain.donaciones.DonacionEvaluable;
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import jakarta.persistence.Column;
@@ -8,10 +8,8 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
-import java.time.ZoneId;
 import lombok.Getter;
 
 @Entity
@@ -55,14 +53,12 @@ public class MisionRacha extends Mision {
 
   @Override
   public void evaluarConDonacion(
-          DonacionAsignadaEventoDTO donacion,
+          DonacionEvaluable donacion,
           ProgresoMision progreso
   ) {
 
     YearMonth mesDonacion =
-            mesDeLaDonacion(
-                    donacion
-            );
+            donacion.mes();
 
     YearMonth ultimo =
             progreso.getUltimoMesRacha();
@@ -137,28 +133,5 @@ public class MisionRacha extends Mision {
               null
       );
     }
-  }
-
-  private YearMonth mesDeLaDonacion(
-          DonacionAsignadaEventoDTO donacion
-  ) {
-
-    if (
-            donacion.getFechaEpochMillis()
-                    == null
-    ) {
-      return YearMonth.now();
-    }
-
-    return YearMonth.from(
-            Instant
-                    .ofEpochMilli(
-                            donacion.getFechaEpochMillis()
-                    )
-                    .atZone(
-                            ZoneId.systemDefault()
-                    )
-                    .toLocalDate()
-    );
   }
 }
