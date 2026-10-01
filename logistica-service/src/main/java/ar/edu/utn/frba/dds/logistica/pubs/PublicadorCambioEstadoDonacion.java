@@ -1,6 +1,7 @@
-package ar.edu.utn.frba.dds.logistica.messaging;
+package ar.edu.utn.frba.dds.logistica.pubs;
 
 import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
+import org.apache.coyote.BadRequestException;
 
 public interface PublicadorCambioEstadoDonacion {
 

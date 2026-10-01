@@ -2,7 +2,7 @@ package ar.edu.utn.frba.dds.logistica.services;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
-import ar.edu.utn.frba.dds.logistica.messaging.PublicadorCambioEstadoDonacion;
+import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;

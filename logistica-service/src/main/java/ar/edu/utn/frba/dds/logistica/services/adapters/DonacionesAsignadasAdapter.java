@@ -3,7 +3,7 @@ package ar.edu.utn.frba.dds.logistica.services.adapters;
 import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
 import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.EntregaPlanificable;
-import ar.edu.utn.frba.dds.logistica.messaging.PublicadorCambioEstadoDonacion;
+import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
 import ar.edu.utn.frba.dds.logistica.services.ports.IntegracionDonaciones;
 import java.util.List;
