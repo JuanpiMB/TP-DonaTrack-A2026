@@ -11,7 +11,7 @@ import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
-import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
+import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
@@ -33,7 +33,7 @@ public class EntregaService {
 
 	private final EntregaRepository entregaRepository;
 	private final CamionRepository camionRepository;
-	private final DonacionesAsignadasStore donacionesAsignadas;
+	private final DonacionAsignadaRepository donacionesAsignadas;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 	private final String adminEmail;
@@ -42,7 +42,7 @@ public class EntregaService {
 	public EntregaService(
 			EntregaRepository entregaRepository,
 			CamionRepository camionRepository,
-			DonacionesAsignadasStore donacionesAsignadas,
+			DonacionAsignadaRepository donacionesAsignadas,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
 			@Value("${donatrack.admin.email}") String adminEmail,
@@ -181,19 +181,19 @@ public class EntregaService {
 		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 			DonacionAsignadaLogistica datos = datosDe(idDonacionResultante);
 
-			if (idsDonantesNotificados.contains(datos.donanteId())) {
+			if (idsDonantesNotificados.contains(datos.getDonanteId())) {
 				continue;
 			}
 
 			EventoNotificacionDTO evento = new EventoNotificacionDTO(
 					"entrega.exitosa.donante",
-					datos.donanteDestinatario()
+					datos.getDonanteDestinatario()
 			);
 
 			cargarDatosEntregaExitosa(evento, entrega, entidadRazonSocial);
 			publicadorEventos.publicarEventoDeLogistica("entrega.exitosa", evento);
 
-			idsDonantesNotificados.add(datos.donanteId());
+			idsDonantesNotificados.add(datos.getDonanteId());
 		}
 	}
 
@@ -222,19 +222,19 @@ public class EntregaService {
 		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 			DonacionAsignadaLogistica datos = datosDe(idDonacionResultante);
 
-			if (idsDonantesNotificados.contains(datos.donanteId())) {
+			if (idsDonantesNotificados.contains(datos.getDonanteId())) {
 				continue;
 			}
 
 			EventoNotificacionDTO evento = new EventoNotificacionDTO(
 					"entrega.fallida.donante",
-					datos.donanteDestinatario()
+					datos.getDonanteDestinatario()
 			);
 
 			cargarDatosEntregaFallida(evento, entrega, entidadRazonSocial, motivo, replanificable);
 			publicadorEventos.publicarEventoDeLogistica("entrega.no-satisfactoria", evento);
 
-			idsDonantesNotificados.add(datos.donanteId());
+			idsDonantesNotificados.add(datos.getDonanteId());
 		}
 	}
 
@@ -307,11 +307,11 @@ public class EntregaService {
 	}
 
 	private DestinatarioNotificacionDTO entidadDestinatarioDe(Entrega entrega) {
-		return datosDe(primerIdDonacionResultante(entrega)).entidadDestinatario();
+		return datosDe(primerIdDonacionResultante(entrega)).getEntidadDestinatario();
 	}
 
 	private String entidadRazonSocialDe(Entrega entrega) {
-		return datosDe(primerIdDonacionResultante(entrega)).entidadRazonSocial();
+		return datosDe(primerIdDonacionResultante(entrega)).getEntidadRazonSocial();
 	}
 
 	private UUID primerIdDonacionResultante(Entrega entrega) {

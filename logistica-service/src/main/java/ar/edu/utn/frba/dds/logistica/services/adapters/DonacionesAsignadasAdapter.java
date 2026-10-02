@@ -4,7 +4,7 @@ import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
 import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.EntregaPlanificable;
 import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
-import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
+import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
 import ar.edu.utn.frba.dds.logistica.services.ports.IntegracionDonaciones;
 import java.util.List;
 import java.util.UUID;
@@ -13,35 +13,36 @@ import org.springframework.stereotype.Component;
 @Component
 public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
 
-  private final DonacionesAsignadasStore store;
+  private final DonacionAsignadaRepository donacionAsignadaRepository;
   private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 
   public DonacionesAsignadasAdapter(
-          DonacionesAsignadasStore store,
+          DonacionAsignadaRepository donacionAsignadaRepository,
           PublicadorCambioEstadoDonacion publicadorCambioEstado
   ) {
-    this.store = store;
+    this.donacionAsignadaRepository = donacionAsignadaRepository;
     this.publicadorCambioEstado = publicadorCambioEstado;
   }
 
+  // Solo las PENDIENTE: las ya enviadas a planificar o ruteadas no vuelven a entrar al job
   @Override
   public List<EntregaPlanificable> obtenerAsignadas() {
-    return store.obtenerTodas().stream()
+    return donacionAsignadaRepository.buscarPendientes().stream()
         .map(this::aEntregaPlanificable)
         .toList();
   }
 
   private EntregaPlanificable aEntregaPlanificable(DonacionAsignadaLogistica donacion) {
     return new EntregaPlanificable(
-        donacion.idDonacionResultante(),
-        donacion.direccionEntidad(),
-        donacion.descripcionBien(),
-        donacion.cantidad(),
-        donacion.entidadId(),
-        donacion.latitudEntidad(),
-        donacion.longitudEntidad(),
-        donacion.pesoTotalKg(),
-        donacion.volumenTotalM3());
+        donacion.getIdDonacionResultante(),
+        donacion.getDireccionEntidad(),
+        donacion.getDescripcionBien(),
+        donacion.getCantidad(),
+        donacion.getEntidadId(),
+        donacion.getLatitudEntidad(),
+        donacion.getLongitudEntidad(),
+        donacion.getPesoTotalKg(),
+        donacion.getVolumenTotalM3());
   }
 
   @Override
