@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.messaging;
+package ar.edu.utn.frba.dds.donaciones.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
 import ar.edu.utn.frba.dds.donaciones.pubs.PublicadorDonacionParaLogistica;

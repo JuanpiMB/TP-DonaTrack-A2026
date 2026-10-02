@@ -1,10 +1,13 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.*;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionInvalidaException;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionadorEstados;
+import ar.edu.utn.frba.dds.donaciones.repositories.*;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.HistorialEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;

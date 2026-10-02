@@ -7,7 +7,6 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
-/*import ar.edu.utn.frba.dds.donaciones.domain.donaciones.estados.TransicionInvalidaException;*/
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionInvalidaException;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;

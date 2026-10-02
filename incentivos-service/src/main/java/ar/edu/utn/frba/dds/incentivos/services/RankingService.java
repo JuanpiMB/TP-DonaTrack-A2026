@@ -9,7 +9,6 @@ import ar.edu.utn.frba.dds.incentivos.repositories.MisionRepository;
 import ar.edu.utn.frba.dds.incentivos.repositories.RankingRepository;
 import jakarta.transaction.Transactional;
 import java.time.YearMonth;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

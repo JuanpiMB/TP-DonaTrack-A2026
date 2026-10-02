@@ -1,9 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
 
-import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
 
 import java.util.UUID;
 

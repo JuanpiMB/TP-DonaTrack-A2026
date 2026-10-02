@@ -1,16 +1,10 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
-import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
-import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
-import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.RepresentanteRepository;
-import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 
 import java.util.Date;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 

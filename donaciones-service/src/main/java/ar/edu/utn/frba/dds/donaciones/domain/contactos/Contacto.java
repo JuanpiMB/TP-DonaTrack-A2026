@@ -2,11 +2,9 @@ package ar.edu.utn.frba.dds.donaciones.domain.contactos;
 
 import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.NonNull;
 
 @Data
 @Embeddable

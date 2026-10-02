@@ -1,9 +1,7 @@
 package ar.edu.utn.frba.dds.logistica.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
-import ar.edu.utn.frba.dds.common.eventos.DonacionRegistradaEventoDTO;
 import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
-import org.apache.coyote.BadRequestException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;

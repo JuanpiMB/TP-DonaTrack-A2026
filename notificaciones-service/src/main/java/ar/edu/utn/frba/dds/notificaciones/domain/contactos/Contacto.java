@@ -4,8 +4,6 @@ import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.UUID;
-
 
 @NoArgsConstructor
 @AllArgsConstructor
