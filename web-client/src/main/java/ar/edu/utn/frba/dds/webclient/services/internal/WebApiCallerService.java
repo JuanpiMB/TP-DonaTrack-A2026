@@ -75,6 +75,21 @@ public class WebApiCallerService {
         .block()));
   }
 
+  public <T> T patch(String url, Object cuerpo, Class<T> tipo) {
+    ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
+        respuestaDe(ResolvableType.forClass(tipo));
+
+    return datos(ejecutar(url, () -> webClient
+        .patch().uri(url).bodyValue(cuerpo).retrieve()
+        .bodyToMono(tipoRespuesta).block()));
+  }
+
+  public void delete(String url) {
+    ejecutar(url, () -> webClient
+        .delete().uri(url).retrieve()
+        .toBodilessEntity().block());
+  }
+
   private static <T> ParameterizedTypeReference<ApiRespuesta<T>> respuestaDe(
       ResolvableType tipoDatos) {
     return ParameterizedTypeReference.forType(
