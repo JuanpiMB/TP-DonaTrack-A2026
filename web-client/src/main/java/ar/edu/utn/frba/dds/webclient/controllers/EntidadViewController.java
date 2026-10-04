@@ -25,14 +25,6 @@ public class EntidadViewController {
     return "entidad/donacion-detalle";
   }
 
-  public String necesidades() {
-    return "entidad/necesidades";
-  }
-
-  public String necesidadNueva() {
-    return "entidad/necesidad-nueva";
-  }
-
   @GetMapping("/notificaciones")
   public String notificaciones() {
     return "entidad/notificaciones";

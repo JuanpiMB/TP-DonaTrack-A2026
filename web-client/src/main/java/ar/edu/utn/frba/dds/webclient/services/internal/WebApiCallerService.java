@@ -1,8 +1,10 @@
 package ar.edu.utn.frba.dds.webclient.services.internal;
 
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
+import ar.edu.utn.frba.dds.webclient.exceptions.RecursoNoEncontradoException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -47,6 +49,14 @@ public class WebApiCallerService {
         .block()));
 
     return lista != null ? lista : List.of();
+  }
+
+  public <T> Optional<T> getOpcional(String url, Class<T> tipo) {
+    try {
+      return Optional.ofNullable(get(url, tipo));
+    } catch (RecursoNoEncontradoException e) {
+      return Optional.empty();
+    }
   }
 
   public <T> T post(String url, Object cuerpo, Class<T> tipo) {
@@ -105,10 +115,14 @@ public class WebApiCallerService {
       return llamada.get();
     } catch (WebClientResponseException e) {
       log.error("La API respondió {} en {}", e.getStatusCode(), url);
+      if(e.getStatusCode().value() == 404){
+        throw new RecursoNoEncontradoException("No encontrado: " + url, e);
+      }
       throw new ServicioException("Error en llamada al API: " + e.getStatusCode(), e);
     } catch (Exception e) {
       log.error("No se pudo completar la llamada a {}", url, e);
       throw new ServicioException("Error de conexión con el servicio: " + e.getMessage(), e);
     }
+
   }
 }
