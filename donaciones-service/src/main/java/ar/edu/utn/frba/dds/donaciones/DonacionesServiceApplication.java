@@ -1,17 +1,15 @@
-package ar.edu.utn.frba.dds;
+package ar.edu.utn.frba.dds.donaciones;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+
 @SpringBootApplication
 @EnableScheduling
-public class IncentivosServiceApplication {
-
+public class DonacionesServiceApplication {
   public static void main(String[] args) {
-    SpringApplication.run(
-            IncentivosServiceApplication.class,
-            args
-    );
+    SpringApplication.run(DonacionesServiceApplication.class, args);
   }
+
 }

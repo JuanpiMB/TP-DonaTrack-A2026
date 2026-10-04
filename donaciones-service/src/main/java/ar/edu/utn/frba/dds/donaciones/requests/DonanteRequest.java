@@ -1,14 +1,11 @@
 package ar.edu.utn.frba.dds.donaciones.requests;
 
-import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.NonNull;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,

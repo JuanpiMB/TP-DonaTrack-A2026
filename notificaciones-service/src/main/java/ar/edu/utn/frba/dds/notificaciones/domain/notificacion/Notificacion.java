@@ -3,7 +3,6 @@ package ar.edu.utn.frba.dds.notificaciones.domain.notificacion;
 import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.notificaciones.domain.destinatarios.Destinatario;
 import ar.edu.utn.frba.dds.notificaciones.domain.enums.EstadoNotificacion;
-import lombok.Data;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

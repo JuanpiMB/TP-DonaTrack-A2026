@@ -1,8 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
-import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
 import java.util.List;

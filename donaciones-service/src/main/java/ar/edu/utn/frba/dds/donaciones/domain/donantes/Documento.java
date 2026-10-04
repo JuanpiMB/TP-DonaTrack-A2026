@@ -4,7 +4,6 @@ import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDocumento;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.Table;
 import lombok.*;
 
 @Embeddable

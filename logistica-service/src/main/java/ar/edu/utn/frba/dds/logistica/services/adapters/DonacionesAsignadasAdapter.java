@@ -1,47 +1,18 @@
 package ar.edu.utn.frba.dds.logistica.services.adapters;
 
 import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
-import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
-import ar.edu.utn.frba.dds.logistica.domain.EntregaPlanificable;
-import ar.edu.utn.frba.dds.logistica.messaging.PublicadorCambioEstadoDonacion;
-import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
+import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.logistica.services.ports.IntegracionDonaciones;
-import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 @Component
 public class DonacionesAsignadasAdapter implements IntegracionDonaciones {
 
-  private final DonacionesAsignadasStore store;
   private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 
-  public DonacionesAsignadasAdapter(
-          DonacionesAsignadasStore store,
-          PublicadorCambioEstadoDonacion publicadorCambioEstado
-  ) {
-    this.store = store;
+  public DonacionesAsignadasAdapter(PublicadorCambioEstadoDonacion publicadorCambioEstado) {
     this.publicadorCambioEstado = publicadorCambioEstado;
-  }
-
-  @Override
-  public List<EntregaPlanificable> obtenerAsignadas() {
-    return store.obtenerTodas().stream()
-        .map(this::aEntregaPlanificable)
-        .toList();
-  }
-
-  private EntregaPlanificable aEntregaPlanificable(DonacionAsignadaLogistica donacion) {
-    return new EntregaPlanificable(
-        donacion.idDonacionResultante(),
-        donacion.direccionEntidad(),
-        donacion.descripcionBien(),
-        donacion.cantidad(),
-        donacion.entidadId(),
-        donacion.latitudEntidad(),
-        donacion.longitudEntidad(),
-        donacion.pesoTotalKg(),
-        donacion.volumenTotalM3());
   }
 
   @Override

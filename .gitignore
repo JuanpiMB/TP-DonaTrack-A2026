@@ -4,8 +4,8 @@
 # Log file
 *.log
 
-# Properties files
-*.properties
+# Properties privados (los application.properties públicos sí se commitean)
+application-local.properties
 
 # BlueJ files
 *.ctxt

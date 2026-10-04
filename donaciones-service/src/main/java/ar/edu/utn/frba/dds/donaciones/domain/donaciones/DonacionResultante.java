@@ -37,7 +37,8 @@ public class DonacionResultante {
     @Column(name = "es_usado")
     private Boolean esUsado;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    // Sin cascade: el BienADonar es de la Donacion (lo persiste y lo borra ella)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_bien_a_donar", nullable = false)
     private BienADonar bienADonar;
 

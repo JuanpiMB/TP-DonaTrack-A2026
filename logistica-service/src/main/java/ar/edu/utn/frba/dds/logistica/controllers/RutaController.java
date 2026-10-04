@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.logistica.controllers;
 
-import ar.edu.utn.frba.dds.logistica.domain.Ruta;
+import ar.edu.utn.frba.dds.logistica.domain.ruta.Ruta;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;

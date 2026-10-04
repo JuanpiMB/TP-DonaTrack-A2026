@@ -27,7 +27,7 @@ public class DonantesInactivosJob {
     }
 
     //@Scheduled(fixedRate = 60000)
-    @Scheduled(cron = "${asignacion.job.cron:0 0 14 * * *}")
+    @Scheduled(cron = "${donantes.inactivos.job.cron:0 0 14 * * *}")
     public void procesarDonantesInactivos() {
         System.out.println("⏰ [CRON JOB] Iniciando búsqueda de donantes inactivos...");
         try {
@@ -42,15 +42,23 @@ public class DonantesInactivosJob {
             System.out.println("🔍 [CRON JOB] Se encontraron " + inactivos.size() + " donantes inactivos. Enviando mensajes...");
 
             for (Donante donante : inactivos) {
-                EventoNotificacionDTO evento = new EventoNotificacionDTO(
-                        "donante.inactivo",
-                        destinatarioDeDonante(donante)
-                );
-                evento.agregarDato("nombre", donante.getNombre());
+                try {
+                    EventoNotificacionDTO evento = new EventoNotificacionDTO(
+                            "donante.inactivo",
+                            destinatarioDeDonante(donante)
+                    );
+                    evento.agregarDato("nombre", donante.getNombre());
 
-                publicadorEventos.publicarEventoDeDonaciones("donante.inactivo", evento);
+                    publicadorEventos.publicarEventoDeDonaciones("donante.inactivo", evento);
 
-                System.out.println("✉️ Evento de inactividad publicado para el donante: " + donante.getNombre());
+                    // Se marca después de publicar: si la publicación falla, se reintenta en la próxima corrida
+                    donanteService.marcarInactividadNotificada(donante);
+
+                    System.out.println("✉️ Evento de inactividad publicado para el donante: " + donante.getNombre());
+                } catch (Exception e) {
+                    System.err.println("❌ [CRON JOB] No se pudo notificar la inactividad del donante "
+                            + donante.getId() + ": " + e.getMessage());
+                }
             }
 
             System.out.println("🏁 [CRON JOB] Tarea finalizada con éxito.");

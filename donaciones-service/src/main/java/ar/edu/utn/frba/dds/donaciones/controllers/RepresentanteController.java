@@ -1,10 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Representante;
-import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
-import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.RepresentanteRequest;
-import ar.edu.utn.frba.dds.donaciones.services.NecesidadService;
 import ar.edu.utn.frba.dds.donaciones.services.RepresentanteService;
 import jakarta.validation.Valid;
 import java.util.Map;
@@ -17,7 +14,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;

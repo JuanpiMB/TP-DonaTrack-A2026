@@ -47,6 +47,11 @@ public class PropuestaAsignacion {
         this.estado = EstadoPropuesta.PENDIENTE;
     }
 
+    public boolean tieneCandidatos() {
+        return posiblesRankings != null && posiblesRankings.stream()
+                .anyMatch(ranking -> ranking.getNecesidades() != null && !ranking.getNecesidades().isEmpty());
+    }
+
     public void propuestaResuelta(EntidadBeneficiaria entidadFinal) {
         this.estado = EstadoPropuesta.CONFIRMADA;
         this.entidadFinal = entidadFinal;

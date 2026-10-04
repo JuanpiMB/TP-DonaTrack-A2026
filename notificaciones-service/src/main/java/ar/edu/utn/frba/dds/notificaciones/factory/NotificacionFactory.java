@@ -15,6 +15,16 @@ public class NotificacionFactory {
 		);
 
 		templates.put(
+				"donante.bienvenida",
+				"¡Bienvenido/a a DonaTrack, {{nombre}}! Ya podés ingresar a la plataforma con tu cuenta."
+		);
+
+		templates.put(
+				"donante.credenciales",
+				"¡Hola {{nombre}}! Te importamos a DonaTrack. Ingresá con tu email y esta contraseña temporal: {{password}}. Te recomendamos cambiarla al iniciar sesión."
+		);
+
+		templates.put(
 				"donacion.asignada.entidad",
 				"Estimados representantes, se les ha asignado una nueva donación correspondiente a: {{donacion}}."
 		);

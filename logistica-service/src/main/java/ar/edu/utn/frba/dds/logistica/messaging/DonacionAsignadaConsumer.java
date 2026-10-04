@@ -1,51 +1,57 @@
 package ar.edu.utn.frba.dds.logistica.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
-import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
-import ar.edu.utn.frba.dds.logistica.repositories.DonacionesAsignadasStore;
+import ar.edu.utn.frba.dds.logistica.domain.donacion.DonacionAsignadaLogistica;
+import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
+import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 @Component
 public class DonacionAsignadaConsumer {
 
-	private final DonacionesAsignadasStore store;
+    private final DonacionAsignadaRepository donacionAsignadaRepository;
 
-	public DonacionAsignadaConsumer(DonacionesAsignadasStore store) {
-		this.store = store;
-	}
+    public DonacionAsignadaConsumer(DonacionAsignadaRepository donacionAsignadaRepository) {
+        this.donacionAsignadaRepository = donacionAsignadaRepository;
+    }
 
-	@RabbitListener(queues = "${donatrack.rabbit.logistica.queue}")
-	public void recibir(DonacionParaLogisticaEventoDTO evento) {
-		validarEvento(evento);
+    @RabbitListener(queues = "${donatrack.rabbit.logistica.asignada.queue}")
+    public void recibir(DonacionParaLogisticaEventoDTO evento) {
+        validarEvento(evento);
 
-		store.guardar(new DonacionAsignadaLogistica(
-				evento.getIdDonacionResultante(),
-				evento.getDescripcionBien(),
-				evento.getCantidad(),
-				evento.getPesoTotalKg(),
-				evento.getVolumenTotalM3(),
-				evento.getEntidadId(),
-				evento.getEntidadRazonSocial(),
-				evento.getDireccionEntidad(),
-				evento.getLatitudEntidad(),
-				evento.getLongitudEntidad(),
-				evento.getEntidadDestinatario(),
-				evento.getDonanteId(),
-				evento.getDonanteDestinatario()
-		));
+        // Reentrega del mismo evento: no pisar el documento, porque volvería a PENDIENTE y se replanificaría
+        if (donacionAsignadaRepository.existe(evento.getIdDonacionResultante())) {
+            System.out.println("[RABBITMQ] Donación asignada ya registrada, se ignora. idDonacionResultante="
+                    + evento.getIdDonacionResultante());
+            return;
+        }
 
-		System.out.println("[RABBITMQ] Donación asignada recibida. idDonacionResultante="
-				+ evento.getIdDonacionResultante());
-	}
+        donacionAsignadaRepository.guardar(new DonacionAsignadaLogistica(
+                evento.getIdDonacionResultante(),
+                evento.getDescripcionBien(),
+                evento.getCantidad(),
+                evento.getPesoTotalKg(),
+                evento.getVolumenTotalM3(),
+                evento.getEntidadId(),
+                evento.getEntidadRazonSocial(),
+                evento.getDireccionEntidad(),
+                evento.getLatitudEntidad(),
+                evento.getLongitudEntidad(),
+                evento.getEntidadDestinatario(),
+                evento.getDonanteId(),
+                evento.getDonanteDestinatario()
+        ));
 
-	private void validarEvento(DonacionParaLogisticaEventoDTO evento) {
-		if (evento == null) {
-			throw new IllegalArgumentException("El evento de donación asignada no puede ser null");
-		}
+        System.out.println("[RABBITMQ] Donación asignada recibida. idDonacionResultante="
+                + evento.getIdDonacionResultante());
+    }
 
-		if (evento.getIdDonacionResultante() == null) {
-			throw new IllegalArgumentException("El evento debe tener idDonacionResultante");
-		}
-	}
+    private void validarEvento(DonacionParaLogisticaEventoDTO evento) {
+        // Un evento sin id no se puede planificar ni reintentar con éxito: va a la DLQ para revisión
+        if (evento == null || evento.getIdDonacionResultante() == null) {
+            throw new AmqpRejectAndDontRequeueException(
+                    "Evento de donación asignada incompleto: " + evento);
+        }
+    }
 }

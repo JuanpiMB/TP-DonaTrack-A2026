@@ -1,9 +1,9 @@
 package ar.edu.utn.frba.dds.incentivos.services;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
-import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
+import ar.edu.utn.frba.dds.incentivos.domain.donaciones.DonacionEvaluable;
 import ar.edu.utn.frba.dds.incentivos.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
@@ -104,14 +104,16 @@ public class MisionesService {
 
     @Transactional
     public List<MisionCumplida> evaluarMisiones(
-            DonacionAsignadaEventoDTO evento
+            DonacionEvaluable donacion,
+            DestinatarioNotificacionDTO destinatario,
+            String handleBluesky
     ) {
 
-        validarEvento(evento);
+        validarEvaluacion(donacion, destinatario);
 
         Donante donante =
                 obtenerDonante(
-                        evento.getDonanteId()
+                        donacion.donanteId()
                 );
 
         ProgresoMision progreso =
@@ -122,7 +124,7 @@ public class MisionesService {
         progreso
                 .getMision()
                 .evaluarConDonacion(
-                        evento,
+                        donacion,
                         progreso
                 );
 
@@ -146,15 +148,13 @@ public class MisionesService {
 
         registrarMisionCumplida(
                 cumplida,
-                evento.getDestinatario()
+                destinatario
         );
 
         insigniasService.otorgarInsignia(
                 donante.getId(),
-                evento
-                        .getDestinatario()
-                        .getNombre(),
-                evento.getHandleBluesky(),
+                destinatario.getNombre(),
+                handleBluesky,
                 misionCompletada.getInsignia(),
                 INSIGNIA_VISIBLE_AL_OBTENERSE
         );
@@ -169,7 +169,7 @@ public class MisionesService {
                 donante,
                 progreso,
                 misionCompletada,
-                evento.getDestinatario()
+                destinatario
         );
 
         return List.of(
@@ -451,21 +451,22 @@ public class MisionesService {
                 );
     }
 
-    private void validarEvento(
-            DonacionAsignadaEventoDTO evento
+    private void validarEvaluacion(
+            DonacionEvaluable donacion,
+            DestinatarioNotificacionDTO destinatario
     ) {
 
-        if (evento == null) {
+        if (donacion == null) {
             throw new IllegalArgumentException(
-                    "El evento de donación no puede ser null"
+                    "La donación a evaluar no puede ser null"
             );
         }
 
         validarDonanteId(
-                evento.getDonanteId()
+                donacion.donanteId()
         );
 
-        if (evento.getDestinatario() == null) {
+        if (destinatario == null) {
             throw new IllegalArgumentException(
                     "El evento debe contener un destinatario"
             );

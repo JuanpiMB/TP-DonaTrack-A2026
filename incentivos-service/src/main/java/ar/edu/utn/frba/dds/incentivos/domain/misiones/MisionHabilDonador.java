@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.incentivos.domain.misiones;
 
-import ar.edu.utn.frba.dds.common.eventos.DonacionAsignadaEventoDTO;
+import ar.edu.utn.frba.dds.incentivos.domain.donaciones.DonacionEvaluable;
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.Insignia;
 import ar.edu.utn.frba.dds.incentivos.domain.progreso.ProgresoMision;
 import jakarta.persistence.Column;
@@ -51,16 +51,12 @@ public class MisionHabilDonador extends Mision {
 
   @Override
   public void evaluarConDonacion(
-          DonacionAsignadaEventoDTO donacion,
+          DonacionEvaluable donacion,
           ProgresoMision progreso
   ) {
 
-    if (donacion.getCantidad() == null) {
-      return;
-    }
-
     int totalBienes =
-            donacion.getCantidad();
+            donacion.cantidadTotalDeBienes();
 
     if (
             totalBienes

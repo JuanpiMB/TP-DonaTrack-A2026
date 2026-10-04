@@ -16,7 +16,7 @@ public class RankingMensualScheduler {
     private final RankingService rankingService;
 
     /*
-     * Se ejecuta el día 1 de cada mes a las 00:05.
+     * Por defecto (ranking.mensual.cron) se ejecuta el día 1 de cada mes a las 00:05.
      *
      * En ese momento genera y persiste el ranking
      * correspondiente al mes que acaba de finalizar.
@@ -28,7 +28,7 @@ public class RankingMensualScheduler {
      * genera ranking de agosto de 2026.
      */
     @Scheduled(
-            cron = "0 5 0 1 * *",
+            cron = "${ranking.mensual.cron}",
             zone = "America/Argentina/Buenos_Aires"
     )
     public void generarRankingDelMesAnterior() {

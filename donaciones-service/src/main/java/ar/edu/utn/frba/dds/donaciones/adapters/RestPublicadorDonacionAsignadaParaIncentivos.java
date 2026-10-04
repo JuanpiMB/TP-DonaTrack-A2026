@@ -9,9 +9,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 
-@Component
 public class RestPublicadorDonacionAsignadaParaIncentivos implements PublicadorDonacionAsignadaParaIncentivos {
 
     @Value("${incentivos.base-url:http://localhost:8082}")

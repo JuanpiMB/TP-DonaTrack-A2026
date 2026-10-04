@@ -4,7 +4,6 @@ import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Categoria;
 import ar.edu.utn.frba.dds.donaciones.repositories.CategoriaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.CategoriaRequest;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

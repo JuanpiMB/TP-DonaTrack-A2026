@@ -1,7 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
-import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.EntidadBeneficiariaRequest;
 import ar.edu.utn.frba.dds.donaciones.services.EntidadBeneficiariaService;
 import jakarta.validation.Valid;

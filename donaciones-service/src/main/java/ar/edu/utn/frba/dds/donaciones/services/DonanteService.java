@@ -1,40 +1,50 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
-import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.events.DonanteRegistradoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.time.temporal.Temporal;
 import java.util.List;
 import java.util.UUID;
 
-import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteHumanoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteJuridicoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
 
 @Service
 public class DonanteService {
 
   private final DonanteRepository donanteRepository;
+  private final ApplicationEventPublisher publisherDonante;
+  private final int diasInactividad;
 
-  public DonanteService(DonanteRepository donanteRepository) {
+  public DonanteService(DonanteRepository donanteRepository,
+                        ApplicationEventPublisher publisherDonante,
+                        @Value("${donantes.inactivos.dias}") int diasInactividad) {
     this.donanteRepository = donanteRepository;
+    this.publisherDonante = publisherDonante;
+    this.diasInactividad = diasInactividad;
   }
 
   public List<Donante> obtenerDonantes() {
     return donanteRepository.findAll();
   }
 
+  @Transactional
   public Donante crearDonante(DonanteRequest request){
     validarDonanteBody(request);
     Donante donante = request.toEntity();
-    return donanteRepository.save(donante);
+    donanteRepository.save(donante);
+    publisherDonante.publishEvent(new DonanteRegistradoEvent(donante));
+    return donante;
   }
 
   /*public Donante modificarDonante(DonanteRequest request, UUID id){
@@ -59,22 +69,22 @@ public class DonanteService {
       return donanteEliminado;
     }
 
+  // Donantes que llevan diasInactividad sin donar (o desde el alta si nunca donaron)
+  // y a los que todavía no se les avisó en este período de inactividad.
   public List<Donante> obtenerDonantesInactivos() {
 
     LocalDate hoy = LocalDate.now();
 
     return donanteRepository.findAll()
             .stream()
-            .filter(donante -> donante.getUltimaDonacion() != null)
-            .filter(donante -> {
-              long dias = ChronoUnit.DAYS.between(
-                      (Temporal) donante.getUltimaDonacion(),
-                      hoy
-              );
-
-              return dias >= 20;
-            })
+            .filter(donante -> donante.debeNotificarseInactividad(hoy, diasInactividad))
             .toList();
+  }
+
+  @Transactional
+  public void marcarInactividadNotificada(Donante donante) {
+    donante.marcarInactividadNotificada(LocalDate.now());
+    donanteRepository.save(donante);
   }
 
 

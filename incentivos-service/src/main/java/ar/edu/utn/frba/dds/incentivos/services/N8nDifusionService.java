@@ -6,13 +6,14 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class N8nDifusionService {
 
-  private static final String WEBHOOK_URL =
-          "http://127.0.0.1:5678/webhook/insignia-obtenida";
+  @Value("${n8n.webhook.insignia-obtenida}")
+  private String webhookUrl;
 
   private final HttpClient httpClient =
           HttpClient.newBuilder()
@@ -43,7 +44,7 @@ public class N8nDifusionService {
                     HttpRequest.newBuilder()
                             .uri(
                                     URI.create(
-                                            WEBHOOK_URL
+                                            webhookUrl
                                     )
                             )
                             .header(

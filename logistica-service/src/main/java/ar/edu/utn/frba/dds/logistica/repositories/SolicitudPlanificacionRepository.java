@@ -2,12 +2,12 @@ package ar.edu.utn.frba.dds.logistica.repositories;
 
 import static dev.morphia.query.experimental.filters.Filters.eq;
 
-import ar.edu.utn.frba.dds.logistica.domain.SolicitudPlanificacion;
+import ar.edu.utn.frba.dds.logistica.domain.planificacion.SolicitudPlanificacion;
 import dev.morphia.Datastore;
-import java.util.ArrayList;
+
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+
 import org.springframework.stereotype.Repository;
 
 @Repository

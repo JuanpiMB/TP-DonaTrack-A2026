@@ -1,6 +1,7 @@
-package ar.edu.utn.frba.dds.logistica.domain;
+package ar.edu.utn.frba.dds.logistica.domain.planificacion;
 
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
+import ar.edu.utn.frba.dds.logistica.domain.ruta.Ruta;
 
 import java.util.List;
 
