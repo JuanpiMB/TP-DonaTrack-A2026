@@ -14,6 +14,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.dto.DonacionAsignadaDTO;
 import ar.edu.utn.frba.dds.donaciones.events.DonacionRegistradaEvent;
+import ar.edu.utn.frba.dds.donaciones.events.DonacionResultanteCambioEstadoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.*;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 
@@ -93,6 +94,7 @@ public class DonacionService {
 		return donacionRepository.modificarDonacion(donacion);
 	}*/
 
+	@Transactional
 	public Donacion eliminarDonacion(UUID idDonacion){
 		if(idDonacion == null)
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la donacion debe ser mayor a 0");
@@ -100,6 +102,21 @@ public class DonacionService {
 		Donacion donacion = donacionRepository.findById(idDonacion)
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "La donación no fue encontrada"));
+
+		validarEliminarDonacion(donacion);
+
+		// Se borra de afuera hacia adentro: las propuestas apuntan a las resultantes, y las
+		// resultantes a los BienADonar que borra el cascade de Donacion (id_bien_a_donar NOT NULL).
+		// Se sacan de la colección antes: si no, el cascade ALL de donacionesResultantes las vuelve
+		// a persistir en el flush y Hibernate cancela su borrado.
+		List<DonacionResultante> resultantes = new ArrayList<>(donacion.getDonacionesResultantes());
+		donacion.getDonacionesResultantes().clear();
+
+		for (DonacionResultante resultante : resultantes) {
+			propuestaRepository.deleteAll(
+					propuestaRepository.findByIdDonacionResultante(resultante.getId_donacion_resultante()));
+			donacionResultanteRepository.delete(resultante);
+		}
 
 		donacionRepository.delete(donacion);
 		return donacion;
@@ -179,6 +196,7 @@ public class DonacionService {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, excepcion.getMessage());
 		}
 
+		eventPublisher.publishEvent(new DonacionResultanteCambioEstadoEvent(resultante));
 		return resultante;
 	}
 
@@ -208,6 +226,17 @@ public class DonacionService {
 	private void validarId(UUID id) {
 		if (id == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id de la donacion debe ser mayor a cero");
+		}
+	}
+
+	private void validarEliminarDonacion(Donacion donacion) {
+		for ( DonacionResultante donacionResultante:donacion.getDonacionesResultantes())
+		{
+			if(donacionResultante.getEstado() != EstadoDonacion.EN_DEPOSITO){
+				throw new ResponseStatusException(HttpStatus.CONFLICT,
+						"No se puede eliminar la donación: tiene una resultante en estado "
+								+ donacionResultante.getEstado() + " (solo se eliminan donaciones en depósito)");
+			}
 		}
 	}
 
