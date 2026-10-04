@@ -4,12 +4,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-/**
- * Panel de la entidad beneficiaria. Por ahora sirve el maquetado con datos
- * estaticos; a partir de la Etapa 6 los datos vienen de las APIs.
- */
+
 @Controller
-@RequestMapping("/entidad")
+@RequestMapping("/entidad/")
 public class EntidadViewController {
 
   @GetMapping
@@ -26,16 +23,6 @@ public class EntidadViewController {
   @GetMapping("/donaciones/detalle")
   public String donacionDetalle() {
     return "entidad/donacion-detalle";
-  }
-
-  @GetMapping("/necesidades")
-  public String necesidades() {
-    return "entidad/necesidades";
-  }
-
-  @GetMapping("/necesidades/nueva")
-  public String necesidadNueva() {
-    return "entidad/necesidad-nueva";
   }
 
   @GetMapping("/notificaciones")
