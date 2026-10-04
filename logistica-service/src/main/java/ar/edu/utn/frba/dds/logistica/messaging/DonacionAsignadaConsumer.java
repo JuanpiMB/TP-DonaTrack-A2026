@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds.logistica.messaging;
 
 import ar.edu.utn.frba.dds.common.eventos.DonacionParaLogisticaEventoDTO;
-import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
+import ar.edu.utn.frba.dds.logistica.domain.donacion.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
 import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;

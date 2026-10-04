@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.logistica.domain;
+package ar.edu.utn.frba.dds.logistica.domain.ruta;
 
 import ar.edu.utn.frba.dds.logistica.domain.camion.PosicionCamion;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoRuta;

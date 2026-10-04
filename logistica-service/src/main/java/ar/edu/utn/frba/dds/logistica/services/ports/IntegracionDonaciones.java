@@ -1,12 +1,9 @@
 package ar.edu.utn.frba.dds.logistica.services.ports;
 
-import ar.edu.utn.frba.dds.logistica.domain.EntregaPlanificable;
-import java.util.List;
 import java.util.UUID;
 
+// Lo que Logística le informa a Donaciones; las donaciones a planificar ya viven en Logística
 public interface IntegracionDonaciones {
-
-  List<EntregaPlanificable> obtenerAsignadas();
 
   void marcarListaParaEntregar(UUID idDonacion);
 }

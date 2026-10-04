@@ -1,8 +1,9 @@
 package ar.edu.utn.frba.dds.logistica.repositories;
 
 import static dev.morphia.query.experimental.filters.Filters.eq;
+import static dev.morphia.query.experimental.filters.Filters.in;
 
-import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
+import ar.edu.utn.frba.dds.logistica.domain.donacion.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoPlanificacionDonacion;
 import dev.morphia.Datastore;
 import java.util.List;
@@ -33,6 +34,13 @@ public class DonacionAsignadaRepository {
 		return datastore.find(DonacionAsignadaLogistica.class)
 				.filter(eq("idDonacionResultante", idDonacionResultante))
 				.count() > 0;
+	}
+
+	public List<DonacionAsignadaLogistica> buscarPorIds(List<UUID> idsDonacionesResultantes) {
+		return datastore.find(DonacionAsignadaLogistica.class)
+				.filter(in("idDonacionResultante", idsDonacionesResultantes))
+				.iterator()
+				.toList();
 	}
 
 	// Las que todavía no se mandaron a planificar (o volvieron a pendiente tras un callback fallido)

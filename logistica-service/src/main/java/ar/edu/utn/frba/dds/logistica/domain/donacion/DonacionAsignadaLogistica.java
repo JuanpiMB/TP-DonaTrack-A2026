@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.logistica.domain;
+package ar.edu.utn.frba.dds.logistica.domain.donacion;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoPlanificacionDonacion;
@@ -75,6 +75,16 @@ public class DonacionAsignadaLogistica {
 
     public boolean estaPendiente() {
         return estado == EstadoPlanificacionDonacion.PENDIENTE;
+    }
+
+    public boolean estaEnPlanificacion() {
+        return estado == EstadoPlanificacionDonacion.EN_PLANIFICACION;
+    }
+
+    // El planificador externo necesita ubicación de destino, peso y volumen
+    public boolean tieneDatosParaRutear() {
+        return latitudEntidad != null && longitudEntidad != null
+                && pesoTotalKg != null && volumenTotalM3 != null;
     }
 
     public void enviarAPlanificacion() {

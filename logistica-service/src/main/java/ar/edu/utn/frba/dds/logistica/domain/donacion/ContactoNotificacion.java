@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.logistica.domain;
+package ar.edu.utn.frba.dds.logistica.domain.donacion;
 
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import dev.morphia.annotations.Embedded;

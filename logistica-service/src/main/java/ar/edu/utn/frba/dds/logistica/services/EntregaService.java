@@ -4,7 +4,7 @@ import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
 import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
-import ar.edu.utn.frba.dds.logistica.domain.DonacionAsignadaLogistica;
+import ar.edu.utn.frba.dds.logistica.domain.donacion.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;

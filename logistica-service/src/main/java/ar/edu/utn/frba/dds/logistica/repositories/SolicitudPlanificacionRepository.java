@@ -2,7 +2,7 @@ package ar.edu.utn.frba.dds.logistica.repositories;
 
 import static dev.morphia.query.experimental.filters.Filters.eq;
 
-import ar.edu.utn.frba.dds.logistica.domain.SolicitudPlanificacion;
+import ar.edu.utn.frba.dds.logistica.domain.planificacion.SolicitudPlanificacion;
 import dev.morphia.Datastore;
 
 import java.util.List;

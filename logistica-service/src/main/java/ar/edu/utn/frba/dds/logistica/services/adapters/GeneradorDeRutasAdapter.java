@@ -1,8 +1,9 @@
 package ar.edu.utn.frba.dds.logistica.services.adapters;
 
-import ar.edu.utn.frba.dds.logistica.domain.EntregaPlanificable;
-import ar.edu.utn.frba.dds.logistica.domain.LotePlanificacion;
+import ar.edu.utn.frba.dds.logistica.domain.planificacion.EntregaPlanificable;
+import ar.edu.utn.frba.dds.logistica.domain.planificacion.LotePlanificacion;
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
+import ar.edu.utn.frba.dds.logistica.services.ports.PlanificacionNoEnviadaException;
 import ar.edu.utn.frba.dds.logistica.services.ports.PlanificadorDeRutasPort;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.URI;
@@ -56,9 +57,8 @@ public class GeneradorDeRutasAdapter implements PlanificadorDeRutasPort {
   @Override
   public String solicitarPlanificacion(LotePlanificacion lote) {
     if (!tieneDatosCompletos(lote)) {
-      System.out.println("[GENERADOR RUTAS] Faltan datos de ubicacion/peso/volumen todavia, "
-          + "no se envia el pedido real.");
-      return UUID.randomUUID().toString();
+      throw new PlanificacionNoEnviadaException(
+          "Hay entregas sin ubicacion/peso/volumen, no se envia el pedido");
     }
 
     String requestId = UUID.randomUUID().toString();
@@ -66,9 +66,8 @@ public class GeneradorDeRutasAdapter implements PlanificadorDeRutasPort {
       enviarSolicitud(construirSolicitud(lote, requestId));
       return requestId;
     } catch (Exception e) {
-      System.out.println("[GENERADOR RUTAS] Fallo la solicitud al planificador externo: "
-          + e.getMessage());
-      return UUID.randomUUID().toString();
+      throw new PlanificacionNoEnviadaException(
+          "Fallo la solicitud al planificador externo: " + e.getMessage(), e);
     }
   }
 
