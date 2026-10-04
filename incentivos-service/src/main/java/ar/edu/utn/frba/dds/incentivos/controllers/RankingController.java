@@ -9,6 +9,7 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,12 +19,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/incentivos/rankings")
+@PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class RankingController {
 
   private final RankingService rankingService;
 
   @GetMapping
+  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
   public ResponseEntity<?> obtenerHistorial() {
 
     List<RankingMensualResponse> data = rankingService.historial()
@@ -38,6 +41,7 @@ public class RankingController {
   }
 
   @GetMapping("/ultimo")
+  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
   public ResponseEntity<?> obtenerUltimo() {
 
     RankingMensual ranking = rankingService.ultimo()
@@ -53,6 +57,7 @@ public class RankingController {
   }
 
   @GetMapping("/{anio}/{mes}")
+  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
   public ResponseEntity<?> obtenerPorPeriodo(
           @PathVariable int anio,
           @PathVariable int mes

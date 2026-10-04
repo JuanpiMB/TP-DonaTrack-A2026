@@ -18,6 +18,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/incentivos")
+@PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class IncentivosController {
 
@@ -35,6 +37,7 @@ public class IncentivosController {
   private final MetricasService metricasService;
 
   @GetMapping("/donantes/{donanteId}/insignias")
+  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
   public ResponseEntity<?> obtenerInsignias(@PathVariable UUID donanteId) {
     List<InsigniaObtenida> insignias =
             insigniasService.getInsigniasByDonanteId(donanteId);
@@ -49,6 +52,7 @@ public class IncentivosController {
   }
 
   @PatchMapping("/donantes/{donanteId}/insignias/{insigniaId}")
+  @PreAuthorize("hasAuthority('DONANTE_HUMANO')")
   public ResponseEntity<?> configurarVisibilidadDeInsignia(
           @PathVariable UUID donanteId,
           @PathVariable String insigniaId,
@@ -69,6 +73,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/misiones-completadas")
+  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
   public ResponseEntity<?> obtenerMisionesCompletadas(
           @PathVariable UUID donanteId
   ) {
@@ -85,6 +90,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/mision-activa")
+  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
   public ResponseEntity<?> obtenerMisionActiva(
           @PathVariable UUID donanteId
   ) {
@@ -101,6 +107,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/metricas")
+  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
   public ResponseEntity<?> obtenerMetricas(
           @PathVariable UUID donanteId
   ) {

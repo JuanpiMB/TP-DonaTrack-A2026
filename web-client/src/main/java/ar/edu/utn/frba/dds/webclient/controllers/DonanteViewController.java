@@ -1,15 +1,13 @@
 package ar.edu.utn.frba.dds.webclient.controllers;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-/**
- * Panel de la persona donante. Por ahora sirve el maquetado con datos
- * estaticos; a partir de la Etapa 6 los datos vienen de las APIs.
- */
 @Controller
 @RequestMapping("/donante")
+@PreAuthorize("hasRole('DONANTE')")
 public class DonanteViewController {
 
   @GetMapping
@@ -22,7 +20,6 @@ public class DonanteViewController {
     return "donante/donaciones";
   }
 
-  // TODO Etapa 9: pasa a ser /donante/donaciones/{id}.
   @GetMapping("/donaciones/detalle")
   public String donacionDetalle() {
     return "donante/donacion-detalle";
@@ -34,6 +31,7 @@ public class DonanteViewController {
   }
 
   @GetMapping("/incentivos")
+  @PreAuthorize("hasAuthority('DONANTE_HUMANO')")
   public String incentivos() {
     return "donante/incentivos";
   }

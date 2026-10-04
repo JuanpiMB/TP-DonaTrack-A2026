@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:replace="~{layout/panel :: layout(titulo='Tu perfil · DonaTrack', rol='donante', activo='perfil', contenido=~{::contenido})}">
 <body>
 
@@ -230,7 +231,7 @@
             <dt class="ficha_datos_rotulo">Tipo de cuenta</dt>
             <dd class="ficha_datos_valor">Persona humana donante</dd>
           </div>
-          <div>
+          <div sec:authorize="hasAuthority('DONANTE_HUMANO')">
             <dt class="ficha_datos_rotulo">Categoría</dt>
             <dd class="ficha_datos_valor">Sostenedor</dd>
           </div>
@@ -244,7 +245,7 @@
           </div>
         </dl>
 
-        <p class="perfil_nota">
+        <p class="perfil_nota" sec:authorize="hasAuthority('DONANTE_HUMANO')">
           La categoría sube sola al completar misiones. No se edita a mano.
         </p>
       </section>

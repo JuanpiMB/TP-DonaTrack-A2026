@@ -36,7 +36,7 @@
       <p class="auth_bajada">Qué bueno tenerte de vuelta.</p>
     </div>
 
-    <div class="banner banner_error revelable" id="error-credenciales" role="alert">
+    <div class="banner banner_error" id="error-credenciales" role="alert" th:if="${param.error}">
       <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
       </svg>
@@ -46,7 +46,34 @@
       </div>
     </div>
 
-    <form class="login_form" action="#" method="post">
+    <div class="banner banner_error" id="error-servicio" role="alert" th:if="${param['sin-servicio']}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">El servicio no está disponible. Probá más tarde.</p>
+      </div>
+    </div>
+
+    <div class="banner banner_advertencia" id="aviso-sesion-vencida" role="status" th:if="${param.vencida}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Tu sesión venció. Volvé a ingresar.</p>
+      </div>
+    </div>
+
+    <div class="banner banner_exito" id="aviso-salida" role="status" th:if="${param.logout}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Cerraste sesión.</p>
+      </div>
+    </div>
+
+    <form class="login_form" th:action="@{/login}" method="post">
 
       <div class="campo_texto">
         <label class="campo_texto_etiqueta" for="correo">
@@ -81,7 +108,7 @@
       </div>
 
       <div class="login_acciones">
-        <a class="boton boton_primario boton_ancho_completo" th:href="@{/donante}">Ingresar</a>
+        <button type="submit" class="boton boton_primario boton_ancho_completo">Ingresar</button>
         <p class="login_recuperar">
           <a class="auth_enlace" href="#">¿Olvidaste tu contraseña?</a>
         </p>

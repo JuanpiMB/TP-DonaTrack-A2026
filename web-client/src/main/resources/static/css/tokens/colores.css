@@ -26,6 +26,8 @@
   --rojo-error: #A4161A;
   --rojo-fondo: #FBEAEA;
   --verde-fondo: #E6F0EA;
+  --ambar-oscuro: #7A4A00;
+  --ambar-fondo: #FDF3E1;
   --blanco: #FFFFFF;
 
   --color-fondo: var(--sepia);
@@ -55,6 +57,8 @@
   --color-exito-fondo: var(--verde-fondo);
   --color-info: var(--verde-agua-oscuro-medio);
   --color-info-fondo: var(--verde-fondo);
+  --color-advertencia: var(--ambar-oscuro);
+  --color-advertencia-fondo: var(--ambar-fondo);
   --color-toast-fondo: var(--gris-900);
   --color-toast-texto: var(--blanco);
 

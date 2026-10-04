@@ -12,10 +12,12 @@ import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/entregas")
+@PreAuthorize("hasRole('ADMIN')")
 public class EntregaController {
 
 	private final EntregaService entregaService;
@@ -35,6 +37,7 @@ public class EntregaController {
 	}
 
 	@GetMapping("/{idEntrega}")
+	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
 	public ResponseEntity<?> obtenerEntrega(@PathVariable UUID idEntrega) {
 		Entrega entrega = entregaService.obtenerEntrega(idEntrega);
 
@@ -55,6 +58,7 @@ public class EntregaController {
 	}
 
 	@PostMapping("/{idEntrega}/confirmada")
+	@PreAuthorize("hasRole('ENTIDAD')")
 	public ResponseEntity<?> confirmarRecepcion(
 			@PathVariable UUID idEntrega,
 			@RequestBody(required = false) ConfirmarEntregaRequest request
@@ -71,6 +75,7 @@ public class EntregaController {
 	}
 
 	@PostMapping("/{idEntrega}/no-satisfactoria")
+	@PreAuthorize("hasRole('ENTIDAD')")
 	public ResponseEntity<?> marcarNoSatisfactoria(
 			@PathVariable UUID idEntrega,
 			@Valid @RequestBody EntregaNoSatisfactoriaRequest request

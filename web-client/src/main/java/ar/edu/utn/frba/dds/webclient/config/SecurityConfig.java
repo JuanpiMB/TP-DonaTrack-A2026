@@ -1,0 +1,47 @@
+package ar.edu.utn.frba.dds.webclient.config;
+
+import ar.edu.utn.frba.dds.webclient.providers.CustomAuthProvider;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
+public class SecurityConfig {
+
+  @Bean
+  public AuthenticationManager authManager(HttpSecurity http, CustomAuthProvider provider)
+      throws Exception {
+    return http.getSharedObject(AuthenticationManagerBuilder.class)
+        .authenticationProvider(provider)
+        .build();
+  }
+
+  @Bean
+  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    http
+        .authorizeHttpRequests(pedidos -> pedidos
+            .requestMatchers("/", "/galeria", "/donacion-publica", "/legal/**",
+                "/interno/estilos", "/login", "/registro", "/error").permitAll()
+            .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**").permitAll()
+            .anyRequest().authenticated())
+        .formLogin(ingreso -> ingreso
+            .loginPage("/login")
+            .usernameParameter("correo")
+            .passwordParameter("clave")
+            .successHandler(new IngresoExitosoHandler())
+            .failureHandler(new IngresoFallidoHandler())
+            .permitAll())
+        .logout(salida -> salida
+            .logoutUrl("/logout")
+            .logoutSuccessUrl("/login?logout")
+            .permitAll());
+    return http.build();
+  }
+}
