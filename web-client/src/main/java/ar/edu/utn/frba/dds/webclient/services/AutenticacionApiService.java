@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
 import ar.edu.utn.frba.dds.webclient.dto.CuentaNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -21,11 +22,14 @@ public class AutenticacionApiService {
   private static final Logger log = LoggerFactory.getLogger(AutenticacionApiService.class);
 
   private final WebClient webClient;
+  private final WebApiCallerService webApiCallerService;
   private final String autenticacionServiceUrl;
 
   public AutenticacionApiService(
+      WebApiCallerService webApiCallerService,
       @Value("${autenticacion.service.url}") String autenticacionServiceUrl) {
     this.webClient = WebClient.builder().build();
+    this.webApiCallerService = webApiCallerService;
     this.autenticacionServiceUrl = autenticacionServiceUrl;
   }
 
@@ -58,6 +62,11 @@ public class AutenticacionApiService {
         .retrieve()
         .toBodilessEntity()
         .block());
+  }
+
+  public void cambiarClave(String claveActual, String claveNueva) {
+    webApiCallerService.patch(autenticacionServiceUrl + "/auth/usuario/clave",
+        Map.of("claveActual", claveActual, "claveNueva", claveNueva), Void.class);
   }
 
   private TokensDTO pedirTokens(String url, Object cuerpo) {
