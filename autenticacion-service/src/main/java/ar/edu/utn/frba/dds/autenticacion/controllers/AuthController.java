@@ -1,10 +1,12 @@
 package ar.edu.utn.frba.dds.autenticacion.controllers;
 
+import ar.edu.utn.frba.dds.autenticacion.requests.CambioClaveRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.LoginRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RefreshRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.VincularDominioRequest;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
+import ar.edu.utn.frba.dds.autenticacion.services.ClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.LoginService;
 import ar.edu.utn.frba.dds.autenticacion.services.RegistroService;
 import jakarta.validation.Valid;
@@ -28,6 +30,7 @@ public class AuthController {
 
   private final LoginService loginService;
   private final RegistroService registroService;
+  private final ClaveService claveService;
 
   @PostMapping
   public ResponseEntity<?> ingresar(@Valid @RequestBody LoginRequest request) {
@@ -53,6 +56,15 @@ public class AuthController {
   public ResponseEntity<Void> vincularDominio(Authentication autenticacion,
                                               @Valid @RequestBody VincularDominioRequest request) {
     registroService.vincularDominio(autenticacion.getName(), request.getIdDominio());
+    return ResponseEntity.noContent().build();
+  }
+
+  @PatchMapping("/usuario/clave")
+  @PreAuthorize("hasAnyRole('DONANTE', 'ENTIDAD', 'ADMIN')")
+  public ResponseEntity<Void> cambiarClave(Authentication autenticacion,
+                                           @Valid @RequestBody CambioClaveRequest request) {
+    claveService.cambiar(autenticacion.getName(), request.getClaveActual(),
+        request.getClaveNueva());
     return ResponseEntity.noContent().build();
   }
 
