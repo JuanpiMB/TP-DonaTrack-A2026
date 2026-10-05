@@ -404,41 +404,12 @@
             </form>
 
 
-            <div
-                    class="banner banner_exito entidad_perfil_guardado"
-                    id="clave-guardada"
-                    role="status"
-            >
-
-                <svg
-                        class="banner_icono"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                >
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="m8 12.5 2.5 2.5 5-5"/>
-                </svg>
-
-                <div class="banner_contenido">
-
-                    <p class="banner_titulo">
-                        Contraseña actualizada
-                    </p>
-
-                    <p class="banner_texto">
-                        La próxima vez que ingreses a DonaTrack utilizá la nueva
-                        contraseña.
-                    </p>
-
-                </div>
-
-            </div>
-
-
             <form
                     class="entidad_perfil_form"
-                    method="get"
-                    action="#clave-guardada"
+                    method="post"
+                    th:action="@{/cuenta/clave}"
+                    novalidate
+                    th:with="conErrores=${errores != null}"
             >
 
                 <section
@@ -474,11 +445,22 @@
                                     class="campo_texto_control"
                                     type="password"
                                     id="perfil_clave_actual"
-                                    name="clave_actual"
+                                    name="claveActual"
                                     autocomplete="current-password"
                                     required
                                     aria-required="true"
+                                    aria-describedby="perfil_clave_actual_error"
+                                    th:aria-invalid="${conErrores and errores['claveActual'] != null} ? 'true'"
                             >
+
+                            <p
+                                    class="mensaje_error"
+                                    id="perfil_clave_actual_error"
+                                    th:if="${conErrores and errores['claveActual'] != null}"
+                                    th:text="${errores['claveActual']}"
+                            >
+                                Ingresá tu contraseña actual.
+                            </p>
 
                         </div>
 
@@ -500,12 +482,13 @@
                                     class="campo_texto_control"
                                     type="password"
                                     id="perfil_clave_nueva"
-                                    name="clave_nueva"
+                                    name="claveNueva"
                                     autocomplete="new-password"
                                     minlength="8"
                                     required
                                     aria-required="true"
-                                    aria-describedby="ayuda_clave_nueva"
+                                    aria-describedby="ayuda_clave_nueva perfil_clave_nueva_error"
+                                    th:aria-invalid="${conErrores and errores['claveNueva'] != null} ? 'true'"
                             >
 
                             <p
@@ -513,6 +496,15 @@
                                     id="ayuda_clave_nueva"
                             >
                                 Debe tener al menos 8 caracteres.
+                            </p>
+
+                            <p
+                                    class="mensaje_error"
+                                    id="perfil_clave_nueva_error"
+                                    th:if="${conErrores and errores['claveNueva'] != null}"
+                                    th:text="${errores['claveNueva']}"
+                            >
+                                Ingresá una contraseña de al menos 8 caracteres.
                             </p>
 
                         </div>
@@ -535,12 +527,23 @@
                                     class="campo_texto_control"
                                     type="password"
                                     id="perfil_clave_repetida"
-                                    name="clave_repetida"
+                                    name="claveRepetida"
                                     autocomplete="new-password"
                                     minlength="8"
                                     required
                                     aria-required="true"
+                                    aria-describedby="perfil_clave_repetida_error"
+                                    th:aria-invalid="${conErrores and errores['claveRepetida'] != null} ? 'true'"
                             >
+
+                            <p
+                                    class="mensaje_error"
+                                    id="perfil_clave_repetida_error"
+                                    th:if="${conErrores and errores['claveRepetida'] != null}"
+                                    th:text="${errores['claveRepetida']}"
+                            >
+                                Repetí exactamente la misma contraseña.
+                            </p>
 
                         </div>
 
