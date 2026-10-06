@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
+import ar.edu.utn.frba.dds.webclient.dto.CuentaGoogleNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.CuentaNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
@@ -39,6 +40,14 @@ public class AutenticacionApiService {
 
   public TokensDTO registrar(CuentaNuevaDTO cuenta) {
     return pedirTokens(autenticacionServiceUrl + "/auth/registro", cuenta);
+  }
+
+  public TokensDTO ingresarConGoogle(String idToken) {
+    return pedirTokens(autenticacionServiceUrl + "/auth/google", Map.of("idToken", idToken));
+  }
+
+  public TokensDTO registrarConGoogle(CuentaGoogleNuevaDTO cuenta) {
+    return pedirTokens(autenticacionServiceUrl + "/auth/google/registro", cuenta);
   }
 
   public void vincularDominio(String token, UUID idDominio) {

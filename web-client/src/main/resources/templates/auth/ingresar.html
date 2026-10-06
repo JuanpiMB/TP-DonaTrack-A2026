@@ -55,6 +55,25 @@
       </div>
     </div>
 
+    <div class="banner banner_error" id="error-cuenta-con-clave" role="alert" th:if="${param['cuenta-con-clave']}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Ese correo ya tiene una cuenta con contraseña</p>
+        <p class="banner_texto">Ingresá con tu correo y tu contraseña.</p>
+      </div>
+    </div>
+
+    <div class="banner banner_error" id="error-google" role="alert" th:if="${param['google-error']}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">No pudimos ingresar con Google. Probá de nuevo.</p>
+      </div>
+    </div>
+
     <div class="banner banner_advertencia" id="aviso-sesion-vencida" role="status" th:if="${param.vencida}">
       <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>
@@ -119,10 +138,10 @@
     <div class="auth_acceso_rapido">
       <p class="divisor">o</p>
 
-      <button class="boton_social" type="button">
+      <a class="boton_social" th:href="@{/oauth2/authorization/google}">
         <img class="boton_social_logo" th:src="@{/icons/google.svg}" alt="">
         Continuar con Google
-      </button>
+      </a>
     </div>
 
     <p class="auth_pie">
