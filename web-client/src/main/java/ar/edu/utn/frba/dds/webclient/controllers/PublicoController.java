@@ -1,17 +1,27 @@
 package ar.edu.utn.frba.dds.webclient.controllers;
 
+import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.services.MapaEntregasService;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-/**
- * Paginas accesibles sin iniciar sesion: landing, galeria publica,
- * informacion legal y el styleguide interno.
- */
 @Controller
+@RequiredArgsConstructor
 public class PublicoController {
 
+  private final MapaEntregasService mapaEntregasService;
+
   @GetMapping("/")
-  public String landing() {
+  public String landing(Model model) {
+    try {
+      model.addAttribute("entidadesEnMapa", mapaEntregasService.entidadesConEntregas());
+    } catch (ServicioException e) {
+      model.addAttribute("entidadesEnMapa", List.of());
+      model.addAttribute("mapaConError", true);
+    }
     return "publico/index";
   }
 
