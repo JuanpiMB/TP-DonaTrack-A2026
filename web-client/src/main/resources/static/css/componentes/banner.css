@@ -21,6 +21,8 @@
 
 .banner_contenido {
     flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .banner_titulo {

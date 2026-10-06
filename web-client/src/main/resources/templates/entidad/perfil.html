@@ -404,11 +404,39 @@
             </form>
 
 
+            <div
+                    class="entidad_perfil_form"
+                    th:if="${session.proveedor == 'GOOGLE'}"
+            >
+
+                <section
+                        class="entidad_perfil_bloque"
+                        aria-labelledby="titulo_clave"
+                >
+
+                    <h2
+                            class="entidad_perfil_bloque_titulo"
+                            id="titulo_clave"
+                    >
+                        Contraseña
+                    </h2>
+
+                    <p class="entidad_perfil_nota">
+                        Ingresás con Google, así que en DonaTrack no tenés contraseña. La
+                        manejás desde tu cuenta de Google.
+                    </p>
+
+                </section>
+
+            </div>
+
+
             <form
                     class="entidad_perfil_form"
                     method="post"
                     th:action="@{/cuenta/clave}"
                     novalidate
+                    th:unless="${session.proveedor == 'GOOGLE'}"
                     th:with="conErrores=${errores != null}"
             >
 

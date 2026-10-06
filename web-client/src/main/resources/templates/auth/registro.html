@@ -32,20 +32,32 @@
     <h1 class="auth_titulo">Crear cuenta</h1>
     <p class="auth_bajada">Completá tus datos para empezar a dejar rastro de cada donación.</p>
 
-    <div class="banner banner_info auth_aviso" role="status">
+    <div class="banner banner_info auth_aviso" id="aviso-google" role="status" th:if="${correoGoogle != null}">
       <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <path d="M12 11v5M12 7.5v.5"/>
       </svg>
       <div class="banner_contenido">
+        <p class="banner_titulo">Estás creando tu cuenta con Google</p>
         <p class="banner_texto">
-          Cuando termines te mandamos un correo para activar la cuenta. Revisá también
-          el correo no deseado.
+          Vas a ingresar con <strong th:text="${correoGoogle}">correo@gmail.com</strong>, sin
+          contraseña. ¿Preferís usar una? <a class="auth_enlace" th:href="@{/registro?sin-google}">Registrate
+          con correo y contraseña</a>.
         </p>
       </div>
     </div>
 
-    <div class="banner banner_error" id="error-correo-registrado" role="alert" th:if="${errores['correoRegistrado'] != null}">
+    <div class="banner banner_error auth_aviso" id="error-google-vencido" role="alert" th:if="${errores['google'] != null}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Tu ingreso con Google venció.</p>
+        <p class="banner_texto">Volvé a tocar "Continuar con Google" para seguir.</p>
+      </div>
+    </div>
+
+    <div class="banner banner_error auth_aviso" id="error-correo-registrado" role="alert" th:if="${errores['correoRegistrado'] != null}">
       <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
       </svg>
@@ -55,7 +67,7 @@
       </div>
     </div>
 
-    <div class="banner banner_error" id="error-registro" role="alert" th:if="${errores['servicio'] != null}">
+    <div class="banner banner_error auth_aviso" id="error-registro" role="alert" th:if="${errores['servicio'] != null}">
       <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
       </svg>
@@ -74,7 +86,9 @@
             <label class="campo_texto_etiqueta" for="correo">
               Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
             </label>
-            <input class="campo_texto_control" type="email" id="correo" name="correo" th:value="${registro.correo}"
+            <input class="campo_texto_control" type="email" id="correo" name="correo"
+                   th:value="${correoGoogle != null} ? ${correoGoogle} : ${registro.correo}"
+                   th:readonly="${correoGoogle != null}"
                    autocomplete="email" placeholder="correo@ejemplo.com"
                    required aria-required="true" aria-describedby="correo_error"
                    th:aria-invalid="${errores['correo'] != null} ? 'true'">
@@ -82,6 +96,7 @@
                th:text="${errores['correo']}">Ingresá un correo válido, con arroba y dominio.</p>
           </div>
 
+          <th:block th:unless="${correoGoogle != null}">
           <div class="campo_texto">
             <label class="campo_texto_etiqueta" for="clave">
               Contraseña <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
@@ -104,6 +119,7 @@
             <p class="mensaje_error" id="clave_repetida_error" th:if="${errores['claveRepetida'] != null}"
                th:text="${errores['claveRepetida']}">Repetí exactamente la misma contraseña.</p>
           </div>
+          </th:block>
         </div>
       </fieldset>
 
@@ -425,13 +441,13 @@
 
     </form>
 
-    <div class="auth_acceso_rapido">
+    <div class="auth_acceso_rapido" th:unless="${correoGoogle != null}">
       <p class="divisor">o</p>
 
-      <button class="boton_social" type="button">
+      <a class="boton_social" th:href="@{/oauth2/authorization/google}">
         <img class="boton_social_logo" th:src="@{/icons/google.svg}" alt="">
         Continuar con Google
-      </button>
+      </a>
     </div>
 
     <p class="auth_pie">
