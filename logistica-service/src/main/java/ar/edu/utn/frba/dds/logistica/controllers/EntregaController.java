@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.ConfirmarEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaNoSatisfactoriaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
+import ar.edu.utn.frba.dds.logistica.responses.EntregaRecibidaResponse;
 import ar.edu.utn.frba.dds.logistica.services.EntregaService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -27,6 +28,16 @@ public class EntregaController {
 	@GetMapping
 	public ResponseEntity<?> obtenerEntregas() {
 		List<Entrega> entregas = entregaService.obtenerEntregas();
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", entregas
+		));
+	}
+
+	@GetMapping("/recibidas")
+	public ResponseEntity<?> obtenerEntregasRecibidas() {
+		List<EntregaRecibidaResponse> entregas = entregaService.obtenerEntregasRecibidas();
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
