@@ -22,8 +22,8 @@
     min-height: calc(100vh - var(--alto-header));
     min-height: calc(100svh - var(--alto-header));
 
-    padding: clamp(var(--espaciado-2xl), 7vw, 6rem) 0
-             clamp(4rem, 10vh, 7rem);
+    padding: clamp(var(--espaciado-lg), min(7vw, 5svh), 6rem) 0
+             clamp(2.5rem, 7svh, 7rem);
     background-color: var(--color-superficie-hundida);
     overflow: hidden;
 }
@@ -36,9 +36,10 @@
 }
 
 .heroe_titulo {
-    margin: 0;
+    max-width: 8em;
+    margin: 0 auto;
     font-family: var(--fuente-titulos);
-    font-size: var(--texto-hero);
+    font-size: min(var(--texto-hero), max(2.5rem, 10.5svh));
     font-weight: var(--peso-bold);
     line-height: var(--interlineado-titulo);
     letter-spacing: var(--tracking-titulo);
@@ -48,8 +49,8 @@
 
 .heroe_bajada {
     max-width: 44ch;
-    margin: var(--espaciado-lg) auto 0;
-    font-size: var(--texto-lg);
+    margin: min(var(--espaciado-lg), 3svh) auto 0;
+    font-size: min(var(--texto-lg), max(1rem, 2.7svh));
     line-height: var(--interlineado-normal);
     color: var(--color-texto-secundario);
     text-align: center;
@@ -60,12 +61,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: clamp(var(--espaciado-lg), 3vw, var(--espaciado-2xl));
+    margin-top: clamp(var(--espaciado-lg), min(3vw, 3.5svh), var(--espaciado-2xl));
 }
 
 .heroe_mano {
     flex: 0 1 auto;
-    width: calc((100% - var(--hueco-manos)) / 2);
+    width: min(calc((100% - var(--hueco-manos)) / 2), 77svh);
     height: auto;
 }
 
