@@ -1,9 +1,11 @@
 package ar.edu.utn.frba.dds.autenticacion.services;
 
+import ar.edu.utn.frba.dds.autenticacion.domain.Proveedor;
 import ar.edu.utn.frba.dds.autenticacion.domain.Usuario;
 import ar.edu.utn.frba.dds.autenticacion.repositories.UsuarioRepository;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.utils.JwtUtil;
+import ar.edu.utn.frba.dds.autenticacion.utils.VerificadorGoogle;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import java.util.Optional;
@@ -23,9 +25,19 @@ public class LoginService {
 
   public TokensResponse ingresar(String correo, String clave) {
     Usuario usuario = usuarioRepository.findByCorreo(Usuario.normalizarCorreo(correo))
+        .filter(encontrado -> encontrado.getProveedor() == Proveedor.LOCAL)
         .filter(encontrado -> passwordEncoder.matches(clave, encontrado.getClave()))
         .orElseThrow(() -> new ResponseStatusException(
             HttpStatus.UNAUTHORIZED, "El correo o la clave no coinciden"));
+
+    return new TokensResponse(
+        jwtUtil.generarAccessToken(usuario), jwtUtil.generarRefreshToken(usuario));
+  }
+
+  public TokensResponse ingresarConGoogle(VerificadorGoogle.Identidad identidad) {
+    Usuario usuario = usuarioRepository
+        .findByProveedorAndIdExterno(Proveedor.GOOGLE, identidad.sub())
+        .orElseThrow(() -> sinCuentaDeGoogle(identidad));
 
     return new TokensResponse(
         jwtUtil.generarAccessToken(usuario), jwtUtil.generarRefreshToken(usuario));
@@ -38,6 +50,14 @@ public class LoginService {
             HttpStatus.UNAUTHORIZED, "El refresh token no es válido"));
 
     return new TokensResponse(jwtUtil.generarAccessToken(usuario), refreshToken);
+  }
+
+  private ResponseStatusException sinCuentaDeGoogle(VerificadorGoogle.Identidad identidad) {
+    if (usuarioRepository.findByCorreo(Usuario.normalizarCorreo(identidad.correo())).isPresent()) {
+      return new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado");
+    }
+    return new ResponseStatusException(
+        HttpStatus.NOT_FOUND, "No hay una cuenta para esa identidad de Google");
   }
 
   private Optional<String> correoDelRefresh(String refreshToken) {

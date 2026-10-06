@@ -1,14 +1,17 @@
 package ar.edu.utn.frba.dds.autenticacion.controllers;
 
 import ar.edu.utn.frba.dds.autenticacion.requests.CambioClaveRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.IngresoGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.LoginRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RefreshRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.RegistroGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.VincularDominioRequest;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.services.ClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.LoginService;
 import ar.edu.utn.frba.dds.autenticacion.services.RegistroService;
+import ar.edu.utn.frba.dds.autenticacion.utils.VerificadorGoogle;
 import jakarta.validation.Valid;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +34,7 @@ public class AuthController {
   private final LoginService loginService;
   private final RegistroService registroService;
   private final ClaveService claveService;
+  private final VerificadorGoogle verificadorGoogle;
 
   @PostMapping
   public ResponseEntity<?> ingresar(@Valid @RequestBody LoginRequest request) {
@@ -47,6 +51,22 @@ public class AuthController {
   @PostMapping("/registro")
   public ResponseEntity<?> registrar(@Valid @RequestBody RegistroRequest request) {
     TokensResponse tokens = registroService.registrar(request);
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(Map.of("status", "success", "data", tokens));
+  }
+
+  @PostMapping("/google")
+  public ResponseEntity<?> ingresarConGoogle(@Valid @RequestBody IngresoGoogleRequest request) {
+    TokensResponse tokens =
+        loginService.ingresarConGoogle(verificadorGoogle.verificar(request.getIdToken()));
+    return ResponseEntity.ok(Map.of("status", "success", "data", tokens));
+  }
+
+  @PostMapping("/google/registro")
+  public ResponseEntity<?> registrarConGoogle(@Valid @RequestBody RegistroGoogleRequest request) {
+    TokensResponse tokens = registroService.registrarConGoogle(
+        verificadorGoogle.verificar(request.getIdToken()), request.getNombre(), request.getRol(),
+        request.getTipoDonante());
     return ResponseEntity.status(HttpStatus.CREATED)
         .body(Map.of("status", "success", "data", tokens));
   }

@@ -24,7 +24,9 @@ public class SecurityConfig {
   }
 
   @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                 IngresoGoogleHandler ingresoGoogle)
+      throws Exception {
     http
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/", "/galeria", "/donacion-publica", "/legal/**",
@@ -38,6 +40,10 @@ public class SecurityConfig {
             .successHandler(new IngresoExitosoHandler())
             .failureHandler(new IngresoFallidoHandler())
             .permitAll())
+        .oauth2Login(google -> google
+            .loginPage("/login")
+            .successHandler(ingresoGoogle)
+            .failureUrl("/login?google-error"))
         .logout(salida -> salida
             .logoutUrl("/logout")
             .logoutSuccessUrl("/login?logout")

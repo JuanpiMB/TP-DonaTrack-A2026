@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
 import ar.edu.utn.frba.dds.webclient.dto.ContactoDTO;
+import ar.edu.utn.frba.dds.webclient.dto.CuentaGoogleNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.CuentaNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.DonanteNuevoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.EntidadNuevaDTO;
@@ -40,9 +41,9 @@ public class RegistroService {
   private final AutenticacionApiService autenticacionApiService;
   private final DonacionesApiService donacionesApiService;
 
-  public void registrarDonante(RegistroForm form) {
+  public void registrarDonante(RegistroForm form, String idTokenGoogle) {
     boolean humana = "humana".equals(form.getTipoCuenta());
-    validar(form, errores -> {
+    validar(form, idTokenGoogle != null, errores -> {
       if (humana) {
         validarHumana(form, errores);
       } else {
@@ -51,30 +52,38 @@ public class RegistroService {
     });
 
     String token = crearCuenta(form, nombreParaMostrar(form, humana), "DONANTE",
-        humana ? "HUMANO" : "JURIDICO");
+        humana ? "HUMANO" : "JURIDICO", idTokenGoogle);
     DonanteNuevoDTO donante = donanteNuevo(form, humana);
     vincular(token, () -> donacionesApiService.crearDonante(donante, token).getId());
   }
 
-  public void registrarEntidad(RegistroForm form) {
-    validar(form, errores -> validarEntidad(form, errores));
+  public void registrarEntidad(RegistroForm form, String idTokenGoogle) {
+    validar(form, idTokenGoogle != null, errores -> validarEntidad(form, errores));
 
     String razonSocial = form.getEntidadRazon().trim();
-    String token = crearCuenta(form, razonSocial, "ENTIDAD", null);
+    String token = crearCuenta(form, razonSocial, "ENTIDAD", null, idTokenGoogle);
     EntidadNuevaDTO entidad = new EntidadNuevaDTO(razonSocial, form.getEntidadDireccion().trim());
     vincular(token, () -> donacionesApiService.crearEntidad(entidad, token).getId());
   }
 
-  private String crearCuenta(RegistroForm form, String nombre, String rol, String tipoDonante) {
-    CuentaNuevaDTO cuenta =
-        new CuentaNuevaDTO(form.getCorreo().trim(), form.getClave(), nombre, rol, tipoDonante);
+  private String crearCuenta(RegistroForm form, String nombre, String rol, String tipoDonante,
+                             String idTokenGoogle) {
     try {
-      return autenticacionApiService.registrar(cuenta).getAccessToken();
+      if (idTokenGoogle != null) {
+        return autenticacionApiService.registrarConGoogle(
+            new CuentaGoogleNuevaDTO(idTokenGoogle, nombre, rol, tipoDonante)).getAccessToken();
+      }
+      return autenticacionApiService.registrar(new CuentaNuevaDTO(
+          form.getCorreo().trim(), form.getClave(), nombre, rol, tipoDonante)).getAccessToken();
     } catch (ServicioException e) {
-      if (e.getCause() instanceof WebClientResponseException respuesta
-          && respuesta.getStatusCode().value() == 409) {
+      int estado = e.getCause() instanceof WebClientResponseException respuesta
+          ? respuesta.getStatusCode().value() : 0;
+      if (estado == 409) {
         throw new ValidacionException(
             Map.of("correoRegistrado", "Ese correo ya tiene una cuenta."));
+      }
+      if (estado == 401 && idTokenGoogle != null) {
+        throw new ValidacionException(Map.of("google", "Tu ingreso con Google venció."));
       }
       throw e;
     }
@@ -97,8 +106,22 @@ public class RegistroService {
     }
   }
 
-  private void validar(RegistroForm form, Consumer<Map<String, String>> validarTipo) {
+  private void validar(RegistroForm form, boolean conGoogle,
+                       Consumer<Map<String, String>> validarTipo) {
     Map<String, String> errores = new LinkedHashMap<>();
+    if (!conGoogle) {
+      validarCuenta(form, errores);
+    }
+    validarTipo.accept(errores);
+    if (!form.isTerminos()) {
+      errores.put("terminos", "Tenés que aceptar los términos para crear la cuenta.");
+    }
+    if (!errores.isEmpty()) {
+      throw new ValidacionException(errores);
+    }
+  }
+
+  private void validarCuenta(RegistroForm form, Map<String, String> errores) {
     if (vacio(form.getCorreo()) || !CORREO.matcher(form.getCorreo().trim()).matches()) {
       errores.put("correo", "Ingresá un correo válido, con arroba y dominio.");
     }
@@ -107,13 +130,6 @@ public class RegistroService {
     }
     if (form.getClaveRepetida() == null || !form.getClaveRepetida().equals(form.getClave())) {
       errores.put("claveRepetida", "Repetí exactamente la misma contraseña.");
-    }
-    validarTipo.accept(errores);
-    if (!form.isTerminos()) {
-      errores.put("terminos", "Tenés que aceptar los términos para crear la cuenta.");
-    }
-    if (!errores.isEmpty()) {
-      throw new ValidacionException(errores);
     }
   }
 

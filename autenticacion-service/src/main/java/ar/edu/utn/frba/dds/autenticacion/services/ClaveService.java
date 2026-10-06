@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.autenticacion.services;
 
+import ar.edu.utn.frba.dds.autenticacion.domain.Proveedor;
 import ar.edu.utn.frba.dds.autenticacion.domain.Usuario;
 import ar.edu.utn.frba.dds.autenticacion.repositories.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,9 @@ public class ClaveService {
     Usuario usuario = usuarioRepository.findByCorreo(correo)
         .orElseThrow(() -> new ResponseStatusException(
             HttpStatus.NOT_FOUND, "La cuenta no existe"));
+    if (usuario.getProveedor() != Proveedor.LOCAL) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "La cuenta ingresa con Google");
+    }
     if (!passwordEncoder.matches(claveActual, usuario.getClave())) {
       throw new ResponseStatusException(
           HttpStatus.UNPROCESSABLE_ENTITY, "La clave actual no coincide");
