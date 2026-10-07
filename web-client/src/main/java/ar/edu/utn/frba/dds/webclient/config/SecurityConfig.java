@@ -31,7 +31,8 @@ public class SecurityConfig {
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/", "/galeria", "/donacion-publica", "/legal/**",
                 "/interno/estilos", "/login", "/registro", "/error").permitAll()
-            .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**").permitAll()
+            .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**", "/js/**",
+                "/webjars/**").permitAll()
             .anyRequest().authenticated())
         .formLogin(ingreso -> ingreso
             .loginPage("/login")

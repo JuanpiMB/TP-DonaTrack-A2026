@@ -38,6 +38,7 @@ public class EntregaController {
 	}
 
 	@GetMapping("/recibidas")
+	@PreAuthorize("permitAll()")
 	public ResponseEntity<?> obtenerEntregasRecibidas() {
 		List<EntregaRecibidaResponse> entregas = entregaService.obtenerEntregasRecibidas();
 
