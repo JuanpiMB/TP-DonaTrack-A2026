@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.controllers;
+package ar.edu.utn.frba.dds.webclient.controllers.entidad;
 
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.NecesidadService;

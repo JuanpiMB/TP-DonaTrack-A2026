@@ -2,8 +2,8 @@ package ar.edu.utn.frba.dds.webclient.providers;
 
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
-import ar.edu.utn.frba.dds.webclient.services.AutenticacionApiService;
-import ar.edu.utn.frba.dds.webclient.services.SesionService;
+import ar.edu.utn.frba.dds.webclient.services.auth.AutenticacionApiService;
+import ar.edu.utn.frba.dds.webclient.services.auth.SesionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.AuthenticationServiceException;

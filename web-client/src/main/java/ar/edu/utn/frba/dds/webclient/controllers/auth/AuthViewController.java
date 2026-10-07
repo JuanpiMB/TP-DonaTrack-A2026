@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.controllers;
+package ar.edu.utn.frba.dds.webclient.controllers.auth;
 
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CambioClaveForm;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroForm;
@@ -6,10 +6,10 @@ import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroGoogle;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
-import ar.edu.utn.frba.dds.webclient.services.AutenticacionApiService;
-import ar.edu.utn.frba.dds.webclient.services.CuentaService;
-import ar.edu.utn.frba.dds.webclient.services.RegistroService;
-import ar.edu.utn.frba.dds.webclient.services.SesionService;
+import ar.edu.utn.frba.dds.webclient.services.auth.AutenticacionApiService;
+import ar.edu.utn.frba.dds.webclient.services.auth.CuentaService;
+import ar.edu.utn.frba.dds.webclient.services.auth.RegistroService;
+import ar.edu.utn.frba.dds.webclient.services.auth.SesionService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;

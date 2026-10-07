@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.controllers;
+package ar.edu.utn.frba.dds.webclient.controllers.publico;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

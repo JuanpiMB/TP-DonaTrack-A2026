@@ -1,9 +1,9 @@
-package ar.edu.utn.frba.dds.webclient.controllers;
+package ar.edu.utn.frba.dds.webclient.controllers.admin;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
-import ar.edu.utn.frba.dds.webclient.services.CamionService;
+import ar.edu.utn.frba.dds.webclient.services.admin.CamionService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;

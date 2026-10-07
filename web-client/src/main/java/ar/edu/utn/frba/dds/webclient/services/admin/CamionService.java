@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.services;
+package ar.edu.utn.frba.dds.webclient.services.admin;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
@@ -6,6 +6,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
+import ar.edu.utn.frba.dds.webclient.services.LogisticaApiService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
