@@ -25,24 +25,6 @@
     gap: 16px;
 }
 
-.header_hamburguesa {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: none;
-    background: transparent;
-    color: var(--gris-900);
-    cursor: pointer;
-    border-radius: 8px;
-    transition: background 0.15s;
-}
-
-.header_hamburguesa:hover {
-    background: var(--gris-100);
-}
-
 .header_marca {
     display: flex;
     align-items: center;
@@ -165,10 +147,6 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-    .header_hamburguesa {
-        display: flex;
-    }
-
     .header_nav {
         display: none;
     }
@@ -179,7 +157,25 @@
 }
 
 @media (max-width: 480px) {
-    .login_button {
-        display: none;
+    .header_contenido {
+        padding-inline: 16px;
+        gap: 12px;
+    }
+
+    .login_button,
+    .registry_button {
+        padding: 0 14px;
+    }
+}
+
+@media (max-width: 399px) {
+    .header_marca-texto {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
     }
 }

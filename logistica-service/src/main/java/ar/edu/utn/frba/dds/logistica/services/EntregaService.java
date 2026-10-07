@@ -15,13 +15,20 @@ import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
+import ar.edu.utn.frba.dds.logistica.responses.EntregaRecibidaResponse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -64,6 +71,25 @@ public class EntregaService {
 	public Entrega obtenerEntrega(UUID idEntrega) {
 		validarId(idEntrega);
 		return entregaRepository.buscarEntregaPorId(idEntrega);
+	}
+
+	public List<EntregaRecibidaResponse> obtenerEntregasRecibidas() {
+		List<Entrega> entregas = entregaRepository.buscarPorEstado(EstadoEntrega.RECIBIDA);
+		List<UUID> idsDonaciones = entregas.stream()
+				.flatMap(entrega -> idsDonacionesDe(entrega).stream())
+				.toList();
+		Map<UUID, DonacionAsignadaLogistica> donaciones = donacionesAsignadas
+				.buscarPorIds(idsDonaciones)
+				.stream()
+				.collect(Collectors.toMap(
+						DonacionAsignadaLogistica::getIdDonacionResultante,
+						Function.identity()
+				));
+
+		return entregas.stream()
+				.map(entrega -> entregaRecibida(entrega, donaciones))
+				.flatMap(Optional::stream)
+				.toList();
 	}
 
 	public Entrega crearEntrega(EntregaRequest request) {
@@ -322,6 +348,67 @@ public class EntregaService {
 			);
 		}
 		return entrega.getIdsDonacionesResultantes().get(0);
+	}
+
+	private Optional<EntregaRecibidaResponse> entregaRecibida(
+			Entrega entrega,
+			Map<UUID, DonacionAsignadaLogistica> donaciones
+	) {
+		List<DonacionAsignadaLogistica> datos = idsDonacionesDe(entrega).stream()
+				.map(donaciones::get)
+				.filter(Objects::nonNull)
+				.toList();
+
+		if (datos.isEmpty()) {
+			return Optional.empty();
+		}
+
+		DonacionAsignadaLogistica primera = datos.get(0);
+		if (primera.getLatitudEntidad() == null || primera.getLongitudEntidad() == null) {
+			return Optional.empty();
+		}
+
+		EntregaRecibidaResponse.Entidad entidad = new EntregaRecibidaResponse.Entidad(
+				entrega.getIdEntidadBeneficiaria(),
+				primera.getEntidadRazonSocial(),
+				primera.getDireccionEntidad(),
+				primera.getLatitudEntidad(),
+				primera.getLongitudEntidad()
+		);
+		List<EntregaRecibidaResponse.Bien> bienes = datos.stream()
+				.map(donacion -> new EntregaRecibidaResponse.Bien(
+						donacion.getDescripcionBien(),
+						donacion.getCantidad(),
+						donacion.getPesoTotalKg()
+				))
+				.toList();
+
+		return Optional.of(new EntregaRecibidaResponse(
+				entrega.getIdEntrega(),
+				fechaRecepcion(entrega),
+				entidad,
+				bienes,
+				entrega.getFotos() != null ? entrega.getFotos() : List.of()
+		));
+	}
+
+	private LocalDateTime fechaRecepcion(Entrega entrega) {
+		if (entrega.getHistorial() == null) {
+			return null;
+		}
+
+		return entrega.getHistorial().stream()
+				.filter(cambio -> cambio.getEstado() == EstadoEntrega.RECIBIDA)
+				.map(HistorialEstadoEntrega::getFechaHora)
+				.filter(Objects::nonNull)
+				.max(Comparator.naturalOrder())
+				.orElse(null);
+	}
+
+	private List<UUID> idsDonacionesDe(Entrega entrega) {
+		return entrega.getIdsDonacionesResultantes() != null
+				? entrega.getIdsDonacionesResultantes()
+				: List.of();
 	}
 
 	private DestinatarioNotificacionDTO destinatarioAdmin() {

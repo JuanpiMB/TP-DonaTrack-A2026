@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.logistica.repositories;
 import static dev.morphia.query.experimental.filters.Filters.eq;
 
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
+import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import dev.morphia.Datastore;
 
 import java.util.List;
@@ -39,6 +40,10 @@ public class EntregaRepository {
 
 	public List<Entrega> buscarPorIdRuta(UUID idRuta) {
 		return datastore.find(Entrega.class).filter(eq("idRuta", idRuta)).iterator().toList();
+	}
+
+	public List<Entrega> buscarPorEstado(EstadoEntrega estado) {
+		return datastore.find(Entrega.class).filter(eq("estadoEntrega", estado)).iterator().toList();
 	}
 
 	public Entrega guardarEntrega(Entrega entrega) {

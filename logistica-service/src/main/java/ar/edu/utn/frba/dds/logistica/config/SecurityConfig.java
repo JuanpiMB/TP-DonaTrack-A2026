@@ -27,6 +27,7 @@ public class SecurityConfig {
         .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/error", "/ws-rutas/**").permitAll()
+            .requestMatchers(HttpMethod.GET, "/entregas/recibidas").permitAll()
             .requestMatchers(HttpMethod.POST, "/logistica/rutas/callback",
                 "/rutas/*/iniciar", "/rutas/*/posicion").permitAll()
             .anyRequest().authenticated())
