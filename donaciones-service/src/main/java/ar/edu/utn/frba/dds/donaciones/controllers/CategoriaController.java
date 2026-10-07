@@ -8,6 +8,7 @@ import ar.edu.utn.frba.dds.donaciones.services.CategoriaService;
 import ar.edu.utn.frba.dds.donaciones.services.SubcategoriaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,6 +17,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/categorias")
+@PreAuthorize("hasRole('ADMIN')")
 @RequiredArgsConstructor
 public class CategoriaController {
 
@@ -27,6 +29,7 @@ public class CategoriaController {
     // ==========================================
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
     public ResponseEntity<?> obtenerCategorias() {
         List<Categoria> categorias = categoriaService.obtenerTodas();
         return ResponseEntity.ok(Map.of(
@@ -64,6 +67,7 @@ public class CategoriaController {
     // ==========================================
 
     @GetMapping("/{idCategoria}/subcategorias")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
     public ResponseEntity<?> obtenerSubcategorias(@PathVariable UUID idCategoria) {
         List<Subcategoria> subcategorias = subcategoriaService.obtenerPorCategoria(idCategoria);
         return ResponseEntity.ok(Map.of(

@@ -76,6 +76,21 @@
     display: none;
 }
 
+.sidebar_salir_formulario {
+    display: contents;
+}
+
+.sidebar_salir {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
 .sidebar_salir:hover {
     color: var(--color-error);
 }

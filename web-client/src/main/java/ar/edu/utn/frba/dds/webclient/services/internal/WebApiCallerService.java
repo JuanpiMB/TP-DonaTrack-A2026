@@ -1,16 +1,21 @@
 package ar.edu.utn.frba.dds.webclient.services.internal;
 
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
-import ar.edu.utn.frba.dds.webclient.exceptions.RecursoNoEncontradoException;
+import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.exceptions.SesionVencidaException;
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Supplier;
+import java.util.Map;
+import java.util.function.Function;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.ResolvableType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
@@ -20,18 +25,22 @@ public class WebApiCallerService {
   private static final Logger log = LoggerFactory.getLogger(WebApiCallerService.class);
 
   private final WebClient webClient;
+  private final String autenticacionServiceUrl;
 
-  public WebApiCallerService() {
+  public WebApiCallerService(
+      @Value("${autenticacion.service.url}") String autenticacionServiceUrl) {
     this.webClient = WebClient.builder().build();
+    this.autenticacionServiceUrl = autenticacionServiceUrl;
   }
 
   public <T> T get(String url, Class<T> tipo) {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
         respuestaDe(ResolvableType.forClass(tipo));
 
-    return datos(ejecutar(url, () -> webClient
+    return datos(ejecutar(url, token -> webClient
         .get()
         .uri(url)
+        .header("Authorization", "Bearer " + token)
         .retrieve()
         .bodyToMono(tipoRespuesta)
         .block()));
@@ -41,9 +50,10 @@ public class WebApiCallerService {
     ParameterizedTypeReference<ApiRespuesta<List<T>>> tipoRespuesta =
         respuestaDe(ResolvableType.forClassWithGenerics(List.class, tipo));
 
-    List<T> lista = datos(ejecutar(url, () -> webClient
+    List<T> lista = datos(ejecutar(url, token -> webClient
         .get()
         .uri(url)
+        .header("Authorization", "Bearer " + token)
         .retrieve()
         .bodyToMono(tipoRespuesta)
         .block()));
@@ -60,25 +70,25 @@ public class WebApiCallerService {
   }
 
   public <T> T post(String url, Object cuerpo, Class<T> tipo) {
-    ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
-        respuestaDe(ResolvableType.forClass(tipo));
+    return datos(ejecutar(url, pedidoPost(url, cuerpo, tipo)));
+  }
 
-    return datos(ejecutar(url, () -> webClient
-        .post()
-        .uri(url)
-        .bodyValue(cuerpo)
-        .retrieve()
-        .bodyToMono(tipoRespuesta)
-        .block()));
+  public <T> T post(String url, Object cuerpo, Class<T> tipo, String token) {
+    try {
+      return datos(pedidoPost(url, cuerpo, tipo).apply(token));
+    } catch (Exception e) {
+      throw fallo(url, e);
+    }
   }
 
   public <T> T put(String url, Object cuerpo, Class<T> tipo) {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
         respuestaDe(ResolvableType.forClass(tipo));
 
-    return datos(ejecutar(url, () -> webClient
+    return datos(ejecutar(url, token -> webClient
         .put()
         .uri(url)
+        .header("Authorization", "Bearer " + token)
         .bodyValue(cuerpo)
         .retrieve()
         .bodyToMono(tipoRespuesta)
@@ -89,15 +99,29 @@ public class WebApiCallerService {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
         respuestaDe(ResolvableType.forClass(tipo));
 
-    return datos(ejecutar(url, () -> webClient
-        .patch().uri(url).bodyValue(cuerpo).retrieve()
-        .bodyToMono(tipoRespuesta).block()));
+    return datos(ejecutar(url, token -> webClient
+        .patch()
+        .uri(url)
+        .header("Authorization", "Bearer " + token)
+        .bodyValue(cuerpo)
+        .retrieve()
+        .bodyToMono(tipoRespuesta)
+        .block()));
   }
 
-  public void delete(String url) {
-    ejecutar(url, () -> webClient
-        .delete().uri(url).retrieve()
-        .toBodilessEntity().block());
+  private <T> Function<String, ApiRespuesta<T>> pedidoPost(String url, Object cuerpo,
+                                                          Class<T> tipo) {
+    ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
+        respuestaDe(ResolvableType.forClass(tipo));
+
+    return token -> webClient
+        .post()
+        .uri(url)
+        .header("Authorization", "Bearer " + token)
+        .bodyValue(cuerpo)
+        .retrieve()
+        .bodyToMono(tipoRespuesta)
+        .block();
   }
 
   private static <T> ParameterizedTypeReference<ApiRespuesta<T>> respuestaDe(
@@ -110,19 +134,62 @@ public class WebApiCallerService {
     return respuesta != null ? respuesta.getData() : null;
   }
 
-  private <R> R ejecutar(String url, Supplier<R> llamada) {
+  private <R> R ejecutar(String url, Function<String, R> llamada) {
     try {
-      return llamada.get();
-    } catch (WebClientResponseException e) {
-      log.error("La API respondió {} en {}", e.getStatusCode(), url);
-      if(e.getStatusCode().value() == 404){
-        throw new RecursoNoEncontradoException("No encontrado: " + url, e);
-      }
-      throw new ServicioException("Error en llamada al API: " + e.getStatusCode(), e);
+      return llamada.apply((String) sesionActual().getAttribute("accessToken"));
+    } catch (WebClientResponseException.Unauthorized e) {
+      return reintentar(url, llamada);
     } catch (Exception e) {
-      log.error("No se pudo completar la llamada a {}", url, e);
-      throw new ServicioException("Error de conexión con el servicio: " + e.getMessage(), e);
+      throw fallo(url, e);
     }
+  }
 
+  private <R> R reintentar(String url, Function<String, R> llamada) {
+    String token = renovarToken();
+    try {
+      return llamada.apply(token);
+    } catch (Exception e) {
+      throw fallo(url, e);
+    }
+  }
+
+  private String renovarToken() {
+    String url = autenticacionServiceUrl + "/auth/refresh";
+    HttpSession sesion = sesionActual();
+    try {
+      ApiRespuesta<TokensDTO> respuesta = webClient
+          .post()
+          .uri(url)
+          .bodyValue(Map.of("refreshToken", sesion.getAttribute("refreshToken")))
+          .retrieve()
+          .bodyToMono(new ParameterizedTypeReference<ApiRespuesta<TokensDTO>>() {})
+          .block();
+      TokensDTO tokens = respuesta.getData();
+      sesion.setAttribute("accessToken", tokens.getAccessToken());
+      sesion.setAttribute("refreshToken", tokens.getRefreshToken());
+      log.info("Se renovó el token de acceso");
+      return tokens.getAccessToken();
+    } catch (WebClientResponseException e) {
+      log.warn("La API respondió {} en {}; se cierra la sesión", e.getStatusCode(), url);
+      throw new SesionVencidaException("No se pudo renovar el token", e);
+    } catch (Exception e) {
+      log.warn("No se pudo completar la llamada a {}; se cierra la sesión", url, e);
+      throw new SesionVencidaException("No se pudo renovar el token", e);
+    }
+  }
+
+  private static HttpSession sesionActual() {
+    ServletRequestAttributes atributos =
+        (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
+    return atributos.getRequest().getSession();
+  }
+
+  private static ServicioException fallo(String url, Exception e) {
+    if (e instanceof WebClientResponseException respuesta) {
+      log.error("La API respondió {} en {}", respuesta.getStatusCode(), url);
+      return new ServicioException("Error en llamada al API: " + respuesta.getStatusCode(), e);
+    }
+    log.error("No se pudo completar la llamada a {}", url, e);
+    return new ServicioException("Error de conexión con el servicio: " + e.getMessage(), e);
   }
 }

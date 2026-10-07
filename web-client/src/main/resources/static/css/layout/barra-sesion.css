@@ -40,6 +40,10 @@
     padding: 0 var(--espaciado-md);
 }
 
+.barra_sesion_salir_formulario {
+    display: contents;
+}
+
 .barra_sesion_cuenta {
     display: flex;
     align-items: center;
