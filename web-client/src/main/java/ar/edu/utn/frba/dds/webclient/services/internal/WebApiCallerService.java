@@ -1,12 +1,14 @@
 package ar.edu.utn.frba.dds.webclient.services.internal;
 
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
-import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
+import ar.edu.utn.frba.dds.webclient.exceptions.RecursoNoEncontradoException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.SesionVencidaException;
 import jakarta.servlet.http.HttpSession;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -109,6 +111,16 @@ public class WebApiCallerService {
         .block()));
   }
 
+  public void delete(String url) {
+    ejecutar(url, token -> webClient
+        .delete()
+        .uri(url)
+        .header("Authorization", "Bearer " + token)
+        .retrieve()
+        .toBodilessEntity()
+        .block());
+  }
+
   private <T> Function<String, ApiRespuesta<T>> pedidoPost(String url, Object cuerpo,
                                                           Class<T> tipo) {
     ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
@@ -187,6 +199,9 @@ public class WebApiCallerService {
   private static ServicioException fallo(String url, Exception e) {
     if (e instanceof WebClientResponseException respuesta) {
       log.error("La API respondió {} en {}", respuesta.getStatusCode(), url);
+      if (respuesta.getStatusCode().value() == 404) {
+        return new RecursoNoEncontradoException("No encontrado: " + url, e);
+      }
       return new ServicioException("Error en llamada al API: " + respuesta.getStatusCode(), e);
     }
     log.error("No se pudo completar la llamada a {}", url, e);

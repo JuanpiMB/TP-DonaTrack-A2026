@@ -1,9 +1,9 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
-import ar.edu.utn.frba.dds.webclient.dto.CuentaGoogleNuevaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.CuentaNuevaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CuentaGoogleNuevaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.CuentaNuevaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
 import java.util.Map;

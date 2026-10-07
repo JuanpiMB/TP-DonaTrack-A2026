@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
-import ar.edu.utn.frba.dds.webclient.dto.CambioClaveForm;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CambioClaveForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import java.util.LinkedHashMap;

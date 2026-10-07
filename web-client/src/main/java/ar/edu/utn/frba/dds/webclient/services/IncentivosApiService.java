@@ -1,10 +1,10 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
-import ar.edu.utn.frba.dds.webclient.dto.InsigniaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.MetricaDonanteDTO;
-import ar.edu.utn.frba.dds.webclient.dto.MisionCumplidaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.ProgresoMisionDTO;
-import ar.edu.utn.frba.dds.webclient.dto.RankingMensualDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.InsigniaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.MetricaDonanteDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.MisionCumplidaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.ProgresoMisionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.RankingMensualDTO;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
 import java.util.List;
 import java.util.Map;

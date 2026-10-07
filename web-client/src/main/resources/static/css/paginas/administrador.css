@@ -212,6 +212,18 @@
     margin-top: auto;
 }
 
+.donacion_formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+}
+
+.donacion_formulario_estado {
+    border-top: 1px solid var(--color-borde-header);
+    padding-top: var(--espaciado-lg);
+    margin-top: var(--espaciado-sm);
+}
+
 .badge_estado_deposito {
     color: var(--color-info);
     background: var(--color-info-fondo);

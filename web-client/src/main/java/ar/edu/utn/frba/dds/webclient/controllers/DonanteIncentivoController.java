@@ -6,12 +6,14 @@ import jakarta.servlet.http.HttpSession;
 import java.util.UUID;
 import org.springframework.ui.Model;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/donante/incentivos")
+@PreAuthorize("hasAuthority('DONANTE_HUMANO')")
 @RequiredArgsConstructor
 public class DonanteIncentivoController {
 	private final IncentivoService incentivoService;

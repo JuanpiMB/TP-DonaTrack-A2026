@@ -8,147 +8,96 @@
     <h1 class="panel_titulo">Donaciones disponibles</h1>
     <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final.</p>
 
-    <ul class="donacion_lista">
-
-        <li class="donacion_tarjeta">
+    <ul class="donacion_lista" th:if="${tarjetas != null and !tarjetas.isEmpty()}">
+        <li class="donacion_tarjeta" th:each="tarjeta : ${tarjetas}">
             <div class="donacion_tarjeta_encabezado">
-                <p class="donacion_id">#DON-8472</p>
-                <span class="badge_estado badge_estado_deposito">En depósito</span>
+                <p class="donacion_id" th:text="${tarjeta.codigo}"></p>
+                <span class="badge_estado"
+                      th:classappend="${tarjeta.estadoClase}"
+                      th:text="${tarjeta.estadoTexto}"></span>
             </div>
 
-            <h2 class="donacion_titulo">Fideos secos</h2>
+            <h2 class="donacion_titulo" th:text="${tarjeta.bien}"></h2>
 
             <dl class="donacion_datos">
                 <div class="donacion_dato">
                     <dt>Donante</dt>
-                    <dd>Arcos Plateados S.A.</dd>
+                    <dd th:text="${tarjeta.donante}"></dd>
                 </div>
                 <div class="donacion_dato">
                     <dt>Cantidad</dt>
-                    <dd>100 paquetes</dd>
+                    <dd th:text="${tarjeta.cantidad}"></dd>
                 </div>
-                <div class="donacion_dato">
+                <div class="donacion_dato" th:if="${tarjeta.vencimiento != null}">
                     <dt>Vencimiento</dt>
-                    <dd>01/01/2027</dd>
+                    <dd th:text="${tarjeta.vencimiento}"></dd>
                 </div>
-            </dl>
-
-            <div class="campo_select donacion_campo">
-                <label class="campo_select_etiqueta" for="entidad_8472">Entidad beneficiaria</label>
-                <select class="campo_select_control" id="entidad_8472" name="entidad_8472">
-                    <option value="">Seleccioná una entidad…</option>
-                    <option value="1">Comedor Escobar Sonrisas — score 0.92</option>
-                    <option value="2">Escuela Rural N°10 — score 0.87</option>
-                    <option value="3">Hogar de Niños Belén — score 0.74</option>
-                </select>
-            </div>
-
-            <div class="campo_select donacion_campo">
-                <label class="campo_select_etiqueta" for="estado_8472">Estado</label>
-                <select class="campo_select_control" id="estado_8472" name="estado_8472">
-                    <option value="deposito" selected>En depósito</option>
-                    <option value="vencida">Vencida</option>
-                </select>
-            </div>
-
-            <div class="donacion_acciones">
-                <a th:href="@{/admin/donaciones/detalle}" class="boton boton_secundario">Ver detalle</a>
-                <a th:href="@{/admin/donaciones}" class="boton boton_primario">Confirmar</a>
-            </div>
-        </li>
-
-        <li class="donacion_tarjeta">
-            <div class="donacion_tarjeta_encabezado">
-                <p class="donacion_id">#DON-8471</p>
-                <span class="badge_estado badge_estado_asignada">Asignación realizada</span>
-            </div>
-
-            <h2 class="donacion_titulo">Camperas de abrigo</h2>
-
-            <dl class="donacion_datos">
-                <div class="donacion_dato">
-                    <dt>Donante</dt>
-                    <dd>Ana Pérez</dd>
-                </div>
-                <div class="donacion_dato">
-                    <dt>Cantidad</dt>
-                    <dd>25 unidades (usadas)</dd>
-                </div>
-                <div class="donacion_dato">
+                <div class="donacion_dato" th:if="${tarjeta.entidad != null}">
                     <dt>Asignada a</dt>
-                    <dd>Escuela Rural N°10</dd>
+                    <dd th:text="${tarjeta.entidad}"></dd>
                 </div>
             </dl>
 
-            <div class="campo_select donacion_campo">
-                <label class="campo_select_etiqueta" for="entidad_8471">Entidad beneficiaria</label>
-                <select class="campo_select_control" id="entidad_8471" name="entidad_8471">
-                    <option value="2" selected>Escuela Rural N°10 — score 0.91</option>
-                    <option value="1">Comedor Escobar Sonrisas — score 0.68</option>
-                    <option value="3">Hogar de Niños Belén — score 0.55</option>
-                </select>
-            </div>
+            <!-- Asignar entidad: solo mientras está en depósito y sin asignar -->
+            <th:block th:if="${tarjeta.estado == 'EN_DEPOSITO' and tarjeta.entidad == null}">
+                <form class="donacion_formulario" method="post"
+                      th:if="${tarjeta.idPropuesta != null and !tarjeta.candidatas.isEmpty()}"
+                      th:action="@{/admin/donaciones/propuestas/{id}/asignar(id=${tarjeta.idPropuesta})}">
+                    <div class="campo_select donacion_campo">
+                        <label class="campo_select_etiqueta" th:for="|entidad_${tarjeta.idResultante}|">Entidad beneficiaria</label>
+                        <select class="campo_select_control" th:id="|entidad_${tarjeta.idResultante}|" name="idEntidad" required>
+                            <option value="">Seleccioná una entidad…</option>
+                            <option th:each="candidata : ${tarjeta.candidatas}"
+                                    th:value="${candidata.idEntidad}"
+                                    th:text="|${candidata.nombre} — score ${#numbers.formatDecimal(candidata.score, 1, 2)}|"></option>
+                        </select>
+                    </div>
+                    <div class="donacion_acciones">
+                        <button type="submit" class="boton boton_primario">Asignar entidad</button>
+                    </div>
+                </form>
 
-            <div class="campo_select donacion_campo">
-                <label class="campo_select_etiqueta" for="estado_8471">Estado</label>
-                <select class="campo_select_control" id="estado_8471" name="estado_8471">
-                    <option value="asignada" selected>Asignación realizada</option>
-                    <option value="deposito">En depósito</option>
-                    <option value="vencida">Vencida</option>
-                </select>
-            </div>
-
-            <div class="donacion_acciones">
-                <a th:href="@{/admin/donaciones/detalle}" class="boton boton_secundario">Ver detalle</a>
-                <a th:href="@{/admin/donaciones}" class="boton boton_primario">Confirmar</a>
-            </div>
-        </li>
-
-        <li class="donacion_tarjeta">
-            <div class="donacion_tarjeta_encabezado">
-                <p class="donacion_id">#DON-8469</p>
-                <span class="badge_estado badge_estado_vencida">Vencida</span>
-            </div>
-
-            <h2 class="donacion_titulo">Tomate en tetra-pack</h2>
-
-            <dl class="donacion_datos">
-                <div class="donacion_dato">
-                    <dt>Donante</dt>
-                    <dd>Pastas del Sur S.R.L.</dd>
+                <div class="campo_select donacion_campo"
+                     th:unless="${tarjeta.idPropuesta != null and !tarjeta.candidatas.isEmpty()}">
+                    <label class="campo_select_etiqueta" th:for="|entidad_${tarjeta.idResultante}|">Entidad beneficiaria</label>
+                    <select class="campo_select_control" th:id="|entidad_${tarjeta.idResultante}|" disabled>
+                        <option value="">Todavía no se calcularon las entidades candidatas</option>
+                    </select>
                 </div>
-                <div class="donacion_dato">
-                    <dt>Cantidad</dt>
-                    <dd>50 unidades</dd>
+            </th:block>
+
+            <!-- Cambiar estado: solo los cambios que el admin puede hacer a mano -->
+            <form class="donacion_formulario donacion_formulario_estado" method="post"
+                  th:unless="${tarjeta.estados.isEmpty()}"
+                  th:action="@{/admin/donaciones/{id}/estado(id=${tarjeta.idResultante})}">
+                <div class="campo_select donacion_campo">
+                    <label class="campo_select_etiqueta" th:for="|estado_${tarjeta.idResultante}|">Cambiar estado a</label>
+                    <select class="campo_select_control" th:id="|estado_${tarjeta.idResultante}|" name="estado" required>
+                        <option value="">Seleccioná un estado…</option>
+                        <option th:each="estado : ${tarjeta.estados}"
+                                th:value="${estado.name()}"
+                                th:text="${estado.texto}"></option>
+                    </select>
                 </div>
-                <div class="donacion_dato">
-                    <dt>Vencimiento</dt>
-                    <dd>10/08/2026</dd>
+                <div class="campo_texto donacion_campo">
+                    <label class="campo_texto_etiqueta" th:for="|motivo_${tarjeta.idResultante}|">
+                        Motivo <span class="campo_texto_opcional">(obligatorio si pasa a Vencida)</span>
+                    </label>
+                    <input class="campo_texto_control" type="text" name="motivo" maxlength="255"
+                           th:id="|motivo_${tarjeta.idResultante}|">
                 </div>
-            </dl>
-
-            <div class="campo_select donacion_campo">
-                <label class="campo_select_etiqueta" for="entidad_8469">Entidad beneficiaria</label>
-                <select class="campo_select_control" id="entidad_8469" name="entidad_8469" disabled>
-                    <option value="">No asignable — donación vencida</option>
-                </select>
-            </div>
-
-            <div class="campo_select donacion_campo">
-                <label class="campo_select_etiqueta" for="estado_8469">Estado</label>
-                <select class="campo_select_control" id="estado_8469" name="estado_8469">
-                    <option value="vencida" selected>Vencida</option>
-                    <option value="deposito">En depósito</option>
-                </select>
-            </div>
-
-            <div class="donacion_acciones">
-                <a th:href="@{/admin/donaciones/detalle}" class="boton boton_secundario">Ver detalle</a>
-                <a th:href="@{/admin/donaciones}" class="boton boton_primario">Confirmar</a>
-            </div>
+                <div class="donacion_acciones">
+                    <button type="submit" class="boton boton_secundario">Cambiar estado</button>
+                </div>
+            </form>
         </li>
 
     </ul>
+
+    <div class="estado_vacio" th:if="${tarjetas != null and tarjetas.isEmpty()}">
+        <p class="estado_vacio_titulo">No hay donaciones cargadas</p>
+        <p class="estado_vacio_texto">Cuando se registre una donación, sus partes van a aparecer acá para asignarlas.</p>
+    </div>
 
 </th:block>
 
