@@ -1,9 +1,9 @@
 package ar.edu.utn.frba.dds.webclient.controllers;
 
-import ar.edu.utn.frba.dds.webclient.dto.CambioClaveForm;
-import ar.edu.utn.frba.dds.webclient.dto.RegistroForm;
-import ar.edu.utn.frba.dds.webclient.dto.RegistroGoogle;
-import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CambioClaveForm;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroForm;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroGoogle;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.AutenticacionApiService;

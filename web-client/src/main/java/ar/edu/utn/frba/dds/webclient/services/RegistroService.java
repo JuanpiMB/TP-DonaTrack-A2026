@@ -1,12 +1,12 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
-import ar.edu.utn.frba.dds.webclient.dto.ContactoDTO;
-import ar.edu.utn.frba.dds.webclient.dto.CuentaGoogleNuevaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.CuentaNuevaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.DonanteNuevoDTO;
-import ar.edu.utn.frba.dds.webclient.dto.EntidadNuevaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.PerfilDeContactoDTO;
-import ar.edu.utn.frba.dds.webclient.dto.RegistroForm;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.ContactoDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CuentaGoogleNuevaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.CuentaNuevaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteNuevoDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.EntidadNuevaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.PerfilDeContactoDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import java.time.LocalDate;

@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
-import ar.edu.utn.frba.dds.webclient.dto.CamionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import java.util.LinkedHashMap;
 import java.util.List;

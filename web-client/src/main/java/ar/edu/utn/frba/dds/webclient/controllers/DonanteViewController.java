@@ -30,12 +30,6 @@ public class DonanteViewController {
     return "donante/entidades";
   }
 
-  @GetMapping("/incentivos")
-  @PreAuthorize("hasAuthority('DONANTE_HUMANO')")
-  public String incentivos() {
-    return "donante/incentivos";
-  }
-
   @GetMapping("/seguimiento")
   public String seguimiento() {
     return "donante/seguimiento";

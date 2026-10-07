@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.config;
 
-import ar.edu.utn.frba.dds.webclient.dto.RegistroGoogle;
-import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroGoogle;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.AutenticacionApiService;
 import ar.edu.utn.frba.dds.webclient.services.SesionService;

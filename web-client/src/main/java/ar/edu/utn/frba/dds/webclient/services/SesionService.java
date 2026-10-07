@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
-import ar.edu.utn.frba.dds.webclient.dto.TokensDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.utils.JwtClaimsReader;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpSession;
