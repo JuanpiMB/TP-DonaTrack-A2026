@@ -7,524 +7,244 @@
 
   <h1 class="panel_titulo">Misiones e insignias</h1>
   <p class="panel_bajada">
-    En qué categoría estás, qué misión tenés en curso y qué insignias llevás ganadas.
+    Qué misión tenés en curso, qué insignias llevás ganadas y cómo venís en el ranking.
   </p>
 
-  <section class="tablero_bloque tablero_aviso" aria-labelledby="titulo_categoria">
-    <h2 class="tablero_bloque_titulo" id="titulo_categoria">Tu categoría</h2>
-
-    <ol class="incentivos_categorias">
-      <li class="incentivos_categoria incentivos_categoria_lograda">
-        <svg class="incentivos_categoria_icono" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="m8 12.5 2.5 2.5 5-5"/>
-        </svg>
-        Colaborador
-      </li>
-
-      <li class="incentivos_categoria incentivos_categoria_actual">
-        <svg class="incentivos_categoria_icono" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="9" r="5"/>
-          <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
-        </svg>
-        Sostenedor · tu categoría actual
-      </li>
-
-      <li class="incentivos_categoria">
-        <svg class="incentivos_categoria_icono" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="5" y="10" width="14" height="10" rx="1.5"/>
-          <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
-        </svg>
-        Transformador
-      </li>
-    </ol>
-
-    <div class="barra_progreso">
-      <div class="barra_progreso_encabezado">
-        <span class="barra_progreso_rotulo">Hacia Transformador</span>
-        <span class="barra_progreso_valor">3 de 5 misiones</span>
-      </div>
-      <progress class="barra_progreso_control" value="3" max="5"
-                aria-label="Hacia la categoría Transformador: 3 de 5 misiones"></progress>
+  <div class="banner" role="alert" th:if="${mensaje != null}"
+       th:classappend="${tipoMensaje == 'error'} ? 'banner_error' : 'banner_exito'">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus incentivos</p>
     </div>
+  </div>
 
-    <p class="incentivos_nota">
-      Tu categoría se muestra públicamente junto a tu nombre en el ranking mensual y en la
-      galería de donaciones entregadas.
-    </p>
-  </section>
-
-  <section class="incentivos_mision" aria-labelledby="titulo_mision">
+  <!-- ===== MISIÓN EN CURSO ===== -->
+  <section class="incentivos_mision" aria-labelledby="titulo_mision" th:if="${misionActiva != null}">
     <p class="incentivos_mision_rotulo">Misión en curso</p>
-    <h2 class="incentivos_mision_titulo" id="titulo_mision">Racha solidaria de 6 meses</h2>
-    <p class="incentivos_mision_texto">
-      Registrá al menos una donación por mes durante 6 meses seguidos. Al completarla vas a
-      ganar la insignia <strong>Racha de 6 meses</strong>.
-    </p>
+    <h2 class="incentivos_mision_titulo" id="titulo_mision"
+        th:text="${misionActiva.titulo}">Misión</h2>
+    <p class="incentivos_mision_texto" th:text="${misionActiva.descripcion}">Descripción</p>
 
     <div class="barra_progreso incentivos_mision_barra">
       <div class="barra_progreso_encabezado">
         <span class="barra_progreso_rotulo">Progreso</span>
-        <span class="barra_progreso_valor">4 de 6 meses</span>
+        <span class="barra_progreso_valor"
+              th:text="|${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|">0 de 0</span>
       </div>
-      <progress class="barra_progreso_control" value="4" max="6"
-                aria-label="Racha solidaria: 4 de 6 meses completados"></progress>
+      <progress class="barra_progreso_control"
+                th:value="${misionActiva.objetivosActuales}"
+                th:max="${misionActiva.objetivoMision}"
+                th:aria-label="|${misionActiva.titulo}: ${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|"></progress>
     </div>
 
-    <p class="incentivos_mision_falta">Te faltan 2 meses para completarla.</p>
-
-    <div class="banner banner_exito incentivos_mision_aviso" role="status">
-      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="m8 12.5 2.5 2.5 5-5"/>
-      </svg>
-      <div class="banner_contenido">
-        <p class="banner_titulo">Tu racha sigue en pie</p>
-        <p class="banner_texto">
-          Si pasás un mes entero sin registrar donaciones, la racha vuelve a cero. En agosto
-          ya registraste 4 donaciones, así que estás cubierta.
-        </p>
-      </div>
-    </div>
+    <p class="incentivos_mision_falta" th:unless="${misionActiva.completada}"
+       th:text="|Te faltan ${misionActiva.restante} para completarla.|">Te faltan…</p>
+    <p class="incentivos_mision_falta" th:if="${misionActiva.completada}">
+      ¡Ya la completaste!
+    </p>
   </section>
 
-  <section class="panel_seccion" aria-labelledby="titulo_resumen">
+  <section class="incentivos_mision" th:if="${misionActiva == null and mensaje == null}">
+    <p class="incentivos_mision_texto">No tenés ninguna misión en curso.</p>
+  </section>
+
+  <!-- ===== TU RESUMEN ===== -->
+  <section class="panel_seccion" aria-labelledby="titulo_resumen" th:if="${metricas != null}">
     <h2 class="panel_seccion_titulo" id="titulo_resumen">Tu resumen</h2>
 
     <ul class="metrica_lista">
       <li class="metrica">
-        <p class="metrica_valor">5</p>
-        <p class="metrica_rotulo">Misiones cumplidas</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">1 más que en julio</p>
+        <p class="metrica_valor" th:text="${metricas.totalHistorico}">0</p>
+        <p class="metrica_rotulo">Donaciones registradas</p>
       </li>
-
       <li class="metrica">
-        <p class="metrica_valor">5</p>
-        <p class="metrica_rotulo">Insignias obtenidas</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">1 más que en julio</p>
+        <p class="metrica_valor" th:text="${metricas.totalPeriodoActual}">0</p>
+        <p class="metrica_rotulo">Donaciones este período</p>
       </li>
-
       <li class="metrica">
-        <p class="metrica_valor">4</p>
-        <p class="metrica_rotulo">Meses de racha activa</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">1 más que en julio</p>
+        <p class="metrica_valor" th:text="${metricas.organizacionesAyudadas}">0</p>
+        <p class="metrica_rotulo">Entidades ayudadas</p>
       </li>
-
       <li class="metrica">
-        <p class="metrica_valor">7.º</p>
-        <p class="metrica_rotulo">Puesto en el ranking de agosto</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">Subiste 2 puestos</p>
+        <p class="metrica_valor" th:text="|${metricas.posicionRanking}.º|">0.º</p>
+        <p class="metrica_rotulo">Puesto en el ranking</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== DONACIONES POR PERÍODO ===== -->
+  <section class="panel_seccion" aria-labelledby="titulo_historico"
+           th:if="${metricas != null and not #lists.isEmpty(metricas.historicoPorPeriodo)}">
+    <h2 class="panel_seccion_titulo" id="titulo_historico">Donaciones por mes</h2>
+
+    <ul class="grafico_barras">
+      <li class="grafico_barras_fila" th:each="periodo : ${metricas.historicoPorPeriodo}">
+        <span class="grafico_barras_periodo"
+              th:text="|${periodo.mes}/${periodo.anio}|">00/0000</span>
+        <progress class="grafico_barras_barra"
+                  th:value="${periodo.totalDonaciones}"
+                  th:max="${topeDonaciones}"
+                  th:aria-label="|${periodo.mes}/${periodo.anio}: ${periodo.totalDonaciones} donaciones|"></progress>
+        <span class="grafico_barras_valor" th:text="${periodo.totalDonaciones}">0</span>
       </li>
     </ul>
   </section>
 
   <div class="tablero">
-
     <div class="tablero_principal">
 
+      <!-- ===== CAMINO DE MISIONES ===== -->
       <section aria-labelledby="titulo_camino">
         <div class="tablero_seccion_encabezado">
           <h2 class="tablero_seccion_titulo" id="titulo_camino">Camino de misiones</h2>
         </div>
-        <p class="incentivos_nota">
-          Las misiones se completan en orden: al terminar una se desbloquea la siguiente.
+
+        <ol class="linea_tiempo">
+          <li class="linea_tiempo_item linea_tiempo_item_cumplido"
+              th:each="mision : ${misionesCompletadas}">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 12.5 4 4 8-8"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo" th:text="${mision.titulo}">Misión</h3>
+              <p class="linea_tiempo_texto" th:text="${mision.descripcion}">Descripción</p>
+              <p class="linea_tiempo_meta">
+                Cumplida el
+                <time th:datetime="${#temporals.format(mision.fechaCumplimiento, 'yyyy-MM-dd')}"
+                      th:text="${#temporals.format(mision.fechaCumplimiento, 'dd/MM/yyyy')}">00/00/0000</time>
+                · Insignia obtenida
+              </p>
+            </div>
+          </li>
+
+          <li class="linea_tiempo_item linea_tiempo_item_actual" th:if="${misionActiva != null}">
+            <span class="linea_tiempo_marca">
+              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+            </span>
+            <div class="linea_tiempo_cuerpo">
+              <h3 class="linea_tiempo_titulo" th:text="${misionActiva.titulo}">Misión</h3>
+              <p class="linea_tiempo_texto" th:text="${misionActiva.descripcion}">Descripción</p>
+
+              <div class="barra_progreso linea_tiempo_progreso">
+                <div class="barra_progreso_encabezado">
+                  <span class="barra_progreso_rotulo">En curso</span>
+                  <span class="barra_progreso_valor"
+                        th:text="|${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|">0 de 0</span>
+                </div>
+                <progress class="barra_progreso_control"
+                          th:value="${misionActiva.objetivosActuales}"
+                          th:max="${misionActiva.objetivoMision}"></progress>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <p class="estado_vacio"
+           th:if="${#lists.isEmpty(misionesCompletadas) and misionActiva == null}">
+          Todavía no completaste ninguna misión.
         </p>
-
-        <details class="incentivos_grupo">
-          <summary class="incentivos_grupo_titulo">
-            <span class="incentivos_grupo_nombre">Colaborador</span>
-            <span class="incentivos_grupo_estado">2 de 2 · Completada</span>
-            <svg class="incentivos_grupo_icono" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </summary>
-
-          <div class="incentivos_grupo_cuerpo">
-            <ol class="linea_tiempo">
-              <li class="linea_tiempo_item linea_tiempo_item_cumplido">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 12.5 4 4 8-8"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Primera donación</h3>
-                  <p class="linea_tiempo_texto">
-                    Registrá tu primera donación en el depósito.
-                  </p>
-                  <p class="linea_tiempo_meta">
-                    Cumplida el <time datetime="2026-03-12">12/03/2026</time> · Insignia obtenida
-                  </p>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_cumplido">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 12.5 4 4 8-8"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Hábil donadora</h3>
-                  <p class="linea_tiempo_texto">
-                    Registrá una donación de más de 20 bienes en una sola entrega.
-                  </p>
-                  <p class="linea_tiempo_meta">
-                    Cumplida el <time datetime="2026-04-08">08/04/2026</time> · Insignia obtenida
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="incentivos_grupo" open>
-          <summary class="incentivos_grupo_titulo">
-            <span class="incentivos_grupo_nombre">Sostenedor</span>
-            <span class="incentivos_grupo_estado">3 de 5 · En curso</span>
-            <svg class="incentivos_grupo_icono" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </summary>
-
-          <div class="incentivos_grupo_cuerpo">
-            <ol class="linea_tiempo">
-              <li class="linea_tiempo_item linea_tiempo_item_cumplido">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 12.5 4 4 8-8"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Tres categorías</h3>
-                  <p class="linea_tiempo_texto">
-                    Doná bienes de 3 categorías distintas.
-                  </p>
-                  <p class="linea_tiempo_meta">
-                    Cumplida el <time datetime="2026-05-20">20/05/2026</time> · Insignia obtenida
-                  </p>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_cumplido">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 12.5 4 4 8-8"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Racha de 3 meses</h3>
-                  <p class="linea_tiempo_texto">
-                    Registrá al menos una donación por mes durante 3 meses seguidos.
-                  </p>
-                  <p class="linea_tiempo_meta">
-                    Cumplida el <time datetime="2026-06-30">30/06/2026</time> · Insignia obtenida
-                  </p>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_cumplido">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 12.5 4 4 8-8"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">10 entregas exitosas</h3>
-                  <p class="linea_tiempo_texto">
-                    Lográ que 10 de tus donaciones sean recibidas por una entidad beneficiaria.
-                  </p>
-                  <p class="linea_tiempo_meta">
-                    Cumplida el <time datetime="2026-08-02">02/08/2026</time> · Insignia obtenida
-                  </p>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_actual">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Racha de 6 meses</h3>
-                  <p class="linea_tiempo_texto">
-                    Registrá al menos una donación por mes durante 6 meses seguidos.
-                  </p>
-
-                  <div class="barra_progreso linea_tiempo_progreso">
-                    <div class="barra_progreso_encabezado">
-                      <span class="barra_progreso_rotulo">En curso</span>
-                      <span class="barra_progreso_valor">4 de 6 meses</span>
-                    </div>
-                    <progress class="barra_progreso_control" value="4" max="6"
-                              aria-label="Racha de 6 meses: 4 de 6 completados"></progress>
-                  </div>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="5" y="10" width="14" height="10" rx="1.5"/>
-                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Gran donación</h3>
-                  <p class="linea_tiempo_texto">
-                    Registrá una donación de más de 100 bienes en una sola entrega.
-                  </p>
-                  <p class="linea_tiempo_meta">Se desbloquea al completar la misión anterior</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </details>
-
-        <details class="incentivos_grupo">
-          <summary class="incentivos_grupo_titulo">
-            <span class="incentivos_grupo_nombre">Transformador</span>
-            <span class="incentivos_grupo_estado">0 de 3 · Bloqueada</span>
-            <svg class="incentivos_grupo_icono" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
-          </summary>
-
-          <div class="incentivos_grupo_cuerpo">
-            <ol class="linea_tiempo">
-              <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="5" y="10" width="14" height="10" rx="1.5"/>
-                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Racha de 12 meses</h3>
-                  <p class="linea_tiempo_texto">
-                    Registrá al menos una donación por mes durante un año entero.
-                  </p>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="5" y="10" width="14" height="10" rx="1.5"/>
-                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">Cinco categorías</h3>
-                  <p class="linea_tiempo_texto">
-                    Doná bienes de 5 categorías distintas.
-                  </p>
-                </div>
-              </li>
-
-              <li class="linea_tiempo_item linea_tiempo_item_bloqueado">
-                <span class="linea_tiempo_marca">
-                  <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="5" y="10" width="14" height="10" rx="1.5"/>
-                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/>
-                  </svg>
-                </span>
-                <div class="linea_tiempo_cuerpo">
-                  <h3 class="linea_tiempo_titulo">50 entregas exitosas</h3>
-                  <p class="linea_tiempo_texto">
-                    Lográ que 50 de tus donaciones sean recibidas por una entidad beneficiaria.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </details>
       </section>
 
     </div>
 
     <div class="tablero_lateral">
 
+      <!-- ===== INSIGNIAS ===== -->
       <section class="tablero_bloque" aria-labelledby="titulo_insignias">
         <h2 class="tablero_bloque_titulo" id="titulo_insignias">Tus insignias</h2>
 
         <ul class="insignia_lista">
-          <li class="insignia">
+          <li class="insignia" th:each="insignia : ${insignias}"
+              th:classappend="${insignia.esVisible} ? '' : 'insignia_bloqueada'">
             <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Primera donación</span>
-            <span class="insignia_fecha">03/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Hábil donadora</span>
-            <span class="insignia_fecha">04/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Tres categorías</span>
-            <span class="insignia_fecha">05/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Racha de 3 meses</span>
-            <span class="insignia_fecha">06/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">10 entregas exitosas</span>
-            <span class="insignia_fecha">08/2026</span>
-          </li>
-
-          <li class="insignia insignia_bloqueada">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Racha de 6 meses</span>
-            <span class="insignia_fecha">Bloqueada</span>
+            <span class="insignia_nombre" th:text="${insignia.nombre}"
+                  th:title="${insignia.descripcion}">Insignia</span>
+            <span class="insignia_fecha"
+                  th:text="${#temporals.format(insignia.fechaObtencion, 'MM/yyyy')}">00/0000</span>
           </li>
         </ul>
 
-        <div class="banner banner_exito incentivos_guardado" id="preferencias-guardadas" role="status">
-          <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="m8 12.5 2.5 2.5 5-5"/>
-          </svg>
-          <div class="banner_contenido">
-            <p class="banner_titulo">Preferencias guardadas</p>
-            <p class="banner_texto">
-              Los cambios ya están activos en tu perfil público.
-            </p>
-          </div>
-        </div>
+        <p class="estado_vacio" th:if="${#lists.isEmpty(insignias)}">
+          Todavía no ganaste insignias.
+        </p>
 
-        <form class="incentivos_visibilidad" action="#preferencias-guardadas" method="get">
-          <p class="incentivos_visibilidad_titulo">Qué se muestra y qué se publica</p>
+        <!-- Visibilidad: una por insignia, como lo espera el backend -->
+        <div class="incentivos_visibilidad" th:unless="${#lists.isEmpty(insignias)}">
+          <p class="incentivos_visibilidad_titulo">Qué se muestra en tu perfil público</p>
 
-          <label class="campo_opcion" for="visibles">
-            <input class="campo_opcion_control" type="checkbox" id="visibles" name="visibles" checked>
-            <span class="campo_opcion_texto">
-              Mostrar mis insignias en mi perfil público
-            </span>
-          </label>
-
-          <label class="campo_opcion" for="difusion">
-            <input class="campo_opcion_control" type="checkbox" id="difusion" name="difusion" checked>
-            <span class="campo_opcion_texto">
-              Publicar en redes cuando gane una insignia nueva
-            </span>
-          </label>
+          <form th:each="insignia : ${insignias}" method="post"
+                th:action="@{/donante/incentivos/insignias/{id}/visibilidad(id=${insignia.insigniaId})}">
+            <input type="hidden" name="esVisible" th:value="${!insignia.esVisible}">
+            <button class="boton boton_secundario" type="submit"
+                    th:text="${insignia.esVisible
+                              ? 'Ocultar ' + insignia.nombre
+                              : 'Mostrar ' + insignia.nombre}">Ocultar</button>
+          </form>
 
           <p class="incentivos_nota">
-            Si dejás activada la publicación, DonaTrack va a compartir una imagen de la
-            insignia mencionando tu nombre de cuenta. Nunca se publican tu documento, tu
-            dirección ni tus medios de contacto.
+            Las insignias visibles se muestran junto a tu nombre en el ranking mensual
+            y en la galería de donaciones entregadas.
           </p>
-
-          <button class="boton boton_primario" type="submit">Guardar preferencias</button>
-        </form>
+        </div>
       </section>
 
     </div>
   </div>
 
-  <section class="panel_seccion" aria-labelledby="titulo_ranking">
-    <h2 class="panel_seccion_titulo" id="titulo_ranking">Ranking de agosto</h2>
+  <!-- ===== RANKING ===== -->
+  <section class="panel_seccion" aria-labelledby="titulo_ranking" th:if="${ranking != null}">
+    <h2 class="panel_seccion_titulo" id="titulo_ranking"
+        th:text="|Ranking de ${ranking.mes}/${ranking.anio}|">Ranking</h2>
     <p class="incentivos_nota">
-      Se calcula por la cantidad de misiones cumplidas durante el mes, sin importar la
-      categoría. Cierra el último día de agosto.
+      Se calcula por la cantidad de misiones cumplidas durante el mes.
     </p>
 
-    <div class="ranking">
+    <div class="ranking" th:with="propio=${session.idDominio}">
       <ol class="ranking_podio">
-        <li class="ranking_puesto ranking_puesto_primero">
-          <span class="ranking_medalla" aria-hidden="true">1</span>
+        <li class="ranking_puesto"
+            th:each="entrada : ${ranking.entradas}"
+            th:if="${entrada.posicion <= 3}"
+            th:classappend="${entrada.posicion == 1} ? 'ranking_puesto_primero' : ''">
+          <span class="ranking_medalla" aria-hidden="true" th:text="${entrada.posicion}">0</span>
           <span class="ranking_persona">
-            <span class="ranking_nombre">Lucía Fernández</span>
-            <span class="ranking_categoria">Transformador</span>
-            <span class="ranking_misiones">4 misiones cumplidas</span>
-          </span>
-        </li>
-
-        <li class="ranking_puesto">
-          <span class="ranking_medalla" aria-hidden="true">2</span>
-          <span class="ranking_persona">
-            <span class="ranking_nombre">Diego Ramírez</span>
-            <span class="ranking_categoria">Transformador</span>
-            <span class="ranking_misiones">3 misiones cumplidas</span>
-          </span>
-        </li>
-
-        <li class="ranking_puesto">
-          <span class="ranking_medalla" aria-hidden="true">3</span>
-          <span class="ranking_persona">
-            <span class="ranking_nombre">Paula Antúnez</span>
-            <span class="ranking_categoria">Sostenedor</span>
-            <span class="ranking_misiones">3 misiones cumplidas</span>
+            <span class="ranking_nombre"
+                  th:text="${entrada.donanteId.toString() == propio} ? 'Vos' : 'Persona donante'">Persona donante</span>
+            <span class="ranking_misiones"
+                  th:text="|${entrada.cantidadMisionesCumplidas} misiones cumplidas|">0 misiones</span>
           </span>
         </li>
       </ol>
 
-      <div class="ranking_tabla_contenedor">
+      <div class="ranking_tabla_contenedor"
+           th:if="${#lists.size(ranking.entradas) > 3}">
         <table class="ranking_tabla">
-          <caption>Posiciones 4 a 10</caption>
+          <caption>Resto de las posiciones</caption>
           <thead>
-            <tr>
-              <th class="ranking_tabla_puesto" scope="col">Puesto</th>
-              <th scope="col">Persona donante</th>
-              <th scope="col">Categoría</th>
-              <th class="ranking_tabla_numero" scope="col">Misiones</th>
-            </tr>
+          <tr>
+            <th class="ranking_tabla_puesto" scope="col">Puesto</th>
+            <th scope="col">Persona donante</th>
+            <th class="ranking_tabla_numero" scope="col">Misiones</th>
+          </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="ranking_tabla_puesto">4</td>
-              <td>Martín Sosa</td>
-              <td>Sostenedor</td>
-              <td class="ranking_tabla_numero">2</td>
-            </tr>
-            <tr>
-              <td class="ranking_tabla_puesto">5</td>
-              <td>Carla Bianchi</td>
-              <td>Sostenedor</td>
-              <td class="ranking_tabla_numero">2</td>
-            </tr>
-            <tr>
-              <td class="ranking_tabla_puesto">6</td>
-              <td>Julián Ferreyra</td>
-              <td>Colaborador</td>
-              <td class="ranking_tabla_numero">2</td>
-            </tr>
-            <tr class="ranking_fila_propia">
-              <td class="ranking_tabla_puesto">7</td>
-              <td>María Elena García (vos)</td>
-              <td>Sostenedor</td>
-              <td class="ranking_tabla_numero">1</td>
-            </tr>
-            <tr>
-              <td class="ranking_tabla_puesto">8</td>
-              <td>Noelia Quiroga</td>
-              <td>Colaborador</td>
-              <td class="ranking_tabla_numero">1</td>
-            </tr>
-            <tr>
-              <td class="ranking_tabla_puesto">9</td>
-              <td>Tomás Aguirre</td>
-              <td>Colaborador</td>
-              <td class="ranking_tabla_numero">1</td>
-            </tr>
-            <tr>
-              <td class="ranking_tabla_puesto">10</td>
-              <td>Sofía Medina</td>
-              <td>Colaborador</td>
-              <td class="ranking_tabla_numero">1</td>
-            </tr>
+          <tr th:each="entrada : ${ranking.entradas}" th:if="${entrada.posicion > 3}"
+              th:classappend="${entrada.donanteId.toString() == propio} ? 'ranking_fila_propia' : ''">
+            <td class="ranking_tabla_puesto" th:text="${entrada.posicion}">0</td>
+            <td th:text="${entrada.donanteId.toString() == propio} ? 'Vos' : 'Persona donante'">Persona donante</td>
+            <td class="ranking_tabla_numero" th:text="${entrada.cantidadMisionesCumplidas}">0</td>
+          </tr>
           </tbody>
         </table>
       </div>
     </div>
+  </section>
+
+  <section class="panel_seccion" th:if="${ranking == null and mensaje == null}">
+    <h2 class="panel_seccion_titulo">Ranking mensual</h2>
+    <p class="estado_vacio">Todavía no se generó ningún ranking.</p>
   </section>
 
 </th:block>
