@@ -13,17 +13,6 @@
 <body class="landing">
 <header class="header" id="header">
   <div class="header_contenido">
-    <button class="header_hamburguesa" aria-label="Abrir menú" id="btn-menu"
-            aria-expanded="false" aria-controls="nav-principal">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true">
-        <line x1="4" y1="6" x2="20" y2="6"></line>
-        <line x1="4" y1="12" x2="20" y2="12"></line>
-        <line x1="4" y1="18" x2="20" y2="18"></line>
-      </svg>
-    </button>
-
     <div class="header_marca">
       <img class="header_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
       <div class="header_marca-texto">
@@ -57,7 +46,7 @@
 
   <div class="heroe_escena">
     <img class="heroe_mano" th:src="@{/img/manos-izq.png}" width="1256" height="456" alt="">
-    <a class="heroe_accion" href="#como-funciona">
+    <a class="heroe_accion" th:href="@{/registro}">
       Doná ahora
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -68,7 +57,7 @@
     <img class="heroe_mano" th:src="@{/img/manos-der.png}" width="1260" height="456" alt="">
   </div>
 
-  <a class="heroe_bajar" href="#impacto" aria-label="Ver el impacto de este mes">
+  <a class="heroe_bajar" href="#impacto" aria-label="Ver el impacto del último mes">
     <svg class="heroe_bajar_icono" viewBox="0 0 24 24" aria-hidden="true">
       <path d="m6 9 6 6 6-6"></path>
     </svg>
@@ -78,8 +67,8 @@
 <section class="impacto" id="impacto">
   <div class="impacto-titulo">
     <div>
-      <p class="impacto-etiqueta">AGOSTO 2026 · DATOS VERIFICADOS</p>
-      <h2 class="impacto-h2">EL IMPACTO DE ESTE MES</h2>
+      <p class="impacto-etiqueta">ÚLTIMOS 30 DÍAS · DATOS VERIFICADOS</p>
+      <h2 class="impacto-h2">EL IMPACTO DEL ÚLTIMO MES</h2>
     </div>
     <a th:href="@{/galeria}" class="impacto-galeria">Ver galería completa
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -94,53 +83,68 @@
   <dl class="estadisticas">
     <div class="estadisticas-card">
       <dt class="estadisticas-titulo">BIENES ENTREGADOS</dt>
-      <dd class="estadisticas-valor">1.284</dd>
+      <dd class="estadisticas-valor"
+          th:text="${#numbers.formatInteger(impacto.bienesEntregados, 1, 'POINT')}">1.284</dd>
     </div>
     <div class="estadisticas-card">
       <dt class="estadisticas-titulo">ENTIDADES ALCANZADAS</dt>
-      <dd class="estadisticas-valor">37</dd>
+      <dd class="estadisticas-valor"
+          th:text="${#numbers.formatInteger(impacto.entidadesAlcanzadas, 1, 'POINT')}">37</dd>
     </div>
     <div class="estadistica-destacada">
       <dt class="estadisticas-titulo">CON CONSTANCIA FOTOGRÁFICA</dt>
-      <dd class="estadisticas-valor">100%</dd>
+      <dd class="estadisticas-valor"
+          th:text="${impacto.porcentajeConFoto != null} ? |${impacto.porcentajeConFoto}%| : '—'">93%</dd>
     </div>
   </dl>
 
-  <div class="galeria-entregas">
-    <div class="galeria-card galeria-card--grande">
-      <img class="galeria-card__foto" th:src="@{/img/entrega-alimentos.jpg}"
-           width="1200" height="800" loading="lazy"
-           alt="Manos con guantes clasifican latas de conserva, bananas y paquetes de alimentos sobre una mesa de acopio.">
-      <div class="galeria-card__overlay">
-        <span class="galeria-card__badge">ENTREGADA</span>
-        <p class="galeria-card__titulo-entrega">240 kg de alimentos no perecederos</p>
-        <p class="galeria-card__lugar">Comedor Escolar Centro, Avellaneda · 6 agosto 2026</p>
-      </div>
-    </div>
+  <p class="impacto-aviso" role="status" th:if="${impacto.conError}">
+    No pudimos cargar las entregas. Probá de nuevo en unos minutos.
+  </p>
+  <p class="impacto-aviso"
+     role="status"
+     th:if="${!impacto.conError and impacto.cantidadEntregas == 0}">
+    En los últimos 30 días no hubo entregas confirmadas.
+  </p>
 
-    <div class="galeria-stack">
-      <div class="galeria-card galeria-card--chica">
-        <img class="galeria-card__foto" th:src="@{/img/entrega-abrigo.jpg}"
-             width="1200" height="800" loading="lazy"
-             alt="Manoplas, gorros y bolsos de lana tejidos a mano, colgados en hileras de colores.">
-        <div class="galeria-card__overlay">
-          <p class="galeria-card__titulo-entrega">55 camperas de abrigo</p>
-          <p class="galeria-card__lugar">Refugio Norte, San Isidro</p>
+  <div class="galeria-entregas"
+       th:if="${not #lists.isEmpty(impacto.destacadas)}"
+       th:classappend="${#lists.size(impacto.destacadas) == 1} ? 'galeria-entregas--una'"
+       th:with="destacadas=${impacto.destacadas}">
+    <th:block th:switch="${#lists.size(destacadas)}">
+      <th:block th:case="3">
+        <div th:replace="~{this :: destacada(${destacadas[0]}, true)}"></div>
+        <div class="galeria-stack">
+          <div th:replace="~{this :: destacada(${destacadas[1]}, false)}"></div>
+          <div th:replace="~{this :: destacada(${destacadas[2]}, false)}"></div>
         </div>
-      </div>
-
-      <!-- Card inferior derecha -->
-      <div class="galeria-card galeria-card--chica">
-        <img class="galeria-card__foto" th:src="@{/img/entrega-mobiliario.jpg}"
-             width="1200" height="800" loading="lazy"
-             alt="Aula con hileras de bancos de madera y sillas metálicas frente a una pared verde con un árbol pintado.">
-        <div class="galeria-card__overlay">
-          <p class="galeria-card__titulo-entrega">30 sillas y 8 mesas</p>
-          <p class="galeria-card__lugar">Escuela Rural Nº 14, La Matanza</p>
-        </div>
-      </div>
-    </div>
+      </th:block>
+      <th:block th:case="2">
+        <div th:replace="~{this :: destacada(${destacadas[0]}, false)}"></div>
+        <div th:replace="~{this :: destacada(${destacadas[1]}, false)}"></div>
+      </th:block>
+      <th:block th:case="*">
+        <div th:replace="~{this :: destacada(${destacadas[0]}, true)}"></div>
+      </th:block>
+    </th:block>
   </div>
+
+  <th:block th:if="${false}">
+    <div th:fragment="destacada(destacada, grande)"
+         class="galeria-card"
+         th:classappend="${grande} ? 'galeria-card--grande' : 'galeria-card--chica'">
+      <img class="galeria-card__foto"
+           th:src="@{${destacada.foto}}"
+           width="1200" height="800" loading="lazy"
+           th:alt="|Foto de la entrega a ${destacada.entidad}|">
+      <div class="galeria-card__overlay">
+        <span class="galeria-card__badge" th:if="${grande}">ENTREGADA</span>
+        <p class="galeria-card__titulo-entrega" th:text="${destacada.titulo}">240 · Alimentos no perecederos</p>
+        <p class="galeria-card__lugar"
+           th:text="|${destacada.entidad} · ${#temporals.format(destacada.fechaRecepcion, 'dd/MM/yyyy')}|">Comedor Escolar Centro · 06/10/2026</p>
+      </div>
+    </div>
+  </th:block>
 
   <p class="galeria-nota">La galería es pública: no hace falta tener cuenta para ver qué se entregó, a quién y cuándo.</p>
 </section>
