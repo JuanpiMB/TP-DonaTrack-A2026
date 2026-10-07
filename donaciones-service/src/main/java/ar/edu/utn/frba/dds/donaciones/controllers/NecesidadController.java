@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -21,6 +22,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/entidades/{idEntidad}/necesidades")
+@PreAuthorize("hasRole('ADMIN')")
 public class NecesidadController {
 	private final NecesidadService necesidadService;
 
@@ -29,12 +31,14 @@ public class NecesidadController {
 	}
 
 	@GetMapping
+	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
 	public ResponseEntity<?> obtenerNecesidades(@PathVariable UUID idEntidad){
 		List<Necesidad> necesidades = necesidadService.obtenerNecesidades(idEntidad);
 		return ResponseEntity.ok(Map.of("status", "success", "data", necesidades));
 	}
 
 	@PostMapping
+	@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
 	public ResponseEntity<?> crearNecesidad(
 			@PathVariable UUID idEntidad,
 			@Valid @RequestBody NecesidadRequest request) {
@@ -44,6 +48,7 @@ public class NecesidadController {
 	}
 
 	@PatchMapping("/{idNecesidad}")
+	@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
 	public ResponseEntity<?> modificarNecesidad(
 			@PathVariable UUID idEntidad,
 			@PathVariable UUID idNecesidad,
@@ -53,6 +58,7 @@ public class NecesidadController {
 	}
 
 	@DeleteMapping("/{idNecesidad}")
+	@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
 	public ResponseEntity<?> eliminarNecesidad(
 			@PathVariable UUID idEntidad,
 			@PathVariable UUID idNecesidad) {

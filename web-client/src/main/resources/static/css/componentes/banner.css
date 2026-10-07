@@ -21,6 +21,8 @@
 
 .banner_contenido {
     flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .banner_titulo {
@@ -45,6 +47,11 @@
 .banner_exito {
     background-color: var(--color-exito-fondo);
     color: var(--color-exito);
+}
+
+.banner_advertencia {
+    background-color: var(--color-advertencia-fondo);
+    color: var(--color-advertencia);
 }
 
 .banner_error {

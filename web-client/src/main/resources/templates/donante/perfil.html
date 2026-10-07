@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:replace="~{layout/panel :: layout(titulo='Tu perfil · DonaTrack', rol='donante', activo='perfil', contenido=~{::contenido})}">
 <body>
 
@@ -163,20 +164,19 @@
 
       </form>
 
-      <div class="banner banner_exito revelable" id="clave-guardada" role="status">
-        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="m8 12.5 2.5 2.5 5-5"/>
-        </svg>
-        <div class="banner_contenido">
-          <p class="banner_titulo">Contraseña actualizada</p>
-          <p class="banner_texto">
-            La próxima vez que entres, usá la nueva.
+      <div class="perfil_form" th:if="${session.proveedor == 'GOOGLE'}">
+        <section class="perfil_bloque" aria-labelledby="titulo_clave">
+          <h2 class="perfil_bloque_titulo" id="titulo_clave">Contraseña</h2>
+          <p class="perfil_nota">
+            Ingresás con Google, así que en DonaTrack no tenés contraseña. La manejás desde tu
+            cuenta de Google.
           </p>
-        </div>
+        </section>
       </div>
 
-      <form class="perfil_form" method="get" action="#clave-guardada">
+      <form class="perfil_form" method="post" th:action="@{/cuenta/clave}" novalidate
+            th:unless="${session.proveedor == 'GOOGLE'}"
+            th:with="conErrores=${errores != null}">
 
         <section class="perfil_bloque" aria-labelledby="titulo_clave">
           <h2 class="perfil_bloque_titulo" id="titulo_clave">Contraseña</h2>
@@ -187,8 +187,12 @@
                 Contraseña actual <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
               </label>
               <input class="campo_texto_control" type="password" id="perfil_clave_actual"
-                     name="perfil_clave_actual" autocomplete="current-password"
-                     required aria-required="true">
+                     name="claveActual" autocomplete="current-password"
+                     required aria-required="true" aria-describedby="perfil_clave_actual_error"
+                     th:aria-invalid="${conErrores and errores['claveActual'] != null} ? 'true'">
+              <p class="mensaje_error" id="perfil_clave_actual_error"
+                 th:if="${conErrores and errores['claveActual'] != null}"
+                 th:text="${errores['claveActual']}">Ingresá tu contraseña actual.</p>
             </div>
 
             <div class="campo_texto">
@@ -196,9 +200,13 @@
                 Contraseña nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
               </label>
               <input class="campo_texto_control" type="password" id="perfil_clave_nueva"
-                     name="perfil_clave_nueva" autocomplete="new-password"
-                     required aria-required="true" aria-describedby="ayuda_clave_nueva">
+                     name="claveNueva" autocomplete="new-password" required aria-required="true"
+                     aria-describedby="ayuda_clave_nueva perfil_clave_nueva_error"
+                     th:aria-invalid="${conErrores and errores['claveNueva'] != null} ? 'true'">
               <p class="campo_texto_ayuda" id="ayuda_clave_nueva">Mínimo 8 caracteres.</p>
+              <p class="mensaje_error" id="perfil_clave_nueva_error"
+                 th:if="${conErrores and errores['claveNueva'] != null}"
+                 th:text="${errores['claveNueva']}">Ingresá una contraseña de al menos 8 caracteres.</p>
             </div>
 
             <div class="campo_texto">
@@ -206,13 +214,17 @@
                 Repetir la nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
               </label>
               <input class="campo_texto_control" type="password" id="perfil_clave_repetida"
-                     name="perfil_clave_repetida" autocomplete="new-password"
-                     required aria-required="true">
+                     name="claveRepetida" autocomplete="new-password"
+                     required aria-required="true" aria-describedby="perfil_clave_repetida_error"
+                     th:aria-invalid="${conErrores and errores['claveRepetida'] != null} ? 'true'">
+              <p class="mensaje_error" id="perfil_clave_repetida_error"
+                 th:if="${conErrores and errores['claveRepetida'] != null}"
+                 th:text="${errores['claveRepetida']}">Repetí exactamente la misma contraseña.</p>
             </div>
           </div>
 
           <div class="perfil_acciones">
-            <a class="boton boton_secundario" href="perfil.html#clave-guardada">Cambiar contraseña</a>
+            <button class="boton boton_secundario" type="submit">Cambiar contraseña</button>
           </div>
         </section>
 
@@ -230,7 +242,7 @@
             <dt class="ficha_datos_rotulo">Tipo de cuenta</dt>
             <dd class="ficha_datos_valor">Persona humana donante</dd>
           </div>
-          <div>
+          <div sec:authorize="hasAuthority('DONANTE_HUMANO')">
             <dt class="ficha_datos_rotulo">Categoría</dt>
             <dd class="ficha_datos_valor">Sostenedor</dd>
           </div>
@@ -244,7 +256,7 @@
           </div>
         </dl>
 
-        <p class="perfil_nota">
+        <p class="perfil_nota" sec:authorize="hasAuthority('DONANTE_HUMANO')">
           La categoría sube sola al completar misiones. No se edita a mano.
         </p>
       </section>

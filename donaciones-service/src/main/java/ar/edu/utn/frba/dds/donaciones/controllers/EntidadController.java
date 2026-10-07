@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.donaciones.requests.EntidadBeneficiariaRequest;
 import ar.edu.utn.frba.dds.donaciones.services.EntidadBeneficiariaService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/entidades")
+@PreAuthorize("hasRole('ADMIN')")
 
 
 public class EntidadController {
@@ -24,18 +26,21 @@ public class EntidadController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
     public ResponseEntity<?> obtenerEntidades(){
         List<EntidadBeneficiaria> entidadesBeneficiarias = entidadBeneficiariaService.obtenerEntidades();
         return ResponseEntity.ok(Map.of("status", "success", "data", entidadesBeneficiarias));
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
     public ResponseEntity<?> buscarEntidadPorId(@PathVariable UUID id){
         EntidadBeneficiaria entidad = entidadBeneficiariaService.obtenerEntidad(id);
         return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
     public ResponseEntity<?> crearEntidad(@Valid @RequestBody EntidadBeneficiariaRequest entidad){
         EntidadBeneficiaria entidadCreada = entidadBeneficiariaService.crearEntidad(entidad);
         return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidadCreada));
