@@ -1,6 +1,9 @@
 package ar.edu.utn.frba.dds.webclient.controllers;
 
+import ar.edu.utn.frba.dds.webclient.dto.EntregaRecibidaDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.services.EntregasPublicasApiService;
+import ar.edu.utn.frba.dds.webclient.services.ImpactoService;
 import ar.edu.utn.frba.dds.webclient.services.MapaEntregasService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -12,16 +15,22 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequiredArgsConstructor
 public class PublicoController {
 
+  private final EntregasPublicasApiService entregasPublicasApiService;
   private final MapaEntregasService mapaEntregasService;
+  private final ImpactoService impactoService;
 
   @GetMapping("/")
   public String landing(Model model) {
+    List<EntregaRecibidaDTO> entregas = List.of();
+    boolean conError = false;
     try {
-      model.addAttribute("entidadesEnMapa", mapaEntregasService.entidadesConEntregas());
+      entregas = entregasPublicasApiService.obtenerEntregasRecibidas();
     } catch (ServicioException e) {
-      model.addAttribute("entidadesEnMapa", List.of());
+      conError = true;
       model.addAttribute("mapaConError", true);
     }
+    model.addAttribute("entidadesEnMapa", mapaEntregasService.entidadesConEntregas(entregas));
+    model.addAttribute("impacto", impactoService.resumir(entregas, conError));
     return "publico/index";
   }
 

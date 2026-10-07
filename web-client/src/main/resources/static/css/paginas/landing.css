@@ -329,6 +329,27 @@
     margin-top: 12px;
 }
 
+.galeria-entregas--una {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 48em) {
+    .galeria-entregas--una .galeria-card--grande {
+        aspect-ratio: 2 / 1;
+    }
+}
+
+.impacto-aviso {
+    max-width: none;
+    margin: 0 0 20px;
+    padding: 20px 24px;
+    border: 1px dashed var(--gris-400);
+    border-radius: 20px;
+    font-size: 14px;
+    color: var(--gris-600);
+    text-align: center;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    DONACIONES ENTREGADAS
    ═══════════════════════════════════════════════════════════════ */

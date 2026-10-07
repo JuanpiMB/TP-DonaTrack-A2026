@@ -8,18 +8,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class MapaEntregasService {
 
-  private final EntregasPublicasApiService entregasPublicasApiService;
-
-  public List<EntidadEnMapaDTO> entidadesConEntregas() {
-    Map<UUID, List<EntregaRecibidaDTO>> porEntidad = entregasPublicasApiService
-        .obtenerEntregasRecibidas()
+  public List<EntidadEnMapaDTO> entidadesConEntregas(List<EntregaRecibidaDTO> entregasRecibidas) {
+    Map<UUID, List<EntregaRecibidaDTO>> porEntidad = entregasRecibidas
         .stream()
         .filter(entrega -> entrega.getEntidad() != null
             && entrega.getEntidad().getIdEntidad() != null)
