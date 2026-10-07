@@ -61,6 +61,14 @@ public class WebApiCallerService {
     return lista != null ? lista : List.of();
   }
 
+  public <T> Optional<T> getOpcional(String url, Class<T> tipo) {
+    try {
+      return Optional.ofNullable(get(url, tipo));
+    } catch (RecursoNoEncontradoException e) {
+      return Optional.empty();
+    }
+  }
+
   public <T> T post(String url, Object cuerpo, Class<T> tipo) {
     return datos(ejecutar(url, pedidoPost(url, cuerpo, tipo)));
   }
