@@ -22,6 +22,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
   public static final String CLAIM_ROL = "rol";
   public static final String CLAIM_TIPO_DONANTE = "tipoDonante";
+  public static final String CLAIM_ID_DOMINIO = "idDominio";
   public static final String CLAIM_TYPE = "type";
   public static final String TYPE_REFRESH = "refresh";
 
@@ -51,6 +52,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         UsernamePasswordAuthenticationToken autenticacion =
             UsernamePasswordAuthenticationToken.authenticated(
                 claims.getSubject(), null, construirAutoridades(claims));
+        autenticacion.setDetails(claims.get(CLAIM_ID_DOMINIO, String.class));
         SecurityContextHolder.getContext().setAuthentication(autenticacion);
       } catch (Exception e) {
         response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido");
