@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
+import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +12,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,15 +21,24 @@ import org.springframework.web.bind.annotation.*;
 public class DonanteController {
 
   private final DonanteService donanteService;
+  private final DonacionService donacionService;
 
-  public DonanteController(DonanteService donanteService) {
+  public DonanteController(DonanteService donanteService, DonacionService donacionService) {
     this.donanteService = donanteService;
+    this.donacionService = donacionService;
   }
 
   @GetMapping
   public ResponseEntity<?> obtenerDonantes() {
     List<Donante> donantes = donanteService.obtenerDonantes();
     return ResponseEntity.ok(Map.of("status", "success", "data", donantes));
+  }
+
+  @GetMapping("/{id}")
+  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
+  public ResponseEntity<?> obtenerDonante(@PathVariable UUID id) {
+    Donante donante = donanteService.obtenerDonantePorId(id);
+    return ResponseEntity.ok(Map.of("status", "success", "data", donante));
   }
 
   @PostMapping
@@ -60,5 +71,16 @@ public class DonanteController {
     ));
   }
 
-
+  @GetMapping ("/{idDonante}/donaciones")
+  @PreAuthorize("hasAnyRole('ADMIN','DONANTE')")
+  public ResponseEntity<?> obtenerDonacionesDeDonante(@PathVariable UUID idDonante,
+                                                      Authentication autenticacion){
+    boolean esAdmin = autenticacion.getAuthorities().stream()
+        .anyMatch(autoridad->autoridad.getAuthority().equals("ROLE_ADMIN"));
+    if(!esAdmin){
+      donacionService.validarQueDonacionSeaSuyo(idDonante, autenticacion.getName());
+    }
+    return ResponseEntity.ok(Map.of("status", "success", "data",
+        donacionService.obtenerDonacionesDeDonante(idDonante)));
+  }
 }

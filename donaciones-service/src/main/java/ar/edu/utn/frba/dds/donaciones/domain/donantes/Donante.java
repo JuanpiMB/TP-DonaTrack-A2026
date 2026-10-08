@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
 import ar.edu.utn.frba.dds.donaciones.domain.usuarios.Usuario;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -37,6 +38,7 @@ public class Donante {
     )
     private PerfilDeContacto perfilDeContacto;
 
+    @JsonIgnore
     @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "id_usuario")
     private Usuario usuario;

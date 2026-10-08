@@ -25,6 +25,12 @@ public class DonacionesApiService {
         donacionesServiceUrl + "/donantes", donante, DonanteDTO.class, token);
   }
 
+  public DonantePerfilDTO obtenerDonante(UUID idDonante){
+    return webApiCallerService.get(
+        donacionesServiceUrl + "/donantes/" + idDonante, DonantePerfilDTO.class
+    );
+  }
+
   public EntidadDTO crearEntidad(EntidadNuevaDTO entidad, String token) {
     return webApiCallerService.post(
         donacionesServiceUrl + "/entidades", entidad, EntidadDTO.class, token);
@@ -80,4 +86,15 @@ public class DonacionesApiService {
   private String urlNecesidades(UUID idEntidad) {
     return donacionesServiceUrl + "/entidades/" + idEntidad + "/necesidades";
   }
+
+  public List<DonacionDonanteDTO> obtenerDonacionesDeDonante(UUID idDonante){
+    return webApiCallerService.getList(
+      donacionesServiceUrl + "/donantes/" + idDonante + "/donaciones", DonacionDonanteDTO.class);
+  }
+
+  public List<CategoriaDTO> obtenerCategorias(){
+    return webApiCallerService.getList(
+      donacionesServiceUrl + "/categorias", CategoriaDTO.class);
+  }
+
 }
