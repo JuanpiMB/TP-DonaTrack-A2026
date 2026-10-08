@@ -30,11 +30,6 @@ public class EntidadViewController {
     return "entidad/notificaciones";
   }
 
-  @GetMapping("/seguimiento")
-  public String seguimiento() {
-    return "entidad/seguimiento";
-  }
-
   @GetMapping("/perfil")
   public String perfil() {
     return "entidad/perfil";
