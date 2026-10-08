@@ -12,7 +12,7 @@ public class TarjetaDonacionDonanteVista {
 	private String cantidad;
 	private String entidad; // si no tiene ninguna asignada seria NULL
 	private String fecha; //08/10/2026
-	private String fechaISO; // 2026-08-10 esto es lo que necesita el <time datetime>
+	private String fechaIso; // 2026-08-10 esto es lo que necesita el <time datetime>
 	private String estadoTexto;
 	private String estadoClase;
 }

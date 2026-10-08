@@ -15,10 +15,11 @@ public class DonanteViewController {
     return "donante/dashboard";
   }
 
-  @GetMapping("/donaciones")
+  /*@GetMapping("/donaciones")
   public String donaciones() {
     return "donante/donaciones";
   }
+*/
 
   @GetMapping("/donaciones/detalle")
   public String donacionDetalle() {
