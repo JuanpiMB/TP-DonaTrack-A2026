@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.donaciones.services;
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.repositories.EntidadBeneficiariaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.EntidadBeneficiariaRequest;
+import ar.edu.utn.frba.dds.donaciones.services.ports.Geocodificador;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -15,9 +16,12 @@ import java.util.UUID;
 public class EntidadBeneficiariaService {
 
     private final EntidadBeneficiariaRepository entidadBeneficiariaRepository;
+    private final Geocodificador geocodificador;
 
-    public EntidadBeneficiariaService(EntidadBeneficiariaRepository entidadBeneficiariaRepository) {
+    public EntidadBeneficiariaService(EntidadBeneficiariaRepository entidadBeneficiariaRepository,
+                                      Geocodificador geocodificador) {
         this.entidadBeneficiariaRepository = entidadBeneficiariaRepository;
+        this.geocodificador = geocodificador;
     }
 
     public List<EntidadBeneficiaria> obtenerEntidades() {
@@ -33,6 +37,10 @@ public class EntidadBeneficiariaService {
 
     public EntidadBeneficiaria crearEntidad(EntidadBeneficiariaRequest request) {
         EntidadBeneficiaria entidad = new EntidadBeneficiaria(request.razonSocial(), request.direccion(), new ArrayList<>());
+        geocodificador.geocodificar(request.direccion()).ifPresent(coordenadas -> {
+            entidad.setLatitud(coordenadas.latitud());
+            entidad.setLongitud(coordenadas.longitud());
+        });
         return entidadBeneficiariaRepository.save(entidad);
     }
 
