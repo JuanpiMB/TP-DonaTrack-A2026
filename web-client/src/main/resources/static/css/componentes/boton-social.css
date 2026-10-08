@@ -7,7 +7,7 @@
     min-height: var(--area-tactil-minima);
     padding: 0 var(--espaciado-lg);
     border: var(--grosor-borde) solid var(--color-borde-campo);
-    border-radius: var(--radio-completo);
+    border-radius: var(--radio-md);
     background-color: var(--color-superficie);
     font-family: var(--fuente-texto);
     font-size: var(--texto-sm);

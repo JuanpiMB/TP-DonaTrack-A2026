@@ -22,7 +22,6 @@ import ar.edu.utn.frba.dds.logistica.responses.EntregaRecibidaResponse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -122,17 +121,19 @@ public class EntregaService {
 						DonacionAsignadaLogistica::getIdDonacionResultante,
 						Function.identity()
 				));
-		Map<UUID, List<PosicionCamion>> recorridos = entregas.stream()
+		Map<UUID, PosicionCamion> ultimasPosiciones = entregas.stream()
 				.map(Entrega::getIdRuta)
 				.filter(Objects::nonNull)
 				.distinct()
+				.map(posicionCamionRepository::ultimaPosicion)
+				.filter(Objects::nonNull)
 				.collect(Collectors.toMap(
-						Function.identity(),
-						posicionCamionRepository::buscarPorIdRuta
+						PosicionCamion::getIdRuta,
+						Function.identity()
 				));
 
 		return entregas.stream()
-				.map(entrega -> entregaActiva(entrega, donaciones, recorridos))
+				.map(entrega -> entregaActiva(entrega, donaciones, ultimasPosiciones))
 				.toList();
 	}
 
@@ -439,7 +440,7 @@ public class EntregaService {
 	private EntregaActivaResponse entregaActiva(
 			Entrega entrega,
 			Map<UUID, DonacionAsignadaLogistica> donaciones,
-			Map<UUID, List<PosicionCamion>> recorridos
+			Map<UUID, PosicionCamion> ultimasPosiciones
 	) {
 		List<DonacionAsignadaLogistica> datos = idsDonacionesDe(entrega).stream()
 				.map(donaciones::get)
@@ -460,17 +461,14 @@ public class EntregaService {
 						donacion.getCantidad()
 				))
 				.toList();
-		List<EntregaActivaResponse.Posicion> recorrido = new ArrayList<>(
-				recorridos.getOrDefault(entrega.getIdRuta(), List.of()).stream()
-						.filter(posicion -> posicion.getLatitud() != null && posicion.getLongitud() != null)
-						.map(posicion -> new EntregaActivaResponse.Posicion(
-								posicion.getLatitud(),
-								posicion.getLongitud(),
-								posicion.getTimestamp()
-						))
-						.toList()
-		);
-		Collections.reverse(recorrido);
+		PosicionCamion ultima = ultimasPosiciones.get(entrega.getIdRuta());
+		EntregaActivaResponse.Posicion posicion = ultima != null
+				? new EntregaActivaResponse.Posicion(
+						ultima.getLatitud(),
+						ultima.getLongitud(),
+						ultima.getTimestamp()
+				)
+				: null;
 
 		return new EntregaActivaResponse(
 				entrega.getIdEntrega(),
@@ -478,8 +476,7 @@ public class EntregaService {
 				bienes,
 				destino,
 				new EntregaActivaResponse.Camion(entrega.getIdCamion(), patenteDe(entrega.getIdCamion())),
-				recorrido.isEmpty() ? null : recorrido.get(recorrido.size() - 1),
-				recorrido,
+				posicion,
 				deposito
 		);
 	}

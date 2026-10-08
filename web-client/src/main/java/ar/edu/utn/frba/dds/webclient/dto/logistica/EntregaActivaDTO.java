@@ -13,7 +13,6 @@ public class EntregaActivaDTO {
   private Destino destino;
   private Camion camion;
   private Posicion posicion;
-  private List<Posicion> recorrido;
   private Origen origen;
 
   @Data

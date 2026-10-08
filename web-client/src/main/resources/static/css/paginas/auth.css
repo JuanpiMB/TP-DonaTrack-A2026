@@ -128,12 +128,6 @@
     text-transform: uppercase;
 }
 
-.auth_bajada {
-    margin-top: var(--espaciado-xs);
-    font-size: var(--texto-sm);
-    color: var(--color-texto-secundario);
-}
-
 .auth_aviso {
     margin-top: var(--espaciado-lg);
 }
@@ -174,6 +168,10 @@
     .auth_contenido {
         padding: var(--espaciado-2xl);
     }
+
+    .auth_insignia {
+        display: none;
+    }
 }
 
 .login_form {
@@ -191,14 +189,13 @@
 }
 
 .login_recuperar {
-    text-align: center;
+    text-align: right;
     font-size: var(--texto-sm);
 }
 
 .login_recuperar .auth_enlace {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--area-tactil-minima);
+    display: inline-block;
+    padding-block: var(--espaciado-xs);
 }
 
 .registro_form {
@@ -308,5 +305,15 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+    }
+}
+
+@media (min-width: 48em) and (max-height: 50em) {
+    .auth_contenido {
+        padding-block: var(--espaciado-lg);
+    }
+
+    .auth_tarjeta_angosta {
+        padding: var(--espaciado-xl);
     }
 }

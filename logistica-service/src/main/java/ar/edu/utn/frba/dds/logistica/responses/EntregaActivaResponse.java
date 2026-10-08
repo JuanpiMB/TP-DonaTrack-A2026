@@ -11,7 +11,6 @@ public record EntregaActivaResponse(
     Destino destino,
     Camion camion,
     Posicion posicion,
-    List<Posicion> recorrido,
     Origen origen) {
 
   public record Bien(String descripcion, Integer cantidad) {
