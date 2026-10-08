@@ -9,4 +9,5 @@ public class EntidadDTO {
   @JsonProperty("id_entidad_beneficiaria")
   private UUID id;
   private String razonSocial;
+  private String direccion; 
 }
