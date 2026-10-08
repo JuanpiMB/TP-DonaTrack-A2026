@@ -8,7 +8,7 @@
     <h1 class="panel_titulo">Administrar camiones</h1>
     <p class="panel_bajada">Administrá los vehículos disponibles para las entregas diarias.</p>
 
-    <ul class="camion_lista" th:if="${camiones != null and !camiones.empty}">
+    <ul class="camion_lista" th:if="${camiones != null and !camiones.isEmpty()}">
         <li class="camion_tarjeta" th:each="camion : ${camiones}">
             <div class="camion_tarjeta_encabezado">
                 <p class="camion_patente" th:text="${camion.patente}">AF 321 HZ</p>

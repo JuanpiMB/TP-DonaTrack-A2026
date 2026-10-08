@@ -17,4 +17,5 @@ public class DonanteNuevoDTO {
   private String rubro;
   private List<Object> representantes;
   private PerfilDeContactoDTO contacto;
+  private List<DocumentoDTO> documentos;
 }

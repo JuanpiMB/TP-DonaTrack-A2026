@@ -8,11 +8,11 @@ import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.EntidadDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadPuntuadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.PropuestaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.views.admin.CandidataVista;
-import ar.edu.utn.frba.dds.webclient.dto.views.admin.EstadoDonacionVista;
-import ar.edu.utn.frba.dds.webclient.dto.views.admin.TarjetaDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.CandidataVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.TarjetaDonacionVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
-import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

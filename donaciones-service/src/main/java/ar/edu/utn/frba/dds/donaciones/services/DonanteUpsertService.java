@@ -6,14 +6,11 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Documento;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
-import ar.edu.utn.frba.dds.donaciones.domain.usuarios.Usuario;
 import ar.edu.utn.frba.dds.donaciones.dto.FilaDonanteCsv;
-import ar.edu.utn.frba.dds.donaciones.events.DonanteImportadoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
-import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.context.ApplicationEventPublisher;
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,20 +23,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class DonanteUpsertService {
 
-  private static final String ALFABETO_PASSWORD =
-      "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-  private static final int LONGITUD_PASSWORD = 10;
-  private static final SecureRandom RANDOM = new SecureRandom();
-
   private final DonanteRepository donanteRepository;
-  private final ApplicationEventPublisher eventPublisher;
+  private final CuentaDonanteService cuentaDonanteService;
 
   public DonanteUpsertService(
       DonanteRepository donanteRepository,
-      ApplicationEventPublisher eventPublisher
+      CuentaDonanteService cuentaDonanteService
   ) {
     this.donanteRepository = donanteRepository;
-    this.eventPublisher = eventPublisher;
+    this.cuentaDonanteService = cuentaDonanteService;
   }
 
   /**
@@ -58,6 +50,13 @@ public class DonanteUpsertService {
         });
   }
 
+  @Transactional
+  public void migrarCuentaVieja(UUID idDonante) {
+    donanteRepository.findById(idDonante)
+        .filter(donante -> donante.getUsuario() != null)
+        .ifPresent(cuentaDonanteService::migrarCuentaVieja);
+  }
+
   private void actualizarDatos(Donante donante, FilaDonanteCsv fila) {
     if (donante.getTipo() == TipoDonante.JURIDICO) {
       donante.setRazonSocial(fila.nombreORazonSocial());
@@ -67,6 +66,10 @@ public class DonanteUpsertService {
 
     agregarDocumentoSiFalta(donante, fila);
     agregarTelefonoSiFalta(donante, fila);
+
+    if (donante.getUsuario() != null) {
+      cuentaDonanteService.migrarCuentaVieja(donante);
+    }
   }
 
   private void crearDonante(FilaDonanteCsv fila) {
@@ -80,14 +83,8 @@ public class DonanteUpsertService {
     agregarDocumentoSiFalta(donante, fila);
     agregarTelefonoSiFalta(donante, fila);
 
-    String password = generarPassword();
-    Usuario usuario = new Usuario();
-    usuario.setNombreDeUsuario(fila.email());
-    usuario.setContraseña(password);
-    donante.setUsuario(usuario);
-
     donanteRepository.save(donante);
-    eventPublisher.publishEvent(new DonanteImportadoEvent(donante, password));
+    cuentaDonanteService.crearCuenta(donante);
   }
 
   private void agregarDocumentoSiFalta(Donante donante, FilaDonanteCsv fila) {
@@ -112,13 +109,5 @@ public class DonanteUpsertService {
     if (!yaTieneTelefono) {
       donante.agregarContacto(new Contacto(fila.telefono(), TipoContacto.SMS));
     }
-  }
-
-  private String generarPassword() {
-    StringBuilder builder = new StringBuilder(LONGITUD_PASSWORD);
-    for (int i = 0; i < LONGITUD_PASSWORD; i++) {
-      builder.append(ALFABETO_PASSWORD.charAt(RANDOM.nextInt(ALFABETO_PASSWORD.length())));
-    }
-    return builder.toString();
   }
 }

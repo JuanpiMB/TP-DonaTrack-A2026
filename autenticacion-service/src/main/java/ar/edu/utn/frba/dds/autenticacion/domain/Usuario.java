@@ -58,6 +58,10 @@ public class Usuario {
 
   private String idExterno;
 
+  @Column(nullable = false)
+  @ColumnDefault("false")
+  private boolean debeCambiarClave;
+
   public static String normalizarCorreo(String correo) {
     return correo.trim().toLowerCase(Locale.ROOT);
   }

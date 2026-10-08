@@ -68,6 +68,7 @@ public class DonacionService {
 
 
 		Donacion donacion = new Donacion(donante, request.getItems());
+		donacion.setDescripcionGeneral(request.descripcionGeneral());
 		for (BienADonar item : donacion.getBienesDonados()) {
 			item.setDonacion(donacion);
 

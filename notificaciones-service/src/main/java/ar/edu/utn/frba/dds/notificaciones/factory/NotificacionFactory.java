@@ -21,7 +21,7 @@ public class NotificacionFactory {
 
 		templates.put(
 				"donante.credenciales",
-				"¡Hola {{nombre}}! Te importamos a DonaTrack. Ingresá con tu email y esta contraseña temporal: {{password}}. Te recomendamos cambiarla al iniciar sesión."
+				"¡Hola {{nombre}}! Te dimos de alta en DonaTrack. Ingresá con tu email y esta contraseña temporal: {{password}}. Te recomendamos cambiarla al iniciar sesión."
 		);
 
 		templates.put(

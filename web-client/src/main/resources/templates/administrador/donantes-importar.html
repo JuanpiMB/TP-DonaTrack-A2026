@@ -8,7 +8,61 @@
     <h1 class="panel_titulo">Importar personas donantes</h1>
     <p class="panel_bajada">Migrá el histórico de donantes desde un archivo CSV para otorgarles usuario en la plataforma.</p>
 
-    <div class="banner banner_info" role="status">
+    <!-- Resumen de la última importación: llega como flash después del POST -->
+    <div class="banner" role="status" th:if="${resultado != null}"
+         th:classappend="${resultado.errores.isEmpty()} ? 'banner_exito' : 'banner_advertencia'">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo"
+               th:text="|Importación terminada: ${resultado.creados} creados y ${resultado.actualizados} actualizados|">
+                Importación terminada: 12 creados y 3 actualizados</p>
+            <th:block th:unless="${resultado.errores.isEmpty()}">
+                <p class="banner_texto" th:text="|${resultado.errores.size()} filas no se pudieron importar:|">2 filas no se pudieron importar:</p>
+                <ul class="banner_texto">
+                    <li th:each="error : ${resultado.errores}" th:text="${error}">Línea 4: El email es obligatorio</li>
+                </ul>
+            </th:block>
+        </div>
+    </div>
+
+    <div class="banner" role="status" th:if="${resultadoCuentas != null}"
+         th:classappend="${resultadoCuentas.errores.isEmpty()} ? 'banner_exito' : 'banner_advertencia'">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo"
+               th:text="|Creamos ${resultadoCuentas.creados} cuentas y les mandamos su contraseña temporal|">
+                Creamos 5 cuentas y les mandamos su contraseña temporal</p>
+            <th:block th:unless="${resultadoCuentas.errores.isEmpty()}">
+                <p class="banner_texto" th:text="|${resultadoCuentas.errores.size()} no se pudieron crear:|">1 no se pudo crear:</p>
+                <ul class="banner_texto">
+                    <li th:each="error : ${resultadoCuentas.errores}" th:text="${error}">ana@mail.com: Ya existe una cuenta con ese correo</li>
+                </ul>
+            </th:block>
+        </div>
+    </div>
+
+    <div class="banner banner_advertencia" role="status" th:if="${cuentasPendientes != null and cuentasPendientes > 0}">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo"
+               th:text="${cuentasPendientes == 1} ? 'Hay 1 donante importado antes que todavía no puede ingresar' : |Hay ${cuentasPendientes} donantes importados antes que todavía no pueden ingresar|">
+                Hay 4 donantes importados antes que todavía no pueden ingresar</p>
+            <p class="banner_texto">Se les crea la cuenta y les llega por correo una contraseña temporal nueva.</p>
+            <form th:action="@{/admin/donantes/importar/cuentas-pendientes}" method="post">
+                <button type="submit" class="boton boton_secundario">Crear sus cuentas</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="banner banner_info" role="status" th:if="${resultado == null}">
         <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 11v5M12 7.5v.5"/>
@@ -21,19 +75,25 @@
         </div>
     </div>
 
-    <div class="formulario">
+    <!-- enctype multipart: sin esto el navegador manda solo el nombre del archivo, no el contenido -->
+    <form class="formulario" th:action="@{/admin/donantes/importar}" method="post" enctype="multipart/form-data" novalidate>
 
         <fieldset class="formulario_grupo">
             <legend class="formulario_leyenda">Archivo a importar</legend>
 
             <div class="campo_archivo">
-                <label for="archivo_csv">Seleccioná el archivo CSV</label>
-                <input type="file" id="archivo_csv" name="archivo_csv" accept=".csv">
+                <label class="campo_archivo_etiqueta" for="archivo_csv">Seleccioná el archivo CSV</label>
+                <input class="campo_archivo_control" type="file" id="archivo_csv" name="archivo" accept=".csv"
+                       required aria-required="true" aria-describedby="archivo_csv_error"
+                       th:aria-invalid="${errores['archivo'] != null} ? 'true'">
+                <p class="mensaje_error" id="archivo_csv_error" th:if="${errores['archivo'] != null}"
+                   th:text="${errores['archivo']}">Elegí un archivo CSV.</p>
             </div>
         </fieldset>
 
         <section class="panel_seccion" aria-labelledby="titulo_formato">
             <h2 class="panel_seccion_titulo" id="titulo_formato">Formato esperado del archivo</h2>
+            <p class="campo_texto_ayuda">La primera fila es el encabezado y no se importa. Separado por comas, en UTF-8.</p>
 
             <div class="tabla_contenedor">
                 <table class="tabla">
@@ -72,10 +132,10 @@
 
         <div class="formulario_acciones">
             <a th:href="@{/admin}" class="boton boton_secundario">Cancelar</a>
-            <a th:href="@{/admin}" class="boton boton_primario">Importar archivo</a>
+            <button type="submit" class="boton boton_primario">Importar archivo</button>
         </div>
 
-    </div>
+    </form>
 
 </th:block>
 

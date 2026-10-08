@@ -1,13 +1,18 @@
 package ar.edu.utn.frba.dds.webclient.controllers.admin;
 
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
+import ar.edu.utn.frba.dds.webclient.services.admin.DonacionNuevaAdminService;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionesAdminService;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,9 +25,12 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @PreAuthorize("hasRole('ADMIN')")
 public class DonacionesViewController {
     private final DonacionesAdminService donacionesAdminService;
+    private final DonacionNuevaAdminService donacionNuevaAdminService;
 
-    public DonacionesViewController(DonacionesAdminService donacionesAdminService){
+    public DonacionesViewController(DonacionesAdminService donacionesAdminService,
+                                    DonacionNuevaAdminService donacionNuevaAdminService){
         this.donacionesAdminService = donacionesAdminService;
+        this.donacionNuevaAdminService = donacionNuevaAdminService;
     }
 
     @GetMapping("/donaciones")
@@ -77,8 +85,49 @@ public class DonacionesViewController {
     }
 
     @GetMapping("/donaciones/nueva")
-    public String donacionNueva() {
+    public String donacionNueva(Model model) {
+        // Si volvemos de un POST con errores, el formulario y los errores llegan como flash
+        if (!model.containsAttribute("form")) {
+            model.addAttribute("form", new DonacionNuevaForm());
+        }
+        if (!model.containsAttribute("errores")) {
+            model.addAttribute("errores", Map.of());
+        }
+        try {
+            model.addAttribute("donantes", donacionNuevaAdminService.donantes());
+            model.addAttribute("categorias", donacionNuevaAdminService.categorias());
+        } catch (ServicioException e) {
+            model.addAttribute("donantes", List.of());
+            model.addAttribute("categorias", List.of());
+            model.addAttribute("mensaje", "No pudimos cargar los donantes y las categorías");
+            model.addAttribute("detalleMensaje",
+                    "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.");
+            model.addAttribute("tipoMensaje", "error");
+        }
         return "administrador/donacion-nueva";
+    }
+
+    @PostMapping("/donaciones/nueva")
+    public String registrarDonacion(@ModelAttribute("form") DonacionNuevaForm form,
+                                    RedirectAttributes redirect) {
+        try {
+            donacionNuevaAdminService.registrar(form);
+            avisar(redirect, "Donación registrada",
+                    "El sistema la separó por subcategoría. Ya la podés asignar desde acá.", "exito");
+            return "redirect:/admin/donaciones";
+        } catch (ValidacionException e) {
+            redirect.addFlashAttribute("form", form);
+            redirect.addFlashAttribute("errores", e.getErrores());
+            avisar(redirect, "Revisá los datos marcados", null, "error");
+        } catch (ServicioException e) {
+            redirect.addFlashAttribute("form", form);
+            avisar(redirect, "No pudimos registrar la donación", switch (estadoHttp(e)) {
+                case 404 -> "No encontramos al donante elegido. Recargá la página.";
+                case 400 -> "El servicio rechazó los datos. Revisá los bienes cargados.";
+                default -> "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.";
+            }, "error");
+        }
+        return "redirect:/admin/donaciones/nueva";
     }
 
     private void avisar(RedirectAttributes redirect, String mensaje, String detalle, String tipo) {

@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.controllers;
 
+import ar.edu.utn.frba.dds.webclient.config.ClaveTemporalInterceptor;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CambioClaveForm;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroForm;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroGoogle;
@@ -130,8 +131,40 @@ public class AuthViewController {
           "error");
       return "redirect:" + perfil;
     }
+    sesion.setAttribute(SesionService.DEBE_CAMBIAR_CLAVE, false);
     avisar(redirect, "Cambiaste tu contraseña.", "exito");
     return "redirect:" + perfil;
+  }
+
+  @GetMapping(ClaveTemporalInterceptor.PAGINA)
+  @PreAuthorize("isAuthenticated()")
+  public String claveTemporal(Model model, HttpSession sesion) {
+    if (!Boolean.TRUE.equals(sesion.getAttribute(SesionService.DEBE_CAMBIAR_CLAVE))) {
+      return "redirect:" + inicioDelRol((String) sesion.getAttribute("rol"));
+    }
+    if (!model.containsAttribute("errores")) {
+      model.addAttribute("errores", Map.of());
+    }
+    return "auth/clave-temporal";
+  }
+
+  @PostMapping(ClaveTemporalInterceptor.PAGINA)
+  @PreAuthorize("isAuthenticated()")
+  public String elegirClave(@ModelAttribute CambioClaveForm cambio, HttpSession sesion,
+                            RedirectAttributes redirect) {
+    try {
+      cuentaService.cambiarClave(cambio);
+    } catch (ValidacionException e) {
+      redirect.addFlashAttribute("errores", e.getErrores());
+      return "redirect:" + ClaveTemporalInterceptor.PAGINA;
+    } catch (ServicioException e) {
+      redirect.addFlashAttribute("errores",
+          Map.of("servicio", "No pudimos cambiar la contraseña. Probá de nuevo en unos minutos."));
+      return "redirect:" + ClaveTemporalInterceptor.PAGINA;
+    }
+    sesion.setAttribute(SesionService.DEBE_CAMBIAR_CLAVE, false);
+    avisar(redirect, "Listo, ya tenés tu contraseña.", "exito");
+    return "redirect:" + inicioDelRol((String) sesion.getAttribute("rol"));
   }
 
   private void iniciarSesion(RegistroForm registro, HttpServletRequest request,
@@ -170,6 +203,14 @@ public class AuthViewController {
     redirect.addFlashAttribute("registro", registro);
     redirect.addFlashAttribute("errores", errores);
     return "redirect:/registro";
+  }
+
+  private static String inicioDelRol(String rol) {
+    return switch (String.valueOf(rol)) {
+      case "ADMIN" -> "/admin";
+      case "ENTIDAD" -> "/entidad";
+      default -> "/donante";
+    };
   }
 
   private static String perfilDelRol(String rol) {

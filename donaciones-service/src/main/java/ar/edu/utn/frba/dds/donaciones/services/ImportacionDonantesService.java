@@ -1,6 +1,8 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDocumento;
+import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
 import ar.edu.utn.frba.dds.donaciones.dto.FilaDonanteCsv;
 import ar.edu.utn.frba.dds.donaciones.dto.ResultadoImportacionDonantes;
@@ -24,9 +26,35 @@ public class ImportacionDonantesService {
   private static final int COLUMNAS_ESPERADAS = 6;
 
   private final DonanteUpsertService donanteUpsertService;
+  private final DonanteRepository donanteRepository;
 
-  public ImportacionDonantesService(DonanteUpsertService donanteUpsertService) {
+  public ImportacionDonantesService(DonanteUpsertService donanteUpsertService,
+                                    DonanteRepository donanteRepository) {
     this.donanteUpsertService = donanteUpsertService;
+    this.donanteRepository = donanteRepository;
+  }
+
+  public int cuentasPendientes() {
+    return donanteRepository.findByUsuarioIsNotNull().size();
+  }
+
+  // Cada donante en su propia transacción: si uno falla, los demás igual quedan con cuenta
+  public ResultadoImportacionDonantes crearCuentasPendientes() {
+    int creadas = 0;
+    List<String> errores = new ArrayList<>();
+
+    for (Donante donante : donanteRepository.findByUsuarioIsNotNull()) {
+      try {
+        donanteUpsertService.migrarCuentaVieja(donante.getId());
+        creadas++;
+      } catch (ResponseStatusException e) {
+        errores.add(CuentaDonanteService.correoDe(donante) + ": " + e.getReason());
+      } catch (RuntimeException e) {
+        errores.add(CuentaDonanteService.correoDe(donante) + ": " + e.getMessage());
+      }
+    }
+
+    return new ResultadoImportacionDonantes(creadas, 0, errores);
   }
 
   public ResultadoImportacionDonantes importar(MultipartFile archivo) {
@@ -63,6 +91,8 @@ public class ImportacionDonantesService {
           } else {
             actualizados++;
           }
+        } catch (ResponseStatusException e) {
+          errores.add("Línea " + numeroLinea + ": " + e.getReason());
         } catch (RuntimeException e) {
           errores.add("Línea " + numeroLinea + ": " + e.getMessage());
         }

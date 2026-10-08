@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
 import ar.edu.utn.frba.dds.donaciones.domain.usuarios.Usuario;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -37,8 +38,11 @@ public class Donante {
     )
     private PerfilDeContacto perfilDeContacto;
 
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    // Ya no se usa: las cuentas viven en autenticacion-service. Queda en los donantes
+    // importados antes hasta que se les crea la cuenta nueva; ahí se borra (orphanRemoval)
+    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "id_usuario")
+    @JsonIgnore
     private Usuario usuario;
 
     @Column

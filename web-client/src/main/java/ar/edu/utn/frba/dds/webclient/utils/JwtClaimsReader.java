@@ -15,6 +15,7 @@ public class JwtClaimsReader {
   public static final String CLAIM_ROL = "rol";
   public static final String CLAIM_TIPO_DONANTE = "tipoDonante";
   public static final String CLAIM_ID_DOMINIO = "idDominio";
+  public static final String CLAIM_DEBE_CAMBIAR_CLAVE = "debeCambiarClave";
 
   private final Key clave;
 

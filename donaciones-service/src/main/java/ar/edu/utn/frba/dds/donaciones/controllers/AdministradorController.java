@@ -1,12 +1,17 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
+import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.dto.PropuestaAsignacionDTO;
 import ar.edu.utn.frba.dds.donaciones.dto.ResultadoImportacionDonantes;
 import ar.edu.utn.frba.dds.donaciones.requests.AsignacionResultado;
+import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
+import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
 import ar.edu.utn.frba.dds.donaciones.services.ImportacionDonantesService;
 import ar.edu.utn.frba.dds.donaciones.services.PropuestaService;
+import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -27,9 +32,38 @@ public class AdministradorController {
     @NonNull
     private final ImportacionDonantesService importacionDonantesService;
 
+    @NonNull
+    private final DonanteService donanteService;
+
+    @PostMapping("/donantes")
+    public ResponseEntity<?> registrarDonante(@Valid @RequestBody DonanteRequest request) {
+        Donante donante = donanteService.crearDonanteConCuenta(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                "status", "success",
+                "data", donante
+        ));
+    }
+
     @PostMapping("/donantes/importar")
     public ResponseEntity<?> importarDonantes(@RequestParam("archivo") MultipartFile archivo) {
         ResultadoImportacionDonantes resultado = importacionDonantesService.importar(archivo);
+        return ResponseEntity.ok(Map.of(
+                "status", "success",
+                "data", resultado
+        ));
+    }
+
+    @GetMapping("/donantes/cuentas-pendientes")
+    public ResponseEntity<?> contarCuentasPendientes() {
+        return ResponseEntity.ok(Map.of(
+                "status", "success",
+                "data", Map.of("pendientes", importacionDonantesService.cuentasPendientes())
+        ));
+    }
+
+    @PostMapping("/donantes/cuentas-pendientes")
+    public ResponseEntity<?> crearCuentasPendientes() {
+        ResultadoImportacionDonantes resultado = importacionDonantesService.crearCuentasPendientes();
         return ResponseEntity.ok(Map.of(
                 "status", "success",
                 "data", resultado

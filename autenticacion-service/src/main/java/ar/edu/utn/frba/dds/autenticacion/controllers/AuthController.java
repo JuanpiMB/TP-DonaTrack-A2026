@@ -1,12 +1,14 @@
 package ar.edu.utn.frba.dds.autenticacion.controllers;
 
 import ar.edu.utn.frba.dds.autenticacion.requests.CambioClaveRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.CuentaDonanteRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.IngresoGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.LoginRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RefreshRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.VincularDominioRequest;
+import ar.edu.utn.frba.dds.autenticacion.responses.CuentaCreadaResponse;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.services.ClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.LoginService;
@@ -69,6 +71,14 @@ public class AuthController {
         request.getTipoDonante());
     return ResponseEntity.status(HttpStatus.CREATED)
         .body(Map.of("status", "success", "data", tokens));
+  }
+
+  @PostMapping("/admin/cuentas")
+  @PreAuthorize("hasRole('ADMIN')")
+  public ResponseEntity<?> crearCuentaDonante(@Valid @RequestBody CuentaDonanteRequest request) {
+    CuentaCreadaResponse cuenta = registroService.crearCuentaDonante(request);
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(Map.of("status", "success", "data", cuenta));
   }
 
   @PatchMapping("/usuario/dominio")
