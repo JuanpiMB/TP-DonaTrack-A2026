@@ -12,6 +12,7 @@ public record DonacionAsignadaDTO(
         UUID idEntidadBeneficiaria,
         String direccionEntidad,
         Double latitudEntidad,
-        Double longitudEntidad
+        Double longitudEntidad,
+        String estado
 ) {
 }

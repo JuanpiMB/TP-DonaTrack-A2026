@@ -208,7 +208,8 @@ public class DonacionService {
 				entidad.getId_entidad_beneficiaria(),
 				entidad.getDireccion(),
 				entidad.getLatitud(),
-				entidad.getLongitud()
+				entidad.getLongitud(),
+				resultante.getEstado()
 		);
 	}
 
