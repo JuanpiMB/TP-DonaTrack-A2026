@@ -43,6 +43,13 @@ public class DonacionAsignadaRepository {
 				.toList();
 	}
 
+	public List<DonacionAsignadaLogistica> buscarPorDonante(UUID donanteId) {
+		return datastore.find(DonacionAsignadaLogistica.class)
+				.filter(eq("donanteId", donanteId))
+				.iterator()
+				.toList();
+	}
+
 	// Las que todavía no se mandaron a planificar (o volvieron a pendiente tras un callback fallido)
 	public List<DonacionAsignadaLogistica> buscarPendientes() {
 		return datastore.find(DonacionAsignadaLogistica.class)

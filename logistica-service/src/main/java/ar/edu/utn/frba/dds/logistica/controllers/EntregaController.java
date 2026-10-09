@@ -57,6 +57,9 @@ public class EntregaController {
 		if (esEntidad(autenticacion) && autenticacion.getDetails() instanceof String idDominio) {
 			entregas = entregaService.obtenerEntregasActivas(UUID.fromString(idDominio));
 		}
+		if (esDonante(autenticacion) && autenticacion.getDetails() instanceof String idDominio) {
+			entregas = entregaService.obtenerEntregasActivasDeDonante(UUID.fromString(idDominio));
+		}
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
@@ -160,5 +163,10 @@ public class EntregaController {
 	private boolean esEntidad(Authentication autenticacion) {
 		return autenticacion.getAuthorities().stream()
 				.anyMatch(autoridad -> "ROLE_ENTIDAD".equals(autoridad.getAuthority()));
+	}
+
+	private boolean esDonante(Authentication autenticacion) {
+		return autenticacion.getAuthorities().stream()
+				.anyMatch(autoridad -> "ROLE_DONANTE".equals(autoridad.getAuthority()));
 	}
 }

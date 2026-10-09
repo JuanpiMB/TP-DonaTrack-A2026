@@ -121,6 +121,29 @@ public class EntregaService {
 						DonacionAsignadaLogistica::getIdDonacionResultante,
 						Function.identity()
 				));
+
+		return entregasActivas(entregas, donaciones);
+	}
+
+	public List<EntregaActivaResponse> obtenerEntregasActivasDeDonante(UUID idDonante) {
+		Map<UUID, DonacionAsignadaLogistica> donaciones = donacionesAsignadas
+				.buscarPorDonante(idDonante)
+				.stream()
+				.collect(Collectors.toMap(
+						DonacionAsignadaLogistica::getIdDonacionResultante,
+						Function.identity()
+				));
+		List<Entrega> entregas = entregaRepository.buscarPorEstado(EstadoEntrega.EN_TRASLADO).stream()
+				.filter(entrega -> idsDonacionesDe(entrega).stream().anyMatch(donaciones::containsKey))
+				.toList();
+
+		return entregasActivas(entregas, donaciones);
+	}
+
+	private List<EntregaActivaResponse> entregasActivas(
+			List<Entrega> entregas,
+			Map<UUID, DonacionAsignadaLogistica> donaciones
+	) {
 		Map<UUID, PosicionCamion> ultimasPosiciones = entregas.stream()
 				.map(Entrega::getIdRuta)
 				.filter(Objects::nonNull)
