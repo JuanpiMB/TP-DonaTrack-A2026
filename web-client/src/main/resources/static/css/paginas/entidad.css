@@ -708,6 +708,11 @@
 }
 
 
+.entidad_seguimiento_vacio {
+    margin-top: var(--espaciado-lg);
+}
+
+
 .entidad_seguimiento_lista > li {
     min-width: 0;
 }
