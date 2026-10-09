@@ -9,12 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/donante")
 @PreAuthorize("hasRole('DONANTE')")
 public class DonanteViewController {
-
-  @GetMapping
-  public String dashboard() {
-    return "donante/dashboard";
-  }
-
+/*
   /*@GetMapping("/donaciones")
   public String donaciones() {
     return "donante/donaciones";

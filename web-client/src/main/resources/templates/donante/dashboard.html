@@ -6,17 +6,22 @@
 
 <th:block th:fragment="contenido">
 
-  <h1 class="panel_titulo">Hola, María Elena</h1>
-  <p class="panel_bajada">Donás desde marzo de 2026 · 6 entidades beneficiarias ayudadas</p>
-  <p class="tablero_categoria" sec:authorize="hasAuthority('DONANTE_HUMANO')">
-    <svg class="tablero_categoria_icono" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="9" r="5"/>
-      <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
-    </svg>
-    Categoría Sostenedor
+  <h1 class="panel_titulo" th:text="|Hola, ${session.nombre}|">Hola</h1>
+
+  <p class="panel_bajada">
+    <span th:if="${fechaAlta != null}"
+          th:text="|Donás desde ${#temporals.format(fechaAlta, 'MMMM ''de'' yyyy')} · |">Donás desde · </span>
+    <span th:if="${metricas != null}"
+          th:text="|${metricas.organizacionesAyudadas} entidades beneficiarias ayudadas|">0 entidades</span>
   </p>
 
-  <div class="banner banner_info tablero_aviso" role="status">
+  <div class="banner banner_error tablero_aviso" role="alert" th:if="${mensaje != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus donaciones</p>
+    </div>
+  </div>
+
+  <div class="banner banner_info tablero_aviso" role="status" th:if="${enCurso > 0}">
     <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
       <path d="M13 10h4l3 3v3h-7z"/>
@@ -24,9 +29,10 @@
       <circle cx="17" cy="17.5" r="1.8"/>
     </svg>
     <div class="banner_contenido">
-      <p class="banner_titulo">Tenés 2 entregas en curso</p>
+      <p class="banner_titulo"
+         th:text="${enCurso == 1} ? 'Tenés 1 entrega en curso' : |Tenés ${enCurso} entregas en curso|">Entregas en curso</p>
       <p class="banner_texto">
-        Una salió esta mañana del depósito y la otra sale mañana.
+        Ya están asignadas a una entidad beneficiaria.
         <a class="tablero_enlace" th:href="@{/donante/seguimiento}">Seguilas en el mapa</a>
       </p>
     </div>
@@ -51,87 +57,29 @@
     <a class="boton boton_primario invitacion_accion" th:href="@{/donante/como-donar}">Quiero donar</a>
   </div>
 
-  <section class="panel_seccion" aria-labelledby="titulo_impacto">
+  <section class="panel_seccion" aria-labelledby="titulo_impacto" th:if="${metricas != null}">
     <h2 class="panel_seccion_titulo" id="titulo_impacto">Tu impacto</h2>
 
     <ul class="metrica_lista">
       <li class="metrica">
-        <p class="metrica_valor">14</p>
+        <p class="metrica_valor" th:text="${metricas.totalHistorico}">0</p>
         <p class="metrica_rotulo">Donaciones registradas</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">2 más que en julio</p>
       </li>
-
       <li class="metrica">
-        <p class="metrica_valor">3</p>
+        <p class="metrica_valor" th:text="${enCurso}">0</p>
         <p class="metrica_rotulo">En curso hacia una entidad</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">1 más que en julio</p>
       </li>
-
       <li class="metrica">
-        <p class="metrica_valor">11</p>
-        <p class="metrica_rotulo">Entregadas y confirmadas</p>
-        <p class="metrica_comparacion metrica_comparacion_sube">2 más que en julio</p>
+        <p class="metrica_valor" th:text="${metricas.totalPeriodoActual}">0</p>
+        <p class="metrica_rotulo">Donaciones este período</p>
       </li>
-
       <li class="metrica">
-        <p class="metrica_valor">6</p>
+        <p class="metrica_valor" th:text="${metricas.organizacionesAyudadas}">0</p>
         <p class="metrica_rotulo">Entidades beneficiarias ayudadas</p>
-        <p class="metrica_comparacion">Igual que en julio</p>
       </li>
     </ul>
   </section>
 
-
-  <section class="panel_seccion" aria-labelledby="titulo_meses">
-    <div class="tablero_seccion_encabezado">
-      <h2 class="panel_seccion_titulo" id="titulo_meses">Donaciones por mes</h2>
-      <p class="grafico_barras_escala">Tu mejor mes fueron 4 donaciones</p>
-    </div>
-
-    <ol class="grafico_barras">
-      <li class="grafico_barras_fila">
-        <span class="grafico_barras_periodo">Marzo</span>
-        <progress class="grafico_barras_barra" value="1" max="4"
-                  aria-label="Marzo: 1 donación"></progress>
-        <span class="grafico_barras_valor">1</span>
-      </li>
-
-      <li class="grafico_barras_fila">
-        <span class="grafico_barras_periodo">Abril</span>
-        <progress class="grafico_barras_barra" value="2" max="4"
-                  aria-label="Abril: 2 donaciones"></progress>
-        <span class="grafico_barras_valor">2</span>
-      </li>
-
-      <li class="grafico_barras_fila">
-        <span class="grafico_barras_periodo">Mayo</span>
-        <progress class="grafico_barras_barra" value="3" max="4"
-                  aria-label="Mayo: 3 donaciones"></progress>
-        <span class="grafico_barras_valor">3</span>
-      </li>
-
-      <li class="grafico_barras_fila">
-        <span class="grafico_barras_periodo">Junio</span>
-        <progress class="grafico_barras_barra" value="2" max="4"
-                  aria-label="Junio: 2 donaciones"></progress>
-        <span class="grafico_barras_valor">2</span>
-      </li>
-
-      <li class="grafico_barras_fila">
-        <span class="grafico_barras_periodo">Julio</span>
-        <progress class="grafico_barras_barra" value="3" max="4"
-                  aria-label="Julio: 3 donaciones"></progress>
-        <span class="grafico_barras_valor">3</span>
-      </li>
-
-      <li class="grafico_barras_fila">
-        <span class="grafico_barras_periodo">Agosto</span>
-        <progress class="grafico_barras_barra" value="4" max="4"
-                  aria-label="Agosto: 4 donaciones"></progress>
-        <span class="grafico_barras_valor">4</span>
-      </li>
-    </ol>
-  </section>
 
   <div class="tablero">
 
@@ -145,89 +93,43 @@
 
         <div class="tablero_donaciones">
 
-          <article class="card_donacion">
+          <!--/*@thymesVar id="d" type="ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDonanteDTO"*/-->
+          <article class="card_donacion" th:each="d : ${ultimasDonaciones}">
             <div class="card_donacion_encabezado">
               <div>
-                <p class="card_donacion_categoria">Alimentos</p>
-                <h3 class="card_donacion_titulo">Fideos secos</h3>
+                <p class="card_donacion_categoria" th:text="${d.categoria}">Categoría</p>
+                <h3 class="card_donacion_titulo" th:text="${d.descripcion} ?: ${d.subcategoria}">Bien</h3>
               </div>
-              <p class="badge_estado badge_estado_traslado">En traslado</p>
+              <p class="badge_estado"
+                 th:classappend="${estadosCss[d.estado]}"
+                 th:text="${estadosTexto[d.estado]}">Estado</p>
             </div>
 
             <dl class="card_donacion_datos">
               <div>
                 <dt class="card_donacion_rotulo">Cantidad</dt>
-                <dd class="card_donacion_valor">100 paquetes</dd>
+                <dd class="card_donacion_valor"
+                    th:text="${d.cantidad} + ' ' + ${d.unidad} + (${d.esUsado} ? ' usadas' : '')">0</dd>
               </div>
               <div>
                 <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
-                <dd class="card_donacion_valor">Comedor infantil Escobar Sonrisas</dd>
+                <dd class="card_donacion_valor"
+                    th:text="${d.entidad} ?: 'Todavía sin asignar'">Sin asignar</dd>
               </div>
             </dl>
 
             <div class="card_donacion_pie">
               <p class="card_donacion_fecha">
-                Registrada el <time datetime="2026-08-14">14/08/2026</time>
+                Registrada el
+                <time th:datetime="${d.fechaDonacion}"
+                      th:text="${#temporals.format(d.fechaDonacion, 'dd/MM/yyyy')}">00/00/0000</time>
               </p>
-              <a class="card_donacion_enlace" th:href="@{/donante/donaciones/detalle}">Ver detalle</a>
             </div>
           </article>
 
-          <article class="card_donacion">
-            <div class="card_donacion_encabezado">
-              <div>
-                <p class="card_donacion_categoria">Vestimenta</p>
-                <h3 class="card_donacion_titulo">Camperas de abrigo</h3>
-              </div>
-              <p class="badge_estado badge_estado_entregada">Entregada</p>
-            </div>
-
-            <dl class="card_donacion_datos">
-              <div>
-                <dt class="card_donacion_rotulo">Cantidad</dt>
-                <dd class="card_donacion_valor">24 unidades usadas</dd>
-              </div>
-              <div>
-                <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
-                <dd class="card_donacion_valor">Escuela rural N.º 10</dd>
-              </div>
-            </dl>
-
-            <div class="card_donacion_pie">
-              <p class="card_donacion_fecha">
-                Entregada el <time datetime="2026-08-02">02/08/2026</time>
-              </p>
-              <a class="card_donacion_enlace" th:href="@{/donante/donaciones/detalle}">Ver comprobante</a>
-            </div>
-          </article>
-
-          <article class="card_donacion">
-            <div class="card_donacion_encabezado">
-              <div>
-                <p class="card_donacion_categoria">Mobiliario</p>
-                <h3 class="card_donacion_titulo">Sillas</h3>
-              </div>
-              <p class="badge_estado badge_estado_deposito">En depósito</p>
-            </div>
-
-            <dl class="card_donacion_datos">
-              <div>
-                <dt class="card_donacion_rotulo">Cantidad</dt>
-                <dd class="card_donacion_valor">6 unidades usadas</dd>
-              </div>
-              <div>
-                <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
-                <dd class="card_donacion_valor">Todavía sin asignar</dd>
-              </div>
-            </dl>
-
-            <div class="card_donacion_pie">
-              <p class="card_donacion_fecha">
-                Registrada el <time datetime="2026-07-28">28/07/2026</time>
-              </p>
-              <a class="card_donacion_enlace" th:href="@{/donante/donaciones/detalle}">Ver detalle</a>
-            </div>
-          </article>
+          <p class="estado_vacio" th:if="${#lists.isEmpty(ultimasDonaciones)}">
+            Todavía no registraste ninguna donación.
+          </p>
 
         </div>
       </section>
@@ -242,29 +144,22 @@
         <h2 class="tablero_bloque_titulo" id="titulo_progreso">Tu progreso</h2>
 
         <div class="tablero_progreso">
-          <div class="barra_progreso">
+          <div class="barra_progreso" th:if="${misionActiva != null}">
             <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Racha solidaria</span>
-              <span class="barra_progreso_valor">4 de 6 meses</span>
+              <span class="barra_progreso_rotulo" th:text="${misionActiva.titulo}">Misión</span>
+              <span class="barra_progreso_valor"
+                    th:text="|${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|">0 de 0</span>
             </div>
-            <progress class="barra_progreso_control" value="4" max="6"
-                      aria-label="Racha solidaria: 4 de 6 meses"></progress>
-            <p class="tablero_progreso_nota">
-              Doná al menos una vez por mes durante 6 meses seguidos. Te faltan 2.
-            </p>
+            <progress class="barra_progreso_control"
+                      th:value="${misionActiva.objetivosActuales}"
+                      th:max="${misionActiva.objetivoMision}"
+                      th:aria-label="|${misionActiva.titulo}: ${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|"></progress>
+            <p class="tablero_progreso_nota" th:text="${misionActiva.descripcion}">Descripción</p>
           </div>
 
-          <div class="barra_progreso">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo">Hacia Transformador</span>
-              <span class="barra_progreso_valor">3 de 5 misiones</span>
-            </div>
-            <progress class="barra_progreso_control" value="3" max="5"
-                      aria-label="Hacia la categoría Transformador: 3 de 5 misiones"></progress>
-            <p class="tablero_progreso_nota">
-              Completá las misiones de Sostenedor para subir de categoría.
-            </p>
-          </div>
+          <p class="tablero_progreso_nota" th:if="${misionActiva == null}">
+            No tenés ninguna misión en curso.
+          </p>
 
           <a class="tablero_enlace" th:href="@{/donante/incentivos}">Ver todas las misiones</a>
         </div>
@@ -275,110 +170,19 @@
         <h2 class="tablero_bloque_titulo" id="titulo_insignias">Tus insignias</h2>
 
         <ul class="insignia_lista">
-          <li class="insignia">
+          <!--/*@thymesVar id="insignia" type="ar.edu.utn.frba.dds.webclient.dto.incentivos.InsigniaDTO"*/-->
+          <li class="insignia" th:each="insignia : ${insignias}">
             <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Primera donación</span>
-            <span class="insignia_fecha">03/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Hábil donadora</span>
-            <span class="insignia_fecha">04/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Tres categorías</span>
-            <span class="insignia_fecha">05/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Racha de 3 meses</span>
-            <span class="insignia_fecha">06/2026</span>
-          </li>
-
-          <li class="insignia">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">10 entregas exitosas</span>
-            <span class="insignia_fecha">08/2026</span>
-          </li>
-
-          <li class="insignia insignia_bloqueada">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre">Racha de 6 meses</span>
-            <span class="insignia_fecha">Bloqueada</span>
+            <span class="insignia_nombre" th:text="${insignia.nombre}"
+                  th:title="${insignia.descripcion}">Insignia</span>
+            <span class="insignia_fecha"
+                  th:text="${#temporals.format(insignia.fechaObtencion, 'MM/yyyy')}">00/0000</span>
           </li>
         </ul>
-      </section>
 
-      <section class="tablero_bloque" aria-labelledby="titulo_actividad">
-        <h2 class="tablero_bloque_titulo" id="titulo_actividad">Actividad reciente</h2>
-
-        <ul class="actividad">
-          <li class="actividad_item">
-            <span class="actividad_marca">
-              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
-                <path d="M13 10h4l3 3v3h-7z"/>
-                <circle cx="7.5" cy="17.5" r="1.8"/>
-                <circle cx="17" cy="17.5" r="1.8"/>
-              </svg>
-            </span>
-            <div class="actividad_cuerpo">
-              <p class="actividad_texto">
-                Tus 100 paquetes de fideos secos pasaron a <strong>En traslado</strong>.
-              </p>
-              <span class="actividad_fecha">14/08/2026 · 08:40</span>
-            </div>
-          </li>
-
-          <li class="actividad_item">
-            <span class="actividad_marca">
-              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="m8 12.5 2.5 2.5 5-5"/>
-              </svg>
-            </span>
-            <div class="actividad_cuerpo">
-              <p class="actividad_texto">
-                La Escuela rural N.º 10 confirmó la recepción de 24 camperas de abrigo.
-              </p>
-              <span class="actividad_fecha">02/08/2026 · 15:12</span>
-            </div>
-          </li>
-
-          <li class="actividad_item">
-            <span class="actividad_marca">
-              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="9" r="5"/>
-                <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
-              </svg>
-            </span>
-            <div class="actividad_cuerpo">
-              <p class="actividad_texto">
-                Desbloqueaste la insignia <strong>10 entregas exitosas</strong>.
-              </p>
-              <span class="actividad_fecha">02/08/2026 · 15:12</span>
-            </div>
-          </li>
-
-          <li class="actividad_item">
-            <span class="actividad_marca">
-              <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
-                <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
-              </svg>
-            </span>
-            <div class="actividad_cuerpo">
-              <p class="actividad_texto">
-                Se registraron 6 sillas a tu nombre en el depósito.
-              </p>
-              <span class="actividad_fecha">28/07/2026 · 11:05</span>
-            </div>
-          </li>
-        </ul>
+        <p class="estado_vacio" th:if="${#lists.isEmpty(insignias)}">
+          Todavía no ganaste insignias.
+        </p>
       </section>
 
     </div>

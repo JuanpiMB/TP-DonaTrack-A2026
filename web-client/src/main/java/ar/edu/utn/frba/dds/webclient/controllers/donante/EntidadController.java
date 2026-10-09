@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @PreAuthorize("hasRole('DONANTE')")
 @RequiredArgsConstructor
 
-public class DonanteEntidadController {
+public class EntidadController {
 	private final DonacionesApiService donacionesApiService;
 
 	private static final Map<String, String> PERIODOS = new HashMap<>(Map.of(

@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/donante/perfil")
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('DONANTE')")
-public class DonantePerfilController {
+public class PerfilController {
 
 	private final DonacionesApiService donacionesApiService;
 	private final IncentivoService incentivoService;

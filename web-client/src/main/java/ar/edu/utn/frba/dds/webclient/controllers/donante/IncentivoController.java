@@ -20,7 +20,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequestMapping("/donante/incentivos")
 @PreAuthorize("hasAuthority('DONANTE_HUMANO')")
 @RequiredArgsConstructor
-public class DonanteIncentivoController {
+public class IncentivoController {
 
 	private final IncentivoService incentivoService;
 

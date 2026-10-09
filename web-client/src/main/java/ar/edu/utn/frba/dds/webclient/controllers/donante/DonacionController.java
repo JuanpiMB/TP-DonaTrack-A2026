@@ -20,7 +20,7 @@ import java.util.UUID;
 @RequestMapping("/donante/donaciones")
 @PreAuthorize("hasRole('DONANTE')")
 @RequiredArgsConstructor
-public class DonanteDonacionController {
+public class DonacionController {
 
     private final DonacionesDonanteService donacionesDonanteService;
     @GetMapping
