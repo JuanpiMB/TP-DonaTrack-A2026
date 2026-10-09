@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
 import java.util.Date;
-import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -36,7 +35,6 @@ public class PerfilController {
 			DonantePerfilDTO donante = donacionesApiService.obtenerDonante(donanteId);
 			model.addAttribute("donante", donante);
 			model.addAttribute("edad", edadDe(donante.getFechaDeNacimiento()));
-			model.addAttribute("documento", primerDocumento(donante));
 			model.addAttribute("correo", contacto(donante, "EMAIL"));
 			model.addAttribute("telefono", contacto(donante, "SMS"));
 			model.addAttribute("whatsapp", contacto(donante, "WHATSAPP"));
@@ -63,15 +61,6 @@ public class PerfilController {
 		LocalDate nacimiento = fechaNacimiento.toInstant()
 				.atZone(ZoneId.systemDefault()).toLocalDate();
 		return Period.between(nacimiento, LocalDate.now()).getYears();
-	}
-
-	private static String primerDocumento(DonantePerfilDTO donante) {
-		List<?> documentos = donante.getDocumentos();
-		if (documentos == null || documentos.isEmpty()) {
-			return null;
-		}
-		return ((ar.edu.utn.frba.dds.webclient.dto.donaciones.DocumentoDTO) documentos.get(0))
-				.getNumero();
 	}
 
 	private static String contacto(DonantePerfilDTO donante, String tipo) {

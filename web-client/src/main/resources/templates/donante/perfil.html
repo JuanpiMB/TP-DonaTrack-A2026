@@ -59,16 +59,6 @@
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_documento">Número de documento</label>
-              <input class="campo_texto_control campo_texto_documento" type="text"
-                     id="perfil_documento" th:value="${documento} ?: '—'" readonly
-                     aria-describedby="ayuda_documento">
-              <p class="campo_texto_ayuda" id="ayuda_documento">
-                No se puede editar. Si está mal, avisale a una persona administradora en el depósito.
-              </p>
-            </div>
-
-            <div class="campo_texto">
               <label class="campo_texto_etiqueta" for="perfil_genero">Género</label>
               <input class="campo_texto_control" type="text" id="perfil_genero"
                      th:value="${donante?.genero} ?: '—'" readonly>
