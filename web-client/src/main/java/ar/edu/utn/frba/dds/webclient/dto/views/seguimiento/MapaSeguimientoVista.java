@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.dto.views.entidad;
+package ar.edu.utn.frba.dds.webclient.dto.views.seguimiento;
 
 import java.util.List;
 import lombok.AllArgsConstructor;
@@ -9,7 +9,7 @@ import lombok.Data;
 public class MapaSeguimientoVista {
   private List<String> entregas;
   private String consultadoA;
-  private Lugar entidad;
+  private List<Lugar> destinos;
   private Lugar deposito;
   private List<Camion> camiones;
 

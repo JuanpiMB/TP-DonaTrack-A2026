@@ -4,6 +4,7 @@
   const ATRIBUCION =
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   const INTERVALO = 30000;
+  const ENCUADRE = {padding: [48, 48], maxZoom: 15, animate: false};
 
   const lienzo = document.getElementById('seguimiento_mapa');
   if (!lienzo || typeof L === 'undefined') {
@@ -81,6 +82,18 @@
     camiones.set(camion.idCamion, marcador);
   };
 
+  const encuadrar = () => {
+    const puntos = [];
+    mapa.eachLayer((capa) => {
+      if (capa instanceof L.Marker) {
+        puntos.push(capa.getLatLng());
+      }
+    });
+    if (puntos.length) {
+      mapa.fitBounds(L.latLngBounds(puntos), ENCUADRE);
+    }
+  };
+
   const actualizarTarjetas = (camion) => {
     if (!camion.actualizadoA) {
       return;
@@ -139,7 +152,8 @@
   };
 
   lugar(inicial.deposito, ICONO_DEPOSITO);
-  lugar(inicial.entidad, ICONO_ENTIDAD);
+  (inicial.destinos || []).forEach((destino) => lugar(destino, ICONO_ENTIDAD));
   (inicial.camiones || []).forEach(dibujarCamion);
+  encuadrar();
   programar();
 })();

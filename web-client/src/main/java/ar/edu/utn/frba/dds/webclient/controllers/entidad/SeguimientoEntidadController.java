@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.controllers.entidad;
 
-import ar.edu.utn.frba.dds.webclient.dto.views.entidad.MapaSeguimientoVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.seguimiento.MapaSeguimientoVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.SeguimientoEntidadService;
 import lombok.RequiredArgsConstructor;
