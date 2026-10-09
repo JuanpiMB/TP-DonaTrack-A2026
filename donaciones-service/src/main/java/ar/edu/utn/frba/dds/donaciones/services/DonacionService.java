@@ -141,6 +141,34 @@ public class DonacionService {
 	}
 
 
+	// DONACIONES ASIGNADAS A UNA ENTIDAD BENEFICIARIA
+
+	@Transactional
+	public List<DonacionAsignadaDTO> obtenerDonacionesAsignadasPorEntidad(
+			UUID idEntidad) {
+
+		validarId(idEntidad);
+
+		return propuestaRepository
+				.buscarPorEntidadYEstado(
+						idEntidad,
+						EstadoPropuesta.CONFIRMADA
+				)
+				.stream()
+				.filter(propuesta ->
+						propuesta.getDonacion() != null
+								&& propuesta.getEntidadFinal() != null
+				)
+				.map(propuesta ->
+						aDonacionAsignadaDTO(
+								propuesta.getDonacion(),
+								propuesta.getEntidadFinal()
+						)
+				)
+				.toList();
+	}
+
+
 	private DonacionAsignadaDTO aDonacionAsignadaDTO(DonacionResultante resultante, EntidadBeneficiaria entidad) {
 
 		BienADonar bienADonar = resultante.getBienADonar();

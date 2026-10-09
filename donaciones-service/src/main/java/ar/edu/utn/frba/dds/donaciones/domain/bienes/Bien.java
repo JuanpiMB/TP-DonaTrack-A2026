@@ -1,3 +1,4 @@
+
 package ar.edu.utn.frba.dds.donaciones.domain.bienes;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
@@ -11,7 +12,8 @@ import lombok.*;
 @AllArgsConstructor
 public class Bien {
 
-    //No persistimos Bien como un catalogo en especifico
+    // No persistimos Bien como un catálogo específico.
+
     @NonNull
     @Column(nullable = false)
     private String descripcion;
@@ -32,11 +34,12 @@ public class Bien {
     @Column(nullable = false)
     private Boolean esPerecedero;
 
-    @NonNull
+    // Información opcional del bien.
+    // Si se desconoce, puede quedar en null.
+
     @Column
     private Double pesoKg;
 
-    @NonNull
     @Column
     private Double volumenM3;
 }
