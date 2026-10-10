@@ -4,6 +4,7 @@ package ar.edu.utn.frba.dds.webclient.services.donante;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.CategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.donante.DetalleDonacionVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.ResumenDonacionesVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.TarjetaDonacionDonanteVista;
 import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
@@ -36,6 +37,15 @@ public class DonacionesDonanteService {
 
 	public List<CategoriaDTO> categorias(){
 		return donacionesApiService.obtenerCategorias();
+	}
+
+	// El backend no expone el detalle de una resultante sola: traemos la lista del donante
+	// (que ya valida que sea suya) y buscamos la que pidieron.
+	public Optional<DetalleDonacionVista> detalle(UUID idDonante, UUID idResultante){
+		return donacionesDe(idDonante).stream()
+				.filter(donacion -> idResultante.equals(donacion.getIdResultante()))
+				.findFirst()
+				.map(this::armarDetalle);
 	}
 
 	//-----------------------------FILTROS--------------------------------
@@ -88,6 +98,28 @@ public class DonacionesDonanteService {
 			tarjeta.setFechaIso(donacion.getFechaDonacion().toString());
 		}
 		return tarjeta;
+	}
+
+	public DetalleDonacionVista armarDetalle(DonacionDonanteDTO donacion){
+		EstadoDonacionVista estado = EstadoDonacionVista.valueOf(donacion.getEstado());
+
+		DetalleDonacionVista detalle = new DetalleDonacionVista();
+		detalle.setIdResultante(donacion.getIdResultante());
+		detalle.setTitulo(Objects.requireNonNullElse(donacion.getDescripcion(), donacion.getSubcategoria()));
+		detalle.setEstadoTexto(estado.getTexto());
+		detalle.setEstadoClase(estado.getClaseCss());
+
+		detalle.setDescripcion(donacion.getDescripcion());
+		detalle.setCategoria(donacion.getCategoria());
+		detalle.setSubcategoria(donacion.getSubcategoria());
+		detalle.setCantidad(cantidad(donacion));
+		detalle.setEstadoBienes(Boolean.TRUE.equals(donacion.getEsUsado()) ? "Usados" : "Nuevos");
+
+		if(donacion.getFechaDonacion() != null){
+			detalle.setFecha(donacion.getFechaDonacion().format(FORMATO_FECHA));
+			detalle.setFechaIso(donacion.getFechaDonacion().toString());
+		}
+		return detalle;
 	}
 
 	public String cantidad(DonacionDonanteDTO donacion){

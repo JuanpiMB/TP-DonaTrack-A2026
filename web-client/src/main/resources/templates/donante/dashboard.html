@@ -9,8 +9,10 @@
   <h1 class="panel_titulo" th:text="|Hola, ${session.nombre}|">Hola</h1>
 
   <p class="panel_bajada">
-    <span th:if="${fechaAlta != null}"
-          th:text="|Donás desde ${#temporals.format(fechaAlta, 'MMMM ''de'' yyyy')} · |">Donás desde · </span>
+    <span th:if="${fechaAlta != null}">
+      Donás desde
+      <span th:text="${#temporals.format(fechaAlta, 'MMMM ''de'' yyyy')}">marzo de 2026</span> ·
+    </span>
     <span th:if="${metricas != null}"
           th:text="|${metricas.organizacionesAyudadas} entidades beneficiarias ayudadas|">0 entidades</span>
   </p>
@@ -30,7 +32,9 @@
     </svg>
     <div class="banner_contenido">
       <p class="banner_titulo"
-         th:text="${enCurso == 1} ? 'Tenés 1 entrega en curso' : |Tenés ${enCurso} entregas en curso|">Entregas en curso</p>
+         th:text="${enCurso == 1
+                   ? 'Tenés 1 entrega en curso'
+                   : 'Tenés ' + enCurso + ' entregas en curso'}">Entregas en curso</p>
       <p class="banner_texto">
         Ya están asignadas a una entidad beneficiaria.
         <a class="tablero_enlace" th:href="@{/donante/seguimiento}">Seguilas en el mapa</a>
@@ -98,7 +102,8 @@
             <div class="card_donacion_encabezado">
               <div>
                 <p class="card_donacion_categoria" th:text="${d.categoria}">Categoría</p>
-                <h3 class="card_donacion_titulo" th:text="${d.descripcion} ?: ${d.subcategoria}">Bien</h3>
+                <h3 class="card_donacion_titulo"
+                    th:text="${d.descripcion != null ? d.descripcion : d.subcategoria}">Bien</h3>
               </div>
               <p class="badge_estado"
                  th:classappend="${estadosCss[d.estado]}"
@@ -109,12 +114,12 @@
               <div>
                 <dt class="card_donacion_rotulo">Cantidad</dt>
                 <dd class="card_donacion_valor"
-                    th:text="${d.cantidad} + ' ' + ${d.unidad} + (${d.esUsado} ? ' usadas' : '')">0</dd>
+                    th:text="${d.cantidad + ' ' + d.unidad + (d.esUsado ? ' usadas' : '')}">0</dd>
               </div>
               <div>
                 <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
                 <dd class="card_donacion_valor"
-                    th:text="${d.entidad} ?: 'Todavía sin asignar'">Sin asignar</dd>
+                    th:text="${d.entidad != null ? d.entidad : 'Todavía sin asignar'}">Sin asignar</dd>
               </div>
             </dl>
 
@@ -124,6 +129,8 @@
                 <time th:datetime="${d.fechaDonacion}"
                       th:text="${#temporals.format(d.fechaDonacion, 'dd/MM/yyyy')}">00/00/0000</time>
               </p>
+              <a class="card_donacion_enlace"
+                 th:href="@{/donante/donaciones/{idResultante}(idResultante=${d.idResultante})}">Ver detalle</a>
             </div>
           </article>
 

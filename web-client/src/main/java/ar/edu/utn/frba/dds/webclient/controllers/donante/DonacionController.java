@@ -10,6 +10,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -48,6 +49,24 @@ public class DonacionController {
             model.addAttribute("tipoMensaje", "error");
         }
         return "donante/donaciones";
+    }
+
+    @GetMapping("/{idResultante}")
+    public String detalle(@PathVariable UUID idResultante, Model model, HttpSession session){
+        try{
+            UUID idDonante = UUID.fromString((String) session.getAttribute("idDominio"));
+            donacionesDonanteService.detalle(idDonante, idResultante)
+                .ifPresentOrElse(
+                    detalle -> model.addAttribute("detalle", detalle),
+                    () -> {
+                        model.addAttribute("mensaje", "No encontramos esa donación");
+                        model.addAttribute("tipoMensaje", "error");
+                    });
+        } catch(ServicioException | NullPointerException e){
+            model.addAttribute("mensaje", "No pudimos cargar el detalle de la donación");
+            model.addAttribute("tipoMensaje", "error");
+        }
+        return "donante/donacion-detalle";
     }
 
     private static boolean tieneTexto(String texto){

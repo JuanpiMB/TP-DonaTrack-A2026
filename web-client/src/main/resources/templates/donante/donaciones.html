@@ -131,7 +131,7 @@
               Registrada el <time th:attr="datetime=${tarjeta.fechaIso}" th:text="${tarjeta.fecha}">14/08/2026</time>
             </p>
             <a class="card_donacion_enlace"
-               th:href="@{/donante/donaciones/detalle(id=${tarjeta.idResultante})}">Ver detalle</a>
+               th:href="@{/donante/donaciones/{idResultante}(idResultante=${tarjeta.idResultante})}">Ver detalle</a>
           </div>
         </article>
       </li>
