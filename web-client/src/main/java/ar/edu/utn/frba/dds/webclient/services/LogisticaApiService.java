@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.services;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
 import java.util.List;
 import java.util.UUID;
@@ -34,5 +35,10 @@ public class LogisticaApiService {
   public CamionDTO modificarCamion(UUID idCamion, CamionDTO camion) {
     return webApiCallerService.put(
         logisticaServiceUrl + "/camiones/" + idCamion, camion, CamionDTO.class);
+  }
+
+  public List<EntregaActivaDTO> obtenerEntregasActivas() {
+    return webApiCallerService.getList(
+        logisticaServiceUrl + "/entregas/activas", EntregaActivaDTO.class);
   }
 }

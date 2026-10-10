@@ -30,11 +30,6 @@ public class DonanteViewController {
     return "donante/entidades";
   }
 
-  @GetMapping("/seguimiento")
-  public String seguimiento() {
-    return "donante/seguimiento";
-  }
-
   @GetMapping("/perfil")
   public String perfil() {
     return "donante/perfil";

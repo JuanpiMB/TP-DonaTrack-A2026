@@ -698,15 +698,6 @@
 }
 
 
-.entidad_seguimiento_conteo {
-    margin-top: var(--espaciado-xs);
-    max-width: none;
-    font-size: var(--texto-sm);
-    color: var(--color-texto-secundario);
-    font-feature-settings: var(--numeros-tabulares);
-}
-
-
 .entidad_seguimiento_lista {
     display: grid;
     grid-template-columns: 1fr;
@@ -714,6 +705,11 @@
     margin: var(--espaciado-lg) 0 0;
     padding: 0;
     list-style: none;
+}
+
+
+.entidad_seguimiento_vacio {
+    margin-top: var(--espaciado-lg);
 }
 
 
@@ -727,19 +723,12 @@
 }
 
 
-.entidad_seguimiento_nota {
-    margin-top: var(--espaciado-lg);
-    padding-top: var(--espaciado-md);
-    border-top: var(--grosor-borde) solid var(--color-borde-header);
-    max-width: none;
-    font-size: var(--texto-sm);
-    line-height: var(--interlineado-normal);
-    color: var(--color-texto-secundario);
-}
-
-
-.entidad_seguimiento_nota .entidad_enlace {
-    margin-left: var(--espaciado-xs);
+.entidad_seguimiento_bienes {
+    display: grid;
+    gap: var(--espaciado-xs);
+    margin: var(--espaciado-xs) 0 0;
+    padding: 0;
+    list-style: none;
 }
 
 

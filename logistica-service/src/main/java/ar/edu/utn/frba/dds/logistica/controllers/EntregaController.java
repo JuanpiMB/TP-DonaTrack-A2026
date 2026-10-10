@@ -5,6 +5,7 @@ import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.ConfirmarEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaNoSatisfactoriaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
+import ar.edu.utn.frba.dds.logistica.responses.EntregaActivaResponse;
 import ar.edu.utn.frba.dds.logistica.responses.EntregaRecibidaResponse;
 import ar.edu.utn.frba.dds.logistica.services.EntregaService;
 import jakarta.validation.Valid;
@@ -14,6 +15,7 @@ import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -41,6 +43,23 @@ public class EntregaController {
 	@PreAuthorize("permitAll()")
 	public ResponseEntity<?> obtenerEntregasRecibidas() {
 		List<EntregaRecibidaResponse> entregas = entregaService.obtenerEntregasRecibidas();
+
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", entregas
+		));
+	}
+
+	@GetMapping("/activas")
+	@PreAuthorize("hasAnyRole('ENTIDAD', 'DONANTE')")
+	public ResponseEntity<?> obtenerEntregasActivas(Authentication autenticacion) {
+		List<EntregaActivaResponse> entregas = List.of();
+		if (esEntidad(autenticacion) && autenticacion.getDetails() instanceof String idDominio) {
+			entregas = entregaService.obtenerEntregasActivas(UUID.fromString(idDominio));
+		}
+		if (esDonante(autenticacion) && autenticacion.getDetails() instanceof String idDominio) {
+			entregas = entregaService.obtenerEntregasActivasDeDonante(UUID.fromString(idDominio));
+		}
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
@@ -139,5 +158,15 @@ public class EntregaController {
 				"status", "success",
 				"data", entrega
 		));
+	}
+
+	private boolean esEntidad(Authentication autenticacion) {
+		return autenticacion.getAuthorities().stream()
+				.anyMatch(autoridad -> "ROLE_ENTIDAD".equals(autoridad.getAuthority()));
+	}
+
+	private boolean esDonante(Authentication autenticacion) {
+		return autenticacion.getAuthorities().stream()
+				.anyMatch(autoridad -> "ROLE_DONANTE".equals(autoridad.getAuthority()));
 	}
 }

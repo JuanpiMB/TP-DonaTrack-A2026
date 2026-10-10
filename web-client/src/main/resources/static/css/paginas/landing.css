@@ -157,8 +157,7 @@
     @media (prefers-reduced-motion: no-preference) {
         .impacto-titulo,
         .estadisticas,
-        .galeria-entregas,
-        .galeria-nota {
+        .galeria-entregas {
             animation: heroe_aparecer linear both;
             animation-timeline: view();
             animation-range: entry 0% entry 65%;
@@ -321,12 +320,6 @@
     opacity: 0.85;
     margin: 4px 0 0;
     max-width: none;
-}
-
-.galeria-nota {
-    font-size: 13px;
-    color: var(--gris-600);
-    margin-top: 12px;
 }
 
 .galeria-entregas--una {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ingresar · DonaTrack</title>
+  <title>Iniciar sesión · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
 <body class="auth">
@@ -33,7 +33,6 @@
         <img class="auth_insignia_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="DonaTrack">
       </span>
       <h1 class="auth_titulo">Iniciar sesión</h1>
-      <p class="auth_bajada">Qué bueno tenerte de vuelta.</p>
     </div>
 
     <div class="banner banner_error" id="error-credenciales" role="alert" th:if="${param.error}">
@@ -92,11 +91,20 @@
       </div>
     </div>
 
+    <div class="auth_acceso_rapido">
+      <a class="boton_social" th:href="@{/oauth2/authorization/google}">
+        <img class="boton_social_logo" th:src="@{/icons/google.svg}" alt="">
+        Continuar con Google
+      </a>
+
+      <p class="divisor">o</p>
+    </div>
+
     <form class="login_form" th:action="@{/login}" method="post">
 
       <div class="campo_texto">
         <label class="campo_texto_etiqueta" for="correo">
-          Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+          Correo electrónico
         </label>
         <div class="campo_texto_envoltorio">
           <svg class="campo_texto_icono" viewBox="0 0 24 24" aria-hidden="true">
@@ -112,7 +120,7 @@
 
       <div class="campo_texto">
         <label class="campo_texto_etiqueta" for="clave">
-          Contraseña <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+          Contraseña
         </label>
         <div class="campo_texto_envoltorio">
           <svg class="campo_texto_icono" viewBox="0 0 24 24" aria-hidden="true">
@@ -124,25 +132,16 @@
                  placeholder="Ingresá tu contraseña" required aria-required="true" aria-describedby="clave_error">
         </div>
         <p class="mensaje_error" id="clave_error">Ingresá una contraseña de al menos 8 caracteres.</p>
-      </div>
-
-      <div class="login_acciones">
-        <button type="submit" class="boton boton_primario boton_ancho_completo">Ingresar</button>
         <p class="login_recuperar">
           <a class="auth_enlace" href="#">¿Olvidaste tu contraseña?</a>
         </p>
       </div>
 
+      <div class="login_acciones">
+        <button type="submit" class="boton boton_primario boton_ancho_completo">Iniciar sesión</button>
+      </div>
+
     </form>
-
-    <div class="auth_acceso_rapido">
-      <p class="divisor">o</p>
-
-      <a class="boton_social" th:href="@{/oauth2/authorization/google}">
-        <img class="boton_social_logo" th:src="@{/icons/google.svg}" alt="">
-        Continuar con Google
-      </a>
-    </div>
 
     <p class="auth_pie">
       ¿No tenés cuenta? <a class="auth_enlace" th:href="@{/registro}">Registrate</a>

@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.logistica.domain.donacion.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
+import ar.edu.utn.frba.dds.logistica.domain.camion.PosicionCamion;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
@@ -13,8 +14,10 @@ import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
+import ar.edu.utn.frba.dds.logistica.repositories.PosicionCamionRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
+import ar.edu.utn.frba.dds.logistica.responses.EntregaActivaResponse;
 import ar.edu.utn.frba.dds.logistica.responses.EntregaRecibidaResponse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -41,27 +44,39 @@ public class EntregaService {
 	private final EntregaRepository entregaRepository;
 	private final CamionRepository camionRepository;
 	private final DonacionAsignadaRepository donacionesAsignadas;
+	private final PosicionCamionRepository posicionCamionRepository;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 	private final String adminEmail;
 	private final String adminNombre;
+	private final EntregaActivaResponse.Origen deposito;
 
 	public EntregaService(
 			EntregaRepository entregaRepository,
 			CamionRepository camionRepository,
 			DonacionAsignadaRepository donacionesAsignadas,
+			PosicionCamionRepository posicionCamionRepository,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
 			@Value("${donatrack.admin.email}") String adminEmail,
-			@Value("${donatrack.admin.nombre}") String adminNombre
+			@Value("${donatrack.admin.nombre}") String adminNombre,
+			@Value("${route-generator.warehouse.address}") String depositoNombre,
+			@Value("${route-generator.warehouse.latitude}") Double depositoLatitud,
+			@Value("${route-generator.warehouse.longitude}") Double depositoLongitud
 	) {
 		this.entregaRepository = entregaRepository;
 		this.camionRepository = camionRepository;
 		this.donacionesAsignadas = donacionesAsignadas;
+		this.posicionCamionRepository = posicionCamionRepository;
 		this.publicadorEventos = publicadorEventos;
 		this.publicadorCambioEstado = publicadorCambioEstado;
 		this.adminEmail = adminEmail;
 		this.adminNombre = adminNombre;
+		this.deposito = new EntregaActivaResponse.Origen(
+				depositoNombre,
+				depositoLatitud,
+				depositoLongitud
+		);
 	}
 
 	public List<Entrega> obtenerEntregas() {
@@ -89,6 +104,59 @@ public class EntregaService {
 		return entregas.stream()
 				.map(entrega -> entregaRecibida(entrega, donaciones))
 				.flatMap(Optional::stream)
+				.toList();
+	}
+
+	public List<EntregaActivaResponse> obtenerEntregasActivas(UUID idEntidad) {
+		List<Entrega> entregas = entregaRepository.buscarPorEstado(EstadoEntrega.EN_TRASLADO).stream()
+				.filter(entrega -> idEntidad.equals(entrega.getIdEntidadBeneficiaria()))
+				.toList();
+		List<UUID> idsDonaciones = entregas.stream()
+				.flatMap(entrega -> idsDonacionesDe(entrega).stream())
+				.toList();
+		Map<UUID, DonacionAsignadaLogistica> donaciones = donacionesAsignadas
+				.buscarPorIds(idsDonaciones)
+				.stream()
+				.collect(Collectors.toMap(
+						DonacionAsignadaLogistica::getIdDonacionResultante,
+						Function.identity()
+				));
+
+		return entregasActivas(entregas, donaciones);
+	}
+
+	public List<EntregaActivaResponse> obtenerEntregasActivasDeDonante(UUID idDonante) {
+		Map<UUID, DonacionAsignadaLogistica> donaciones = donacionesAsignadas
+				.buscarPorDonante(idDonante)
+				.stream()
+				.collect(Collectors.toMap(
+						DonacionAsignadaLogistica::getIdDonacionResultante,
+						Function.identity()
+				));
+		List<Entrega> entregas = entregaRepository.buscarPorEstado(EstadoEntrega.EN_TRASLADO).stream()
+				.filter(entrega -> idsDonacionesDe(entrega).stream().anyMatch(donaciones::containsKey))
+				.toList();
+
+		return entregasActivas(entregas, donaciones);
+	}
+
+	private List<EntregaActivaResponse> entregasActivas(
+			List<Entrega> entregas,
+			Map<UUID, DonacionAsignadaLogistica> donaciones
+	) {
+		Map<UUID, PosicionCamion> ultimasPosiciones = entregas.stream()
+				.map(Entrega::getIdRuta)
+				.filter(Objects::nonNull)
+				.distinct()
+				.map(posicionCamionRepository::ultimaPosicion)
+				.filter(Objects::nonNull)
+				.collect(Collectors.toMap(
+						PosicionCamion::getIdRuta,
+						Function.identity()
+				));
+
+		return entregas.stream()
+				.map(entrega -> entregaActiva(entrega, donaciones, ultimasPosiciones))
 				.toList();
 	}
 
@@ -390,6 +458,61 @@ public class EntregaService {
 				bienes,
 				entrega.getFotos() != null ? entrega.getFotos() : List.of()
 		));
+	}
+
+	private EntregaActivaResponse entregaActiva(
+			Entrega entrega,
+			Map<UUID, DonacionAsignadaLogistica> donaciones,
+			Map<UUID, PosicionCamion> ultimasPosiciones
+	) {
+		List<DonacionAsignadaLogistica> datos = idsDonacionesDe(entrega).stream()
+				.map(donaciones::get)
+				.filter(Objects::nonNull)
+				.toList();
+		DonacionAsignadaLogistica primera = datos.isEmpty() ? null : datos.get(0);
+
+		EntregaActivaResponse.Destino destino = new EntregaActivaResponse.Destino(
+				entrega.getIdEntidadBeneficiaria(),
+				primera != null ? primera.getEntidadRazonSocial() : null,
+				primera != null ? primera.getDireccionEntidad() : entrega.getDireccionEntrega(),
+				primera != null ? primera.getLatitudEntidad() : null,
+				primera != null ? primera.getLongitudEntidad() : null
+		);
+		List<EntregaActivaResponse.Bien> bienes = datos.stream()
+				.map(donacion -> new EntregaActivaResponse.Bien(
+						donacion.getDescripcionBien(),
+						donacion.getCantidad()
+				))
+				.toList();
+		PosicionCamion ultima = ultimasPosiciones.get(entrega.getIdRuta());
+		EntregaActivaResponse.Posicion posicion = ultima != null
+				? new EntregaActivaResponse.Posicion(
+						ultima.getLatitud(),
+						ultima.getLongitud(),
+						ultima.getTimestamp()
+				)
+				: null;
+
+		return new EntregaActivaResponse(
+				entrega.getIdEntrega(),
+				entrega.getOrden(),
+				bienes,
+				destino,
+				new EntregaActivaResponse.Camion(entrega.getIdCamion(), patenteDe(entrega.getIdCamion())),
+				posicion,
+				deposito
+		);
+	}
+
+	private String patenteDe(UUID idCamion) {
+		if (idCamion == null) {
+			return null;
+		}
+		try {
+			return camionRepository.buscarCamionPorId(idCamion).getPatente();
+		} catch (ResponseStatusException e) {
+			return null;
+		}
 	}
 
 	private LocalDateTime fechaRecepcion(Entrega entrega) {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/panel :: layout(titulo='Seguimiento de entregas · DonaTrack', rol='entidad', activo='seguimiento', contenido=~{::contenido})}">
+      th:replace="~{layout/panel :: layout(titulo='Seguimiento de entregas · DonaTrack', rol='entidad', activo='seguimiento', contenido=~{::contenido}, scripts=~{::scripts})}">
 <body>
 
 <th:block th:fragment="contenido">
@@ -9,10 +9,13 @@
     Seguimiento de entregas
   </h1>
 
-  <p class="panel_bajada">
-    2 entregas activas · Última actualización a las
-    <time datetime="2026-08-25T13:35">13:35</time> del
-    <time datetime="2026-08-25">25/08/2026</time>
+  <p
+          class="panel_bajada"
+          th:if="${seguimiento != null}"
+  >
+    <span th:text="${seguimiento.cantidadEntregas == 1 ? '1 entrega en traslado' : seguimiento.cantidadEntregas + ' entregas en traslado'}">2 entregas en traslado</span>
+    · Última actualización a las
+    <time id="seguimiento_consulta" th:text="${seguimiento.mapa.consultadoA}">13:40</time>
   </p>
 
 
@@ -20,29 +23,28 @@
 
     <div
             class="mapa_lienzo"
-            role="img"
-            aria-label="Mapa de seguimiento de los camiones con entregas destinadas a Escobar Sonrisas"
+            id="seguimiento_mapa"
+            role="region"
+            th:aria-label="|Mapa de seguimiento de los camiones con entregas para ${session.nombre}|"
+            th:data-posiciones="@{/entidad/seguimiento/posiciones}"
+            th:data-iconos="@{/icons}"
     ></div>
 
-    <figcaption class="mapa_epigrafe">
-
-      Recorrido de los camiones que transportan donaciones hacia
-      Escobar Sonrisas.
-
-      <span class="mapa_actualizacion">
-        <span class="spinner" role="status">
-          Actualizando la posición mientras la ruta esté activa
-        </span>
-      </span>
-
-    </figcaption>
-
   </figure>
+
+
+  <script
+          type="application/json"
+          id="seguimiento_datos"
+          th:if="${seguimiento != null}"
+          th:inline="javascript"
+  >/*[[${seguimiento.mapa}]]*/ null</script>
 
 
   <section
           class="entidad_seguimiento_seccion"
           aria-labelledby="titulo_entregas_activas"
+          th:if="${seguimiento != null}"
   >
 
     <h2
@@ -52,15 +54,13 @@
       Entregas activas
     </h2>
 
-    <p class="entidad_seguimiento_conteo">
-      1 donación en traslado y 1 lista para entregar
-    </p>
 
+    <ul
+            class="entidad_seguimiento_lista"
+            th:unless="${seguimiento.tarjetas.isEmpty()}"
+    >
 
-    <ul class="entidad_seguimiento_lista">
-
-
-      <li>
+      <li th:each="tarjeta : ${seguimiento.tarjetas}">
 
         <article class="card_donacion">
 
@@ -68,12 +68,11 @@
 
             <div>
 
-              <p class="card_donacion_categoria">
-                Alimentos
-              </p>
-
-              <h3 class="card_donacion_titulo">
-                Fideos secos
+              <h3
+                      class="card_donacion_titulo"
+                      th:text="${tarjeta.patente != null ? 'Camión ' + tarjeta.patente : 'Sin datos del camión'}"
+              >
+                Camión AB 123 CD
               </h3>
 
             </div>
@@ -85,181 +84,36 @@
           </div>
 
 
-          <dl class="card_donacion_datos">
+          <div>
 
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Cantidad
-              </dt>
-
-              <dd class="card_donacion_valor">
-                30 paquetes
-              </dd>
-
-            </div>
-
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Camión
-              </dt>
-
-              <dd class="card_donacion_valor">
-                AB 123 CD
-              </dd>
-
-            </div>
-
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Última ubicación reportada
-              </dt>
-
-              <dd class="card_donacion_valor">
-                Panamericana, km 48 · Ramal Escobar
-              </dd>
-
-            </div>
-
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Necesidad relacionada
-              </dt>
-
-              <dd class="card_donacion_valor">
-                Fideos secos · recurrente
-              </dd>
-
-            </div>
-
-          </dl>
-
-
-          <div class="card_donacion_pie">
-
-            <p class="card_donacion_fecha">
-              Actualizada a las
-              <time datetime="2026-08-25T13:35">
-                13:35
-              </time>
+            <p class="card_donacion_rotulo">
+              Te lleva
             </p>
 
-            <a
-                    class="card_donacion_enlace"
-                    th:href="@{/entidad/donaciones/detalle}"
-            >
-              Ver detalle
-            </a>
+            <ul class="entidad_seguimiento_bienes">
 
-          </div>
+              <li
+                      class="card_donacion_valor"
+                      th:each="bien : ${tarjeta.bienes}"
+                      th:text="|${bien.descripcion} · ${bien.cantidad}|"
+              >
+                Fideos secos · 30
+              </li>
 
-        </article>
-
-      </li>
-
-
-      <li>
-
-        <article class="card_donacion">
-
-          <div class="card_donacion_encabezado">
-
-            <div>
-
-              <p class="card_donacion_categoria">
-                Mobiliario
-              </p>
-
-              <h3 class="card_donacion_titulo">
-                Sillas
-              </h3>
-
-            </div>
-
-            <p class="badge_estado badge_estado_lista">
-              Lista para entregar
-            </p>
+            </ul>
 
           </div>
 
 
-          <dl class="card_donacion_datos">
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Cantidad
-              </dt>
-
-              <dd class="card_donacion_valor">
-                8 unidades usadas
-              </dd>
-
-            </div>
-
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Camión asignado
-              </dt>
-
-              <dd class="card_donacion_valor">
-                AE 456 FG
-              </dd>
-
-            </div>
-
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Ubicación actual
-              </dt>
-
-              <dd class="card_donacion_valor">
-                Depósito UTN Solidaria · Av. Medrano 951
-              </dd>
-
-            </div>
-
-
-            <div>
-
-              <dt class="card_donacion_rotulo">
-                Necesidad relacionada
-              </dt>
-
-              <dd class="card_donacion_valor">
-                Sillas · extraordinaria
-              </dd>
-
-            </div>
-
-          </dl>
-
-
           <div class="card_donacion_pie">
 
-            <p class="card_donacion_fecha">
-              Salida prevista
-              <time datetime="2026-08-26T09:00">
-                26/08/2026 · 09:00
-              </time>
-            </p>
-
-            <a
-                    class="card_donacion_enlace"
-                    th:href="@{/entidad/donaciones/detalle}"
+            <p
+                    class="card_donacion_fecha"
+                    th:data-camion="${tarjeta.idCamion}"
+                    th:text="${tarjeta.actualizadaA != null ? 'Actualizada a las ' + tarjeta.actualizadaA : 'Sin posición todavía'}"
             >
-              Ver detalle
-            </a>
+              Actualizada a las 13:35
+            </p>
 
           </div>
 
@@ -270,21 +124,30 @@
     </ul>
 
 
-    <p class="entidad_seguimiento_nota">
-      Cuando una ruta comience, vas a poder consultar la última ubicación
-      reportada por el camión. Una vez recibida la donación, confirmá la
-      recepción desde su detalle y cargá las fotos correspondientes.
+    <div
+            class="estado_vacio entidad_seguimiento_vacio"
+            th:if="${seguimiento.tarjetas.isEmpty()}"
+    >
 
-      <a
-              class="entidad_enlace"
-              th:href="@{/entidad/donaciones}"
-      >
-        Ver todas las donaciones asignadas
-      </a>
-    </p>
+      <p class="estado_vacio_titulo">
+        No tenés entregas en traslado.
+      </p>
+
+      <p class="estado_vacio_texto">
+        Cuando un camión salga hacia tu entidad, lo vas a ver acá.
+      </p>
+
+    </div>
 
   </section>
 
+</th:block>
+
+
+<th:block th:fragment="scripts">
+  <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+  <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+  <script th:src="@{/js/seguimiento-entregas.js}"></script>
 </th:block>
 
 </body>
