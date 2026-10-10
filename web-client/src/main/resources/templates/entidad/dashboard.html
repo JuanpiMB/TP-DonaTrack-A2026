@@ -142,42 +142,56 @@
 
 
 
-        <!-- ENTREGAS -->
+        <!-- ENTREGAS EN CAMINO -->
 
-      <li class="metrica">
+        <li class="metrica">
 
-        <p class="metrica_valor">
-          —
-        </p>
+            <p class="metrica_valor"
+               th:text="${totalEntregasEnCamino != null ? totalEntregasEnCamino : '—'}">
+                —
+            </p>
 
-        <p class="metrica_rotulo">
-          Entregas en camino
-        </p>
+            <p class="metrica_rotulo">
+                Entregas en camino
+            </p>
 
-        <p class="metrica_comparacion">
-          Pendiente de integración
-        </p>
+            <p class="metrica_comparacion"
+               th:if="${totalEntregasEnCamino != null}">
+                En traslado ahora
+            </p>
 
-      </li>
+            <p class="metrica_comparacion"
+               th:if="${totalEntregasEnCamino == null}">
+                Datos no disponibles
+            </p>
+
+        </li>
 
 
-      <!-- DONACIONES RECIBIDAS -->
+        <!-- DONACIONES RECIBIDAS -->
 
-      <li class="metrica">
+        <li class="metrica">
 
-        <p class="metrica_valor">
-          —
-        </p>
+            <p class="metrica_valor"
+               th:text="${totalDonacionesRecibidas != null ? totalDonacionesRecibidas : '—'}">
+                —
+            </p>
 
-        <p class="metrica_rotulo">
-          Donaciones recibidas
-        </p>
+            <p class="metrica_rotulo">
+                Donaciones recibidas
+            </p>
 
-        <p class="metrica_comparacion">
-          Pendiente de integración
-        </p>
+            <p class="metrica_comparacion"
+               th:if="${totalDonacionesRecibidas != null}">
+                Entregas confirmadas
+            </p>
 
-      </li>
+            <p class="metrica_comparacion"
+               th:if="${totalDonacionesRecibidas == null}">
+                Datos no disponibles
+            </p>
+
+        </li>
 
     </ul>
 
@@ -463,6 +477,13 @@
 
                         </div>
 
+                        <p class="badge_estado"
+                           th:if="${donacion.estadoVista() != null}"
+                           th:classappend="${donacion.estadoVista().claseCss}"
+                           th:text="${donacion.estadoVista().texto}">
+                            Estado
+                        </p>
+
                     </div>
 
                     <dl class="card_donacion_datos">
@@ -512,6 +533,13 @@
                         </div>
 
                     </dl>
+
+                    <div class="card_donacion_pie">
+                        <a class="card_donacion_enlace"
+                           th:href="@{/entidad/donaciones/{id}(id=${donacion.idDonacion})}">
+                            Ver detalle
+                        </a>
+                    </div>
 
                 </article>
 

@@ -4,16 +4,14 @@ package ar.edu.utn.frba.dds.webclient.controllers.entidad;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienPedidoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionAsignadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadDTO;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.EstadoDonacionVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
 import ar.edu.utn.frba.dds.webclient.services.NecesidadService;
 
 import jakarta.servlet.http.HttpSession;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 import lombok.RequiredArgsConstructor;
 
@@ -22,6 +20,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/entidad")
@@ -139,6 +138,23 @@ public class EntidadViewController {
         donacionesAsignadas = Collections.emptyList();
       }
 
+      long totalEntregasEnCamino = donacionesAsignadas.stream()
+              .filter(d -> "EN_TRASLADO".equals(d.estado()))
+              .count();
+
+      long totalDonacionesRecibidas = donacionesAsignadas.stream()
+              .filter(d -> "ENTREGADA".equals(d.estado()))
+              .count();
+
+      model.addAttribute(
+              "totalEntregasEnCamino",
+              totalEntregasEnCamino
+      );
+      model.addAttribute(
+              "totalDonacionesRecibidas",
+              totalDonacionesRecibidas
+      );
+
       // Cantidad de donaciones asignadas
       // a la entidad autenticada.
 
@@ -161,6 +177,15 @@ public class EntidadViewController {
 
       // Si falla esta consulta, no inventamos
       // una cantidad de donaciones.
+
+      model.addAttribute(
+              "totalEntregasEnCamino",
+              null
+      );
+      model.addAttribute(
+              "totalDonacionesRecibidas",
+              null
+      );
 
       model.addAttribute(
               "totalDonacionesAsignadas",
@@ -237,51 +262,59 @@ public class EntidadViewController {
 
 
   @GetMapping("/donaciones")
-  public String donaciones(Model model) {
+  public String donaciones(
+          @RequestParam(required = false) String estado,
+          @RequestParam(name = "q", required = false) String texto,
+          @RequestParam(required = false) String subcategoria,
+          Model model) {
+
+    // Normalizar los filtros de la URL (un estado inválido se ignora).
+    String filtroEstado = esEstadoValido(estado) ? estado : null;
+    String filtroTexto = texto != null && !texto.isBlank() ? texto.trim() : null;
+    String filtroSubcategoria =
+            subcategoria != null && !subcategoria.isBlank() ? subcategoria : null;
+
+    model.addAttribute("filtroEstado", filtroEstado);
+    model.addAttribute("filtroTexto", filtroTexto);
+    model.addAttribute("filtroSubcategoria", filtroSubcategoria);
 
     try {
 
-      // Consultar las asignaciones confirmadas
-      // de la entidad autenticada.
-
-      List<DonacionAsignadaDTO> donaciones =
+      List<DonacionAsignadaDTO> todas =
               donacionesApiService.obtenerMisDonacionesAsignadas();
 
-      if (donaciones == null) {
-        donaciones = Collections.emptyList();
+      if (todas == null) {
+        todas = Collections.emptyList();
       }
 
-      // Enviar el listado real a Thymeleaf.
+      List<DonacionAsignadaDTO> filtradas = todas.stream()
+              .filter(d -> filtroEstado == null || d.tieneEstado(filtroEstado))
+              .filter(d -> filtroSubcategoria == null
+                      || filtroSubcategoria.equals(d.subcategoria()))
+              .filter(d -> filtroTexto == null || contieneTexto(d, filtroTexto))
+              .toList();
 
-      model.addAttribute(
-              "donacionesAsignadas",
-              donaciones
-      );
-
-      model.addAttribute(
-              "totalDonacionesAsignadas",
-              donaciones.size()
-      );
+      model.addAttribute("donacionesAsignadas", filtradas);
+      model.addAttribute("totalDonacionesAsignadas", todas.size());
+      model.addAttribute("hayFiltros",
+              filtroEstado != null || filtroTexto != null || filtroSubcategoria != null);
+      model.addAttribute("filtrosEstado", filtrosEstado(todas, filtroEstado));
+      model.addAttribute("subcategoriasDisponibles", todas.stream()
+              .map(DonacionAsignadaDTO::subcategoria)
+              .filter(Objects::nonNull)
+              .distinct()
+              .sorted()
+              .toList());
 
     } catch (ServicioException e) {
 
-      // Distinguir un error de una lista vacía real.
-
-      model.addAttribute(
-              "donacionesAsignadas",
-              Collections.emptyList()
-      );
-
-      model.addAttribute(
-              "totalDonacionesAsignadas",
-              null
-      );
-
-      model.addAttribute(
-              "mensajeDonacionesError",
-              "No pudimos consultar las donaciones asignadas. "
-                      + "Intentá nuevamente."
-      );
+      model.addAttribute("donacionesAsignadas", Collections.emptyList());
+      model.addAttribute("totalDonacionesAsignadas", null);
+      model.addAttribute("hayFiltros", false);
+      model.addAttribute("filtrosEstado", Collections.emptyList());
+      model.addAttribute("subcategoriasDisponibles", Collections.emptyList());
+      model.addAttribute("mensajeDonacionesError",
+              "No pudimos consultar las donaciones asignadas. Intentá nuevamente.");
     }
 
     return "entidad/donaciones";
@@ -307,4 +340,37 @@ public class EntidadViewController {
   public String perfil() {
     return "entidad/perfil";
   }
+}
+
+private boolean esEstadoValido(String estado) {
+  if (estado == null) {
+    return false;
+  }
+  return Arrays.stream(EstadoDonacionVista.values())
+          .anyMatch(e -> e.name().equals(estado));
+}
+
+private boolean contieneTexto(DonacionAsignadaDTO donacion, String texto) {
+  String buscado = texto.toLowerCase(Locale.ROOT);
+  return Stream.of(donacion.descripcionBien(), donacion.subcategoria(), donacion.categoria())
+          .filter(Objects::nonNull)
+          .anyMatch(campo -> campo.toLowerCase(Locale.ROOT).contains(buscado));
+}
+
+// "Todas" + un filtro por cada estado con al menos una donación
+// (o el activo, aunque haya quedado en cero).
+private List<ar.edu.utn.frba.dds.webclient.dto.views.entidad.FiltroEstadoVista> filtrosEstado(
+        List<DonacionAsignadaDTO> todas, String filtroEstado) {
+
+  List<FiltroEstadoVista> filtros = new ArrayList<>();
+  filtros.add(new FiltroEstadoVista(null, "Todas", todas.size(), filtroEstado == null));
+
+  for (EstadoDonacionVista estado : EstadoDonacionVista.values()) {
+    long cantidad = contarPorEstado(todas, estado.name());
+    boolean activo = estado.name().equals(filtroEstado);
+    if (cantidad > 0 || activo) {
+      filtros.add(new FiltroEstadoVista(estado.name(), estado.getTexto(), cantidad, activo));
+    }
+  }
+  return filtros;
 }
