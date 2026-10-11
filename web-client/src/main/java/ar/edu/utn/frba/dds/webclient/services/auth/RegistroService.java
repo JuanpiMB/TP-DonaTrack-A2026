@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.services;
+package ar.edu.utn.frba.dds.webclient.services.auth;
 
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.ContactoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CuentaGoogleNuevaDTO;

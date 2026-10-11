@@ -13,6 +13,8 @@ public record DonacionAsignadaDTO(
     String direccionEntidad,
     Double latitudEntidad,
     Double longitudEntidad,
-    EstadoDonacion estado
+    EstadoDonacion estado,
+    String subcategoria,
+    String categoria
 ) {
 }

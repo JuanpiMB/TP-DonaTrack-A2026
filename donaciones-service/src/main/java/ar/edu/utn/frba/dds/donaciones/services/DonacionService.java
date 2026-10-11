@@ -206,6 +206,12 @@ public class DonacionService {
 			descripcion = resultante.getSubcategoria().getNombre();
 		}
 
+		Subcategoria subcategoria = resultante.getSubcategoria();
+		String nombreSubcategoria = subcategoria != null ? subcategoria.getNombre() : null;
+		String nombreCategoria = (subcategoria != null && subcategoria.getCategoria() != null)
+				? subcategoria.getCategoria().getNombre()
+				: null;
+
 		return new DonacionAsignadaDTO(
 				resultante.getId_donacion_resultante(),
 				descripcion,
@@ -216,7 +222,9 @@ public class DonacionService {
 				entidad.getDireccion(),
 				entidad.getLatitud(),
 				entidad.getLongitud(),
-				resultante.getEstado()
+				resultante.getEstado(),
+				nombreSubcategoria,
+				nombreCategoria
 		);
 	}
 

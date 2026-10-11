@@ -4,6 +4,7 @@ package ar.edu.utn.frba.dds.webclient.services;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienPedidoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 
 import java.util.LinkedHashMap;
 import java.util.List;

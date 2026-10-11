@@ -3,7 +3,7 @@ package ar.edu.utn.frba.dds.webclient.controllers.donante;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.ContactoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonantePerfilDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
-import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import ar.edu.utn.frba.dds.webclient.services.IncentivoService;
 import jakarta.servlet.http.HttpSession;
 import java.time.LocalDate;

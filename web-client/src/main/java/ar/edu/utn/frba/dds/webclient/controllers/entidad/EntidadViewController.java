@@ -4,14 +4,16 @@ package ar.edu.utn.frba.dds.webclient.controllers.entidad;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienPedidoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionAsignadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadDTO;
-import ar.edu.utn.frba.dds.webclient.dto.views.admin.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.entidad.FiltroEstadoVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
-import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
 import ar.edu.utn.frba.dds.webclient.services.NecesidadService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 
 import jakarta.servlet.http.HttpSession;
 
 import java.util.*;
+import java.util.stream.Stream;
 
 import lombok.RequiredArgsConstructor;
 
@@ -335,37 +337,43 @@ public class EntidadViewController {
   public String perfil() {
     return "entidad/perfil";
   }
-}
 
-private boolean esEstadoValido(String estado) {
-  if (estado == null) {
-    return false;
-  }
-  return Arrays.stream(EstadoDonacionVista.values())
-          .anyMatch(e -> e.name().equals(estado));
-}
-
-private boolean contieneTexto(DonacionAsignadaDTO donacion, String texto) {
-  String buscado = texto.toLowerCase(Locale.ROOT);
-  return Stream.of(donacion.descripcionBien(), donacion.subcategoria(), donacion.categoria())
-          .filter(Objects::nonNull)
-          .anyMatch(campo -> campo.toLowerCase(Locale.ROOT).contains(buscado));
-}
-
-// "Todas" + un filtro por cada estado con al menos una donación
-// (o el activo, aunque haya quedado en cero).
-private List<ar.edu.utn.frba.dds.webclient.dto.views.entidad.FiltroEstadoVista> filtrosEstado(
-        List<DonacionAsignadaDTO> todas, String filtroEstado) {
-
-  List<FiltroEstadoVista> filtros = new ArrayList<>();
-  filtros.add(new FiltroEstadoVista(null, "Todas", todas.size(), filtroEstado == null));
-
-  for (EstadoDonacionVista estado : EstadoDonacionVista.values()) {
-    long cantidad = contarPorEstado(todas, estado.name());
-    boolean activo = estado.name().equals(filtroEstado);
-    if (cantidad > 0 || activo) {
-      filtros.add(new FiltroEstadoVista(estado.name(), estado.getTexto(), cantidad, activo));
+  private boolean esEstadoValido(String estado) {
+    if (estado == null) {
+      return false;
     }
+    return Arrays.stream(EstadoDonacionVista.values())
+            .anyMatch(e -> e.name().equals(estado));
   }
-  return filtros;
+
+  private boolean contieneTexto(DonacionAsignadaDTO donacion, String texto) {
+    String buscado = texto.toLowerCase(Locale.ROOT);
+    return Stream.of(donacion.descripcionBien(), donacion.subcategoria(), donacion.categoria())
+            .filter(Objects::nonNull)
+            .anyMatch(campo -> campo.toLowerCase(Locale.ROOT).contains(buscado));
+  }
+
+  private long contarPorEstado(List<DonacionAsignadaDTO> donaciones, String estado) {
+    return donaciones.stream()
+            .filter(d -> d.tieneEstado(estado))
+            .count();
+  }
+
+  // "Todas" + un filtro por cada estado con al menos una donación
+  // (o el activo, aunque haya quedado en cero).
+  private List<FiltroEstadoVista> filtrosEstado(
+          List<DonacionAsignadaDTO> todas, String filtroEstado) {
+
+    List<FiltroEstadoVista> filtros = new ArrayList<>();
+    filtros.add(new FiltroEstadoVista(null, "Todas", todas.size(), filtroEstado == null));
+
+    for (EstadoDonacionVista estado : EstadoDonacionVista.values()) {
+      long cantidad = contarPorEstado(todas, estado.name());
+      boolean activo = estado.name().equals(filtroEstado);
+      if (cantidad > 0 || activo) {
+        filtros.add(new FiltroEstadoVista(estado.name(), estado.getTexto(), cantidad, activo));
+      }
+    }
+    return filtros;
+  }
 }

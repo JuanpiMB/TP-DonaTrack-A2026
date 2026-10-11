@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.webclient.services;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.SeguimientoDonanteVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.TarjetaSeguimientoDonanteVista;
+import ar.edu.utn.frba.dds.webclient.services.api.LogisticaApiService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

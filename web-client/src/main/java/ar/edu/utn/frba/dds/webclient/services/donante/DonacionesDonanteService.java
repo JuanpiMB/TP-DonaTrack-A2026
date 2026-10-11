@@ -3,11 +3,14 @@ package ar.edu.utn.frba.dds.webclient.services.donante;
 
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.CategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDonanteDTO;
-import ar.edu.utn.frba.dds.webclient.dto.views.admin.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionPendienteDTO;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.DetalleDonacionVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.ResumenDonacionesVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.TarjetaDonacionDonanteVista;
-import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.services.admin.DonacionNuevaAdminService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -28,6 +31,20 @@ public class DonacionesDonanteService {
 				DateTimeFormatter.ofPattern("MMMM 'de' yyyy", Locale.forLanguageTag("es-AR"));
 
 	private final DonacionesApiService donacionesApiService;
+	private final DonacionNuevaAdminService donacionNuevaAdminService;
+
+	//-------------------------CARGA DE DONACION-----------------------
+	// Mismas validaciones que el alta del admin; el donante siempre es el de la sesión.
+	// Queda pendiente hasta que el admin confirma que los bienes llegaron al depósito.
+
+	public void cargarPendiente(UUID idDonante, DonacionNuevaForm form){
+		form.setDonanteId(idDonante.toString());
+		donacionesApiService.cargarDonacionPendiente(donacionNuevaAdminService.validar(form));
+	}
+
+	public List<DonacionPendienteDTO> pendientes(){
+		return donacionesApiService.obtenerMisDonacionesPendientes();
+	}
 
 	//-------------------------LO QUE TIENE QUE TRAER-----------------------
 

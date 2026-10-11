@@ -16,11 +16,6 @@ public class DonanteViewController {
   }
 */
 
-  @GetMapping("/seguimiento")
-  public String seguimiento() {
-    return "donante/seguimiento";
-  }
-
   @GetMapping("/como-donar")
   public String comoDonar() {
     return "donante/como-donar";

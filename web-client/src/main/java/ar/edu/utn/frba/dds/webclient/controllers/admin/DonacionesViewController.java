@@ -37,6 +37,7 @@ public class DonacionesViewController {
     public String donaciones(Model model) {
         try {
             model.addAttribute("tarjetas", donacionesAdminService.tarjetas());
+            model.addAttribute("pendientes", donacionesAdminService.pendientes());
         } catch (ServicioException e) {
             model.addAttribute("mensaje", "No pudimos cargar las donaciones");
             model.addAttribute("detalleMensaje",
@@ -44,6 +45,29 @@ public class DonacionesViewController {
             model.addAttribute("tipoMensaje", "error");
         }
         return "administrador/donaciones";
+    }
+
+    @PostMapping("/donaciones/pendientes/{idPendiente}/aceptar")
+    public String aceptarPendiente(@PathVariable UUID idPendiente, RedirectAttributes redirect) {
+        try {
+            donacionesAdminService.aceptarPendiente(idPendiente);
+            avisar(redirect, "Donación recibida",
+                    "Ya está en depósito. El sistema la separó por subcategoría.", "exito");
+        } catch (ServicioException e) {
+            avisar(redirect, "No pudimos registrar la recepción", detallePendiente(e), "error");
+        }
+        return "redirect:/admin/donaciones";
+    }
+
+    @PostMapping("/donaciones/pendientes/{idPendiente}/rechazar")
+    public String rechazarPendiente(@PathVariable UUID idPendiente, RedirectAttributes redirect) {
+        try {
+            donacionesAdminService.rechazarPendiente(idPendiente);
+            avisar(redirect, "Donación rechazada", null, "exito");
+        } catch (ServicioException e) {
+            avisar(redirect, "No pudimos rechazar la donación", detallePendiente(e), "error");
+        }
+        return "redirect:/admin/donaciones";
     }
 
     @PostMapping("/donaciones/propuestas/{idPropuesta}/asignar")
@@ -134,6 +158,12 @@ public class DonacionesViewController {
         redirect.addFlashAttribute("mensaje", mensaje);
         redirect.addFlashAttribute("detalleMensaje", detalle);
         redirect.addFlashAttribute("tipoMensaje", tipo);
+    }
+
+    private static String detallePendiente(ServicioException e) {
+        return estadoHttp(e) == 404
+                ? "Esa donación ya no está pendiente. Recargá la página."
+                : "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.";
     }
 
     private static String primerError(ValidacionException e) {
