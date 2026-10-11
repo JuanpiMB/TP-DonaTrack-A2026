@@ -363,7 +363,42 @@ public class EntidadViewController {
   }
 
   @GetMapping("/perfil")
-  public String perfil() {
+  public String perfil(Model model, HttpSession sesion) {
+
+    UUID idEntidad = obtenerIdEntidad(sesion);
+
+    if (idEntidad == null) {
+      return "redirect:/login";
+    }
+
+    try {
+      model.addAttribute("entidad", donacionesApiService.obtenerEntidad(idEntidad));
+    } catch (ServicioException e) {
+      model.addAttribute("mensajePerfilError",
+          "No pudimos cargar los datos de tu organización.");
+    }
+
+    // Mismo criterio de "activa" que el dashboard.
+    try {
+      List<NecesidadDTO> necesidades = necesidadService.obtenerNecesidad(idEntidad);
+      model.addAttribute("totalNecesidadesActivas",
+          necesidades == null ? 0L : necesidades.stream()
+                                     .filter(Objects::nonNull)
+                                     .filter(this::estaActiva)
+                                     .count());
+    } catch (ServicioException e) {
+      model.addAttribute("totalNecesidadesActivas", null);
+    }
+
+    try {
+      List<DonacionAsignadaDTO> asignadas =
+          donacionesApiService.obtenerMisDonacionesAsignadas();
+      model.addAttribute("totalDonacionesRecibidas",
+          asignadas == null ? 0L : contarPorEstado(asignadas, "ENTREGADA"));
+    } catch (ServicioException e) {
+      model.addAttribute("totalDonacionesRecibidas", null);
+    }
+
     return "entidad/perfil";
   }
 

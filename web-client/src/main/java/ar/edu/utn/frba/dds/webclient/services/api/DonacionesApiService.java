@@ -80,10 +80,10 @@ public class DonacionesApiService {
             PropuestaDTO.class);
   }
 
-  public List<EntidadDTO> obtenerEntidades() {
-    return webApiCallerService.getList(
-            donacionesServiceUrl + "/entidades",
-            EntidadDTO.class);
+  public EntidadDTO obtenerEntidad(UUID idEntidad) {
+    return webApiCallerService.get(
+        donacionesServiceUrl + "/entidades/" + idEntidad,
+        EntidadDTO.class);
   }
 
   // El backend recibe los dos ids por query param, sin cuerpo

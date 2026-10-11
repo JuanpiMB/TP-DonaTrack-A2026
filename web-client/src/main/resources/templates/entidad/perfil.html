@@ -9,9 +9,13 @@
         Perfil de la organización
     </h1>
 
-    <p class="panel_bajada">
-        Administrá los datos de Escobar Sonrisas y los medios de contacto
-        utilizados por DonaTrack.
+    <p
+            class="panel_bajada"
+            th:text="${entidad != null and entidad.razonSocial != null
+                      ? 'Datos de ' + entidad.razonSocial + ' registrados en DonaTrack.'
+                      : 'Datos de tu organización registrados en DonaTrack.'}"
+    >
+        Datos de tu organización registrados en DonaTrack.
     </p>
 
 
@@ -21,38 +25,26 @@
 
 
             <div
-                    class="banner banner_exito entidad_perfil_guardado"
-                    id="datos-guardados"
-                    role="status"
+                    class="banner banner_error"
+                    role="alert"
+                    th:if="${mensajePerfilError != null}"
             >
-                <svg
-                        class="banner_icono"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                >
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="m8 12.5 2.5 2.5 5-5"/>
-                </svg>
 
                 <div class="banner_contenido">
 
-                    <p class="banner_titulo">
-                        Datos guardados
-                    </p>
-
-                    <p class="banner_texto">
-                        Los cambios del perfil de la organización quedaron registrados.
+                    <p
+                            class="banner_titulo"
+                            th:text="${mensajePerfilError}"
+                    >
+                        No pudimos cargar los datos de tu organización
                     </p>
 
                 </div>
+
             </div>
 
 
-            <form
-                    class="entidad_perfil_form"
-                    method="get"
-                    action="#datos-guardados"
-            >
+            <div class="entidad_perfil_form">
 
 
                 <section
@@ -78,20 +70,14 @@
                                     for="perfil_razon_social"
                             >
                                 Razón social
-                                <span
-                                        class="campo_texto_obligatorio"
-                                        aria-hidden="true"
-                                >*</span>
                             </label>
 
                             <input
                                     class="campo_texto_control"
                                     type="text"
                                     id="perfil_razon_social"
-                                    name="razon_social"
-                                    value="Escobar Sonrisas"
-                                    required
-                                    aria-required="true"
+                                    th:value="${entidad?.razonSocial} ?: '—'"
+                                    readonly
                             >
 
                         </div>
@@ -104,304 +90,29 @@
                                     for="perfil_direccion"
                             >
                                 Dirección completa
-                                <span
-                                        class="campo_texto_obligatorio"
-                                        aria-hidden="true"
-                                >*</span>
                             </label>
 
                             <input
                                     class="campo_texto_control"
                                     type="text"
                                     id="perfil_direccion"
-                                    name="direccion"
-                                    autocomplete="street-address"
-                                    value="Av. Tapia de Cruz 1280, Belén de Escobar, Buenos Aires"
-                                    required
-                                    aria-required="true"
-                            >
-
-                        </div>
-
-
-                        <div class="campo_texto">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_telefono"
-                            >
-                                Teléfono
-                                <span
-                                        class="campo_texto_obligatorio"
-                                        aria-hidden="true"
-                                >*</span>
-                            </label>
-
-                            <input
-                                    class="campo_texto_control campo_texto_documento"
-                                    type="tel"
-                                    id="perfil_telefono"
-                                    name="telefono"
-                                    autocomplete="tel"
-                                    value="+54 3484 42-1870"
-                                    required
-                                    aria-required="true"
+                                    th:value="${entidad?.direccion} ?: '—'"
+                                    readonly
                             >
 
                         </div>
 
                     </div>
-
-                </section>
-
-
-                <section
-                        class="entidad_perfil_bloque"
-                        aria-labelledby="titulo_representante"
-                >
-
-                    <h2
-                            class="entidad_perfil_bloque_titulo"
-                            id="titulo_representante"
-                    >
-                        Persona representante
-                    </h2>
-
-                    <p class="entidad_perfil_bloque_ayuda">
-                        Estos datos se utilizan para contactar a la organización ante
-                        novedades relacionadas con sus donaciones y entregas.
-                    </p>
-
-
-                    <div class="entidad_perfil_grilla">
-
-
-                        <div class="campo_texto">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_representante_nombre"
-                            >
-                                Nombre
-                                <span
-                                        class="campo_texto_obligatorio"
-                                        aria-hidden="true"
-                                >*</span>
-                            </label>
-
-                            <input
-                                    class="campo_texto_control"
-                                    type="text"
-                                    id="perfil_representante_nombre"
-                                    name="representante_nombre"
-                                    autocomplete="name"
-                                    value="Lucía Fernández"
-                                    required
-                                    aria-required="true"
-                            >
-
-                        </div>
-
-
-                        <div class="campo_texto">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_representante_correo"
-                            >
-                                Correo electrónico
-                                <span
-                                        class="campo_texto_obligatorio"
-                                        aria-hidden="true"
-                                >*</span>
-                            </label>
-
-                            <input
-                                    class="campo_texto_control"
-                                    type="email"
-                                    id="perfil_representante_correo"
-                                    name="representante_correo"
-                                    autocomplete="email"
-                                    value="lucia.fernandez@escobarsonrisas.org.ar"
-                                    required
-                                    aria-required="true"
-                            >
-
-                        </div>
-
-
-                        <div class="campo_texto">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_representante_sms"
-                            >
-                                Teléfono para SMS
-                                <span class="campo_texto_opcional">
-                  Opcional
-                </span>
-                            </label>
-
-                            <input
-                                    class="campo_texto_control campo_texto_documento"
-                                    type="tel"
-                                    id="perfil_representante_sms"
-                                    name="representante_sms"
-                                    value="+54 3484 55-2187"
-                            >
-
-                        </div>
-
-
-                        <div class="campo_texto">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_representante_whatsapp"
-                            >
-                                WhatsApp
-                                <span class="campo_texto_opcional">
-                  Opcional
-                </span>
-                            </label>
-
-                            <input
-                                    class="campo_texto_control campo_texto_documento"
-                                    type="tel"
-                                    id="perfil_representante_whatsapp"
-                                    name="representante_whatsapp"
-                                    value="+54 9 3484 55-2187"
-                            >
-
-                        </div>
-
-
-                        <div class="campo_texto entidad_perfil_grilla_completa">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_representante_secundario"
-                            >
-                                Correo de otra persona representante
-                                <span class="campo_texto_opcional">
-                  Opcional
-                </span>
-                            </label>
-
-                            <input
-                                    class="campo_texto_control"
-                                    type="email"
-                                    id="perfil_representante_secundario"
-                                    name="representante_secundario"
-                                    value="coordinacion@escobarsonrisas.org.ar"
-                                    aria-describedby="ayuda_representante_secundario"
-                            >
-
-                            <p
-                                    class="campo_texto_ayuda"
-                                    id="ayuda_representante_secundario"
-                            >
-                                Podés registrar un correo adicional de una persona autorizada
-                                a representar a la organización.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <fieldset
-                            class="campo_opcion_grupo campo_opcion_grupo_horizontal entidad_perfil_medio"
-                    >
-
-                        <legend class="campo_opcion_titulo">
-                            Medio predeterminado para notificaciones
-                        </legend>
-
-
-                        <label
-                                class="campo_opcion"
-                                for="perfil_medio_correo"
-                        >
-
-                            <input
-                                    class="campo_opcion_control"
-                                    type="radio"
-                                    id="perfil_medio_correo"
-                                    name="medio_notificacion"
-                                    value="EMAIL"
-                            >
-
-                            <span class="campo_opcion_texto">
-                Correo electrónico
-              </span>
-
-                        </label>
-
-
-                        <label
-                                class="campo_opcion"
-                                for="perfil_medio_sms"
-                        >
-
-                            <input
-                                    class="campo_opcion_control"
-                                    type="radio"
-                                    id="perfil_medio_sms"
-                                    name="medio_notificacion"
-                                    value="SMS"
-                            >
-
-                            <span class="campo_opcion_texto">
-                SMS
-              </span>
-
-                        </label>
-
-
-                        <label
-                                class="campo_opcion"
-                                for="perfil_medio_whatsapp"
-                        >
-
-                            <input
-                                    class="campo_opcion_control"
-                                    type="radio"
-                                    id="perfil_medio_whatsapp"
-                                    name="medio_notificacion"
-                                    value="WHATSAPP"
-                                    checked
-                            >
-
-                            <span class="campo_opcion_texto">
-                WhatsApp
-              </span>
-
-                        </label>
-
-                    </fieldset>
 
 
                     <p class="entidad_perfil_nota">
-                        DonaTrack utiliza estos datos para los avisos relacionados con
-                        asignaciones, inicio de rutas y confirmaciones de entrega.
+                        Los datos del representante y el medio de contacto predeterminado se
+                        cargan en el alta de la organización. Para modificarlos, escribinos.
                     </p>
-
-
-                    <div class="entidad_perfil_acciones">
-
-                        <button
-                                class="boton boton_primario"
-                                type="submit"
-                        >
-                            Guardar cambios
-                        </button>
-
-                    </div>
 
                 </section>
 
-            </form>
+            </div>
 
 
             <div
@@ -411,12 +122,12 @@
 
                 <section
                         class="entidad_perfil_bloque"
-                        aria-labelledby="titulo_clave"
+                        aria-labelledby="titulo_clave_google"
                 >
 
                     <h2
                             class="entidad_perfil_bloque_titulo"
-                            id="titulo_clave"
+                            id="titulo_clave_google"
                     >
                         Contraseña
                     </h2>
@@ -633,8 +344,11 @@
                             Organización
                         </dt>
 
-                        <dd class="ficha_datos_valor">
-                            Escobar Sonrisas
+                        <dd
+                                class="ficha_datos_valor"
+                                th:text="${entidad?.razonSocial} ?: '—'"
+                        >
+                            Tu organización
                         </dd>
 
                     </div>
@@ -646,8 +360,11 @@
                             Necesidades activas
                         </dt>
 
-                        <dd class="ficha_datos_valor">
-                            3
+                        <dd
+                                class="ficha_datos_valor"
+                                th:text="${totalNecesidadesActivas} ?: '—'"
+                        >
+                            0
                         </dd>
 
                     </div>
@@ -659,23 +376,11 @@
                             Donaciones recibidas
                         </dt>
 
-                        <dd class="ficha_datos_valor">
-                            8
-                        </dd>
-
-                    </div>
-
-
-                    <div>
-
-                        <dt class="ficha_datos_rotulo">
-                            Registrada desde
-                        </dt>
-
-                        <dd class="ficha_datos_valor">
-                            <time datetime="2026-03">
-                                Marzo de 2026
-                            </time>
+                        <dd
+                                class="ficha_datos_valor"
+                                th:text="${totalDonacionesRecibidas} ?: '—'"
+                        >
+                            0
                         </dd>
 
                     </div>
