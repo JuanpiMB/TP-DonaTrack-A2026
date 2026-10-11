@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.dto;
 
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import java.util.UUID;
 
 public record DonacionAsignadaDTO(
@@ -11,6 +12,7 @@ public record DonacionAsignadaDTO(
     UUID idEntidadBeneficiaria,
     String direccionEntidad,
     Double latitudEntidad,
-    Double longitudEntidad
+    Double longitudEntidad,
+    EstadoDonacion estado
 ) {
 }

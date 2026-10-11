@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout/panel :: layout(titulo='Necesidades · DonaTrack', rol='entidad', activo='necesidades', contenido=~{::contenido})}">
@@ -5,324 +6,221 @@
 
 <th:block th:fragment="contenido">
 
+  <!-- ENCABEZADO -->
+
   <div class="entidad_pagina_encabezado">
 
     <div class="entidad_pagina_presentacion">
-      <h1 class="panel_titulo">Necesidades</h1>
+
+      <h1 class="panel_titulo">
+        Necesidades
+      </h1>
 
       <p class="panel_bajada">
-        Consultá el avance de las necesidades materiales de tu organización.
+        Consultá el avance de las necesidades materiales
+        de tu organización.
       </p>
+
     </div>
 
-
-    <a
-            class="boton boton_primario entidad_pagina_accion"
-            th:href="@{/entidad/necesidades/nueva}"
-    >
+    <a class="boton boton_primario entidad_pagina_accion"
+       th:href="@{/entidad/necesidades/nueva}">
       Publicar necesidad
     </a>
 
   </div>
 
 
-  <section
-          class="panel_seccion"
-          aria-labelledby="titulo_activas"
-  >
+  <!-- LISTADO DE NECESIDADES -->
+
+  <section class="panel_seccion"
+           aria-labelledby="titulo_necesidades">
 
     <div class="entidad_seccion_encabezado">
 
-      <h2
-              class="panel_seccion_titulo"
-              id="titulo_activas"
-      >
-        Necesidades activas
+      <h2 class="panel_seccion_titulo"
+          id="titulo_necesidades">
+        Necesidades registradas
       </h2>
 
-      <p class="entidad_seccion_conteo">
-        3 activas
+      <p class="entidad_seccion_conteo"
+         th:text="|${#lists.size(necesidades)} registradas|">
+        0 registradas
       </p>
 
     </div>
 
 
-    <ul class="entidad_necesidades_lista">
+    <!-- SIN NECESIDADES -->
+
+    <p th:if="${#lists.isEmpty(necesidades) and mensaje == null}"
+       class="entidad_necesidad_descripcion">
+
+      Todavía no registraste necesidades materiales.
+      Podés publicar una desde el botón
+      "Publicar necesidad".
+
+    </p>
 
 
-      <li>
+    <!-- NECESIDADES REALES -->
+
+    <ul class="entidad_necesidades_lista"
+        th:if="${!#lists.isEmpty(necesidades)}">
+
+      <li th:each="necesidad : ${necesidades}">
+
         <article class="entidad_necesidad_card">
 
-          <div class="necesidad">
-
-            <span class="necesidad_cuerpo">
-
-              <span class="necesidad_subcategoria">
-                Fideos secos
-              </span>
-
-              <span class="necesidad_cantidad">
-                100 paquetes por semana
-              </span>
-
-            </span>
-
-            <span class="necesidad_tipo">
-              recurrente
-            </span>
-
-          </div>
-
-
-          <p class="entidad_necesidad_descripcion">
-            Se utilizan para preparar las viandas que se entregan durante
-            las actividades semanales del comedor.
-          </p>
-
-
-          <div class="barra_progreso entidad_necesidad_progreso">
-
-            <div class="barra_progreso_encabezado">
-
-              <span class="barra_progreso_rotulo">
-                Cobertura de esta semana
-              </span>
-
-              <span class="barra_progreso_valor">
-                70 de 100
-              </span>
-
-            </div>
-
-            <progress
-                    class="barra_progreso_control"
-                    value="70"
-                    max="100"
-                    aria-label="Fideos secos: 70 de 100 paquetes cubiertos esta semana"
-            ></progress>
-
-          </div>
-
-
-          <p class="entidad_necesidad_nota">
-            Faltan 30 paquetes para completar el objetivo de esta semana.
-          </p>
-
-        </article>
-      </li>
-
-
-      <li>
-        <article class="entidad_necesidad_card">
+          <!-- INFORMACIÓN PRINCIPAL -->
 
           <div class="necesidad">
 
             <span class="necesidad_cuerpo">
 
-              <span class="necesidad_subcategoria">
-                Sillas
+              <span class="necesidad_subcategoria"
+                    th:text="${necesidad.subcategoria != null
+                        ? necesidad.subcategoria.nombre
+                        : 'Sin subcategoría'}">
+
+                Subcategoría
+
               </span>
 
-              <span class="necesidad_cantidad">
-                30 unidades
+              <span class="necesidad_cantidad"
+                    th:if="${!necesidad.esExtraordinaria}"
+                    th:text="${necesidad.periodo != null
+                        ? 'Periodicidad: ' + #strings.toLowerCase(necesidad.periodo)
+                        : 'Sin periodicidad'}">
+
+                Periodicidad
+
+              </span>
+
+              <span class="necesidad_cantidad"
+                    th:if="${necesidad.esExtraordinaria}">
+
+                Necesidad puntual
+
               </span>
 
             </span>
 
-            <span class="necesidad_tipo">
-              extraordinaria
+
+            <!-- TIPO DE NECESIDAD -->
+
+            <span class="necesidad_tipo"
+                  th:text="${necesidad.esExtraordinaria
+                      ? 'extraordinaria'
+                      : 'recurrente'}">
+
+              Tipo
+
             </span>
 
           </div>
 
 
-          <p class="entidad_necesidad_descripcion">
-            Necesitamos reemplazar las sillas del salón principal que
-            quedaron inutilizables después de una filtración de agua.
+          <!-- DESCRIPCIÓN -->
+
+          <p class="entidad_necesidad_descripcion"
+             th:text="${necesidad.descripcion}">
+
+            Descripción de la necesidad.
+
           </p>
 
 
-          <div class="barra_progreso entidad_necesidad_progreso">
+          <!-- BIENES SOLICITADOS -->
 
-            <div class="barra_progreso_encabezado">
+          <div th:if="${necesidad.bienesPedidos != null
+                       and !#lists.isEmpty(necesidad.bienesPedidos)}">
 
-              <span class="barra_progreso_rotulo">
-                Cobertura total
-              </span>
+            <div class="barra_progreso entidad_necesidad_progreso"
+                 th:each="bien : ${necesidad.bienesPedidos}">
 
-              <span class="barra_progreso_valor">
-                22 de 30
-              </span>
+              <div class="barra_progreso_encabezado">
+
+                <!-- NOMBRE DEL BIEN -->
+
+                <span class="barra_progreso_rotulo"
+                      th:text="${bien.bienSolicitado != null
+                          ? bien.bienSolicitado.descripcion
+                          : 'Bien solicitado'}">
+
+                  Bien solicitado
+
+                </span>
+
+
+                <!-- CANTIDADES REALES -->
+
+                <span class="barra_progreso_valor"
+                      th:text="|${bien.cantidadCubierta != null
+                          ? bien.cantidadCubierta : 0} de ${bien.cantidadSolicitada != null
+                          ? bien.cantidadSolicitada : 0}|">
+
+                  0 de 0
+
+                </span>
+
+              </div>
+
+
+              <!-- BARRA DE PROGRESO -->
+
+              <progress class="barra_progreso_control"
+                        th:value="${bien.cantidadCubierta != null
+                            ? bien.cantidadCubierta : 0}"
+                        th:max="${bien.cantidadSolicitada != null
+                            and bien.cantidadSolicitada > 0
+                            ? bien.cantidadSolicitada : 1}"
+                        th:attr="aria-label=|Cobertura de ${bien.bienSolicitado != null ? bien.bienSolicitado.descripcion : 'bien solicitado'}: ${bien.cantidadCubierta != null ? bien.cantidadCubierta : 0} de ${bien.cantidadSolicitada != null ? bien.cantidadSolicitada : 0}|">
+
+              </progress>
+
+
+              <!-- CANTIDAD PENDIENTE -->
+
+              <p class="entidad_necesidad_nota"
+                 th:if="${bien.cantidadSolicitada != null
+                     and (bien.cantidadCubierta == null
+                     or bien.cantidadCubierta < bien.cantidadSolicitada)}"
+                 th:text="|Faltan ${bien.cantidadSolicitada - (bien.cantidadCubierta != null ? bien.cantidadCubierta : 0)} ${bien.bienSolicitado != null and bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'} para cubrir este bien.|">
+
+                Cantidad pendiente
+
+              </p>
+
+
+              <!-- BIEN CUBIERTO -->
+
+              <p class="entidad_necesidad_nota entidad_necesidad_nota_cubierta"
+                 th:if="${bien.cantidadSolicitada != null
+                     and bien.cantidadCubierta != null
+                     and bien.cantidadCubierta >= bien.cantidadSolicitada}">
+
+                ✓ Cantidad solicitada cubierta.
+
+              </p>
 
             </div>
 
-            <progress
-                    class="barra_progreso_control"
-                    value="22"
-                    max="30"
-                    aria-label="Sillas: 22 de 30 unidades cubiertas"
-            ></progress>
-
           </div>
 
 
-          <p class="entidad_necesidad_nota">
-            Faltan 8 sillas para completar esta necesidad.
+          <!-- NECESIDAD SIN BIENES -->
+
+          <p class="entidad_necesidad_nota"
+             th:if="${necesidad.bienesPedidos == null
+                     or #lists.isEmpty(necesidad.bienesPedidos)}">
+
+            Esta necesidad no tiene bienes solicitados registrados.
+
           </p>
 
         </article>
-      </li>
 
-
-      <li>
-        <article class="entidad_necesidad_card">
-
-          <div class="necesidad">
-
-            <span class="necesidad_cuerpo">
-
-              <span class="necesidad_subcategoria">
-                Leche larga vida
-              </span>
-
-              <span class="necesidad_cantidad">
-                60 litros por mes
-              </span>
-
-            </span>
-
-            <span class="necesidad_tipo">
-              recurrente
-            </span>
-
-          </div>
-
-
-          <p class="entidad_necesidad_descripcion">
-            Se utiliza en los desayunos y meriendas que brinda el comedor
-            durante el mes.
-          </p>
-
-
-          <div class="barra_progreso entidad_necesidad_progreso">
-
-            <div class="barra_progreso_encabezado">
-
-              <span class="barra_progreso_rotulo">
-                Cobertura de agosto
-              </span>
-
-              <span class="barra_progreso_valor">
-                40 de 60
-              </span>
-
-            </div>
-
-            <progress
-                    class="barra_progreso_control"
-                    value="40"
-                    max="60"
-                    aria-label="Leche larga vida: 40 de 60 litros cubiertos durante agosto"
-            ></progress>
-
-          </div>
-
-
-          <p class="entidad_necesidad_nota">
-            Faltan 20 litros para completar el objetivo de agosto.
-          </p>
-
-        </article>
-      </li>
-
-    </ul>
-
-  </section>
-
-
-  <section
-          class="panel_seccion"
-          aria-labelledby="titulo_cubiertas"
-  >
-
-    <div class="entidad_seccion_encabezado">
-
-      <h2
-              class="panel_seccion_titulo"
-              id="titulo_cubiertas"
-      >
-        Necesidades cubiertas
-      </h2>
-
-      <p class="entidad_seccion_conteo">
-        1 reciente
-      </p>
-
-    </div>
-
-
-    <ul class="entidad_necesidades_lista">
-
-      <li>
-        <article class="entidad_necesidad_card entidad_necesidad_card_cubierta">
-
-          <div class="necesidad">
-
-            <span class="necesidad_cuerpo">
-
-              <span class="necesidad_subcategoria">
-                Frazadas
-              </span>
-
-              <span class="necesidad_cantidad">
-                20 unidades
-              </span>
-
-            </span>
-
-            <span class="necesidad_tipo">
-              extraordinaria
-            </span>
-
-          </div>
-
-
-          <p class="entidad_necesidad_descripcion">
-            Frazadas solicitadas para reforzar la asistencia durante las
-            noches de bajas temperaturas.
-          </p>
-
-
-          <div class="barra_progreso entidad_necesidad_progreso">
-
-            <div class="barra_progreso_encabezado">
-
-              <span class="barra_progreso_rotulo">
-                Cobertura total
-              </span>
-
-              <span class="barra_progreso_valor">
-                20 de 20
-              </span>
-
-            </div>
-
-            <progress
-                    class="barra_progreso_control"
-                    value="20"
-                    max="20"
-                    aria-label="Frazadas: necesidad cubierta, 20 de 20 unidades"
-            ></progress>
-
-          </div>
-
-
-          <p class="entidad_necesidad_nota entidad_necesidad_nota_cubierta">
-            ✓ Necesidad cubierta el
-            <time datetime="2026-08-10">10/08/2026</time>.
-          </p>
-
-        </article>
       </li>
 
     </ul>

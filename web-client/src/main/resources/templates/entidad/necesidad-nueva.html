@@ -1,17 +1,19 @@
+
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
       th:replace="~{layout/panel :: layout(titulo='Publicar necesidad · DonaTrack', rol='entidad', activo='necesidades', contenido=~{::contenido})}">
+
 <body>
 
 <th:block th:fragment="contenido">
 
-  <a
-          class="entidad_enlace entidad_volver"
-          th:href="@{/entidad/necesidades}"
-  >
+  <!-- VOLVER AL LISTADO -->
+
+  <a class="entidad_enlace entidad_volver"
+     th:href="@{/entidad/necesidades}">
     ← Volver a necesidades
   </a>
-
 
   <div class="entidad_pagina_presentacion">
 
@@ -20,265 +22,242 @@
     </h1>
 
     <p class="panel_bajada">
-      Indicá qué necesita tu organización para que DonaTrack pueda
-      considerarlo al asignar nuevas donaciones.
+      Indicá qué necesita tu organización para que
+      DonaTrack pueda considerarlo al asignar nuevas donaciones.
     </p>
 
   </div>
 
+  <!-- ERROR DEVUELTO POR EL CONTROLADOR -->
 
-  <div
-          class="banner banner_exito entidad_form_confirmacion"
-          id="necesidad-publicada"
-          role="status"
-  >
-    <svg
-            class="banner_icono"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9"/>
-      <path d="m8 12.5 2.5 2.5 5-5"/>
-    </svg>
+  <div class="banner banner_error"
+       th:if="${mensajeError != null}"
+       role="alert">
 
     <div class="banner_contenido">
       <p class="banner_titulo">
-        Necesidad publicada
+        No pudimos publicar la necesidad
+      </p>
+
+      <p class="banner_texto"
+         th:text="${mensajeError}">
+      </p>
+    </div>
+
+  </div>
+
+  <!-- SIN CATEGORÍAS DISPONIBLES -->
+
+  <div class="banner banner_advertencia"
+       th:if="${categorias == null or #lists.isEmpty(categorias)}"
+       role="alert">
+
+    <div class="banner_contenido">
+
+      <p class="banner_titulo">
+        Subcategorías no disponibles
       </p>
 
       <p class="banner_texto">
-        La necesidad ya quedó registrada y podrá ser considerada en
-        futuras asignaciones de donaciones.
+        No pudimos obtener las categorías del sistema.
+        Todavía no es posible publicar una necesidad.
       </p>
+
     </div>
+
   </div>
 
+  <!-- FORMULARIO -->
 
-  <form
-          class="entidad_form"
-          method="get"
-          action="#necesidad-publicada"
-  >
+  <form class="entidad_form"
+        th:action="@{/entidad/necesidades}"
+        method="post">
 
-    <section
-            class="entidad_form_bloque"
-            aria-labelledby="titulo_bien"
-    >
+    <!-- CSRF -->
+
+    <input type="hidden"
+           th:if="${_csrf != null}"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}">
+
+    <!-- DATOS PRINCIPALES -->
+
+    <section class="entidad_form_bloque"
+             aria-labelledby="titulo_bien">
 
       <div class="entidad_form_encabezado">
 
-        <h2
-                class="entidad_form_titulo"
-                id="titulo_bien"
-        >
+        <h2 class="entidad_form_titulo"
+            id="titulo_bien">
           ¿Qué necesita tu organización?
         </h2>
 
         <p class="entidad_form_ayuda">
-          Elegí la subcategoría que mejor represente el bien solicitado.
+          Indicá el bien, su subcategoría y la cantidad
+          que necesita tu organización.
         </p>
 
       </div>
 
-
       <div class="entidad_form_grilla">
+
+        <!-- SUBCATEGORÍA -->
 
         <div class="campo_select entidad_form_grilla_completa">
 
-          <label
-                  class="campo_select_etiqueta"
-                  for="necesidad_subcategoria"
-          >
+          <label class="campo_select_etiqueta"
+                 for="necesidad_subcategoria">
+
             Subcategoría
-            <span
-                    class="campo_texto_obligatorio"
-                    aria-hidden="true"
-            >*</span>
+            <span class="campo_texto_obligatorio">*</span>
+
           </label>
 
-          <select
-                  class="campo_select_control"
+          <select class="campo_select_control"
                   id="necesidad_subcategoria"
-                  name="subcategoria"
-                  required
-                  aria-required="true" aria-describedby="necesidad_subcategoria_error">
-          <p class="mensaje_error" id="necesidad_subcategoria_error">Elegí una opción de la lista.</p>
+                  name="subcategoriaId"
+                  required>
+
             <option value="">
               Elegí una subcategoría
             </option>
 
-            <optgroup label="Alimentos">
-              <option value="fideos-secos">
-                Fideos secos
-              </option>
-              <option value="arroz">
-                Arroz
-              </option>
-              <option value="legumbres-secas">
-                Legumbres secas
-              </option>
-              <option value="aceite-vegetal">
-                Aceite vegetal
-              </option>
-              <option value="leche-larga-vida">
-                Leche larga vida
-              </option>
-            </optgroup>
+            <optgroup th:each="categoria : ${categorias}"
+                      th:label="${categoria.nombre}">
 
-            <optgroup label="Vestimenta">
-              <option value="camperas-abrigo">
-                Camperas de abrigo
+              <option th:each="subcategoria : ${categoria.subcategorias}"
+                      th:value="${subcategoria.idSubcategoria}"
+                      th:text="${subcategoria.nombre}">
               </option>
-              <option value="remeras">
-                Remeras
-              </option>
-              <option value="pantalones">
-                Pantalones
-              </option>
-              <option value="ropa-infantil">
-                Ropa infantil
-              </option>
-            </optgroup>
 
-            <optgroup label="Mobiliario">
-              <option value="sillas">
-                Sillas
-              </option>
-              <option value="mesas">
-                Mesas
-              </option>
-              <option value="bancos">
-                Bancos
-              </option>
-            </optgroup>
-
-            <optgroup label="Abrigo">
-              <option value="frazadas">
-                Frazadas
-              </option>
-              <option value="colchones">
-                Colchones
-              </option>
             </optgroup>
 
           </select>
 
           <p class="campo_select_ayuda">
-            La subcategoría es la unidad mínima que utiliza DonaTrack
-            para vincular necesidades con donaciones.
+            Seleccioná la subcategoría que mejor represente
+            el bien solicitado.
           </p>
 
         </div>
 
+        <!-- DESCRIPCIÓN DEL BIEN -->
+
+        <div class="campo_texto entidad_form_grilla_completa">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_bien_descripcion">
+
+            Descripción del bien
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <input class="campo_texto_control"
+                 type="text"
+                 id="necesidad_bien_descripcion"
+                 name="bienDescripcion"
+                 maxlength="255"
+                 placeholder="Ej.: Sillas de madera para el comedor"
+                 required>
+
+          <p class="campo_texto_ayuda">
+            Describí específicamente el bien solicitado.
+          </p>
+
+        </div>
+
+        <!-- CANTIDAD -->
 
         <div class="campo_texto">
 
-          <label
-                  class="campo_texto_etiqueta"
-                  for="necesidad_cantidad"
-          >
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_cantidad">
+
             Cantidad objetivo
-            <span
-                    class="campo_texto_obligatorio"
-                    aria-hidden="true"
-            >*</span>
+            <span class="campo_texto_obligatorio">*</span>
+
           </label>
 
-          <input
-                  class="campo_texto_control campo_texto_documento"
-                  type="number"
-                  id="necesidad_cantidad"
-                  name="cantidad"
-                  min="1"
-                  inputmode="numeric"
-                  placeholder="Ej.: 30"
-                  required
-                  aria-required="true"
-                  aria-describedby="ayuda_cantidad necesidad_cantidad_error"
-          >
-          <p class="mensaje_error" id="necesidad_cantidad_error">Ingresá una cantidad mayor a cero.</p>
+          <input class="campo_texto_control"
+                 type="number"
+                 id="necesidad_cantidad"
+                 name="cantidad"
+                 min="1"
+                 step="1"
+                 placeholder="Ej.: 30"
+                 required>
 
-          <p
-                  class="campo_texto_ayuda"
-                  id="ayuda_cantidad"
-          >
+          <p class="campo_texto_ayuda">
             Indicá cuánto necesita la organización.
           </p>
 
         </div>
 
+        <!-- UNIDAD -->
 
         <div class="campo_select">
 
-          <label
-                  class="campo_select_etiqueta"
-                  for="necesidad_unidad"
-          >
+          <label class="campo_select_etiqueta"
+                 for="necesidad_unidad">
+
             Unidad
-            <span
-                    class="campo_texto_obligatorio"
-                    aria-hidden="true"
-            >*</span>
+            <span class="campo_texto_obligatorio">*</span>
+
           </label>
 
-          <select
-                  class="campo_select_control"
+          <select class="campo_select_control"
                   id="necesidad_unidad"
                   name="unidad"
-                  required
-                  aria-required="true" aria-describedby="necesidad_unidad_error">
-          <p class="mensaje_error" id="necesidad_unidad_error">Elegí una opción de la lista.</p>
+                  required>
+
             <option value="">
               Elegí una unidad
             </option>
+
             <option value="unidades">
               Unidades
             </option>
+
             <option value="paquetes">
               Paquetes
             </option>
+
             <option value="kilogramos">
               Kilogramos
             </option>
+
             <option value="litros">
               Litros
             </option>
+
           </select>
 
         </div>
 
+        <!-- DESCRIPCIÓN GENERAL -->
 
         <div class="campo_texto entidad_form_grilla_completa">
 
-          <label
-                  class="campo_texto_etiqueta"
-                  for="necesidad_descripcion"
-          >
-            Descripción
-            <span
-                    class="campo_texto_obligatorio"
-                    aria-hidden="true"
-            >*</span>
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_descripcion">
+
+            Descripción de la necesidad
+            <span class="campo_texto_obligatorio">*</span>
+
           </label>
 
-          <textarea
-                  class="campo_texto_control entidad_form_textarea"
-                  id="necesidad_descripcion"
-                  name="descripcion"
-                  rows="5"
-                  maxlength="500"
-                  placeholder="Ej.: Necesitamos reemplazar las sillas del salón principal que quedaron inutilizables después de una filtración de agua."
-                  required
-                  aria-required="true"
-                  aria-describedby="ayuda_descripcion necesidad_descripcion_error"
-          >
-          <p class="mensaje_error" id="necesidad_descripcion_error">Escribí una descripción, aunque sea breve.</p></textarea>
+          <textarea class="campo_texto_control entidad_form_textarea"
+                    id="necesidad_descripcion"
+                    name="descripcion"
+                    rows="4"
+                    maxlength="255"
+                    placeholder="Explicá para qué necesita tu organización estos bienes."
+                    required></textarea>
 
-          <p
-                  class="campo_texto_ayuda"
-                  id="ayuda_descripcion"
-          >
-            Explicá brevemente para qué se necesitan estos bienes.
+          <p class="campo_texto_ayuda">
+            Explicá brevemente para qué se necesitan
+            estos bienes.
           </p>
 
         </div>
@@ -287,6 +266,120 @@
 
     </section>
 
+    <!-- CARACTERÍSTICAS DEL BIEN -->
+
+    <section class="entidad_form_bloque"
+             aria-labelledby="titulo_caracteristicas">
+
+      <div class="entidad_form_encabezado">
+
+        <h2 class="entidad_form_titulo"
+            id="titulo_caracteristicas">
+          Características del bien
+        </h2>
+
+        <p class="entidad_form_ayuda">
+          Esta información ayuda a identificar y gestionar
+          correctamente los bienes solicitados.
+          El peso y el volumen pueden dejarse vacíos
+          si no los conocés.
+        </p>
+
+      </div>
+
+      <div class="entidad_form_grilla">
+
+        <!-- PERECIBILIDAD -->
+
+        <div class="campo_select entidad_form_grilla_completa">
+
+          <label class="campo_select_etiqueta"
+                 for="necesidad_perecedero">
+
+            ¿El bien es perecedero?
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <select class="campo_select_control"
+                  id="necesidad_perecedero"
+                  name="esPerecedero"
+                  required>
+
+            <option value="">
+              Elegí una opción
+            </option>
+
+            <option value="true">
+              Sí
+            </option>
+
+            <option value="false">
+              No
+            </option>
+
+          </select>
+
+          <p class="campo_select_ayuda">
+            Indicá si el bien requiere una consideración
+            especial por su vida útil o vencimiento.
+          </p>
+
+        </div>
+
+        <!-- PESO -->
+
+        <div class="campo_texto">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_peso">
+
+            Peso por unidad (kg)
+          </label>
+
+          <input class="campo_texto_control"
+                 type="number"
+                 id="necesidad_peso"
+                 name="pesoKg"
+                 min="0"
+                 step="any"
+                 placeholder="Ej.: 1.5">
+
+          <p class="campo_texto_ayuda">
+            Opcional. Dejalo vacío si lo desconocés.
+          </p>
+
+        </div>
+
+        <!-- VOLUMEN -->
+
+        <div class="campo_texto">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_volumen">
+
+            Volumen por unidad (m³)
+          </label>
+
+          <input class="campo_texto_control"
+                 type="number"
+                 id="necesidad_volumen"
+                 name="volumenM3"
+                 min="0"
+                 step="any"
+                 placeholder="Ej.: 0.02">
+
+          <p class="campo_texto_ayuda">
+            Opcional. Dejalo vacío si lo desconocés.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TIPO DE NECESIDAD -->
 
     <fieldset class="entidad_form_bloque">
 
@@ -295,66 +388,40 @@
       </legend>
 
       <p class="entidad_form_ayuda">
-        Elegí si se trata de un consumo habitual o de una situación puntual.
+        Elegí si se trata de un consumo habitual
+        o de una situación puntual.
       </p>
 
+      <!-- RADIOS -->
 
-      <input
-              class="entidad_form_radio"
-              type="radio"
-              id="tipo_recurrente"
-              name="tipo_necesidad"
-              value="recurrente"
-              checked
-      >
+      <input class="entidad_form_radio"
+             type="radio"
+             id="tipo_recurrente"
+             name="tipoNecesidad"
+             value="RECURRENTE"
+             checked>
 
-      <input
-              class="entidad_form_radio"
-              type="radio"
-              id="tipo_extraordinaria"
-              name="tipo_necesidad"
-              value="extraordinaria"
-      >
-
+      <input class="entidad_form_radio"
+             type="radio"
+             id="tipo_extraordinaria"
+             name="tipoNecesidad"
+             value="EXTRAORDINARIA">
 
       <div class="selector_tipo">
 
-        <label
-                class="selector_tipo_opcion"
-                for="tipo_recurrente"
-        >
-          <svg
-                  class="selector_tipo_icono"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-          >
-            <path d="M20 12a8 8 0 1 1-2.3-5.7"/>
-            <path d="M20 4v6h-6"/>
-          </svg>
-
-          <span>Recurrente</span>
+        <label class="selector_tipo_opcion"
+               for="tipo_recurrente">
+          Recurrente
         </label>
 
-
-        <label
-                class="selector_tipo_opcion"
-                for="tipo_extraordinaria"
-        >
-          <svg
-                  class="selector_tipo_icono"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-          >
-            <path d="M12 3 3 20h18z"/>
-            <path d="M12 9v5"/>
-            <path d="M12 17.5v.5"/>
-          </svg>
-
-          <span>Extraordinaria</span>
+        <label class="selector_tipo_opcion"
+               for="tipo_extraordinaria">
+          Extraordinaria
         </label>
 
       </div>
 
+      <!-- RECURRENTE -->
 
       <div class="entidad_tipo_info entidad_tipo_info_recurrente">
 
@@ -365,52 +432,55 @@
           </p>
 
           <p class="entidad_tipo_texto">
-            Usala para bienes que la organización necesita periódicamente.
-            El objetivo se vuelve a considerar en cada período.
+            Usala para bienes que la organización
+            necesita periódicamente.
           </p>
 
         </div>
 
-
         <div class="campo_select entidad_tipo_campo">
 
-          <label
-                  class="campo_select_etiqueta"
-                  for="necesidad_periodo"
-          >
+          <label class="campo_select_etiqueta"
+                 for="necesidad_periodo">
             Periodicidad
           </label>
 
-          <select
-                  class="campo_select_control"
+          <select class="campo_select_control"
                   id="necesidad_periodo"
                   name="periodo"
-          >
+                  required>
+
             <option value="">
               Elegí un período
             </option>
-            <option value="diario">
-              Diaria
+
+            <option value="DIARIO">
+              Diario
             </option>
-            <option value="semanal">
+
+            <option value="SEMANAL">
               Semanal
             </option>
-            <option value="mensual">
+
+            <option value="MENSUAL">
               Mensual
             </option>
-            <option value="anual">
+
+            <option value="ANUAL">
               Anual
             </option>
+
           </select>
 
           <p class="campo_select_ayuda">
-            Ejemplo: 100 paquetes de fideos por semana.
+            Ejemplo: 30 paquetes de arroz por semana.
           </p>
 
         </div>
 
       </div>
 
+      <!-- EXTRAORDINARIA -->
 
       <div class="entidad_tipo_info entidad_tipo_info_extraordinaria">
 
@@ -421,13 +491,9 @@
           </p>
 
           <p class="entidad_tipo_texto">
-            Usala para una situación puntual o excepcional. La cantidad
-            solicitada puede completarse mediante varias donaciones parciales.
-          </p>
-
-          <p class="entidad_tipo_ejemplo">
-            Ejemplo: si necesitás 30 sillas, una donación puede cubrir 8,
-            otra 12 y así sucesivamente hasta alcanzar el total.
+            Usala para una necesidad puntual o excepcional.
+            La cantidad solicitada puede cubrirse mediante
+            varias donaciones parciales.
           </p>
 
         </div>
@@ -436,6 +502,7 @@
 
     </fieldset>
 
+    <!-- RESUMEN -->
 
     <div class="entidad_form_resumen">
 
@@ -444,33 +511,76 @@
       </p>
 
       <p class="entidad_form_resumen_texto">
-        Revisá que la subcategoría, la cantidad y el tipo de necesidad sean
-        correctos. Esta información se utilizará para vincular futuras
-        donaciones con tu organización.
+        Revisá la subcategoría, cantidad, características
+        del bien y tipo de necesidad antes de continuar.
       </p>
 
     </div>
 
+    <!-- BOTONES -->
 
     <div class="entidad_form_acciones">
 
-      <a
-              class="boton boton_secundario"
-              th:href="@{/entidad/necesidades}"
-      >
+      <a class="boton boton_secundario"
+         th:href="@{/entidad/necesidades}">
         Cancelar
       </a>
 
-      <button
-              class="boton boton_primario"
+      <button class="boton boton_primario"
               type="submit"
-      >
+              th:disabled="${categorias == null or #lists.isEmpty(categorias)}">
         Publicar necesidad
       </button>
 
     </div>
 
   </form>
+
+  <!-- COMPORTAMIENTO DEL PERÍODO -->
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const radioRecurrente =
+              document.getElementById("tipo_recurrente");
+
+      const radioExtraordinaria =
+              document.getElementById("tipo_extraordinaria");
+
+      const selectPeriodo =
+              document.getElementById("necesidad_periodo");
+
+      if (!radioRecurrente ||
+              !radioExtraordinaria ||
+              !selectPeriodo) {
+        return;
+      }
+
+      function actualizarPeriodo() {
+
+        if (radioExtraordinaria.checked) {
+          selectPeriodo.value = "";
+          selectPeriodo.required = false;
+          selectPeriodo.disabled = true;
+        } else {
+          selectPeriodo.disabled = false;
+          selectPeriodo.required = true;
+        }
+      }
+
+      radioRecurrente.addEventListener(
+              "change",
+              actualizarPeriodo
+      );
+
+      radioExtraordinaria.addEventListener(
+              "change",
+              actualizarPeriodo
+      );
+
+      actualizarPeriodo();
+    });
+  </script>
 
 </th:block>
 
