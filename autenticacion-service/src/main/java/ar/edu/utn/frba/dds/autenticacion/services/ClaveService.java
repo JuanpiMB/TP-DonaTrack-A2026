@@ -33,6 +33,7 @@ public class ClaveService {
     }
 
     usuario.setClave(passwordEncoder.encode(claveNueva));
+    usuario.setDebeCambiarClave(false);
     usuarioRepository.save(usuario);
   }
 }

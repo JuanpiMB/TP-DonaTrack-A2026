@@ -5,10 +5,13 @@ import ar.edu.utn.frba.dds.autenticacion.domain.Rol;
 import ar.edu.utn.frba.dds.autenticacion.domain.TipoDonante;
 import ar.edu.utn.frba.dds.autenticacion.domain.Usuario;
 import ar.edu.utn.frba.dds.autenticacion.repositories.UsuarioRepository;
+import ar.edu.utn.frba.dds.autenticacion.requests.CuentaDonanteRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroRequest;
+import ar.edu.utn.frba.dds.autenticacion.responses.CuentaCreadaResponse;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.utils.JwtUtil;
 import ar.edu.utn.frba.dds.autenticacion.utils.VerificadorGoogle;
+import java.security.SecureRandom;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +22,12 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 @RequiredArgsConstructor
 public class RegistroService {
+
+  // Sin caracteres que se confunden al leerlos en un correo (0/O, 1/l/I)
+  private static final String ALFABETO_CLAVE =
+      "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  private static final int LONGITUD_CLAVE_TEMPORAL = 10;
+  private static final SecureRandom RANDOM = new SecureRandom();
 
   private final UsuarioRepository usuarioRepository;
   private final PasswordEncoder passwordEncoder;
@@ -66,6 +75,28 @@ public class RegistroService {
         jwtUtil.generarAccessToken(usuario), jwtUtil.generarRefreshToken(usuario));
   }
 
+  // Cuenta que da de alta el administrador (formulario o CSV): nace vinculada al donante
+  // y con una clave temporal que el servicio de donaciones le manda por correo
+  public CuentaCreadaResponse crearCuentaDonante(CuentaDonanteRequest request) {
+    String correo = Usuario.normalizarCorreo(request.getCorreo());
+    if (usuarioRepository.findByCorreo(correo).isPresent()) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado");
+    }
+
+    String claveTemporal = generarClaveTemporal();
+    Usuario usuario = new Usuario();
+    usuario.setCorreo(correo);
+    usuario.setClave(passwordEncoder.encode(claveTemporal));
+    usuario.setNombre(request.getNombre());
+    usuario.setRol(Rol.DONANTE);
+    usuario.setTipoDonante(request.getTipoDonante());
+    usuario.setIdDominio(request.getIdDominio());
+    usuario.setDebeCambiarClave(true);
+    usuarioRepository.save(usuario);
+
+    return new CuentaCreadaResponse(usuario.getId(), claveTemporal);
+  }
+
   public void vincularDominio(String correo, UUID idDominio) {
     Usuario usuario = cuentaSinDominio(correo);
     usuario.setIdDominio(idDominio);
@@ -84,6 +115,14 @@ public class RegistroService {
       throw new ResponseStatusException(HttpStatus.CONFLICT, "La cuenta ya está vinculada");
     }
     return usuario;
+  }
+
+  private static String generarClaveTemporal() {
+    StringBuilder clave = new StringBuilder(LONGITUD_CLAVE_TEMPORAL);
+    for (int i = 0; i < LONGITUD_CLAVE_TEMPORAL; i++) {
+      clave.append(ALFABETO_CLAVE.charAt(RANDOM.nextInt(ALFABETO_CLAVE.length())));
+    }
+    return clave.toString();
   }
 
   private static void validarRol(Rol rol, TipoDonante tipoDonante) {

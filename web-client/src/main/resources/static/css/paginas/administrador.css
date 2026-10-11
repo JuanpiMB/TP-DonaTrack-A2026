@@ -135,6 +135,17 @@
     stroke-linecap: round;
 }
 
+button.camion_agregar {
+    width: 100%;
+    background: none;
+    font: inherit;
+}
+
+.camion_agregar[hidden],
+[data-quitar-bien][hidden] {
+    display: none;
+}
+
 .donacion_lista {
     list-style: none;
     padding: 0;

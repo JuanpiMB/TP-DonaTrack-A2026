@@ -10,7 +10,8 @@ import java.util.UUID;
 @JsonIgnoreProperties(ignoreUnknown = false)
 public record DonacionRequest(
         @NotNull(message = "El id del donante es obligatorio") UUID donanteId,
-        @NotEmpty(message = "La donación debe tener al menos un item") List<BienADonar> items)
+        @NotEmpty(message = "La donación debe tener al menos un item") List<BienADonar> items,
+        String descripcionGeneral)
 {
 
         public UUID getDonanteId(){

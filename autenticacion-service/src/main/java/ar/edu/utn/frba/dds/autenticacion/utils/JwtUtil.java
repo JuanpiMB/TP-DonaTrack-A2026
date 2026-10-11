@@ -21,6 +21,7 @@ public class JwtUtil {
   public static final String CLAIM_ROL = "rol";
   public static final String CLAIM_TIPO_DONANTE = "tipoDonante";
   public static final String CLAIM_ID_DOMINIO = "idDominio";
+  public static final String CLAIM_DEBE_CAMBIAR_CLAVE = "debeCambiarClave";
   public static final String CLAIM_TYPE = "type";
   public static final String TYPE_REFRESH = "refresh";
 
@@ -53,6 +54,9 @@ public class JwtUtil {
     }
     if (usuario.getIdDominio() != null) {
       token.claim(CLAIM_ID_DOMINIO, usuario.getIdDominio().toString());
+    }
+    if (usuario.isDebeCambiarClave()) {
+      token.claim(CLAIM_DEBE_CAMBIAR_CLAVE, true);
     }
 
     return token.signWith(clave, SignatureAlgorithm.HS256).compact();

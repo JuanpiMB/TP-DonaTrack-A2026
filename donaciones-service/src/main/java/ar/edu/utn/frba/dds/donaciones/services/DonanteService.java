@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.events.DonanteRegistradoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
@@ -24,13 +25,16 @@ public class DonanteService {
 
   private final DonanteRepository donanteRepository;
   private final ApplicationEventPublisher publisherDonante;
+  private final CuentaDonanteService cuentaDonanteService;
   private final int diasInactividad;
 
   public DonanteService(DonanteRepository donanteRepository,
                         ApplicationEventPublisher publisherDonante,
+                        CuentaDonanteService cuentaDonanteService,
                         @Value("${donantes.inactivos.dias}") int diasInactividad) {
     this.donanteRepository = donanteRepository;
     this.publisherDonante = publisherDonante;
+    this.cuentaDonanteService = cuentaDonanteService;
     this.diasInactividad = diasInactividad;
   }
 
@@ -42,8 +46,29 @@ public class DonanteService {
   public Donante crearDonante(DonanteRequest request){
     validarDonanteBody(request);
     Donante donante = request.toEntity();
+    if (request.getDocumentos() != null) {
+      donante.getDocumentos().addAll(request.getDocumentos());
+    }
     donanteRepository.save(donante);
     publisherDonante.publishEvent(new DonanteRegistradoEvent(donante));
+    return donante;
+  }
+
+  // Alta que hace el admin en el depósito: la persona todavía no tiene cuenta, así que se le
+  // crea una y le llega la clave temporal por correo (en vez del correo de bienvenida)
+  @Transactional
+  public Donante crearDonanteConCuenta(DonanteRequest request) {
+    validarDonanteBody(request);
+    Donante donante = request.toEntity();
+    if (request.getDocumentos() != null) {
+      donante.getDocumentos().addAll(request.getDocumentos());
+    }
+    String correo = CuentaDonanteService.correoDe(donante);
+    if (donanteRepository.findByEmail(correo, TipoContacto.EMAIL).isPresent()) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya hay un donante con ese correo");
+    }
+    donanteRepository.save(donante);
+    cuentaDonanteService.crearCuenta(donante);
     return donante;
   }
 

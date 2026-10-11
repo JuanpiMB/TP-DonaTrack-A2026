@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.services;
+package ar.edu.utn.frba.dds.webclient.services.api;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;

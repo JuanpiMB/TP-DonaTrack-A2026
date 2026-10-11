@@ -23,6 +23,7 @@ public class SesionService {
 
   public static final String PROVEEDOR_LOCAL = "LOCAL";
   public static final String PROVEEDOR_GOOGLE = "GOOGLE";
+  public static final String DEBE_CAMBIAR_CLAVE = "debeCambiarClave";
 
   private final JwtClaimsReader jwtClaimsReader;
 
@@ -42,6 +43,8 @@ public class SesionService {
     sesion.setAttribute("tipoDonante", tipoDonante);
     sesion.setAttribute("idDominio", claims.get(JwtClaimsReader.CLAIM_ID_DOMINIO, String.class));
     sesion.setAttribute("proveedor", proveedor);
+    sesion.setAttribute(DEBE_CAMBIAR_CLAVE, Boolean.TRUE.equals(
+        claims.get(JwtClaimsReader.CLAIM_DEBE_CAMBIAR_CLAVE, Boolean.class)));
 
     List<GrantedAuthority> autoridades = new ArrayList<>();
     autoridades.add(new SimpleGrantedAuthority("ROLE_" + rol));

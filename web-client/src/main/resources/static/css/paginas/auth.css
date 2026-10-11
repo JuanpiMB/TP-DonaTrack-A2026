@@ -152,6 +152,15 @@
     text-decoration: underline;
 }
 
+button.auth_enlace {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: var(--peso-semibold);
+    cursor: pointer;
+}
+
 @media (min-width: 64em) {
     .auth {
         grid-template-columns: 1fr 1fr;

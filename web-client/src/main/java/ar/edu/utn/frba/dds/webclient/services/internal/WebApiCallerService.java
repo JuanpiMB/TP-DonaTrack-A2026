@@ -15,9 +15,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.ResolvableType;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
@@ -81,6 +85,26 @@ public class WebApiCallerService {
     } catch (Exception e) {
       throw fallo(url, e);
     }
+  }
+
+  // Manda un archivo como multipart/form-data, en la parte con el nombre que espera la API
+  public <T> T postArchivo(String url, String parte, MultipartFile archivo, Class<T> tipo) {
+    ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
+        respuestaDe(ResolvableType.forClass(tipo));
+
+    MultipartBodyBuilder cuerpo = new MultipartBodyBuilder();
+    cuerpo.part(parte, archivo.getResource())
+        .filename(archivo.getOriginalFilename() != null ? archivo.getOriginalFilename() : parte);
+
+    return datos(ejecutar(url, token -> webClient
+        .post()
+        .uri(url)
+        .header("Authorization", "Bearer " + token)
+        .contentType(MediaType.MULTIPART_FORM_DATA)
+        .body(BodyInserters.fromMultipartData(cuerpo.build()))
+        .retrieve()
+        .bodyToMono(tipoRespuesta)
+        .block()));
   }
 
   public <T> T put(String url, Object cuerpo, Class<T> tipo) {

@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.dto.views.admin;
+package ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -8,7 +8,7 @@
     <h1 class="panel_titulo">Registrar donación recibida</h1>
     <p class="panel_bajada">Cargá todos los bienes en una sola vez. El sistema los segmentará automáticamente por subcategoría.</p>
 
-    <form class="registro_form" action="#" method="post">
+    <form class="registro_form" th:action="@{/admin/donaciones/nueva}" method="post" novalidate>
 
         <fieldset class="registro_bloque">
             <legend class="registro_bloque_titulo">Datos generales</legend>
@@ -18,120 +18,54 @@
                     <label class="campo_select_etiqueta" for="donante">
                         Persona donante <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                     </label>
-                    <select class="campo_select_control" id="donante" name="donante" required aria-required="true" aria-describedby="donante_error">
-                    <p class="mensaje_error" id="donante_error">Elegí una opción de la lista.</p>
+                    <select class="campo_select_control" id="donante" name="donanteId"
+                            required aria-required="true" aria-describedby="donante_ayuda donante_error"
+                            th:aria-invalid="${errores['donanteId'] != null} ? 'true'">
                         <option value="">Buscá y seleccioná al donante…</option>
-                        <option value="1">Ana Pérez — DNI 12345678</option>
-                        <option value="2">Arcos Plateados S.A. — CUIT 30-12345678-9</option>
-                        <option value="3">Pastas del Sur S.R.L. — CUIT 30-98765432-1</option>
+                        <option th:each="donante : ${donantes}"
+                                th:value="${donante.id}"
+                                th:selected="${form.donanteId == donante.id.toString()}"
+                                th:text="${donante.texto}">Ana Pérez — DNI 12345678</option>
                     </select>
+                    <p class="campo_texto_ayuda" id="donante_ayuda">
+                        ¿No está en la lista? <a th:href="@{/admin/donantes/nuevo}">Registralo primero</a>.
+                    </p>
+                    <p class="mensaje_error" id="donante_error" th:if="${errores['donanteId'] != null}"
+                       th:text="${errores['donanteId']}">Elegí una opción de la lista.</p>
                 </div>
 
                 <div class="campo_texto registro_grilla_completa">
                     <label class="campo_texto_etiqueta" for="descripcion_general">
                         Descripción general de la donación <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                     </label>
-                    <input class="campo_texto_control" type="text" id="descripcion_general" name="descripcion_general" placeholder="Ej.: Muebles de oficina en desuso por mudanza" required aria-required="true" aria-describedby="descripcion_general_error">
-                </div>
-                  <p class="mensaje_error" id="descripcion_general_error">Escribí una descripción, aunque sea breve.</p>
-            </div>
-        </fieldset>
-
-        <fieldset class="registro_bloque">
-            <legend class="registro_bloque_titulo">Bien 1</legend>
-
-            <div class="registro_grilla">
-                <div class="campo_texto registro_grilla_completa">
-                    <label class="campo_texto_etiqueta" for="bien1_descripcion">
-                        Descripción del bien <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                    </label>
-                    <input class="campo_texto_control" type="text" id="bien1_descripcion" name="bien1_descripcion" placeholder="Ej.: Sillas de oficina" required aria-required="true" aria-describedby="bien1_descripcion_error">
-                </div>
-                  <p class="mensaje_error" id="bien1_descripcion_error">Escribí una descripción, aunque sea breve.</p>
-
-                <div class="campo_select">
-                    <label class="campo_select_etiqueta" for="bien1_categoria">
-                        Categoría <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                    </label>
-                    <select class="campo_select_control" id="bien1_categoria" name="bien1_categoria" required aria-required="true" aria-describedby="bien1_categoria_error">
-                    <p class="mensaje_error" id="bien1_categoria_error">Elegí una opción de la lista.</p>
-                        <option value="">Elegí una opción</option>
-                        <option value="alimentos">Alimentos</option>
-                        <option value="vestimenta">Vestimenta</option>
-                        <option value="mobiliario">Mobiliario</option>
-                        <option value="abrigo">Abrigo</option>
-                    </select>
-                </div>
-
-                <div class="campo_select">
-                    <label class="campo_select_etiqueta" for="bien1_subcategoria">
-                        Subcategoría <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                    </label>
-                    <select class="campo_select_control" id="bien1_subcategoria" name="bien1_subcategoria" required aria-required="true" aria-describedby="bien1_subcategoria_error">
-                    <p class="mensaje_error" id="bien1_subcategoria_error">Elegí una opción de la lista.</p>
-                        <option value="">Elegí una opción</option>
-                        <option value="sillas">Sillas</option>
-                        <option value="mesas">Mesas</option>
-                        <option value="fideos">Fideos secos</option>
-                        <option value="arroz">Arroz</option>
-                        <option value="camperas">Camperas de abrigo</option>
-                    </select>
-                </div>
-
-                <div class="campo_texto">
-                    <label class="campo_texto_etiqueta" for="bien1_cantidad">
-                        Cantidad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                    </label>
-                    <input class="campo_texto_control campo_texto_documento" type="number" id="bien1_cantidad" name="bien1_cantidad" min="1" placeholder="6" required aria-required="true" aria-describedby="bien1_cantidad_error">
-                </div>
-                  <p class="mensaje_error" id="bien1_cantidad_error">Ingresá una cantidad mayor a cero.</p>
-
-                <div class="campo_select">
-                    <label class="campo_select_etiqueta" for="bien1_unidad">
-                        Unidad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                    </label>
-                    <select class="campo_select_control" id="bien1_unidad" name="bien1_unidad" required aria-required="true" aria-describedby="bien1_unidad_error">
-                    <p class="mensaje_error" id="bien1_unidad_error">Elegí una opción de la lista.</p>
-                        <option value="unidades">Unidades</option>
-                        <option value="kilogramos">Kilogramos</option>
-                        <option value="paquetes">Paquetes</option>
-                        <option value="litros">Litros</option>
-                    </select>
-                </div>
-
-                <div class="campo_select">
-                    <label class="campo_select_etiqueta" for="bien1_estado">
-                        Estado del bien <span class="campo_texto_opcional">(según categoría)</span>
-                    </label>
-                    <select class="campo_select_control" id="bien1_estado" name="bien1_estado">
-                        <option value="">No aplica</option>
-                        <option value="nuevo">Nuevo</option>
-                        <option value="usado">Usado</option>
-                    </select>
-                </div>
-
-                <div class="campo_texto">
-                    <label class="campo_texto_etiqueta" for="bien1_vencimiento">
-                        Fecha de vencimiento <span class="campo_texto_opcional">(si es perecedero)</span>
-                    </label>
-                    <input class="campo_texto_control campo_texto_documento" type="date" id="bien1_vencimiento" name="bien1_vencimiento">
-                </div>
-
-                <div class="campo_archivo registro_grilla_completa">
-                    <label class="campo_archivo_etiqueta" for="bien1_foto">
-                        Foto del bien <span class="campo_texto_opcional">(opcional)</span>
-                    </label>
-                    <input class="campo_archivo_control" type="file" id="bien1_foto" name="bien1_foto" accept="image/*">
+                    <input class="campo_texto_control" type="text" id="descripcion_general" name="descripcionGeneral"
+                           th:value="${form.descripcionGeneral}" placeholder="Ej.: Muebles de oficina en desuso por mudanza"
+                           required aria-required="true" aria-describedby="descripcion_general_error"
+                           th:aria-invalid="${errores['descripcionGeneral'] != null} ? 'true'">
+                    <p class="mensaje_error" id="descripcion_general_error" th:if="${errores['descripcionGeneral'] != null}"
+                       th:text="${errores['descripcionGeneral']}">Escribí una descripción, aunque sea breve.</p>
                 </div>
             </div>
         </fieldset>
 
-        <a href="#" class="camion_agregar">
+        <!-- Un bloque por bien. Si volvemos con errores, se dibujan todos los que se habían cargado. -->
+        <div class="registro_form" data-bienes>
+            <th:block th:each="bien, iter : ${form.bienes}">
+                <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${bien}, ${iter.index})}"></fieldset>
+            </th:block>
+        </div>
+
+        <!-- Lo que copia el JavaScript al agregar un bien. El navegador no muestra lo que está dentro de <template>. -->
+        <template id="bien_plantilla">
+            <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${null}, 'X')}"></fieldset>
+        </template>
+
+        <button type="button" class="camion_agregar" data-agregar-bien hidden>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <path d="M12 5v14M5 12h14"/>
             </svg>
             <span>Añadir otro bien</span>
-        </a>
+        </button>
 
         <div class="registro_acciones">
             <p class="campo_texto_ayuda">Los campos con * son obligatorios.</p>
@@ -142,6 +76,8 @@
         </div>
 
     </form>
+
+    <script th:src="@{/js/donacion-nueva.js}" defer></script>
 
 </th:block>
 

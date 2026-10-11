@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.dto.donaciones;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import java.util.UUID;
 import lombok.Data;
 
@@ -12,4 +13,5 @@ public class DonacionResultanteDTO {
     private Boolean esUsado;
     private SubcategoriaDTO subcategoria;
     private BienADonarDTO bienADonar;
+    private List<HistorialEstadoDTO> historialEstados;
 }

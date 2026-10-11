@@ -40,23 +40,12 @@
             <section class="panel_seccion" aria-labelledby="titulo_metricas">
                 <h2 class="panel_seccion_titulo" id="titulo_metricas">Métricas de la jornada</h2>
 
-                <ul class="metrica_lista">
-                    <li class="metrica">
-                        <p class="metrica_valor">24</p>
-                        <p class="metrica_rotulo">Donaciones en depósito</p>
-                        <p class="metrica_comparacion metrica_comparacion_sube">5 más que ayer</p>
-                    </li>
-
-                    <li class="metrica">
-                        <p class="metrica_valor">12</p>
-                        <p class="metrica_rotulo">Pendientes de asignación</p>
-                        <p class="metrica_comparacion metrica_comparacion_baja">3 menos que ayer</p>
-                    </li>
-
-                    <li class="metrica">
-                        <p class="metrica_valor">3</p>
-                        <p class="metrica_rotulo">Camiones en ruta</p>
-                        <p class="metrica_comparacion">1 flota en mantenimiento</p>
+                <ul class="metrica_lista" th:if="${metricas != null}">
+                    <li class="metrica" th:each="metrica : ${metricas}">
+                        <p class="metrica_valor" th:text="${metrica.cantidad}">24</p>
+                        <p class="metrica_rotulo" th:text="${metrica.texto}">Donaciones en depósito</p>
+                        <p class="metrica_comparacion" th:classappend="${metrica.claseComparativa}"
+                           th:text="${metrica.comparativa}">5 más que ayer</p>
                     </li>
                 </ul>
             </section>
@@ -69,32 +58,28 @@
                     <a class="tablero_enlace" th:href="@{/admin/ranking}">Ver historial</a>
                 </div>
 
-                <div class="admin_ranking_lista_contenedor">
+                <div class="admin_ranking_lista_contenedor"
+                     th:if="${topDonantes != null and !topDonantes.isEmpty()}">
                     <ol class="admin_ranking_lista">
-                        <li class="admin_ranking_fila">
+                        <li class="admin_ranking_fila" th:each="donante : ${topDonantes}">
                             <span class="insignia_medalla" aria-hidden="true"></span>
                             <span class="admin_ranking_datos">
-                  <strong>Arcos Plateados S.A.</strong>
-                  <span class="admin_ranking_misiones">5 misiones cumplidas</span>
-                </span>
-                        </li>
-
-                        <li class="admin_ranking_fila">
-                            <span class="insignia_medalla" aria-hidden="true"></span>
-                            <span class="admin_ranking_datos">
-                  <strong>Ana Pérez</strong>
-                  <span class="admin_ranking_misiones">4 misiones cumplidas</span>
-                </span>
-                        </li>
-
-                        <li class="admin_ranking_fila">
-                            <span class="insignia_medalla" aria-hidden="true"></span>
-                            <span class="admin_ranking_datos">
-                  <strong>Juan Gómez</strong>
-                  <span class="admin_ranking_misiones">3 misiones cumplidas</span>
-                </span>
+                                <strong th:text="${donante.nombre}">Arcos Plateados S.A.</strong>
+                                <span class="admin_ranking_misiones" th:text="${donante.misiones}">5 misiones cumplidas</span>
+                            </span>
                         </li>
                     </ol>
+                </div>
+
+                <div class="estado_vacio estado_vacio_compacto"
+                     th:if="${topDonantes != null and topDonantes.isEmpty()}">
+                    <p class="estado_vacio_titulo">Todavía no hay ranking</p>
+                    <p class="estado_vacio_texto">El ranking se genera al cerrar cada mes con las misiones cumplidas.</p>
+                </div>
+
+                <div class="estado_vacio estado_vacio_compacto" th:if="${rankingNoDisponible}">
+                    <p class="estado_vacio_titulo">No pudimos cargar el ranking</p>
+                    <p class="estado_vacio_texto">El servicio de incentivos no está respondiendo.</p>
                 </div>
             </section>
         </div>
