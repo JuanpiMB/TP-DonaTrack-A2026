@@ -21,6 +21,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -323,8 +324,36 @@ public class EntidadViewController {
   }
 
 
-  @GetMapping("/donaciones/detalle")
-  public String donacionDetalle() {
+  @GetMapping("/donaciones/{idDonacion}")
+  public String donacionDetalle(@PathVariable UUID idDonacion, Model model) {
+
+    try {
+      List<DonacionAsignadaDTO> asignadas =
+          donacionesApiService.obtenerMisDonacionesAsignadas();
+
+      if (asignadas == null) {
+        asignadas = Collections.emptyList();
+      }
+
+      // El endpoint ya devuelve sólo las donaciones de la entidad autenticada:
+      // si el id no está en la lista, o no existe o no es suya.
+      DonacionAsignadaDTO donacion = asignadas.stream()
+          .filter(d -> idDonacion.equals(d.idDonacion()))
+          .findFirst()
+          .orElse(null);
+
+      if (donacion == null) {
+        return "redirect:/entidad/donaciones";
+      }
+
+      model.addAttribute("donacion", donacion);
+      model.addAttribute("estadoVista", donacion.estadoVista());
+
+    } catch (ServicioException e) {
+      model.addAttribute("mensajeDonacionesError",
+          "No pudimos cargar el detalle de la donación.");
+    }
+
     return "entidad/donacion-detalle";
   }
 
