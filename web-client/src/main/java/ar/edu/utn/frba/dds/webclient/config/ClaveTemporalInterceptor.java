@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.config;
 
-import ar.edu.utn.frba.dds.webclient.services.SesionService;
+import ar.edu.utn.frba.dds.webclient.services.auth.SesionService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;

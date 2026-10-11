@@ -17,6 +17,39 @@
     Todavía no registraste donaciones.
   </p>
 
+  <!-- Cargadas desde la cuenta, todavía sin entregar en el depósito -->
+  <section class="panel_seccion" aria-labelledby="titulo_pendientes"
+           th:if="${pendientes != null and !pendientes.isEmpty()}">
+    <h2 class="panel_seccion_titulo" id="titulo_pendientes">Pendientes de entregar en el depósito</h2>
+    <p class="panel_bajada">
+      Acercá los bienes al depósito. Cuando confirmen que los recibieron, pasan a tus donaciones.
+      <a class="tablero_enlace" th:href="@{/donante/como-donar}">Ver dirección y horarios</a>
+    </p>
+
+    <ul class="donaciones_lista">
+      <li th:each="pendiente : ${pendientes}">
+        <article class="card_donacion">
+          <div class="card_donacion_encabezado">
+            <div>
+              <p class="card_donacion_categoria"
+                 th:text="|Cargada el ${#temporals.format(pendiente.fechaCarga, 'dd/MM/yyyy')}|">Cargada el 14/08/2026</p>
+              <h3 class="card_donacion_titulo" th:text="${pendiente.descripcionGeneral}">Alimentos varios</h3>
+            </div>
+            <p class="badge_estado badge_estado_lista">Pendiente de entrega</p>
+          </div>
+
+          <dl class="card_donacion_datos">
+            <div th:each="bien : ${pendiente.bienes}">
+              <dt class="card_donacion_rotulo" th:text="${bien.subcategoria}">Fideos secos</dt>
+              <dd class="card_donacion_valor"
+                  th:text="|${bien.descripcion} · ${bien.cantidad} ${bien.unidad}|">Fideos · 100 paquetes</dd>
+            </div>
+          </dl>
+        </article>
+      </li>
+    </ul>
+  </section>
+
   <section class="filtros donaciones_filtros" aria-label="Filtros">
 
     <!-- Chips: "Todas" + una por categoría que viene del back -->
@@ -151,7 +184,7 @@
       </th:block>
       <th:block th:unless="${hayFiltro}">
         <p class="estado_vacio_titulo">Todavía no hay donaciones para mostrar</p>
-        <p class="estado_vacio_texto">Cuando registres una donación, vas a poder seguirla desde acá.</p>
+        <p class="estado_vacio_texto">Cuando el depósito reciba tu primera donación, vas a poder seguirla desde acá.</p>
         <p class="estado_vacio_accion">
           <a class="boton boton_primario" th:href="@{/donante/como-donar}">Quiero donar</a>
         </p>

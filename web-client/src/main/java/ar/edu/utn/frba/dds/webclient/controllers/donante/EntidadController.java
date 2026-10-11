@@ -3,7 +3,7 @@ package ar.edu.utn.frba.dds.webclient.controllers.donante;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.EntidadDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
-import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;

@@ -1,5 +1,5 @@
 
-package ar.edu.utn.frba.dds.webclient.services;
+package ar.edu.utn.frba.dds.webclient.services.api;
 
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.*;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class DonacionesApiService {
@@ -140,9 +141,62 @@ public class DonacionesApiService {
       donacionesServiceUrl + "/donantes/" + idDonante + "/donaciones", DonacionDonanteDTO.class);
   }
 
-  public List<CategoriaDTO> obtenerCategorias(){
-    return webApiCallerService.getList(
-      donacionesServiceUrl + "/categorias", CategoriaDTO.class);
+  public List<DonanteDTO> obtenerDonantes() {
+    return webApiCallerService.getList(donacionesServiceUrl + "/donantes", DonanteDTO.class);
+  }
+
+  // Alta hecha por el administrador: donaciones le crea la cuenta y le manda la clave temporal
+  public DonanteDTO registrarDonanteConCuenta(DonanteNuevoDTO donante) {
+    return webApiCallerService.post(
+        donacionesServiceUrl + "/administrador/donantes", donante, DonanteDTO.class);
+  }
+
+  public ResultadoImportacionDTO importarDonantes(MultipartFile archivo) {
+    return webApiCallerService.postArchivo(
+        donacionesServiceUrl + "/administrador/donantes/importar", "archivo", archivo,
+        ResultadoImportacionDTO.class);
+  }
+
+  public int contarCuentasPendientes() {
+    return webApiCallerService.get(urlCuentasPendientes(), CuentasPendientesDTO.class).getPendientes();
+  }
+
+  public ResultadoImportacionDTO crearCuentasPendientes() {
+    return webApiCallerService.post(urlCuentasPendientes(), Map.of(), ResultadoImportacionDTO.class);
+  }
+
+  private String urlCuentasPendientes() {
+    return donacionesServiceUrl + "/administrador/donantes/cuentas-pendientes";
+  }
+
+  public DonacionDTO crearDonacion(DonacionNuevaDTO donacion) {
+    return webApiCallerService.post(
+        donacionesServiceUrl + "/donaciones", donacion, DonacionDTO.class);
+  }
+
+  // Lo que carga el donante: queda pendiente hasta que el admin confirma que llegó al depósito
+  public void cargarDonacionPendiente(DonacionNuevaDTO donacion) {
+    webApiCallerService.post(urlPendientes(), donacion, Object.class);
+  }
+
+  public List<DonacionPendienteDTO> obtenerDonacionesPendientes() {
+    return webApiCallerService.getList(urlPendientes(), DonacionPendienteDTO.class);
+  }
+
+  public List<DonacionPendienteDTO> obtenerMisDonacionesPendientes() {
+    return webApiCallerService.getList(urlPendientes() + "/mias", DonacionPendienteDTO.class);
+  }
+
+  public void aceptarDonacionPendiente(UUID idPendiente) {
+    webApiCallerService.post(urlPendientes() + "/" + idPendiente + "/aceptar", Map.of(), Object.class);
+  }
+
+  public void rechazarDonacionPendiente(UUID idPendiente) {
+    webApiCallerService.delete(urlPendientes() + "/" + idPendiente);
+  }
+
+  private String urlPendientes() {
+    return donacionesServiceUrl + "/donaciones/pendientes";
   }
 
 }

@@ -8,7 +8,7 @@ import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.SubcategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
-import ar.edu.utn.frba.dds.webclient.services.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import ar.edu.utn.frba.dds.webclient.services.NecesidadService;
 
 import jakarta.servlet.http.HttpSession;

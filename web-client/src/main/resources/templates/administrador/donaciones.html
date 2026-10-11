@@ -8,6 +8,56 @@
     <h1 class="panel_titulo">Donaciones disponibles</h1>
     <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final.</p>
 
+    <!-- Las cargaron los donantes desde su cuenta: son donaciones recién cuando se confirma la recepción -->
+    <section class="panel_seccion" aria-labelledby="titulo_pendientes"
+             th:if="${pendientes != null and !pendientes.isEmpty()}">
+        <h2 class="panel_seccion_titulo" id="titulo_pendientes">Por recibir en el depósito</h2>
+        <p class="panel_bajada">
+            Las cargaron los donantes desde su cuenta. Confirmá la recepción cuando traigan los bienes.
+        </p>
+
+        <ul class="donacion_lista">
+            <li class="donacion_tarjeta" th:each="pendiente : ${pendientes}">
+                <div class="donacion_tarjeta_encabezado">
+                    <p class="donacion_id" th:text="|Cargada el ${#temporals.format(pendiente.fechaCarga, 'dd/MM/yyyy')}|"></p>
+                    <span class="badge_estado badge_estado_lista">Pendiente de recepción</span>
+                </div>
+
+                <h3 class="donacion_titulo" th:text="${pendiente.descripcionGeneral}"></h3>
+
+                <dl class="donacion_datos">
+                    <div class="donacion_dato">
+                        <dt>Donante</dt>
+                        <dd th:text="${pendiente.donante}"></dd>
+                    </div>
+                    <div class="donacion_dato" th:each="bien : ${pendiente.bienes}">
+                        <dt th:text="${bien.subcategoria}"></dt>
+                        <dd>
+                            <th:block th:text="|${bien.descripcion} · ${bien.cantidad} ${bien.unidad}|"></th:block>
+                            <th:block th:if="${bien.esUsado}"> (usado)</th:block>
+                            <th:block th:if="${bien.fechaDeVencimiento != null}"
+                                      th:text="| · vence el ${#temporals.format(bien.fechaDeVencimiento, 'dd/MM/yyyy')}|"></th:block>
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="donacion_acciones">
+                    <form method="post"
+                          th:action="@{/admin/donaciones/pendientes/{id}/rechazar(id=${pendiente.id})}">
+                        <button type="submit" class="boton boton_secundario admin_boton_peligro">Rechazar</button>
+                    </form>
+                    <form method="post"
+                          th:action="@{/admin/donaciones/pendientes/{id}/aceptar(id=${pendiente.id})}">
+                        <button type="submit" class="boton boton_primario">Recibida en depósito</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <h2 class="panel_seccion panel_seccion_titulo"
+        th:if="${pendientes != null and !pendientes.isEmpty()}">Ya recibidas</h2>
+
     <ul class="donacion_lista" th:if="${tarjetas != null and !tarjetas.isEmpty()}">
         <li class="donacion_tarjeta" th:each="tarjeta : ${tarjetas}">
             <div class="donacion_tarjeta_encabezado">

@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.webclient.services.admin;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienADonarDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.CambioEstadoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionPendienteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionResultanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.EntidadDTO;
@@ -67,6 +68,19 @@ public class DonacionesAdminService {
             }
         }
         return tarjetas;
+    }
+
+    // Las que cargaron los donantes y todavía no llegaron al depósito
+    public List<DonacionPendienteDTO> pendientes() {
+        return donacionesApiService.obtenerDonacionesPendientes();
+    }
+
+    public void aceptarPendiente(UUID idPendiente) {
+        donacionesApiService.aceptarDonacionPendiente(idPendiente);
+    }
+
+    public void rechazarPendiente(UUID idPendiente) {
+        donacionesApiService.rechazarDonacionPendiente(idPendiente);
     }
 
     public void asignarEntidad(UUID idPropuesta, UUID idEntidad) {

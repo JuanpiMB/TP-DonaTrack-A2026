@@ -7,8 +7,8 @@
 
   <h1 class="panel_titulo">Cómo donar</h1>
   <p class="panel_bajada">
-    Las donaciones se reciben en el depósito. Acercate con los bienes y una persona
-    administradora los registra a tu nombre en el momento.
+    Cargá desde tu cuenta lo que querés donar y acercá los bienes al depósito. Cuando una
+    persona administradora confirma que los recibió, la donación queda registrada a tu nombre.
   </p>
 
   <section class="tablero_bloque tablero_aviso" aria-labelledby="titulo_donde">
@@ -25,11 +25,11 @@
       </div>
       <div>
         <dt class="card_donacion_rotulo">Qué llevar</dt>
-        <dd class="card_donacion_valor">Tu documento y los bienes que quieras donar</dd>
+        <dd class="card_donacion_valor">Tu documento y los bienes que cargaste</dd>
       </div>
       <div>
         <dt class="card_donacion_rotulo">Cuánto tarda</dt>
-        <dd class="card_donacion_valor">El registro lleva unos 10 minutos</dd>
+        <dd class="card_donacion_valor">La recepción lleva unos 10 minutos</dd>
       </div>
     </dl>
   </section>
@@ -43,8 +43,8 @@
           <h2 class="tablero_seccion_titulo" id="titulo_proceso">Qué pasa después</h2>
         </div>
         <p class="incentivos_nota">
-          Desde que dejás los bienes hasta que la entidad beneficiaria confirma que los
-          recibió, cada paso queda registrado y lo podés seguir desde tu cuenta.
+          Desde que el depósito recibe los bienes hasta que la entidad beneficiaria confirma
+          que le llegaron, cada paso queda registrado y lo podés seguir desde tu cuenta.
         </p>
 
         <div class="tablero_bloque">
@@ -56,10 +56,10 @@
                 </svg>
               </span>
               <div class="linea_tiempo_cuerpo">
-                <h3 class="linea_tiempo_titulo">Se registra en el depósito</h3>
+                <h3 class="linea_tiempo_titulo">Se recibe en el depósito</h3>
                 <p class="linea_tiempo_texto">
-                  La persona administradora carga la descripción, la categoría, la cantidad
-                  y, si corresponde, la fecha de vencimiento. La donación queda
+                  La persona administradora revisa los bienes contra lo que cargaste y
+                  confirma la recepción. Recién ahí la donación queda
                   <strong>En depósito</strong>.
                 </p>
               </div>
@@ -148,6 +148,10 @@
       </section>
 
     </div>
+  </div>
+
+  <div class="modal_acciones">
+    <a class="boton boton_primario" th:href="@{/donante/donaciones/nueva}">Entiendo y quiero donar</a>
   </div>
 
 </th:block>

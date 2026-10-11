@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.dto;
+package ar.edu.utn.frba.dds.webclient.dto.incentivos;
 
 import java.util.UUID;
 import lombok.Data;

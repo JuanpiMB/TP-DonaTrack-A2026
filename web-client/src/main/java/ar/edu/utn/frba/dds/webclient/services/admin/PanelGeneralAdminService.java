@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services.admin;
 
-import ar.edu.utn.frba.dds.webclient.dto.EntradaRankingDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.EntradaRankingDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionResultanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.HistorialEstadoDTO;

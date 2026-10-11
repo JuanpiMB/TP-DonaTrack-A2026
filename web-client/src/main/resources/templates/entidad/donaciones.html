@@ -114,18 +114,19 @@
 
         <!-- SIN DONACIONES ASIGNADAS -->
 
-        <div class="estado_vacio"
-             th:if="${mensajeDonacionesError == null
-                      and (donacionesAsignadas == null
-                      or #lists.isEmpty(donacionesAsignadas))}"
-             role="status">
-
         <div class="estado_vacio" role="status"
              th:if="${hayFiltros and #lists.isEmpty(donacionesAsignadas)}">
             <h3 class="estado_vacio_titulo">Ninguna donación coincide con los filtros</h3>
             <p class="estado_vacio_texto">Probá con otro estado o limpiá la búsqueda.</p>
             <a class="boton boton_secundario estado_vacio_accion" th:href="@{/entidad/donaciones}">Limpiar filtros</a>
         </div>
+
+        <div class="estado_vacio"
+             th:if="${mensajeDonacionesError == null
+                      and !hayFiltros
+                      and (donacionesAsignadas == null
+                      or #lists.isEmpty(donacionesAsignadas))}"
+             role="status">
 
             <svg class="estado_vacio_icono"
                  viewBox="0 0 24 24"

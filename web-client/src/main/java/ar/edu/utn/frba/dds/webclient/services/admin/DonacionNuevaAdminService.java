@@ -50,6 +50,10 @@ public class DonacionNuevaAdminService {
     }
 
     public void registrar(DonacionNuevaForm form) {
+        donacionesApiService.crearDonacion(validar(form));
+    }
+
+    public DonacionNuevaDTO validar(DonacionNuevaForm form) {
         List<CategoriaDTO> categorias = donacionesApiService.obtenerCategorias();
         Map<String, String> errores = new LinkedHashMap<>();
 
@@ -70,8 +74,7 @@ public class DonacionNuevaAdminService {
         if (!errores.isEmpty()) {
             throw new ValidacionException(errores);
         }
-        donacionesApiService.crearDonacion(
-                new DonacionNuevaDTO(donanteId, form.getDescripcionGeneral().trim(), items));
+        return new DonacionNuevaDTO(donanteId, form.getDescripcionGeneral().trim(), items);
     }
 
     private BienADonarDTO item(BienNuevoForm bien, String prefijo, List<CategoriaDTO> categorias,
