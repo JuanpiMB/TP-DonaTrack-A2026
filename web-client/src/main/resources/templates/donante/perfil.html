@@ -12,87 +12,64 @@
 
     <div class="perfil_principal">
 
-      <div class="banner banner_exito revelable" id="datos-guardados" role="status">
-        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="m8 12.5 2.5 2.5 5-5"/>
-        </svg>
+      <div class="banner banner_error" role="alert" th:if="${mensaje != null}">
         <div class="banner_contenido">
-          <p class="banner_titulo">Datos guardados</p>
-          <p class="banner_texto">
-            Tus cambios ya están activos. Si cambiaste el medio de contacto, las próximas
-            notificaciones te van a llegar por ahí.
-          </p>
+          <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus datos</p>
         </div>
       </div>
 
-      <form class="perfil_form" method="get" action="#datos-guardados">
-
+      <div class="perfil_form">
         <section class="perfil_bloque" aria-labelledby="titulo_datos">
           <h2 class="perfil_bloque_titulo" id="titulo_datos">Datos personales</h2>
 
-          <div class="perfil_grilla">
+          <div class="perfil_grilla" th:if="${session.tipoDonante == 'JURIDICO'}">
+
+            <div class="campo_texto perfil_grilla_completa">
+              <label class="campo_texto_etiqueta" for="perfil_razon">Razón social</label>
+              <input class="campo_texto_control" type="text" id="perfil_razon"
+                     th:value="${donante?.razonSocial} ?: ${session.nombre}" readonly>
+            </div>
+
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_nombre">
-                Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-              </label>
+              <label class="campo_texto_etiqueta" for="perfil_organizacion">Tipo de organización</label>
+              <input class="campo_texto_control" type="text" id="perfil_organizacion"
+                     th:value="${donante?.tipoOrganizacion} ?: '—'" readonly>
+            </div>
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_rubro">Rubro</label>
+              <input class="campo_texto_control" type="text" id="perfil_rubro"
+                     th:value="${donante?.rubro} ?: '—'" readonly>
+            </div>
+
+          </div>
+
+          <div class="perfil_grilla" th:if="${session.tipoDonante == 'HUMANO'}">
+
+            <div class="campo_texto perfil_grilla_completa">
+              <label class="campo_texto_etiqueta" for="perfil_nombre">Nombre completo</label>
               <input class="campo_texto_control" type="text" id="perfil_nombre"
-                     name="perfil_nombre" autocomplete="given-name" value="María Elena"
-                     required aria-required="true">
+                     th:value="${donante?.nombre} ?: ${session.nombre}" readonly>
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_apellido">
-                Apellido <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-              </label>
-              <input class="campo_texto_control" type="text" id="perfil_apellido"
-                     name="perfil_apellido" autocomplete="family-name" value="García"
-                     required aria-required="true">
-            </div>
-
-            <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_edad">
-                Edad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-              </label>
-              <input class="campo_texto_control campo_texto_documento" type="number"
-                     id="perfil_edad" name="perfil_edad" min="18" max="120" value="47"
-                     required aria-required="true">
-            </div>
-
-            <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_documento">
-                Número de documento
-              </label>
+              <label class="campo_texto_etiqueta" for="perfil_edad">Edad</label>
               <input class="campo_texto_control campo_texto_documento" type="text"
-                     id="perfil_documento" name="perfil_documento" value="27438190"
-                     readonly aria-describedby="ayuda_documento">
-              <p class="campo_texto_ayuda" id="ayuda_documento">
-                No se puede editar. Si está mal, avisale a una persona administradora en el depósito.
-              </p>
+                     id="perfil_edad" th:value="${edad} ?: '—'" readonly>
             </div>
 
-            <div class="campo_select">
-              <label class="campo_select_etiqueta" for="perfil_genero">
-                Género <span class="campo_texto_opcional">(opcional)</span>
-              </label>
-              <select class="campo_select_control" id="perfil_genero" name="perfil_genero">
-                <option value="">Elegí una opción</option>
-                <option value="femenino" selected>Femenino</option>
-                <option value="masculino">Masculino</option>
-                <option value="no-binario">No binario</option>
-                <option value="otro">Otro</option>
-                <option value="sin-especificar">Prefiero no especificar</option>
-              </select>
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta" for="perfil_genero">Género</label>
+              <input class="campo_texto_control" type="text" id="perfil_genero"
+                     th:value="${donante?.genero} ?: '—'" readonly>
             </div>
 
             <div class="campo_texto perfil_grilla_completa">
-              <label class="campo_texto_etiqueta" for="perfil_direccion">
-                Dirección <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-              </label>
+              <label class="campo_texto_etiqueta" for="perfil_direccion">Dirección</label>
               <input class="campo_texto_control" type="text" id="perfil_direccion"
-                     name="perfil_direccion" autocomplete="street-address"
-                     value="Av. Rivadavia 4820, CABA" required aria-required="true">
+                     th:value="${donante?.direccion} ?: '—'" readonly>
             </div>
+
           </div>
         </section>
 
@@ -101,12 +78,9 @@
 
           <div class="perfil_grilla">
             <div class="campo_texto perfil_grilla_completa">
-              <label class="campo_texto_etiqueta" for="perfil_correo">
-                Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-              </label>
+              <label class="campo_texto_etiqueta" for="perfil_correo">Correo electrónico</label>
               <input class="campo_texto_control" type="email" id="perfil_correo"
-                     name="perfil_correo" autocomplete="email"
-                     value="maria.garcia@gmail.com" required aria-required="true"
+                     th:value="${correo} ?: ${session.correo}" readonly
                      aria-describedby="ayuda_correo">
               <p class="campo_texto_ayuda" id="ayuda_correo">
                 Es el correo con el que entrás a DonaTrack.
@@ -114,21 +88,15 @@
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_telefono">
-                Teléfono <span class="campo_texto_opcional">(opcional)</span>
-              </label>
+              <label class="campo_texto_etiqueta" for="perfil_telefono">Teléfono</label>
               <input class="campo_texto_control campo_texto_documento" type="tel"
-                     id="perfil_telefono" name="perfil_telefono" autocomplete="tel"
-                     value="+54 11 4903-2288">
+                     id="perfil_telefono" th:value="${telefono} ?: 'No cargado'" readonly>
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_whatsapp">
-                WhatsApp <span class="campo_texto_opcional">(opcional)</span>
-              </label>
+              <label class="campo_texto_etiqueta" for="perfil_whatsapp">WhatsApp</label>
               <input class="campo_texto_control campo_texto_documento" type="tel"
-                     id="perfil_whatsapp" name="perfil_whatsapp"
-                     value="+54 9 11 5017-6634">
+                     id="perfil_whatsapp" th:value="${whatsapp} ?: 'No cargado'" readonly>
             </div>
           </div>
 
@@ -136,17 +104,20 @@
             <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
             <label class="campo_opcion" for="perfil_medio_correo">
               <input class="campo_opcion_control" type="radio" id="perfil_medio_correo"
-                     name="perfil_medio" value="EMAIL">
+                     name="perfil_medio" value="EMAIL" disabled
+                     th:checked="${medioPredeterminado == 'EMAIL'}">
               <span class="campo_opcion_texto">Correo electrónico</span>
             </label>
             <label class="campo_opcion" for="perfil_medio_sms">
               <input class="campo_opcion_control" type="radio" id="perfil_medio_sms"
-                     name="perfil_medio" value="SMS">
+                     name="perfil_medio" value="SMS" disabled
+                     th:checked="${medioPredeterminado == 'SMS'}">
               <span class="campo_opcion_texto">SMS</span>
             </label>
             <label class="campo_opcion" for="perfil_medio_whatsapp">
               <input class="campo_opcion_control" type="radio" id="perfil_medio_whatsapp"
-                     name="perfil_medio" value="WHATSAPP" checked>
+                     name="perfil_medio" value="WHATSAPP" disabled
+                     th:checked="${medioPredeterminado == 'WHATSAPP'}">
               <span class="campo_opcion_texto">WhatsApp</span>
             </label>
           </fieldset>
@@ -157,16 +128,13 @@
             recibió. Si borrás el teléfono y el WhatsApp, todo vuelve al correo.
           </p>
 
-          <div class="perfil_acciones">
-            <a class="boton boton_primario" href="perfil.html#datos-guardados">Guardar cambios</a>
-          </div>
         </section>
 
-      </form>
+      </div>
 
       <div class="perfil_form" th:if="${session.proveedor == 'GOOGLE'}">
-        <section class="perfil_bloque" aria-labelledby="titulo_clave">
-          <h2 class="perfil_bloque_titulo" id="titulo_clave">Contraseña</h2>
+        <section class="perfil_bloque" aria-labelledby="titulo_clave_google">
+          <h2 class="perfil_bloque_titulo" id="titulo_clave_google">Contraseña</h2>
           <p class="perfil_nota">
             Ingresás con Google, así que en DonaTrack no tenés contraseña. La manejás desde tu
             cuenta de Google.
@@ -240,25 +208,31 @@
         <dl class="ficha_datos">
           <div>
             <dt class="ficha_datos_rotulo">Tipo de cuenta</dt>
-            <dd class="ficha_datos_valor">Persona humana donante</dd>
+            <dd class="ficha_datos_valor"
+                th:text="${session.tipoDonante == 'HUMANO'}
+                         ? 'Persona humana donante'
+                         : 'Persona jurídica donante'">Persona humana donante</dd>
           </div>
-          <div sec:authorize="hasAuthority('DONANTE_HUMANO')">
-            <dt class="ficha_datos_rotulo">Categoría</dt>
-            <dd class="ficha_datos_valor">Sostenedor</dd>
-          </div>
-          <div>
+
+          <div th:if="${donante?.fechaAlta != null}">
             <dt class="ficha_datos_rotulo">Donante desde</dt>
-            <dd class="ficha_datos_valor"><time datetime="2026-03">Marzo de 2026</time></dd>
+            <dd class="ficha_datos_valor">
+              <time th:datetime="${#temporals.format(donante.fechaAlta, 'yyyy-MM')}"
+                    th:text="${#temporals.format(donante.fechaAlta, 'MMMM ''de'' yyyy')}">Marzo de 2026</time>
+            </dd>
           </div>
-          <div>
+
+          <div th:if="${metricas != null}">
             <dt class="ficha_datos_rotulo">Entidades ayudadas</dt>
-            <dd class="ficha_datos_valor">6</dd>
+            <dd class="ficha_datos_valor" th:text="${metricas.organizacionesAyudadas}">0</dd>
+          </div>
+
+          <div th:if="${donante?.ultimaDonacion != null}">
+            <dt class="ficha_datos_rotulo">Última donación</dt>
+            <dd class="ficha_datos_valor"
+                th:text="${#temporals.format(donante.ultimaDonacion, 'dd/MM/yyyy')}">00/00/0000</dd>
           </div>
         </dl>
-
-        <p class="perfil_nota" sec:authorize="hasAuthority('DONANTE_HUMANO')">
-          La categoría sube sola al completar misiones. No se edita a mano.
-        </p>
       </section>
 
     </div>

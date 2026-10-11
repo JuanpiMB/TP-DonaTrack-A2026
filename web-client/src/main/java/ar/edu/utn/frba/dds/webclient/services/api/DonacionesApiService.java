@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.webclient.services.api;
+package ar.edu.utn.frba.dds.webclient.services;
 
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.*;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class DonacionesApiService {
@@ -26,42 +25,10 @@ public class DonacionesApiService {
         donacionesServiceUrl + "/donantes", donante, DonanteDTO.class, token);
   }
 
-  public List<DonanteDTO> obtenerDonantes() {
-    return webApiCallerService.getList(donacionesServiceUrl + "/donantes", DonanteDTO.class);
-  }
-
-  // Alta hecha por el administrador: donaciones le crea la cuenta y le manda la clave temporal
-  public DonanteDTO registrarDonanteConCuenta(DonanteNuevoDTO donante) {
-    return webApiCallerService.post(
-        donacionesServiceUrl + "/administrador/donantes", donante, DonanteDTO.class);
-  }
-
-  public ResultadoImportacionDTO importarDonantes(MultipartFile archivo) {
-    return webApiCallerService.postArchivo(
-        donacionesServiceUrl + "/administrador/donantes/importar", "archivo", archivo,
-        ResultadoImportacionDTO.class);
-  }
-
-  public int contarCuentasPendientes() {
-    return webApiCallerService.get(urlCuentasPendientes(), CuentasPendientesDTO.class).getPendientes();
-  }
-
-  public ResultadoImportacionDTO crearCuentasPendientes() {
-    return webApiCallerService.post(urlCuentasPendientes(), Map.of(), ResultadoImportacionDTO.class);
-  }
-
-  private String urlCuentasPendientes() {
-    return donacionesServiceUrl + "/administrador/donantes/cuentas-pendientes";
-  }
-
-  public DonacionDTO crearDonacion(DonacionNuevaDTO donacion) {
-    return webApiCallerService.post(
-        donacionesServiceUrl + "/donaciones", donacion, DonacionDTO.class);
-  }
-
-  // Cada categoría trae sus subcategorías adentro
-  public List<CategoriaDTO> obtenerCategorias() {
-    return webApiCallerService.getList(donacionesServiceUrl + "/categorias", CategoriaDTO.class);
+  public DonantePerfilDTO obtenerDonante(UUID idDonante){
+    return webApiCallerService.get(
+        donacionesServiceUrl + "/donantes/" + idDonante, DonantePerfilDTO.class
+    );
   }
 
   public EntidadDTO crearEntidad(EntidadNuevaDTO entidad, String token) {
@@ -119,4 +86,15 @@ public class DonacionesApiService {
   private String urlNecesidades(UUID idEntidad) {
     return donacionesServiceUrl + "/entidades/" + idEntidad + "/necesidades";
   }
+
+  public List<DonacionDonanteDTO> obtenerDonacionesDeDonante(UUID idDonante){
+    return webApiCallerService.getList(
+      donacionesServiceUrl + "/donantes/" + idDonante + "/donaciones", DonacionDonanteDTO.class);
+  }
+
+  public List<CategoriaDTO> obtenerCategorias(){
+    return webApiCallerService.getList(
+      donacionesServiceUrl + "/categorias", CategoriaDTO.class);
+  }
+
 }

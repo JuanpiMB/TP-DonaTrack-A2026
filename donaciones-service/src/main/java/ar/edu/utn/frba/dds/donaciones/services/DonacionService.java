@@ -1,10 +1,13 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
+import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionInvalidaException;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionadorEstados;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
+import ar.edu.utn.frba.dds.donaciones.dto.DonacionDeDonanteDTO;
 import ar.edu.utn.frba.dds.donaciones.repositories.*;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
@@ -17,6 +20,9 @@ import ar.edu.utn.frba.dds.donaciones.events.DonacionRegistradaEvent;
 import ar.edu.utn.frba.dds.donaciones.events.DonacionResultanteCambioEstadoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.*;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
+import ar.edu.utn.frba.dds.common.enums.TipoContacto;
+import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
+import ar.edu.utn.frba.dds.donaciones.dto.DonacionDeDonanteDTO;
 
 import java.util.stream.Collectors;
 
@@ -210,6 +216,44 @@ public class DonacionService {
 		}
 	}
 
+	@Transactional
+	public List<DonacionDeDonanteDTO> obtenerDonacionesDeDonante(UUID idDonante) {
+		List<DonacionDeDonanteDTO> filas = new ArrayList<>();
+		for(Donacion donacion: donacionRepository.findByDonanteAsociado_IdOrderByFechaDonacionDesc(idDonante)){
+			for(DonacionResultante resultante: donacion.getDonacionesResultantes()){
+				filas.add(aDonacionDeDonanteDTO(donacion, resultante));
+			}
+		}
+		return filas;
+	}
+
+	private DonacionDeDonanteDTO aDonacionDeDonanteDTO(Donacion donacion, DonacionResultante resultante) {
+		BienADonar bienAdonar = resultante.getBienADonar();
+		Subcategoria subcategoria = resultante.getSubcategoria();
+
+		EntidadBeneficiaria entidad = propuestaRepository
+				.findByIdDonacionResultante(resultante.getId_donacion_resultante()).stream()
+				.filter(propuesta->propuesta.getEstado() == EstadoPropuesta.CONFIRMADA)
+				.map(PropuestaAsignacion::getEntidadFinal)
+				.filter(Objects::nonNull)
+				.findFirst()
+				.orElse(null);
+
+	return new DonacionDeDonanteDTO(
+			resultante.getId_donacion_resultante(),
+			subcategoria.getCategoria().getNombre(),
+			subcategoria.getNombre(),
+			bienAdonar.getBien().getDescripcion(),
+			bienAdonar.getCantidad(),
+			bienAdonar.getBien().getUnidad(),
+			resultante.getEsUsado(),
+			resultante.getEstado().name(),
+			entidad != null ? entidad.getId_entidad_beneficiaria() : null,
+			entidad != null ? entidad.getRazonSocial() : null,
+			donacion.getFechaDonacion()
+	);
+	}
+
 	/* ----------------------------------------------------------------------------------------
 	   --------------------------------VALIDACIONES--------------------------------------------
 	   ---------------------------------------------------------------------------------------- */
@@ -238,6 +282,15 @@ public class DonacionService {
 						"No se puede eliminar la donación: tiene una resultante en estado "
 								+ donacionResultante.getEstado() + " (solo se eliminan donaciones en depósito)");
 			}
+		}
+	}
+
+	public void validarQueDonacionSeaSuyo(UUID idDonante, String correo){
+		boolean esSuyo = donanteRepository.findByEmail(correo, TipoContacto.EMAIL)
+				.map(donante -> donante.getId().equals(idDonante))
+				.orElse(false);
+		if(!esSuyo){
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No puede acceder a donaciones de otros donantes");
 		}
 	}
 

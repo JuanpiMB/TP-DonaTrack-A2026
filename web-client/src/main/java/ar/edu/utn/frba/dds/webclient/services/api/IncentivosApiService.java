@@ -36,8 +36,8 @@ public class IncentivosApiService {
 		return webApiCallerService.getOpcional(urlDonante(donanteId) + "/mision-activa", ProgresoMisionDTO.class);
 	}
 
-	public MetricaDonanteDTO obtenerMetricas(UUID donanteId) {
-		return webApiCallerService.get(urlDonante(donanteId) + "/metricas", MetricaDonanteDTO.class);
+	public Optional<MetricaDonanteDTO> obtenerMetricas(UUID donanteId) {
+		return webApiCallerService.getOpcional(urlDonante(donanteId) + "/metricas", MetricaDonanteDTO.class);
 	}
 
 	public InsigniaDTO configurarVisiblidad(UUID donanteId, String insigniaId, boolean esVisible) {

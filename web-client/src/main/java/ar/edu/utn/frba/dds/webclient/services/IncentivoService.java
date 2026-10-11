@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.webclient.dto.incentivos.InsigniaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.MetricaDonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.MisionCumplidaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.ProgresoMisionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.RankingMensualDTO;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -30,7 +31,15 @@ public class IncentivoService {
 		return incentivosApiService.obtenerMisionesCompletadas(donanteId);
 	}
 
-	public MetricaDonanteDTO metricas(UUID donanteId) {
+	public Optional<MetricaDonanteDTO> metricas(UUID donanteId) {
 		return incentivosApiService.obtenerMetricas(donanteId);
+	}
+
+	public Optional<RankingMensualDTO> ultimoRanking() {
+		return incentivosApiService.obtenerUltimoRanking();
+	}
+
+	public InsigniaDTO cambiarVisibilidad(UUID donanteId, String insigniaId, boolean esVisible) {
+		return incentivosApiService.configurarVisiblidad(donanteId, insigniaId, esVisible);
 	}
 }
