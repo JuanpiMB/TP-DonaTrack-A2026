@@ -114,6 +114,10 @@
         </figure>
       </li>
     </ul>
+
+    <p class="estado_vacio" role="status" th:if="${tarjetas.isEmpty()}">
+      Todavía no hay entregas confirmadas para mostrar.
+    </p>
   </section>
 
   <div class="estado_vacio" role="status"

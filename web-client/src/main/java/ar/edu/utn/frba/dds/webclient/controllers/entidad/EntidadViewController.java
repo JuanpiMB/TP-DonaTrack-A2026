@@ -21,6 +21,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -323,8 +324,36 @@ public class EntidadViewController {
   }
 
 
-  @GetMapping("/donaciones/detalle")
-  public String donacionDetalle() {
+  @GetMapping("/donaciones/{idDonacion}")
+  public String donacionDetalle(@PathVariable UUID idDonacion, Model model) {
+
+    try {
+      List<DonacionAsignadaDTO> asignadas =
+          donacionesApiService.obtenerMisDonacionesAsignadas();
+
+      if (asignadas == null) {
+        asignadas = Collections.emptyList();
+      }
+
+      // El endpoint ya devuelve sólo las donaciones de la entidad autenticada:
+      // si el id no está en la lista, o no existe o no es suya.
+      DonacionAsignadaDTO donacion = asignadas.stream()
+          .filter(d -> idDonacion.equals(d.idDonacion()))
+          .findFirst()
+          .orElse(null);
+
+      if (donacion == null) {
+        return "redirect:/entidad/donaciones";
+      }
+
+      model.addAttribute("donacion", donacion);
+      model.addAttribute("estadoVista", donacion.estadoVista());
+
+    } catch (ServicioException e) {
+      model.addAttribute("mensajeDonacionesError",
+          "No pudimos cargar el detalle de la donación.");
+    }
+
     return "entidad/donacion-detalle";
   }
 
@@ -334,7 +363,42 @@ public class EntidadViewController {
   }
 
   @GetMapping("/perfil")
-  public String perfil() {
+  public String perfil(Model model, HttpSession sesion) {
+
+    UUID idEntidad = obtenerIdEntidad(sesion);
+
+    if (idEntidad == null) {
+      return "redirect:/login";
+    }
+
+    try {
+      model.addAttribute("entidad", donacionesApiService.obtenerEntidad(idEntidad));
+    } catch (ServicioException e) {
+      model.addAttribute("mensajePerfilError",
+          "No pudimos cargar los datos de tu organización.");
+    }
+
+    // Mismo criterio de "activa" que el dashboard.
+    try {
+      List<NecesidadDTO> necesidades = necesidadService.obtenerNecesidad(idEntidad);
+      model.addAttribute("totalNecesidadesActivas",
+          necesidades == null ? 0L : necesidades.stream()
+                                     .filter(Objects::nonNull)
+                                     .filter(this::estaActiva)
+                                     .count());
+    } catch (ServicioException e) {
+      model.addAttribute("totalNecesidadesActivas", null);
+    }
+
+    try {
+      List<DonacionAsignadaDTO> asignadas =
+          donacionesApiService.obtenerMisDonacionesAsignadas();
+      model.addAttribute("totalDonacionesRecibidas",
+          asignadas == null ? 0L : contarPorEstado(asignadas, "ENTREGADA"));
+    } catch (ServicioException e) {
+      model.addAttribute("totalDonacionesRecibidas", null);
+    }
+
     return "entidad/perfil";
   }
 
