@@ -81,12 +81,6 @@
     color: var(--color-texto-primario);
 }
 
-.publico_bajada {
-    margin-top: var(--espaciado-xs);
-    font-size: var(--texto-sm);
-    color: var(--color-texto-secundario);
-}
-
 .publico_seccion {
     margin-top: var(--espaciado-xl);
 }
@@ -114,6 +108,7 @@
 
 @media (min-width: 64em) {
     .publico_contenido {
+        width: 100%;
         max-width: 90rem;
         margin: 0 auto;
         padding: var(--espaciado-2xl) var(--espaciado-xl);
@@ -128,27 +123,27 @@
     margin-bottom: var(--espaciado-xl);
 }
 
+.galeria_publica_filtros .filtros_form {
+    border: var(--grosor-borde) solid var(--color-borde-header);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie);
+}
+
 .publico .galeria_fotos_epigrafe {
     display: flex;
     flex-direction: column;
     gap: var(--espaciado-xs);
     align-items: flex-start;
+    margin-top: var(--espaciado-sm);
 }
 
-.galeria_publica_enlace {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--area-tactil-minima);
+.galeria_publica_titulo {
+    margin: 0;
     font-family: var(--fuente-titulos);
     font-size: var(--texto-base);
     font-weight: var(--peso-semibold);
     line-height: var(--interlineado-ajustado);
-    color: var(--color-marca);
-    text-decoration: underline;
-}
-
-.galeria_publica_enlace:hover {
-    color: var(--verde-agua-oscuro-alto);
+    color: var(--color-texto-primario);
 }
 
 .galeria_publica_lugar {

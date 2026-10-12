@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Todas las donaciones entregadas y confirmadas por las entidades beneficiarias de DonaTrack, con la foto con la que dejaron constancia. Acceso público, sin necesidad de cuenta.">
   <title>Galería de donaciones entregadas · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
@@ -29,300 +28,107 @@
     </nav>
 
     <h1 class="publico_titulo">Donaciones entregadas</h1>
-    <p class="publico_bajada">
-      Todas las entregas confirmadas por la entidad beneficiaria que las recibió, con la foto
-      con la que dejaron constancia. No hace falta tener cuenta para verlas.
-    </p>
   </div>
 
-  <section class="filtros galeria_publica_filtros" aria-label="Filtros de la galería">
+  <div class="banner banner_error" role="alert" th:if="${galeria.conError}">
+    <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+    </svg>
+    <div class="banner_contenido">
+      <p class="banner_texto">No pudimos cargar las entregas. Probá de nuevo en unos minutos.</p>
+    </div>
+  </div>
 
-    <ul class="filtros_rapidos">
-      <li>
-        <a class="filtros_rapido filtros_rapido_activo" th:href="@{/galeria}" aria-current="true">Todas</a>
-      </li>
-      <li>
-        <a class="filtros_rapido" th:href="@{/galeria}">Alimentos</a>
-      </li>
-      <li>
-        <a class="filtros_rapido" th:href="@{/galeria}">Vestimenta</a>
-      </li>
-      <li>
-        <a class="filtros_rapido" th:href="@{/galeria}">Mobiliario</a>
-      </li>
-      <li>
-        <a class="filtros_rapido" th:href="@{/galeria}">Abrigo</a>
-      </li>
-    </ul>
-
-    <details class="filtros_detalle">
-      <summary class="filtros_detalle_titulo">
-        <svg class="filtros_detalle_icono" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 6h16M7 12h10M10 18h4"/>
-        </svg>
-        <span class="filtros_detalle_nombre">Filtro detallado</span>
-        <svg class="filtros_detalle_flecha" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
-      </summary>
-
-      <form class="filtros_form" method="get" action="galeria.html">
-
-        <div class="filtros_campos">
-          <div class="campo_select filtros_campo">
-            <label class="campo_select_etiqueta" for="filtro_bien">Categoría o subcategoría</label>
-            <select class="campo_select_control" id="filtro_bien" name="bien"
-                    aria-describedby="filtro_bien_ayuda">
-              <option value="">Todas las categorías</option>
-              <optgroup label="Alimentos">
-                <option value="categoria:alimentos">Toda la categoría Alimentos</option>
-                <option value="subcategoria:fideos-secos">Fideos secos</option>
-                <option value="subcategoria:arroz">Arroz</option>
-                <option value="subcategoria:legumbres-secas">Legumbres secas</option>
-                <option value="subcategoria:aceite-vegetal">Aceite vegetal</option>
-              </optgroup>
-              <optgroup label="Vestimenta">
-                <option value="categoria:vestimenta">Toda la categoría Vestimenta</option>
-                <option value="subcategoria:camperas-abrigo">Camperas de abrigo</option>
-                <option value="subcategoria:ropa-infantil">Ropa infantil</option>
-              </optgroup>
-              <optgroup label="Mobiliario">
-                <option value="categoria:mobiliario">Toda la categoría Mobiliario</option>
-                <option value="subcategoria:sillas">Sillas</option>
-                <option value="subcategoria:mesas">Mesas</option>
-                <option value="subcategoria:bancos">Bancos escolares</option>
-              </optgroup>
-              <optgroup label="Abrigo">
-                <option value="categoria:abrigo">Toda la categoría Abrigo</option>
-                <option value="subcategoria:frazadas">Frazadas</option>
-                <option value="subcategoria:colchones">Colchones</option>
-              </optgroup>
-            </select>
-            <p class="campo_select_ayuda" id="filtro_bien_ayuda">
-              Elegí una categoría entera o una subcategoría puntual.
-            </p>
-          </div>
-
-          <div class="campo_select filtros_campo">
-            <label class="campo_select_etiqueta" for="filtro_periodo">Período</label>
-            <select class="campo_select_control" id="filtro_periodo" name="periodo">
-              <option value="">Todos los períodos</option>
-              <option value="2026-08" selected>Agosto 2026</option>
-              <option value="2026-07">Julio 2026</option>
-              <option value="2026-06">Junio 2026</option>
-            </select>
-          </div>
+  <section class="filtros galeria_publica_filtros" aria-label="Filtros de la galería"
+           th:unless="${galeria.conError}">
+    <form class="filtros_form" method="get" th:action="@{/galeria}">
+      <div class="filtros_campos">
+        <div class="campo_select filtros_campo">
+          <label class="campo_select_etiqueta" for="filtro_periodo">Período</label>
+          <select class="campo_select_control" id="filtro_periodo" name="periodo">
+            <option value="">Todos los períodos</option>
+            <option th:each="opcion : ${galeria.periodos}" th:value="${opcion.valor}"
+                    th:text="${opcion.texto}" th:selected="${opcion.seleccionada}">Octubre de 2026</option>
+          </select>
         </div>
 
-        <div class="filtros_acciones">
-          <button class="boton boton_primario filtros_accion" type="submit">Filtrar</button>
-          <a class="boton boton_secundario filtros_accion" th:href="@{/galeria}">Limpiar</a>
+        <div class="campo_select filtros_campo">
+          <label class="campo_select_etiqueta" for="filtro_entidad">Entidad</label>
+          <select class="campo_select_control" id="filtro_entidad" name="entidad">
+            <option value="">Todas las entidades</option>
+            <option th:each="opcion : ${galeria.entidades}" th:value="${opcion.valor}"
+                    th:text="${opcion.texto}" th:selected="${opcion.seleccionada}">Comedor Las Palmas</option>
+          </select>
         </div>
-      </form>
-    </details>
+      </div>
+
+      <div class="filtros_acciones">
+        <button class="boton boton_primario filtros_accion" type="submit">Filtrar</button>
+        <a class="boton boton_secundario filtros_accion" th:href="@{/galeria}">Limpiar</a>
+      </div>
+    </form>
   </section>
 
-  <section class="publico_seccion" aria-labelledby="titulo_entregas">
-    <h2 class="publico_seccion_titulo" id="titulo_entregas">14 entregas en agosto de 2026</h2>
+  <section class="publico_seccion" aria-labelledby="titulo_entregas"
+           th:if="${!galeria.conError and !#lists.isEmpty(galeria.tarjetas)}">
+    <h2 class="publico_seccion_titulo" id="titulo_entregas" th:text="${galeria.titulo}">14 entregas</h2>
 
     <ul class="galeria_fotos galeria_publica">
-      <li>
+      <li th:each="tarjeta, posicion : ${galeria.tarjetas}">
         <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
+          <img class="galeria_fotos_imagen" th:if="${#lists.size(tarjeta.fotos) == 1}"
+               th:src="${tarjeta.fotos[0].url}" th:alt="${tarjeta.fotos[0].alt}" loading="lazy">
+          <div class="galeria_fotos_carrusel" th:if="${#lists.size(tarjeta.fotos) > 1}"
+               role="region" aria-roledescription="carrusel"
+               th:aria-label="|Fotos de la entrega ${tarjeta.titulo}|" data-carrusel>
+            <ul class="galeria_fotos_carrusel_pista" th:id="|carrusel-${posicion.index}|">
+              <li class="galeria_fotos_carrusel_foto" th:each="foto : ${tarjeta.fotos}">
+                <img class="galeria_fotos_imagen" th:src="${foto.url}" th:alt="${foto.alt}"
+                     loading="lazy">
+              </li>
+            </ul>
+            <button class="galeria_fotos_carrusel_flecha galeria_fotos_carrusel_anterior" type="button"
+                    aria-label="Foto anterior" th:aria-controls="|carrusel-${posicion.index}|" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="galeria_fotos_carrusel_flecha galeria_fotos_carrusel_siguiente" type="button"
+                    aria-label="Foto siguiente" th:aria-controls="|carrusel-${posicion.index}|" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <p class="galeria_fotos_carrusel_contador" aria-hidden="true" hidden
+               th:text="|1 / ${#lists.size(tarjeta.fotos)}|">1 / 4</p>
+            <p class="oculto_visual" aria-live="polite" data-anuncio></p>
+          </div>
           <figcaption class="galeria_fotos_epigrafe">
             <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">90 remeras de ropa infantil</a>
-            <span class="galeria_publica_lugar">Hogar de Niños Belén · Almirante Brown</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-20">20/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">18 colchones</a>
-            <span class="galeria_publica_lugar">Refugio Norte · San Isidro</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-19">19/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">200 paquetes de fideos secos</a>
-            <span class="galeria_publica_lugar">Comedor Escolar Centro · Avellaneda</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-18">18/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">100 paquetes de fideos secos</a>
-            <span class="galeria_publica_lugar">Comedor infantil Escobar Sonrisas · Escobar</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-14">14/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">80 kg de arroz</a>
-            <span class="galeria_publica_lugar">Comedor Las Palmas · Hurlingham</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-12">12/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">45 frazadas</a>
-            <span class="galeria_publica_lugar">Hogar de Niños Alborada · Lanús</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-11">11/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">6 sillas usadas</a>
-            <span class="galeria_publica_lugar">Merendero El Gallo · Tigre</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-10">10/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">60 litros de aceite vegetal</a>
-            <span class="galeria_publica_lugar">Comunidad San José · Morón</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-09">09/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">120 kg de legumbres secas</a>
-            <span class="galeria_publica_lugar">Centro Comunitario Sur · Quilmes</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-08">08/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">30 bancos escolares</a>
-            <span class="galeria_publica_lugar">Escuela Rural Nº 14 · La Matanza</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-07">07/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">240 kg de alimentos no perecederos</a>
-            <span class="galeria_publica_lugar">Comedor Escolar Centro · Avellaneda</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-06">06/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">55 camperas de abrigo</a>
-            <span class="galeria_publica_lugar">Refugio Norte · San Isidro</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-05">05/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">30 sillas y 8 mesas</a>
-            <span class="galeria_publica_lugar">Escuela Rural Nº 14 · La Matanza</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-04">04/08/2026</time>
-            </span>
-          </figcaption>
-        </figure>
-      </li>
-
-      <li>
-        <figure class="galeria_fotos_item">
-          <div class="galeria_fotos_imagen"></div>
-          <figcaption class="galeria_fotos_epigrafe">
-            <p class="badge_estado badge_estado_entregada">Entregada</p>
-            <a class="galeria_publica_enlace" th:href="@{/donacion-publica}">24 camperas de abrigo usadas</a>
-            <span class="galeria_publica_lugar">Escuela rural N.º 10 · Cañuelas</span>
-            <span class="galeria_fotos_fecha">
-              Recepción confirmada el <time datetime="2026-08-02">02/08/2026</time>
+            <p class="galeria_publica_titulo" th:text="${tarjeta.titulo}">240 · Alimentos no perecederos</p>
+            <span class="galeria_publica_lugar" th:if="${tarjeta.entidad != null}"
+                  th:text="${tarjeta.entidad}">Comedor Las Palmas</span>
+            <span th:if="${tarjeta.direccion != null}" th:text="${tarjeta.direccion}">Av. Vergara 2150, Hurlingham</span>
+            <span class="galeria_fotos_fecha" th:if="${tarjeta.fechaRecepcion != null}">
+              Recepción confirmada el
+              <time th:datetime="${#temporals.format(tarjeta.fechaRecepcion, 'yyyy-MM-dd')}"
+                    th:text="${#temporals.format(tarjeta.fechaRecepcion, 'dd/MM/yyyy')}">06/10/2026</time>
             </span>
           </figcaption>
         </figure>
       </li>
     </ul>
   </section>
+
+  <div class="estado_vacio" role="status"
+       th:if="${!galeria.conError and #lists.isEmpty(galeria.tarjetas)}">
+    <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <circle cx="9" cy="10" r="1.5"/>
+      <path d="m21 16-5-5-8 8"/>
+    </svg>
+    <p class="estado_vacio_titulo"
+       th:text="${galeria.conFiltros} ? 'No hay entregas con esos filtros.' : 'Todavía no hay entregas con fotos.'">
+      Todavía no hay entregas con fotos.</p>
+    <a class="boton boton_secundario estado_vacio_accion" th:if="${galeria.conFiltros}"
+       th:href="@{/galeria}">Limpiar</a>
+  </div>
 
 </main>
 
@@ -336,5 +142,6 @@
   </div>
 </footer>
 
+<script th:src="@{/js/galeria-carrusel.js}"></script>
 </body>
 </html>

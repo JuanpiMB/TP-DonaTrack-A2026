@@ -184,22 +184,18 @@
     margin-bottom: clamp(24px, 3vw, 36px);
 }
 
-.impacto-etiqueta {
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    font-weight: 600;
-    color: var(--violeta-claro);
-    margin-bottom: 4px;
-}
-
 .impacto-h2 {
-    margin-top: 12px;
     font-size: clamp(18px, 4vw, 44px);
     line-height: 1.02;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--verde-oscuro-total);
-    text-transform: uppercase;
+    color: var(--color-texto-primario);
+}
+
+@media (min-width: 48em) {
+    .impacto-h2 {
+        margin-bottom: calc(var(--espaciado-2xl) + var(--espaciado-md));
+    }
 }
 
 .impacto-galeria{
@@ -373,8 +369,7 @@
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.02em;
-    color: var(--verde-oscuro-total);
-    text-transform: uppercase;
+    color: var(--color-texto-primario);
     margin-top: 8px;
     margin-bottom: 0;
 }
@@ -685,8 +680,7 @@
     font-weight: 700;
     line-height: 1.06;
     letter-spacing: -0.02em;
-    color: var(--verde-oscuro-total);
-    text-transform: uppercase;
+    color: var(--color-texto-primario);
     margin-top: 8px;
 }
 
