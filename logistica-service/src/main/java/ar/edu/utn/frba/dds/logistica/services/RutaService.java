@@ -167,6 +167,25 @@ public class RutaService {
 		return ruta;
 	}
 
+	public Ruta iniciarRutaDelCamion(UUID idRuta, UUID idCamion) {
+		validarQueSeaDelCamion(idRuta, idCamion);
+		return iniciarRuta(idRuta);
+	}
+
+	public Ruta actualizarPosicionDelCamion(UUID idRuta, UUID idCamion, PosicionRequest request) {
+		validarQueSeaDelCamion(idRuta, idCamion);
+		return actualizarPosicion(idRuta, request);
+	}
+
+	private void validarQueSeaDelCamion(UUID idRuta, UUID idCamion) {
+		boolean esDelCamion = idCamion != null
+				&& rutaRepository.existeRutaConId(idRuta)
+				&& idCamion.equals(rutaRepository.buscarRutaPorId(idRuta).getIdCamion());
+		if (!esDelCamion) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La ruta no es de tu camión");
+		}
+	}
+
 	private Ruta completarUltimaPosicion(Ruta ruta) {
 		ruta.setPosicionCamion(posicionCamionRepository.ultimaPosicion(ruta.getIdRuta()));
 		return ruta;

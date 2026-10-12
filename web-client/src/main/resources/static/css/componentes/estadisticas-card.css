@@ -32,7 +32,7 @@
 }
 
 .estadistica-destacada .estadisticas-titulo {
-    color: var(--violeta-oscuro);
+    color: var(--color-texto-primario);
 }
 
 .estadisticas-valor{
@@ -41,9 +41,5 @@
     font-weight: 800;
     font-size: clamp(32px, 5vw, 48px);
     line-height: 1;
-    color: var(--verde-oscuro-total);
-}
-
-.estadistica-destacada .estadisticas-valor {
-    color: var(--violeta-oscuro);
+    color: var(--color-texto-primario);
 }

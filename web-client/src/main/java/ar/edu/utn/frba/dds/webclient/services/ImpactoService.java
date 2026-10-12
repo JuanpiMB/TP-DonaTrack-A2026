@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.webclient.services;
 import ar.edu.utn.frba.dds.webclient.dto.DestacadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.EntregaRecibidaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.ImpactoDTO;
+import ar.edu.utn.frba.dds.webclient.utils.TituloEntrega;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
@@ -63,20 +64,7 @@ public class ImpactoService {
 
   private DestacadaDTO destacada(EntregaRecibidaDTO entrega) {
     String entidad = entrega.getEntidad() != null ? entrega.getEntidad().getRazonSocial() : null;
-    return new DestacadaDTO(entrega.getFotos().get(0), titulo(entrega), entidad,
+    return new DestacadaDTO(entrega.getFotos().get(0), TituloEntrega.de(entrega), entidad,
         entrega.getFechaRecepcion());
-  }
-
-  private String titulo(EntregaRecibidaDTO entrega) {
-    List<EntregaRecibidaDTO.Bien> bienes = bienesDe(entrega);
-    if (bienes.isEmpty()) {
-      return "Donación entregada";
-    }
-    EntregaRecibidaDTO.Bien primero = bienes.get(0);
-    String descripcion = Objects.requireNonNullElse(primero.getDescripcion(), "Donación");
-    String titulo = primero.getCantidad() != null
-        ? primero.getCantidad() + " · " + descripcion
-        : descripcion;
-    return bienes.size() > 1 ? titulo + " y " + (bienes.size() - 1) + " más" : titulo;
   }
 }

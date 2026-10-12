@@ -99,6 +99,10 @@ public class RegistroService {
 
   public void vincularDominio(String correo, UUID idDominio) {
     Usuario usuario = cuentaSinDominio(correo);
+    if (usuarioRepository.existsByIdDominio(idDominio)) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT,
+          "Ese registro ya está vinculado a otra cuenta");
+    }
     usuario.setIdDominio(idDominio);
     usuarioRepository.save(usuario);
   }
@@ -117,7 +121,7 @@ public class RegistroService {
     return usuario;
   }
 
-  private static String generarClaveTemporal() {
+  static String generarClaveTemporal() {
     StringBuilder clave = new StringBuilder(LONGITUD_CLAVE_TEMPORAL);
     for (int i = 0; i < LONGITUD_CLAVE_TEMPORAL; i++) {
       clave.append(ALFABETO_CLAVE.charAt(RANDOM.nextInt(ALFABETO_CLAVE.length())));
@@ -126,9 +130,9 @@ public class RegistroService {
   }
 
   private static void validarRol(Rol rol, TipoDonante tipoDonante) {
-    if (rol == Rol.ADMIN) {
+    if (rol != Rol.DONANTE && rol != Rol.ENTIDAD) {
       throw new ResponseStatusException(
-          HttpStatus.BAD_REQUEST, "No se puede registrar una cuenta de administración");
+          HttpStatus.BAD_REQUEST, "Solo se pueden registrar donantes y entidades");
     }
     if (rol == Rol.DONANTE && tipoDonante == null) {
       throw new ResponseStatusException(
