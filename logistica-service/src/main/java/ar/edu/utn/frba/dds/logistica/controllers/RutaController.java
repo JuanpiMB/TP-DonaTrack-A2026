@@ -12,6 +12,7 @@ import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -69,9 +70,11 @@ public class RutaController {
 	}
 
 	@PostMapping("/{idRuta}/iniciar")
-	@PreAuthorize("permitAll()")
-	public ResponseEntity<?> iniciarRuta(@PathVariable UUID idRuta) {
-		Ruta rutaIniciada = rutaService.iniciarRuta(idRuta);
+	@PreAuthorize("hasAnyRole('ADMIN', 'CHOFER')")
+	public ResponseEntity<?> iniciarRuta(@PathVariable UUID idRuta, Authentication autenticacion) {
+		Ruta rutaIniciada = esChofer(autenticacion)
+				? rutaService.iniciarRutaDelCamion(idRuta, camionDelChofer(autenticacion))
+				: rutaService.iniciarRuta(idRuta);
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
@@ -117,16 +120,28 @@ public class RutaController {
 	}
 
 	@PostMapping("/{idRuta}/posicion")
-	@PreAuthorize("permitAll()")
+	@PreAuthorize("hasAnyRole('ADMIN', 'CHOFER')")
 	public ResponseEntity<?> actualizarPosicion(
 			@PathVariable UUID idRuta,
-			@Valid @RequestBody PosicionRequest request
+			@Valid @RequestBody PosicionRequest request,
+			Authentication autenticacion
 	) {
-		Ruta ruta = rutaService.actualizarPosicion(idRuta, request);
+		Ruta ruta = esChofer(autenticacion)
+				? rutaService.actualizarPosicionDelCamion(idRuta, camionDelChofer(autenticacion), request)
+				: rutaService.actualizarPosicion(idRuta, request);
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
 				"data", ruta
 		));
+	}
+
+	private boolean esChofer(Authentication autenticacion) {
+		return autenticacion.getAuthorities().stream()
+				.anyMatch(autoridad -> "ROLE_CHOFER".equals(autoridad.getAuthority()));
+	}
+
+	private UUID camionDelChofer(Authentication autenticacion) {
+		return autenticacion.getDetails() instanceof String idCamion ? UUID.fromString(idCamion) : null;
 	}
 }
