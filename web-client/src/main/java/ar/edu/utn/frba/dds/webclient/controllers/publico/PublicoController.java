@@ -3,7 +3,7 @@ package ar.edu.utn.frba.dds.webclient.controllers.publico;
 import ar.edu.utn.frba.dds.webclient.dto.EntregaRecibidaDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.EntregasPublicasApiService;
-import ar.edu.utn.frba.dds.webclient.services.GaleriaPublicaService;
+import ar.edu.utn.frba.dds.webclient.services.GaleriaService;
 import ar.edu.utn.frba.dds.webclient.services.ImpactoService;
 import ar.edu.utn.frba.dds.webclient.services.MapaEntregasService;
 import java.util.List;
@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequiredArgsConstructor
@@ -19,7 +20,7 @@ public class PublicoController {
   private final EntregasPublicasApiService entregasPublicasApiService;
   private final MapaEntregasService mapaEntregasService;
   private final ImpactoService impactoService;
-  private final GaleriaPublicaService galeriaPublicaService;
+  private final GaleriaService galeriaService;
 
   @GetMapping("/")
   public String landing(Model model) {
@@ -37,22 +38,10 @@ public class PublicoController {
   }
 
   @GetMapping("/galeria")
-  public String galeria(Model model) {
-    List<EntregaRecibidaDTO> entregas = List.of();
-    try {
-      entregas = entregasPublicasApiService.obtenerEntregasRecibidas();
-    } catch (ServicioException e) {
-      model.addAttribute("mensaje",
-          "No pudimos cargar las donaciones entregadas. Intentá nuevamente.");
-    }
-    model.addAttribute("tarjetas", galeriaPublicaService.tarjetas(entregas));
+  public String galeria(@RequestParam(required = false) String periodo,
+                        @RequestParam(required = false) String entidad, Model model) {
+    model.addAttribute("galeria", galeriaService.armar(periodo, entidad));
     return "publico/galeria";
-  }
-
-  // TODO Etapa 9: pasa a ser /donacion-publica/{id} con el detalle real.
-  @GetMapping("/donacion-publica")
-  public String donacionPublica() {
-    return "publico/donacion-publica";
   }
 
   @GetMapping("/legal/terminos")

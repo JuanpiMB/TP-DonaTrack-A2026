@@ -35,14 +35,15 @@ public class DonanteController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
+  @PreAuthorize("hasRole('ADMIN') "
+      + "or (hasRole('DONANTE') and #id.toString() == authentication.details)")
   public ResponseEntity<?> obtenerDonante(@PathVariable UUID id) {
     Donante donante = donanteService.obtenerDonantePorId(id);
     return ResponseEntity.ok(Map.of("status", "success", "data", donante));
   }
 
   @PostMapping
-  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
+  @PreAuthorize("hasRole('ADMIN') or (hasRole('DONANTE') and authentication.details == null)")
   public ResponseEntity<?> crearDonante(@Valid @RequestBody DonanteRequest request) {
     Donante donanteCreado = donanteService.crearDonante(request);
 

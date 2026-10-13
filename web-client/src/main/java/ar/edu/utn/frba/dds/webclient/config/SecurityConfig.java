@@ -29,7 +29,7 @@ public class SecurityConfig {
       throws Exception {
     http
         .authorizeHttpRequests(pedidos -> pedidos
-            .requestMatchers("/", "/galeria", "/donacion-publica", "/legal/**",
+            .requestMatchers("/", "/galeria", "/legal/**",
                 "/interno/estilos", "/login", "/registro", "/error").permitAll()
             .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**", "/js/**",
                 "/webjars/**").permitAll()

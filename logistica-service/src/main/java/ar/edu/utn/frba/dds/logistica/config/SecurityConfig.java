@@ -28,8 +28,7 @@ public class SecurityConfig {
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/error", "/ws-rutas/**").permitAll()
             .requestMatchers(HttpMethod.GET, "/entregas/recibidas").permitAll()
-            .requestMatchers(HttpMethod.POST, "/logistica/rutas/callback",
-                "/rutas/*/iniciar", "/rutas/*/posicion").permitAll()
+            .requestMatchers(HttpMethod.POST, "/logistica/rutas/callback").permitAll()
             .anyRequest().authenticated())
         .addFilterBefore(new JwtAuthenticationFilter(secreto),
             UsernamePasswordAuthenticationFilter.class);

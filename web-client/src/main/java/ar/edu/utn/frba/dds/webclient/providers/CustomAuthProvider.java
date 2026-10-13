@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.auth.AutenticacionApiService;
 import ar.edu.utn.frba.dds.webclient.services.auth.SesionService;
+import ar.edu.utn.frba.dds.webclient.utils.JwtClaimsReader;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.AuthenticationServiceException;
@@ -19,6 +20,7 @@ public class CustomAuthProvider implements AuthenticationProvider {
 
   private final AutenticacionApiService autenticacionApiService;
   private final SesionService sesionService;
+  private final JwtClaimsReader jwtClaimsReader;
 
   @Override
   public Authentication authenticate(Authentication authentication) {
@@ -34,6 +36,10 @@ public class CustomAuthProvider implements AuthenticationProvider {
         throw new BadCredentialsException("El correo o la clave no coinciden", e);
       }
       throw new AuthenticationServiceException("El servicio de autenticación no responde", e);
+    }
+    if ("CHOFER".equals(jwtClaimsReader.leerClaims(tokens.getAccessToken())
+        .get(JwtClaimsReader.CLAIM_ROL, String.class))) {
+      throw new BadCredentialsException("El correo o la clave no coinciden");
     }
 
     return sesionService.abrir(tokens, correo, SesionService.PROVEEDOR_LOCAL);

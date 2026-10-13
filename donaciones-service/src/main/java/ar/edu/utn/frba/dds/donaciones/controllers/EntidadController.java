@@ -40,7 +40,7 @@ public class EntidadController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and authentication.details == null)")
     public ResponseEntity<?> crearEntidad(@Valid @RequestBody EntidadBeneficiariaRequest entidad){
         EntidadBeneficiaria entidadCreada = entidadBeneficiariaService.crearEntidad(entidad);
         return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidadCreada));
