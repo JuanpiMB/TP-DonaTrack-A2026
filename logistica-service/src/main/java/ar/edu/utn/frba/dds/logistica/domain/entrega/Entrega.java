@@ -34,6 +34,7 @@ public class Entrega {
     private List<HistorialEstadoEntrega> historial;
 
     public void confirmarRecepcion(List<String> fotos) {
+        validarEnTraslado();
         this.estadoEntrega = EstadoEntrega.RECIBIDA;
         this.fotos = fotos;
         agregarCambioAlHistorial(EstadoEntrega.RECIBIDA);
@@ -44,6 +45,7 @@ public class Entrega {
     }
 
     public void marcarNoRecibida(String justificacion) {
+        validarEnTraslado();
         this.estadoEntrega = EstadoEntrega.NO_RECIBIDA;
         this.justificacion = justificacion;
         agregarCambioAlHistorial(EstadoEntrega.NO_RECIBIDA);
@@ -61,6 +63,12 @@ public class Entrega {
     public void iniciarTraslado() {
         this.estadoEntrega = EstadoEntrega.EN_TRASLADO;
         agregarCambioAlHistorial(EstadoEntrega.EN_TRASLADO);
+    }
+
+    private void validarEnTraslado() {
+        if (this.estadoEntrega != EstadoEntrega.EN_TRASLADO) {
+            throw new EntregaNoEnTrasladoException(this.estadoEntrega);
+        }
     }
 
     private void agregarCambioAlHistorial(EstadoEntrega nuevoEstado) {

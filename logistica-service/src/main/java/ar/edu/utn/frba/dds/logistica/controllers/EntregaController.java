@@ -92,11 +92,13 @@ public class EntregaController {
 	@PreAuthorize("hasRole('ENTIDAD')")
 	public ResponseEntity<?> confirmarRecepcion(
 			@PathVariable UUID idEntrega,
-			@RequestBody(required = false) ConfirmarEntregaRequest request
+			@RequestBody(required = false) ConfirmarEntregaRequest request,
+			Authentication autenticacion
 	) {
 		List<String> fotos = request != null ? request.fotos() : List.of();
 
-		Entrega entregaConfirmada = entregaService.confirmarRecepcion(idEntrega, fotos);
+		Entrega entregaConfirmada = entregaService.confirmarRecepcionDeLaEntidad(
+				idEntrega, entidadDelToken(autenticacion), fotos);
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
@@ -109,10 +111,12 @@ public class EntregaController {
 	@PreAuthorize("hasRole('ENTIDAD')")
 	public ResponseEntity<?> marcarNoSatisfactoria(
 			@PathVariable UUID idEntrega,
-			@Valid @RequestBody EntregaNoSatisfactoriaRequest request
+			@Valid @RequestBody EntregaNoSatisfactoriaRequest request,
+			Authentication autenticacion
 	) {
-		Entrega entregaNoSatisfactoria = entregaService.marcarEntregaNoSatisfactoria(
+		Entrega entregaNoSatisfactoria = entregaService.marcarNoSatisfactoriaDeLaEntidad(
 				idEntrega,
+				entidadDelToken(autenticacion),
 				request.motivo(),
 				request.replanificable()
 		);
@@ -168,5 +172,9 @@ public class EntregaController {
 	private boolean esDonante(Authentication autenticacion) {
 		return autenticacion.getAuthorities().stream()
 				.anyMatch(autoridad -> "ROLE_DONANTE".equals(autoridad.getAuthority()));
+	}
+
+	private UUID entidadDelToken(Authentication autenticacion) {
+		return autenticacion.getDetails() instanceof String idDominio ? UUID.fromString(idDominio) : null;
 	}
 }
