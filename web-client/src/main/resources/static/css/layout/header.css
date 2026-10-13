@@ -42,6 +42,10 @@
     gap: var(--espaciado-sm);
 }
 
+.header_salir {
+    display: contents;
+}
+
 .header_logo {
     height: 40px;
     width: auto;

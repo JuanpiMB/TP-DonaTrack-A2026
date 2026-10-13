@@ -8,6 +8,7 @@ import ar.edu.utn.frba.dds.logistica.domain.donacion.DonacionAsignadaLogistica;
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
 import ar.edu.utn.frba.dds.logistica.domain.camion.PosicionCamion;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
+import ar.edu.utn.frba.dds.logistica.domain.entrega.EntregaNoEnTrasladoException;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
@@ -202,7 +203,11 @@ public class EntregaService {
 		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
 		List<String> fotosSeguras = fotos != null ? fotos : new ArrayList<>();
 
-		entrega.confirmarRecepcion(fotosSeguras);
+		try {
+			entrega.confirmarRecepcion(fotosSeguras);
+		} catch (EntregaNoEnTrasladoException e) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
+		}
 		entregaRepository.modificarEntrega(entrega);
 
 		marcarDonacionesComoEntregadas(entrega);
@@ -227,7 +232,11 @@ public class EntregaService {
 		}
 
 		Entrega entrega = entregaRepository.buscarEntregaPorId(idEntrega);
-		entrega.marcarNoRecibida(motivo);
+		try {
+			entrega.marcarNoRecibida(motivo);
+		} catch (EntregaNoEnTrasladoException e) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
+		}
 		entregaRepository.modificarEntrega(entrega);
 
 		marcarDonacionesComoEntregaFallida(entrega, motivo);
@@ -236,6 +245,27 @@ public class EntregaService {
 		publicarNotificacionEntregaFallidaParaAdmin(entrega, motivo, replanificable);
 
 		return entrega;
+	}
+
+	public Entrega confirmarRecepcionDeLaEntidad(UUID idEntrega, UUID idEntidad, List<String> fotos) {
+		validarQueSeaDeLaEntidad(idEntrega, idEntidad);
+		return confirmarRecepcion(idEntrega, fotos);
+	}
+
+	public Entrega marcarNoSatisfactoriaDeLaEntidad(UUID idEntrega, UUID idEntidad, String motivo,
+			Boolean replanificable) {
+		validarQueSeaDeLaEntidad(idEntrega, idEntidad);
+		return marcarEntregaNoSatisfactoria(idEntrega, motivo, replanificable);
+	}
+
+	private void validarQueSeaDeLaEntidad(UUID idEntrega, UUID idEntidad) {
+		boolean esDeLaEntidad = idEntidad != null
+				&& idEntrega != null
+				&& entregaRepository.existeEntregaConId(idEntrega)
+				&& idEntidad.equals(entregaRepository.buscarEntregaPorId(idEntrega).getIdEntidadBeneficiaria());
+		if (!esDeLaEntidad) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La entrega no es de tu entidad");
+		}
 	}
 
 	private void marcarDonacionesComoEntregadas(Entrega entrega) {

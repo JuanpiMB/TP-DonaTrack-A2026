@@ -190,6 +190,7 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--color-texto-primario);
+    scroll-margin-top: calc(76px + var(--grosor-borde) + var(--espaciado-xl));
 }
 
 @media (min-width: 48em) {
@@ -324,6 +325,16 @@
 
 @media (min-width: 48em) {
     .galeria-entregas--una .galeria-card--grande {
+        aspect-ratio: 2 / 1;
+    }
+}
+
+@media (min-width: 901px) {
+    .galeria-card--grande:has(+ .galeria-stack) {
+        aspect-ratio: auto;
+    }
+
+    .galeria-stack .galeria-card--chica {
         aspect-ratio: 2 / 1;
     }
 }
@@ -664,6 +675,7 @@
 
 .como-funciona__encabezado {
     margin-bottom: clamp(32px, 4vw, 48px);
+    scroll-margin-top: calc(76px + var(--grosor-borde) + var(--espaciado-xl));
 }
 
 .como-funciona__etiqueta {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
   <meta charset="UTF-8">
@@ -28,8 +29,16 @@
     </nav>
 
     <nav class="header_acciones" aria-label="Acceso">
-      <a class="login_button" th:href="@{/login}">Ingresar</a>
-      <a class="registry_button" th:href="@{/registro}">Registrarse</a>
+      <th:block sec:authorize="isAnonymous()">
+        <a class="login_button" th:href="@{/login}">Ingresar</a>
+        <a class="registry_button" th:href="@{/registro}">Registrarse</a>
+      </th:block>
+      <th:block sec:authorize="isAuthenticated()">
+        <form class="header_salir" th:action="@{/logout}" method="post">
+          <button class="login_button" type="submit">Salir</button>
+        </form>
+        <a class="registry_button" th:href="@{/panel}">Ir a mi panel</a>
+      </th:block>
     </nav>
 
   </div>
@@ -46,7 +55,8 @@
 
   <div class="heroe_escena">
     <img class="heroe_mano" th:src="@{/img/manos-izq.png}" width="1256" height="456" alt="">
-    <a class="heroe_accion" th:href="@{/registro}">
+    <a class="heroe_accion"
+       th:href="${#authorization.expression('isAuthenticated()')} ? @{/panel} : @{/registro}">
       Doná ahora
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -64,10 +74,10 @@
   </a>
 </section>
 
-<section class="impacto" id="impacto">
+<section class="impacto">
   <div class="impacto-titulo">
     <div>
-      <h2 class="impacto-h2">El impacto del último mes</h2>
+      <h2 class="impacto-h2" id="impacto">El impacto del último mes</h2>
     </div>
     <a th:href="@{/galeria}" class="impacto-galeria">Ver galería completa
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
@@ -136,12 +146,6 @@
            th:src="@{${destacada.foto}}"
            width="1200" height="800" loading="lazy"
            th:alt="|Foto de la entrega a ${destacada.entidad}|">
-      <div class="galeria-card__overlay">
-        <span class="galeria-card__badge" th:if="${grande}">ENTREGADA</span>
-        <p class="galeria-card__titulo-entrega" th:text="${destacada.titulo}">240 · Alimentos no perecederos</p>
-        <p class="galeria-card__lugar"
-           th:text="|${destacada.entidad} · ${#temporals.format(destacada.fechaRecepcion, 'dd/MM/yyyy')}|">Comedor Escolar Centro · 06/10/2026</p>
-      </div>
     </div>
   </th:block>
 </section>
@@ -242,8 +246,8 @@
   </div>
 </section>
 
-<section class="como-funciona" id="como-funciona">
-  <div class="como-funciona__encabezado">
+<section class="como-funciona">
+  <div class="como-funciona__encabezado" id="como-funciona">
     <p class="como-funciona__etiqueta">CÓMO FUNCIONA</p>
     <h2 class="como-funciona__titulo">Cinco estados, uno <br>por cada paso</h2>
     <p class="como-funciona__descripcion">
@@ -328,7 +332,8 @@
       </p>
     </div>
     <div class="cta-final__botones">
-      <a th:href="@{/registro}" class="cta-btn cta-btn--solid">REGISTRARSE</a>
+      <a th:href="@{/registro}" class="cta-btn cta-btn--solid" sec:authorize="isAnonymous()">REGISTRARSE</a>
+      <a th:href="@{/panel}" class="cta-btn cta-btn--solid" sec:authorize="isAuthenticated()">IR A MI PANEL</a>
       <a href="#donaciones" class="cta-btn cta-btn--outline">VER LAS ENTREGAS</a>
     </div>
   </div>
