@@ -45,13 +45,25 @@ public class AuthViewController {
   private final SecurityContextRepository contextos = new HttpSessionSecurityContextRepository();
 
   @GetMapping("/login")
-  public String ingresar() {
+  public String ingresar(Authentication autenticacion, HttpSession sesion) {
+    if (autenticacion != null) {
+      return "redirect:" + inicioDelRol((String) sesion.getAttribute("rol"));
+    }
     return "auth/ingresar";
   }
 
+  @GetMapping("/panel")
+  @PreAuthorize("isAuthenticated()")
+  public String panel(HttpSession sesion) {
+    return "redirect:" + inicioDelRol((String) sesion.getAttribute("rol"));
+  }
+
   @GetMapping("/registro")
-  public String registro(Model model, HttpSession sesion,
+  public String registro(Model model, HttpSession sesion, Authentication autenticacion,
                          @RequestParam(name = "sin-google", required = false) String sinGoogle) {
+    if (autenticacion != null) {
+      return "redirect:" + inicioDelRol((String) sesion.getAttribute("rol"));
+    }
     if (sinGoogle != null) {
       sesion.removeAttribute(RegistroGoogle.EN_SESION);
       return "redirect:/registro";
