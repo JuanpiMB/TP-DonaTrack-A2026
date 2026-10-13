@@ -11,4 +11,5 @@ public class SeguimientoVista {
   private int cantidadEntregas;
   private List<TarjetaSeguimientoVista> tarjetas;
   private MapaSeguimientoVista mapa;
+  private List<EntregaConfirmableVista> confirmables;
 }

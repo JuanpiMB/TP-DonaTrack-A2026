@@ -9,6 +9,18 @@
     Seguimiento de entregas
   </h1>
 
+  <div class="banner banner_exito" role="status" th:if="${mensajeExito != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensajeExito}">Listo</p>
+    </div>
+  </div>
+
+  <div class="banner banner_error" role="alert" th:if="${mensajeError != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensajeError}">No pudimos registrarlo</p>
+    </div>
+  </div>
+
   <p
           class="panel_bajada"
           th:if="${seguimiento != null}"
@@ -138,6 +150,90 @@
       </p>
 
     </div>
+
+  </section>
+
+
+  <section class="entidad_seguimiento_seccion"
+           aria-labelledby="titulo_confirmar"
+           th:if="${seguimiento != null and !seguimiento.confirmables.isEmpty()}">
+
+    <h2 class="entidad_seguimiento_titulo" id="titulo_confirmar">¿Ya llegó alguna?</h2>
+
+    <p class="panel_bajada">
+      Cuando el camión descargue, confirmá la recepción. Les avisamos a los donantes
+      y la donación pasa a la galería pública.
+    </p>
+
+    <ul class="entidad_seguimiento_lista">
+      <li th:each="entrega : ${seguimiento.confirmables}">
+
+        <article class="card_donacion">
+
+          <div class="card_donacion_encabezado">
+            <div>
+              <p class="card_donacion_categoria"
+                 th:text="${entrega.patente} != null
+                          ? 'Camión ' + entrega.patente
+                          : 'Sin datos del camión'">Camión</p>
+              <h3 class="card_donacion_titulo" th:text="${entrega.bienes}">Bienes</h3>
+            </div>
+            <p class="badge_estado badge_estado_traslado">En traslado</p>
+          </div>
+
+          <dl class="card_donacion_datos" th:if="${entrega.direccion != null}">
+            <div>
+              <dt class="card_donacion_rotulo">Destino</dt>
+              <dd class="card_donacion_valor" th:text="${entrega.direccion}">Dirección</dd>
+            </div>
+          </dl>
+
+          <form method="post"
+                th:action="@{/entidad/seguimiento/{idEntrega}/confirmar(idEntrega=${entrega.idEntrega})}">
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta"
+                     th:for="|fotos_${entrega.idEntrega}|">Fotos de la recepción</label>
+              <textarea class="campo_texto_control" rows="2"
+                        th:id="|fotos_${entrega.idEntrega}|" name="fotos"
+                        th:aria-describedby="|ayuda_fotos_${entrega.idEntrega}|"></textarea>
+              <p class="campo_texto_ayuda" th:id="|ayuda_fotos_${entrega.idEntrega}|">
+                Pegá la dirección web de cada foto, una por línea. Podés dejarlo vacío.
+              </p>
+            </div>
+
+            <div class="perfil_acciones">
+              <button class="boton boton_primario" type="submit">Confirmar recepción</button>
+            </div>
+          </form>
+
+          <form method="post"
+                th:action="@{/entidad/seguimiento/{idEntrega}/no-recibida(idEntrega=${entrega.idEntrega})}">
+
+            <div class="campo_texto">
+              <label class="campo_texto_etiqueta"
+                     th:for="|motivo_${entrega.idEntrega}|">
+                Si hubo un problema, contanos qué pasó
+              </label>
+              <textarea class="campo_texto_control" rows="2"
+                        th:id="|motivo_${entrega.idEntrega}|" name="motivo"></textarea>
+            </div>
+
+            <label class="campo_opcion" th:for="|replan_${entrega.idEntrega}|">
+              <input class="campo_opcion_control" type="checkbox"
+                     th:id="|replan_${entrega.idEntrega}|"
+                     name="replanificable" value="true">
+              <span class="campo_opcion_texto">Se puede volver a intentar</span>
+            </label>
+
+            <div class="perfil_acciones">
+              <button class="boton boton_secundario" type="submit">No la recibí</button>
+            </div>
+          </form>
+
+        </article>
+      </li>
+    </ul>
 
   </section>
 

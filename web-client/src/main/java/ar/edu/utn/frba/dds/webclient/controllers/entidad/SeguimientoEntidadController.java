@@ -3,13 +3,21 @@ package ar.edu.utn.frba.dds.webclient.controllers.entidad;
 import ar.edu.utn.frba.dds.webclient.dto.views.seguimiento.MapaSeguimientoVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.SeguimientoEntidadService;
+import ar.edu.utn.frba.dds.webclient.services.api.LogisticaApiService;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/entidad/seguimiento")
@@ -18,6 +26,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class SeguimientoEntidadController {
 
   private final SeguimientoEntidadService seguimientoEntidadService;
+  private final LogisticaApiService logisticaApiService;
 
   @GetMapping
   public String seguimiento(Model model) {
@@ -36,5 +45,54 @@ public class SeguimientoEntidadController {
   @ResponseBody
   public MapaSeguimientoVista posiciones() {
     return seguimientoEntidadService.seguimiento().getMapa();
+  }
+
+  @PostMapping("/{idEntrega}/confirmar")
+  public String confirmar(@PathVariable UUID idEntrega,
+                          @RequestParam(required = false) String fotos,
+                          RedirectAttributes atributos) {
+    try {
+      logisticaApiService.confirmarRecepcion(idEntrega, urlsDeFotos(fotos));
+      atributos.addFlashAttribute("mensajeExito",
+          "Confirmamos la recepción. Les avisamos a los donantes.");
+    } catch (ServicioException e) {
+      atributos.addFlashAttribute("mensajeError",
+          "No pudimos confirmar la recepción. Intentá nuevamente.");
+    }
+    return "redirect:/entidad/seguimiento";
+  }
+
+  @PostMapping("/{idEntrega}/no-recibida")
+  public String noRecibida(@PathVariable UUID idEntrega,
+                           @RequestParam(required = false) String motivo,
+                           @RequestParam(defaultValue = "false") boolean replanificable,
+                           RedirectAttributes atributos) {
+
+    if (motivo == null || motivo.isBlank()) {
+      atributos.addFlashAttribute("mensajeError",
+          "Contanos el motivo para poder registrarlo.");
+      return "redirect:/entidad/seguimiento";
+    }
+
+    try {
+      logisticaApiService.marcarNoSatisfactoria(idEntrega, motivo, replanificable);
+      atributos.addFlashAttribute("mensajeExito",
+          "Registramos que la entrega no fue satisfactoria.");
+    } catch (ServicioException e) {
+      atributos.addFlashAttribute("mensajeError",
+          "No pudimos registrar el informe. Intentá nuevamente.");
+    }
+    return "redirect:/entidad/seguimiento";
+  }
+
+  // El backend guarda las fotos como URLs; en el form van una por línea.
+  private static List<String> urlsDeFotos(String texto) {
+    if (texto == null || texto.isBlank()) {
+      return List.of();
+    }
+    return Arrays.stream(texto.split("\\R|,"))
+        .map(String::trim)
+        .filter(url -> !url.isEmpty())
+        .toList();
   }
 }

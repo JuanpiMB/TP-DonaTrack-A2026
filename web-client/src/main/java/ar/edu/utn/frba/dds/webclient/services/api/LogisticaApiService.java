@@ -1,7 +1,9 @@
 package ar.edu.utn.frba.dds.webclient.services.api;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.ConfirmarEntregaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaNoSatisfactoriaDTO;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
 import java.util.List;
 import java.util.UUID;
@@ -40,5 +42,19 @@ public class LogisticaApiService {
   public List<EntregaActivaDTO> obtenerEntregasActivas() {
     return webApiCallerService.getList(
         logisticaServiceUrl + "/entregas/activas", EntregaActivaDTO.class);
+  }
+
+  public void confirmarRecepcion(UUID idEntrega, List<String> fotos) {
+    webApiCallerService.post(
+        logisticaServiceUrl + "/entregas/" + idEntrega + "/confirmada",
+        new ConfirmarEntregaDTO(fotos),
+        Object.class);
+  }
+
+  public void marcarNoSatisfactoria(UUID idEntrega, String motivo, boolean replanificable) {
+    webApiCallerService.post(
+        logisticaServiceUrl + "/entregas/" + idEntrega + "/no-satisfactoria",
+        new EntregaNoSatisfactoriaDTO(motivo, replanificable),
+        Object.class);
   }
 }
