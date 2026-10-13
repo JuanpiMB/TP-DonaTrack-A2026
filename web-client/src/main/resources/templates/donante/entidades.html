@@ -52,7 +52,7 @@
                     <span class="necesidad_cantidad"
                           th:if="${not #lists.isEmpty(necesidad.bienesPedidos)}"
                           th:with="bien=${necesidad.bienesPedidos[0]}"
-                          th:text="|${bien.cantidadSolicitada} ${bien.bienSolicitado.unidad} ${periodos[necesidad.periodo]}|">
+                          th:text="|${bien.cantidadSolicitada} ${bien.bienSolicitado?.unidad ?: 'unidades'} ${necesidad.periodo != null ? periodos[necesidad.periodo] : ''}|">
                       100 paquetes por semana
                     </span>
                   </span>

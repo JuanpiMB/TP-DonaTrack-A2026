@@ -92,6 +92,28 @@ public class DonacionesApiService {
         EntidadDTO.class);
   }
 
+  public List<RepresentanteDTO> obtenerRepresentantes(UUID idEntidad) {
+    return webApiCallerService.getList(urlRepresentantes(idEntidad), RepresentanteDTO.class);
+  }
+
+  public void crearRepresentante(UUID idEntidad, RepresentanteNuevoDTO representante) {
+    webApiCallerService.post(urlRepresentantes(idEntidad), representante, Object.class);
+  }
+
+  public void modificarRepresentante(UUID idEntidad, UUID idRepresentante,
+                                     RepresentanteNuevoDTO representante) {
+    webApiCallerService.patch(
+        urlRepresentantes(idEntidad) + "/" + idRepresentante, representante, Object.class);
+  }
+
+  public void eliminarRepresentante(UUID idEntidad, UUID idRepresentante) {
+    webApiCallerService.delete(urlRepresentantes(idEntidad) + "/" + idRepresentante);
+  }
+
+  private String urlRepresentantes(UUID idEntidad) {
+    return donacionesServiceUrl + "/entidades/" + idEntidad + "/representantes";
+  }
+
   // El backend recibe los dos ids por query param, sin cuerpo
   public void asignarEntidad(UUID idPropuesta, UUID idEntidad) {
     webApiCallerService.post(

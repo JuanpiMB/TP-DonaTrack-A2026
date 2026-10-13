@@ -4,8 +4,12 @@ import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.ConfirmarEntregaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaNoSatisfactoriaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.PlanificacionEnviadaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.ResultadosPlanificacionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaDTO;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -37,6 +41,25 @@ public class LogisticaApiService {
   public CamionDTO modificarCamion(UUID idCamion, CamionDTO camion) {
     return webApiCallerService.put(
         logisticaServiceUrl + "/camiones/" + idCamion, camion, CamionDTO.class);
+  }
+
+  public List<RutaDTO> obtenerRutas() {
+    return webApiCallerService.getList(logisticaServiceUrl + "/rutas", RutaDTO.class);
+  }
+
+  public void iniciarRuta(UUID idRuta) {
+    webApiCallerService.post(
+        logisticaServiceUrl + "/rutas/" + idRuta + "/iniciar", Map.of(), Object.class);
+  }
+
+  public PlanificacionEnviadaDTO planificarRutas() {
+    return webApiCallerService.post(
+        logisticaServiceUrl + "/rutas/planificacion", Map.of(), PlanificacionEnviadaDTO.class);
+  }
+
+  public ResultadosPlanificacionDTO traerResultadosDePlanificacion() {
+    return webApiCallerService.post(logisticaServiceUrl + "/rutas/planificacion/resultados",
+        Map.of(), ResultadosPlanificacionDTO.class);
   }
 
   public List<EntregaActivaDTO> obtenerEntregasActivas() {

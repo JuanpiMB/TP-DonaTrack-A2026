@@ -224,7 +224,14 @@ public class DonacionService {
 				entidad.getLongitud(),
 				resultante.getEstado(),
 				nombreSubcategoria,
-				nombreCategoria
+				nombreCategoria,
+				resultante.getHistorialEstados().stream()
+						.map(cambio -> new DonacionAsignadaDTO.CambioEstado(
+								cambio.getEstadoAnterior(),
+								cambio.getEstadoCambiado(),
+								cambio.getFechaCambio(),
+								cambio.getMotivo()))
+						.toList()
 		);
 	}
 
@@ -234,13 +241,17 @@ public class DonacionService {
 				.orElseThrow(() -> new ResponseStatusException(
 						HttpStatus.NOT_FOUND, "La donación resultante no fue encontrada"));
 
+		boolean cambio;
 		try {
-			transicionador.transicionar(resultante, parsearEstado(nuevoEstado), idUsuario, motivo);
+			cambio = transicionador.transicionar(resultante, parsearEstado(nuevoEstado), idUsuario, motivo);
 		} catch (TransicionInvalidaException excepcion) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, excepcion.getMessage());
 		}
 
-		eventPublisher.publishEvent(new DonacionResultanteCambioEstadoEvent(resultante));
+		// Un pedido repetido con el mismo estado no es un cambio: no se vuelve a avisar
+		if (cambio) {
+			eventPublisher.publishEvent(new DonacionResultanteCambioEstadoEvent(resultante));
+		}
 		return resultante;
 	}
 

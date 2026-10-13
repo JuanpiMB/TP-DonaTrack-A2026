@@ -17,6 +17,7 @@ import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.RutaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.SolicitudPlanificacionRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CallbackPlanificacionRequest;
+import ar.edu.utn.frba.dds.logistica.responses.ResultadosPlanificacionResponse;
 import ar.edu.utn.frba.dds.logistica.services.ports.IntegracionDonaciones;
 import ar.edu.utn.frba.dds.logistica.services.ports.PlanificacionNoEnviadaException;
 import ar.edu.utn.frba.dds.logistica.services.ports.PlanificadorDeRutasPort;
@@ -28,6 +29,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -137,6 +139,30 @@ public class PlanificacionRutasService {
       return false;
     }
     return aplicarResultado(solicitud, callback);
+  }
+
+  // Alternativa al callback: le pregunta al planificador por los pedidos que siguen sin respuesta
+  public ResultadosPlanificacionResponse traerResultadosPendientes() {
+    int aplicadas = 0;
+    int enCurso = 0;
+    int conError = 0;
+
+    for (SolicitudPlanificacion solicitud : solicitudRepository.buscarEnviadas()) {
+      try {
+        Optional<CallbackPlanificacionRequest> resultado =
+            planificadorPort.consultarResultado(solicitud.getRequestId());
+        if (resultado.isPresent() && aplicarResultado(solicitud, resultado.get())) {
+          aplicadas++;
+        } else {
+          enCurso++;
+        }
+      } catch (RuntimeException e) {
+        conError++;
+        System.out.println("[PLANIFICACION RUTAS] No se pudo traer el resultado de "
+            + solicitud.getRequestId() + ": " + e.getMessage());
+      }
+    }
+    return new ResultadosPlanificacionResponse(aplicadas, enCurso, conError);
   }
 
   private boolean aplicarResultado(SolicitudPlanificacion solicitud,

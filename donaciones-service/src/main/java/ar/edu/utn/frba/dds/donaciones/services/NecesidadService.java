@@ -11,6 +11,7 @@ import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -35,14 +36,23 @@ public class NecesidadService {
 		this.subcategoriaService = subcategoriaService;
 	}
 
+	@Transactional
 	public List<Necesidad> obtenerNecesidades(UUID idEntidad) {
-		return necesidadRepository.buscarPorEntidad(idEntidad);
+		return alDia(necesidadRepository.buscarPorEntidad(idEntidad));
 	}
 
+	@Transactional
 	public List<Necesidad> obtenerNecesidadesActivas() {
-		return necesidadRepository.findAll().stream()
+		return alDia(necesidadRepository.findAll()).stream()
 				.filter(necesidad -> !necesidad.estaSatisfecha())
 				.toList();
+	}
+
+	// Las recurrentes que cambiaron de período arrancan de cero antes de mostrarse o compararse
+	private List<Necesidad> alDia(List<Necesidad> necesidades) {
+		LocalDate hoy = LocalDate.now();
+		necesidades.forEach(necesidad -> necesidad.ponerAlDia(hoy));
+		return necesidadRepository.saveAll(necesidades);
 	}
 
 	// CREAR NECESIDAD

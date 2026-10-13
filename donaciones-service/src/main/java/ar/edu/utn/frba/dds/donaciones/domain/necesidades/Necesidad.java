@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -46,6 +47,9 @@ public class Necesidad {
     @Column(nullable = false)
     private boolean esExtraordinaria;
 
+    @Column(name = "inicio_periodo_actual")
+    private LocalDate inicioPeriodoActual;
+
     //----------------------------- METODOS ------------------------------
 
     public Necesidad(EntidadBeneficiaria entidad, Subcategoria subcategoria, String descripcion, List<BienPedido> bienes, Periodo periodo, Boolean esExtraordinaria){
@@ -57,18 +61,38 @@ public class Necesidad {
         this.esExtraordinaria = esExtraordinaria;
     }
 
-    public boolean estaSatisfecha() {
-        if (!Boolean.TRUE.equals(this.esExtraordinaria)) {
-            return false;
+    // Una recurrente cuenta lo recibido por período: si empezó otro, lo cubierto vuelve a cero
+    public void ponerAlDia(LocalDate hoy) {
+        if (!cambioDePeriodo(hoy)) {
+            return;
         }
+        // Sin período registrado es una necesidad anterior a este control: solo se le pone fecha
+        if (this.inicioPeriodoActual != null && this.bienesPedidos != null) {
+            this.bienesPedidos.forEach(BienPedido::reiniciarCobertura);
+        }
+        this.inicioPeriodoActual = this.periodo.inicioDe(hoy);
+    }
 
+    public boolean estaSatisfecha() {
+        return estaSatisfecha(LocalDate.now());
+    }
+
+    // Extraordinaria: cuando se cubrieron todos los bienes. Recurrente: lo mismo, dentro del período en curso
+    public boolean estaSatisfecha(LocalDate hoy) {
         if (this.bienesPedidos == null || this.bienesPedidos.isEmpty()) {
             return false;
         }
-
-        // Una necesidad extraordinaria está satisfecha si TODOS los bienes pedidos fueron cubiertos
+        if (cambioDePeriodo(hoy) && this.inicioPeriodoActual != null) {
+            return false;
+        }
         return this.bienesPedidos.stream()
                 .allMatch(BienPedido::estaSatisfecho);
+    }
+
+    private boolean cambioDePeriodo(LocalDate hoy) {
+        return !this.esExtraordinaria
+                && this.periodo != null
+                && !this.periodo.inicioDe(hoy).equals(this.inicioPeriodoActual);
     }
 
 }

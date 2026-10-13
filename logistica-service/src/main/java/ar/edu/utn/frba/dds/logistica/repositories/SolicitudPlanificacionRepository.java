@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.logistica.repositories;
 
 import static dev.morphia.query.experimental.filters.Filters.eq;
 
+import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoSolicitud;
 import ar.edu.utn.frba.dds.logistica.domain.planificacion.SolicitudPlanificacion;
 import dev.morphia.Datastore;
 
@@ -28,6 +29,13 @@ public class SolicitudPlanificacionRepository {
 
   public List<SolicitudPlanificacion> obtenerTodas() {
     return datastore.find(SolicitudPlanificacion.class).iterator().toList();
+  }
+
+  public List<SolicitudPlanificacion> buscarEnviadas() {
+    return datastore.find(SolicitudPlanificacion.class)
+        .filter(eq("estado", EstadoSolicitud.ENVIADA))
+        .iterator()
+        .toList();
   }
 
   public SolicitudPlanificacion buscarPorRequestId(String requestId) {

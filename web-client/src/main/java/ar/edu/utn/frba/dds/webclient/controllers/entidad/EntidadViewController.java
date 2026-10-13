@@ -5,9 +5,12 @@ import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienPedidoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionAsignadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.entidad.DetalleDonacionEntidadVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.entidad.FiltroEstadoVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.services.DetalleDonacionEntidadService;
 import ar.edu.utn.frba.dds.webclient.services.NecesidadService;
+import ar.edu.utn.frba.dds.webclient.services.NotificacionesEntidadService;
 import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 
 import jakarta.servlet.http.HttpSession;
@@ -33,6 +36,8 @@ public class EntidadViewController {
 
   private final NecesidadService necesidadService;
   private final DonacionesApiService donacionesApiService;
+  private final DetalleDonacionEntidadService detalleDonacionEntidadService;
+  private final NotificacionesEntidadService notificacionesEntidadService;
 
   // DASHBOARD
 
@@ -328,26 +333,14 @@ public class EntidadViewController {
   public String donacionDetalle(@PathVariable UUID idDonacion, Model model) {
 
     try {
-      List<DonacionAsignadaDTO> asignadas =
-          donacionesApiService.obtenerMisDonacionesAsignadas();
+      Optional<DetalleDonacionEntidadVista> detalle =
+          detalleDonacionEntidadService.detalle(idDonacion);
 
-      if (asignadas == null) {
-        asignadas = Collections.emptyList();
-      }
-
-      // El endpoint ya devuelve sólo las donaciones de la entidad autenticada:
-      // si el id no está en la lista, o no existe o no es suya.
-      DonacionAsignadaDTO donacion = asignadas.stream()
-          .filter(d -> idDonacion.equals(d.idDonacion()))
-          .findFirst()
-          .orElse(null);
-
-      if (donacion == null) {
+      if (detalle.isEmpty()) {
         return "redirect:/entidad/donaciones";
       }
 
-      model.addAttribute("donacion", donacion);
-      model.addAttribute("estadoVista", donacion.estadoVista());
+      model.addAttribute("detalle", detalle.get());
 
     } catch (ServicioException e) {
       model.addAttribute("mensajeDonacionesError",
@@ -358,7 +351,16 @@ public class EntidadViewController {
   }
 
   @GetMapping("/notificaciones")
-  public String notificaciones() {
+  public String notificaciones(Model model) {
+
+    try {
+      model.addAttribute("notificaciones", notificacionesEntidadService.notificaciones());
+    } catch (ServicioException e) {
+      model.addAttribute("notificaciones", Collections.emptyList());
+      model.addAttribute("mensajeNotificacionesError",
+          "No pudimos consultar tus notificaciones. Intentá nuevamente.");
+    }
+
     return "entidad/notificaciones";
   }
 

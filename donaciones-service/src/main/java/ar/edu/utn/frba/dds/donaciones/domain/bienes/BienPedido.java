@@ -38,4 +38,8 @@ public class BienPedido {
         }
         this.cantidadCubierta += cantidad;
     }
+
+    public void reiniciarCobertura() {
+        this.cantidadCubierta = 0;
+    }
 }

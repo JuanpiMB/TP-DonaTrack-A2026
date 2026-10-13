@@ -31,14 +31,14 @@ public class RepresentanteController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
     public ResponseEntity<?> obtenerRepresentantes(@PathVariable UUID idEntidad){
         List<Representante> representantes = representanteService.obtenerRepresentantes(idEntidad);
         return ResponseEntity.ok(Map.of("status", "success", "data", representantes));
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
     public ResponseEntity<?> añadirRepresentante(
             @PathVariable UUID idEntidad,
             @Valid @RequestBody RepresentanteRequest request) {
@@ -48,7 +48,7 @@ public class RepresentanteController {
     }
 
     @PatchMapping("/{idRepresentante}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
     public ResponseEntity<?> modificarRepresentante(
             @PathVariable UUID idEntidad,
             @PathVariable UUID idRepresentante,
@@ -58,7 +58,7 @@ public class RepresentanteController {
     }
 
     @DeleteMapping("/{idRepresentante}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
     public ResponseEntity<?> eliminarRepresentante(
             @PathVariable UUID idEntidad,
             @PathVariable UUID idRepresentante) {

@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.webclient.dto.donaciones;
 
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 public record DonacionAsignadaDTO(
@@ -17,7 +18,8 @@ public record DonacionAsignadaDTO(
         Double longitudEntidad,
         String estado,
         String subcategoria,
-        String categoria
+        String categoria,
+        List<HistorialEstadoDTO> historialEstados
 ) {
 
   public boolean tieneEstado(String otroEstado) {

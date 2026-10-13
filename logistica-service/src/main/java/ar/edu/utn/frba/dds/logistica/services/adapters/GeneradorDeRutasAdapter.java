@@ -3,15 +3,19 @@ package ar.edu.utn.frba.dds.logistica.services.adapters;
 import ar.edu.utn.frba.dds.logistica.domain.planificacion.EntregaPlanificable;
 import ar.edu.utn.frba.dds.logistica.domain.planificacion.LotePlanificacion;
 import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
+import ar.edu.utn.frba.dds.logistica.requests.CallbackPlanificacionRequest;
 import ar.edu.utn.frba.dds.logistica.services.ports.PlanificacionNoEnviadaException;
 import ar.edu.utn.frba.dds.logistica.services.ports.PlanificadorDeRutasPort;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -69,6 +73,47 @@ public class GeneradorDeRutasAdapter implements PlanificadorDeRutasPort {
       throw new PlanificacionNoEnviadaException(
           "Fallo la solicitud al planificador externo: " + e.getMessage(), e);
     }
+  }
+
+  @Override
+  public Optional<CallbackPlanificacionRequest> consultarResultado(String requestId) {
+    EstadoPedido pedido;
+    try {
+      HttpRequest request = HttpRequest.newBuilder()
+          .uri(URI.create(baseUrl + "/plan-route/" + requestId))
+          .header("Authorization", "Bearer " + apiKey)
+          .timeout(Duration.ofSeconds(10))
+          .GET()
+          .build();
+
+      HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+      if (response.statusCode() != 200) {
+        throw new IllegalStateException("El planificador respondio " + response.statusCode());
+      }
+      pedido = objectMapper.readValue(response.body(), EstadoPedido.class);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new IllegalStateException("Se interrumpio la consulta al planificador externo", e);
+    } catch (IOException e) {
+      throw new IllegalStateException(
+          "Fallo la consulta al planificador externo: " + e.getMessage(), e);
+    }
+
+    if ("COMPLETED".equals(pedido.status())) {
+      return Optional.of(new CallbackPlanificacionRequest(null,
+          CallbackPlanificacionRequest.EVENTO_COMPLETADO, requestId, null, pedido.result(), null));
+    }
+    if ("FAILED".equals(pedido.status())) {
+      return Optional.of(new CallbackPlanificacionRequest(null,
+          CallbackPlanificacionRequest.EVENTO_FALLIDO, requestId, null, null, pedido.error()));
+    }
+    return Optional.empty();
+  }
+
+  @JsonIgnoreProperties(ignoreUnknown = true)
+  private record EstadoPedido(String status,
+                              CallbackPlanificacionRequest.Datos result,
+                              CallbackPlanificacionRequest.Error error) {
   }
 
   private boolean tieneDatosCompletos(LotePlanificacion lote) {

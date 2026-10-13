@@ -23,6 +23,7 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, UUID
             SELECT n
             FROM Notificacion n
             WHERE n.destinatario.id_destinatario = :destinatarioId
+            ORDER BY n.fechaCreacion DESC
             """)
     List<Notificacion> findByDestinatarioId(
             @Param("destinatarioId") UUID destinatarioId
