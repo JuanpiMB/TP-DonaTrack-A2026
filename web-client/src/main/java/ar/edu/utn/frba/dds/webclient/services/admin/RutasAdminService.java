@@ -1,0 +1,80 @@
+package ar.edu.utn.frba.dds.webclient.services.admin;
+
+import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.PlanificacionEnviadaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.ResultadosPlanificacionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.rutas.RutaVista;
+import ar.edu.utn.frba.dds.webclient.services.api.LogisticaApiService;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class RutasAdminService {
+
+  private static final String PLANIFICADA = "PLANIFICADA";
+
+  private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+  private static final Map<String, String> ESTADOS_TEXTO = Map.of(
+      PLANIFICADA, "Planificada",
+      "EN_CURSO", "En curso",
+      "FINALIZADA", "Finalizada");
+
+  private static final Map<String, String> ESTADOS_CSS = Map.of(
+      PLANIFICADA, "badge_estado_lista",
+      "EN_CURSO", "badge_estado_traslado",
+      "FINALIZADA", "badge_estado_entregada");
+
+  private final LogisticaApiService logisticaApiService;
+
+  // Primero las que se pueden iniciar; dentro de cada grupo, la más reciente arriba
+  public List<RutaVista> rutas() {
+    Map<UUID, String> patentes = new HashMap<>();
+    for (CamionDTO camion : logisticaApiService.obtenerCamiones()) {
+      patentes.put(camion.getIdCamion(), camion.getPatente());
+    }
+
+    return logisticaApiService.obtenerRutas().stream()
+        .sorted(Comparator
+            .comparing((RutaDTO ruta) -> !PLANIFICADA.equals(ruta.getEstadoRuta()))
+            .thenComparing(RutaDTO::getFecha, Comparator.nullsLast(Comparator.reverseOrder())))
+        .map(ruta -> vista(ruta, patentes))
+        .toList();
+  }
+
+  public PlanificacionEnviadaDTO planificar() {
+    return logisticaApiService.planificarRutas();
+  }
+
+  public ResultadosPlanificacionDTO traerResultados() {
+    return logisticaApiService.traerResultadosDePlanificacion();
+  }
+
+  public void iniciar(UUID idRuta) {
+    logisticaApiService.iniciarRuta(idRuta);
+  }
+
+  private static RutaVista vista(RutaDTO ruta, Map<UUID, String> patentes) {
+    LocalDate fecha = ruta.getFecha();
+    String estado = ruta.getEstadoRuta();
+
+    return new RutaVista(
+        ruta.getIdRuta(),
+        fecha != null ? fecha.format(FORMATO_FECHA) : null,
+        fecha != null ? fecha.toString() : null,
+        ESTADOS_TEXTO.getOrDefault(String.valueOf(estado), String.valueOf(estado)),
+        ESTADOS_CSS.get(String.valueOf(estado)),
+        patentes.getOrDefault(ruta.getIdCamion(), "Camión sin datos"),
+        ruta.getDestinos() != null ? ruta.getDestinos() : List.of(),
+        PLANIFICADA.equals(estado));
+  }
+}

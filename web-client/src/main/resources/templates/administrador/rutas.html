@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Rutas de reparto · DonaTrack', rol='admin', activo='rutas', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Rutas de reparto</h1>
+    <p class="panel_bajada">
+        Las rutas se planifican solas cada noche con las donaciones asignadas. Desde acá podés
+        adelantar ese proceso e iniciar el recorrido de un camión.
+    </p>
+
+    <section class="panel_seccion" aria-labelledby="titulo_planificacion">
+        <h2 class="panel_seccion_titulo" id="titulo_planificacion">Planificación</h2>
+
+        <div class="camion_lista">
+            <div class="camion_tarjeta">
+                <p class="camion_patente">1. Planificar ahora</p>
+                <p class="perfil_nota">
+                    Envía al planificador las donaciones asignadas que todavía no tienen ruta,
+                    sin esperar al proceso de la noche.
+                </p>
+                <form class="camion_acciones" method="post" th:action="@{/admin/rutas/planificar}">
+                    <button type="submit" class="boton boton_primario">Planificar ahora</button>
+                </form>
+            </div>
+
+            <div class="camion_tarjeta">
+                <p class="camion_patente">2. Traer resultados</p>
+                <p class="perfil_nota">
+                    Consulta al planificador por los pedidos enviados y arma las rutas. Las
+                    donaciones incluidas pasan a Lista para entregar.
+                </p>
+                <form class="camion_acciones" method="post" th:action="@{/admin/rutas/resultados}">
+                    <button type="submit" class="boton boton_secundario">Traer resultados</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel_seccion" aria-labelledby="titulo_rutas">
+        <h2 class="panel_seccion_titulo" id="titulo_rutas">Rutas</h2>
+
+        <p class="estado_vacio" role="status" th:if="${#lists.isEmpty(rutas)}">
+            Todavía no hay rutas planificadas.
+        </p>
+
+        <ul class="camion_lista" th:unless="${#lists.isEmpty(rutas)}">
+            <li class="camion_tarjeta" th:each="ruta : ${rutas}">
+                <div class="camion_tarjeta_encabezado">
+                    <p class="camion_patente" th:text="${ruta.camion}">AF 321 HZ</p>
+                    <span class="badge_estado" th:classappend="${ruta.estadoClase}"
+                          th:text="${ruta.estadoTexto}">Planificada</span>
+                </div>
+
+                <dl class="camion_datos">
+                    <div class="camion_dato" th:if="${ruta.fecha != null}">
+                        <dt>Jornada</dt>
+                        <dd><time th:attr="datetime=${ruta.fechaIso}" th:text="${ruta.fecha}">00/00/0000</time></dd>
+                    </div>
+                    <div class="camion_dato">
+                        <dt>Paradas</dt>
+                        <dd th:text="${#lists.size(ruta.destinos)}">0</dd>
+                    </div>
+                </dl>
+
+                <ol class="perfil_nota" th:unless="${#lists.isEmpty(ruta.destinos)}">
+                    <li th:each="destino : ${ruta.destinos}" th:text="${destino}">Dirección</li>
+                </ol>
+
+                <form class="camion_acciones" method="post" th:if="${ruta.iniciable}"
+                      th:action="@{/admin/rutas/{id}/iniciar(id=${ruta.id})}">
+                    <button type="submit" class="boton boton_primario">Iniciar ruta</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+
+</th:block>
+
+</body>
+</html>
