@@ -146,12 +146,6 @@
            th:src="@{${destacada.foto}}"
            width="1200" height="800" loading="lazy"
            th:alt="|Foto de la entrega a ${destacada.entidad}|">
-      <div class="galeria-card__overlay">
-        <span class="galeria-card__badge" th:if="${grande}">ENTREGADA</span>
-        <p class="galeria-card__titulo-entrega" th:text="${destacada.titulo}">240 · Alimentos no perecederos</p>
-        <p class="galeria-card__lugar"
-           th:text="|${destacada.entidad} · ${#temporals.format(destacada.fechaRecepcion, 'dd/MM/yyyy')}|">Comedor Escolar Centro · 06/10/2026</p>
-      </div>
     </div>
   </th:block>
 </section>
