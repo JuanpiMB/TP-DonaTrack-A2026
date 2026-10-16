@@ -56,6 +56,24 @@ public class MisionesService {
                 );
     }
 
+    public Categoria obtenerCategoriaActual(
+            UUID donanteId
+    ) {
+
+        validarDonanteId(donanteId);
+
+        return donanteRepository
+                .obtenerPorId(donanteId)
+                .map(Donante::getCategoriaActual)
+                .or(misionRepository::obtenerCategoriaInicial)
+                .orElseThrow(
+                        () ->
+                                new IllegalStateException(
+                                        "No existen categorías de incentivos configuradas"
+                                )
+                );
+    }
+
     public void registrarMisionCumplida(
             MisionCumplida misionCumplida
     ) {

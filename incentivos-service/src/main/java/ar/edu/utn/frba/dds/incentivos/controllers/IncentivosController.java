@@ -2,8 +2,10 @@ package ar.edu.utn.frba.dds.incentivos.controllers;
 
 import ar.edu.utn.frba.dds.incentivos.domain.insignias.InsigniaObtenida;
 import ar.edu.utn.frba.dds.incentivos.domain.metricas.MetricasDonante;
+import ar.edu.utn.frba.dds.incentivos.domain.misiones.Categoria;
 import ar.edu.utn.frba.dds.incentivos.domain.misiones.MisionCumplida;
 import ar.edu.utn.frba.dds.incentivos.requests.ConfigurarVisibilidadRequest;
+import ar.edu.utn.frba.dds.incentivos.responses.CategoriaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.InsigniaObtenidaResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.MetricasDonanteResponse;
 import ar.edu.utn.frba.dds.incentivos.responses.MisionCumplidaResponse;
@@ -104,6 +106,19 @@ public class IncentivosController {
                     )
             ))
             .orElse(ResponseEntity.notFound().build());
+  }
+
+  @GetMapping("/donantes/{donanteId}/categoria")
+  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
+  public ResponseEntity<?> obtenerCategoria(
+          @PathVariable UUID donanteId
+  ) {
+    Categoria categoria =
+            misionesService.obtenerCategoriaActual(donanteId);
+
+    return ResponseEntity.ok(
+            Map.of("status", "success", "data", CategoriaResponse.from(categoria))
+    );
   }
 
   @GetMapping("/donantes/{donanteId}/metricas")
