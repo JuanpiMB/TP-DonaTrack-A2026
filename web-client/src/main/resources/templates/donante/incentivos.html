@@ -6,9 +6,6 @@
 <th:block th:fragment="contenido">
 
   <h1 class="panel_titulo">Misiones e insignias</h1>
-  <p class="panel_bajada">
-    Qué misión tenés en curso, qué insignias llevás ganadas y cómo venís en el ranking.
-  </p>
 
   <div class="banner" role="alert" th:if="${mensaje != null}"
        th:classappend="${tipoMensaje == 'error'} ? 'banner_error' : 'banner_exito'">
