@@ -29,7 +29,8 @@
           <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">ME</span>
           <span class="barra_sesion_datos">
             <span class="barra_sesion_persona" th:text="${session.nombre}">María Elena García</span>
-            <span class="barra_sesion_rol">Persona donante<th:block sec:authorize="hasAuthority('DONANTE_HUMANO')"> · Sostenedor</th:block></span>
+            <span class="barra_sesion_rol">Persona donante<th:block th:if="${categoriaDonante != null}"
+                th:text="| · ${categoriaDonante}|"> · Colaborador</th:block></span>
           </span>
         </a>
       </th:block>

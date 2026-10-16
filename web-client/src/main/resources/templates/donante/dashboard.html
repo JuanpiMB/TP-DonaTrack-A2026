@@ -8,11 +8,12 @@
 
   <h1 class="panel_titulo" th:text="|Hola, ${session.nombre}|">Hola</h1>
 
-  <p class="panel_bajada">
+  <p class="panel_bajada" th:if="${fechaAlta != null or metricas != null}">
     <span th:if="${fechaAlta != null}">
       Donás desde
-      <span th:text="${#temporals.format(fechaAlta, 'MMMM ''de'' yyyy')}">marzo de 2026</span> ·
+      <span th:text="${#temporals.format(fechaAlta, 'MMMM ''de'' yyyy')}">marzo de 2026</span>
     </span>
+    <th:block th:if="${fechaAlta != null and metricas != null}"> · </th:block>
     <span th:if="${metricas != null}"
           th:text="|${metricas.organizacionesAyudadas} entidades beneficiarias ayudadas|">0 entidades</span>
   </p>

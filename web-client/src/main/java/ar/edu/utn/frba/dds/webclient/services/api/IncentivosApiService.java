@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services.api;
 
+import ar.edu.utn.frba.dds.webclient.dto.incentivos.CategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.InsigniaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.MetricaDonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.MisionCumplidaDTO;
@@ -34,6 +35,10 @@ public class IncentivosApiService {
 
 	public Optional<ProgresoMisionDTO> obtenerMisionActiva(UUID donanteId) {
 		return webApiCallerService.getOpcional(urlDonante(donanteId) + "/mision-activa", ProgresoMisionDTO.class);
+	}
+
+	public Optional<CategoriaDTO> obtenerCategoria(UUID donanteId) {
+		return webApiCallerService.getOpcional(urlDonante(donanteId) + "/categoria", CategoriaDTO.class);
 	}
 
 	public Optional<MetricaDonanteDTO> obtenerMetricas(UUID donanteId) {
