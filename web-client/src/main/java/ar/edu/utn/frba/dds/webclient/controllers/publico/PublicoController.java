@@ -53,9 +53,4 @@ public class PublicoController {
   public String privacidad() {
     return "legal/privacidad";
   }
-
-  @GetMapping("/interno/estilos")
-  public String styleguide() {
-    return "interno/estilos";
-  }
 }

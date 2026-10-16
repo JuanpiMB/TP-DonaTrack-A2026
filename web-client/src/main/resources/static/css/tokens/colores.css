@@ -1,14 +1,11 @@
 :root {
-  --verde-muy-claro: #60955C;
   --verde-oscuro-total: #243300;
-  --verde-oscuro-medio: #234004;
   --verde-oscuro-bajo: #264D1D;
   --verde-oscuro-alto: #104214;
   --verde-agua-oscuro-alto: #004322;
   --verde-agua-oscuro-medio: #005133;
   --gris-clarito : #848B84;
   --gris-400: #C2C2C2;
-  --violeta-oscuro: #4B1B58;
   --violeta-claro: #5D3068;
   --violeta-muy-claro: #B382BF;
   --sepia: #F9FAFB;
@@ -35,7 +32,6 @@
   --color-superficie-hundida: var(--gris-100);
   --color-titulo-principal: var(--verde-oscuro-total);
   --color-titulo-header: var(--verde-agua-oscuro-medio);
-  --color-subtitulo-principal: var(--gris-clarito);
   --color-borde-header: var(--gris-400);
 
   --color-texto-primario: var(--gris-900);
@@ -59,8 +55,6 @@
   --color-info-fondo: var(--verde-fondo);
   --color-advertencia: var(--ambar-oscuro);
   --color-advertencia-fondo: var(--ambar-fondo);
-  --color-toast-fondo: var(--gris-900);
-  --color-toast-texto: var(--blanco);
 
   --color-accion-primaria: var(--verde-agua-oscuro-medio);
   --color-accion-primaria-texto: var(--blanco);
