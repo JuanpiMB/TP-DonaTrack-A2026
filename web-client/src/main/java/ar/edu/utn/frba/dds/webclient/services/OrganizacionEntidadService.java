@@ -50,18 +50,19 @@ public class OrganizacionEntidadService {
   }
 
   public void agregar(UUID idEntidad, RepresentanteForm form) {
-    donacionesApiService.crearRepresentante(idEntidad, validar(form));
+    donacionesApiService.crearRepresentante(idEntidad, validarRepresentante(form));
   }
 
   public void modificar(UUID idEntidad, UUID idRepresentante, RepresentanteForm form) {
-    donacionesApiService.modificarRepresentante(idEntidad, idRepresentante, validar(form));
+    donacionesApiService.modificarRepresentante(idEntidad, idRepresentante,
+        validarRepresentante(form));
   }
 
   public void eliminar(UUID idEntidad, UUID idRepresentante) {
     donacionesApiService.eliminarRepresentante(idEntidad, idRepresentante);
   }
 
-  private RepresentanteNuevoDTO validar(RepresentanteForm form) {
+  public RepresentanteNuevoDTO validarRepresentante(RepresentanteForm form) {
     Map<String, String> errores = new LinkedHashMap<>();
 
     obligatorio(errores, "nombre", form.getNombre(), OBLIGATORIO);
