@@ -31,6 +31,29 @@
     width: 100%;
 }
 
+.boton_compacto {
+    position: relative;
+    min-height: 40px;
+    padding: 0 var(--espaciado-md);
+    font-size: var(--texto-xs);
+}
+
+.boton_compacto::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--area-tactil-minima) - 40px) / -2) 0;
+}
+
+.boton_icono {
+    flex: 0 0 auto;
+    width: 1.25em;
+    height: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
 .boton:disabled {
     opacity: 0.5;
     cursor: not-allowed;
