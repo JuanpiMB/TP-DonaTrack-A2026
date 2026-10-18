@@ -30,7 +30,8 @@ public class SecurityConfig {
     http
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/", "/galeria", "/legal/**",
-                "/login", "/registro", "/error").permitAll()
+                "/login", "/registro", "/recuperar-clave", "/restablecer-clave",
+                "/error").permitAll()
             .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**", "/js/**",
                 "/webjars/**").permitAll()
             .anyRequest().authenticated())
