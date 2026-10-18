@@ -25,6 +25,16 @@ public class NotificacionFactory {
 		);
 
 		templates.put(
+				"clave.recuperacion",
+				"Hola {{nombre}}, pediste restablecer tu contraseña de DonaTrack. Elegí una nueva desde este enlace, que vence en {{minutos}} minutos y sirve una sola vez: {{enlace}}. Si no fuiste vos, ignorá este mensaje: tu contraseña sigue siendo la misma."
+		);
+
+		templates.put(
+				"clave.recuperacion.google",
+				"Hola {{nombre}}, pediste restablecer tu contraseña de DonaTrack, pero tu cuenta ingresa con Google y no tiene contraseña propia. Entrá con el botón \"Continuar con Google\". Si no fuiste vos, ignorá este mensaje."
+		);
+
+		templates.put(
 				"donacion.asignada.entidad",
 				"Estimados representantes, se les ha asignado una nueva donación correspondiente a: {{donacion}}."
 		);
