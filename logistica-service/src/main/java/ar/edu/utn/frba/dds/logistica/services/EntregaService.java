@@ -11,26 +11,16 @@ import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.EntregaNoEnTrasladoException;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
+import ar.edu.utn.frba.dds.logistica.domain.ruta.Ruta;
 import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
-import ar.edu.utn.frba.dds.logistica.repositories.CamionRepository;
-import ar.edu.utn.frba.dds.logistica.repositories.DonacionAsignadaRepository;
-import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
-import ar.edu.utn.frba.dds.logistica.repositories.PosicionCamionRepository;
+import ar.edu.utn.frba.dds.logistica.repositories.*;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoEntregaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.EntregaRequest;
 import ar.edu.utn.frba.dds.logistica.responses.EntregaActivaResponse;
 import ar.edu.utn.frba.dds.logistica.responses.EntregaRecibidaResponse;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
@@ -41,7 +31,7 @@ import java.nio.charset.StandardCharsets;
 
 @Service
 public class EntregaService {
-
+	private final RutaRepository rutaRepository;
 	private final EntregaRepository entregaRepository;
 	private final CamionRepository camionRepository;
 	private final DonacionAsignadaRepository donacionesAsignadas;
@@ -53,6 +43,7 @@ public class EntregaService {
 	private final EntregaActivaResponse.Origen deposito;
 
 	public EntregaService(
+			RutaRepository rutaRepository,
 			EntregaRepository entregaRepository,
 			CamionRepository camionRepository,
 			DonacionAsignadaRepository donacionesAsignadas,
@@ -65,6 +56,7 @@ public class EntregaService {
 			@Value("${route-generator.warehouse.latitude}") Double depositoLatitud,
 			@Value("${route-generator.warehouse.longitude}") Double depositoLongitud
 	) {
+		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
 		this.camionRepository = camionRepository;
 		this.donacionesAsignadas = donacionesAsignadas;
@@ -213,7 +205,7 @@ public class EntregaService {
 		marcarDonacionesComoEntregadas(entrega);
 		publicarNotificacionEntregaExitosaParaEntidad(entrega);
 		publicarNotificacionesEntregaExitosaParaDonantes(entrega);
-
+		cerrarRutaSiTermino(entrega);
 		return entrega;
 	}
 
@@ -243,7 +235,7 @@ public class EntregaService {
 		publicarNotificacionEntregaFallidaParaEntidad(entrega, motivo, replanificable);
 		publicarNotificacionesEntregaFallidaParaDonantes(entrega, motivo, replanificable);
 		publicarNotificacionEntregaFallidaParaAdmin(entrega, motivo, replanificable);
-
+		cerrarRutaSiTermino(entrega);
 		return entrega;
 	}
 
@@ -256,6 +248,17 @@ public class EntregaService {
 			Boolean replanificable) {
 		validarQueSeaDeLaEntidad(idEntrega, idEntidad);
 		return marcarEntregaNoSatisfactoria(idEntrega, motivo, replanificable);
+	}
+
+	private void cerrarRutaSiTermino(Entrega entrega) {
+		if (entrega.getIdRuta() == null || !rutaRepository.existeRutaConId(entrega.getIdRuta())) {
+			return;
+		}
+		Ruta ruta = rutaRepository.buscarRutaPorId(entrega.getIdRuta());
+		List<Entrega> entregas = entregaRepository.buscarPorIdRuta(entrega.getIdRuta());
+		if(ruta.finalizarSiTermino(entregas)){
+			rutaRepository.modificarRuta(ruta);
+		}
 	}
 
 	private void validarQueSeaDeLaEntidad(UUID idEntrega, UUID idEntidad) {

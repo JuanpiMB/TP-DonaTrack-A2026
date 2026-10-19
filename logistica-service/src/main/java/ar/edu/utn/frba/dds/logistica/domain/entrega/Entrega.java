@@ -33,15 +33,15 @@ public class Entrega {
     private UUID idEntidadBeneficiaria;
     private List<HistorialEstadoEntrega> historial;
 
+    public boolean estaResuelta(){
+        return this.estadoEntrega == EstadoEntrega.RECIBIDA || this.estadoEntrega == EstadoEntrega.NO_RECIBIDA;
+    }
+
     public void confirmarRecepcion(List<String> fotos) {
         validarEnTraslado();
         this.estadoEntrega = EstadoEntrega.RECIBIDA;
         this.fotos = fotos;
         agregarCambioAlHistorial(EstadoEntrega.RECIBIDA);
-    }
-
-    public void confimarRecepcion(List<String> fotos) {
-        this.confirmarRecepcion(fotos);
     }
 
     public void marcarNoRecibida(String justificacion) {
