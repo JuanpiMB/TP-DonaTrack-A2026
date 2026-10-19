@@ -38,6 +38,7 @@ public class EntregaService {
 	private final PosicionCamionRepository posicionCamionRepository;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
+	private final FotoService fotoService;
 	private final String adminEmail;
 	private final String adminNombre;
 	private final EntregaActivaResponse.Origen deposito;
@@ -50,6 +51,7 @@ public class EntregaService {
 			PosicionCamionRepository posicionCamionRepository,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
+			FotoService fotoService,
 			@Value("${donatrack.admin.email}") String adminEmail,
 			@Value("${donatrack.admin.nombre}") String adminNombre,
 			@Value("${route-generator.warehouse.address}") String depositoNombre,
@@ -63,6 +65,7 @@ public class EntregaService {
 		this.posicionCamionRepository = posicionCamionRepository;
 		this.publicadorEventos = publicadorEventos;
 		this.publicadorCambioEstado = publicadorCambioEstado;
+		this.fotoService = fotoService;
 		this.adminEmail = adminEmail;
 		this.adminNombre = adminNombre;
 		this.deposito = new EntregaActivaResponse.Origen(
@@ -239,9 +242,14 @@ public class EntregaService {
 		return entrega;
 	}
 
-	public Entrega confirmarRecepcionDeLaEntidad(UUID idEntrega, UUID idEntidad, List<String> fotos) {
+	public Entrega confirmarRecepcionDeLaEntidad(UUID idEntrega, UUID idEntidad,
+			List<FotoSubida> fotos) {
 		validarQueSeaDeLaEntidad(idEntrega, idEntidad);
-		return confirmarRecepcion(idEntrega, fotos);
+		if (!entregaRepository.buscarEntregaPorId(idEntrega).estaEnTraslado()) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"La entrega no está en traslado, no se puede confirmar");
+		}
+		return confirmarRecepcion(idEntrega, fotoService.guardarFotosDeRecepcion(fotos));
 	}
 
 	public Entrega marcarNoSatisfactoriaDeLaEntidad(UUID idEntrega, UUID idEntidad, String motivo,

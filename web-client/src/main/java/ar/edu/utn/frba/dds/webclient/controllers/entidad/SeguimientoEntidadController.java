@@ -4,7 +4,6 @@ import ar.edu.utn.frba.dds.webclient.dto.views.seguimiento.MapaSeguimientoVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.SeguimientoEntidadService;
 import ar.edu.utn.frba.dds.webclient.services.api.LogisticaApiService;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +16,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -49,15 +50,18 @@ public class SeguimientoEntidadController {
 
   @PostMapping("/{idEntrega}/confirmar")
   public String confirmar(@PathVariable UUID idEntrega,
-                          @RequestParam(required = false) String fotos,
+                          @RequestParam(name = "fotos", required = false) List<MultipartFile> fotos,
                           RedirectAttributes atributos) {
     try {
-      logisticaApiService.confirmarRecepcion(idEntrega, urlsDeFotos(fotos));
+      logisticaApiService.confirmarRecepcion(idEntrega, elegidas(fotos));
       atributos.addFlashAttribute("mensajeExito",
           "Confirmamos la recepción. Les avisamos a los donantes.");
     } catch (ServicioException e) {
-      atributos.addFlashAttribute("mensajeError",
-          "No pudimos confirmar la recepción. Intentá nuevamente.");
+      atributos.addFlashAttribute("mensajeError", switch (estadoHttp(e)) {
+        case 400 -> "Revisá las fotos: hasta 5, en JPG, PNG o WEBP.";
+        case 409 -> "Esta entrega ya no está en traslado. Recargá la página.";
+        default -> "No pudimos confirmar la recepción. Intentá nuevamente.";
+      });
     }
     return "redirect:/entidad/seguimiento";
   }
@@ -85,14 +89,14 @@ public class SeguimientoEntidadController {
     return "redirect:/entidad/seguimiento";
   }
 
-  // El backend guarda las fotos como URLs; en el form van una por línea.
-  private static List<String> urlsDeFotos(String texto) {
-    if (texto == null || texto.isBlank()) {
-      return List.of();
-    }
-    return Arrays.stream(texto.split("\\R|,"))
-        .map(String::trim)
-        .filter(url -> !url.isEmpty())
-        .toList();
+  // Sin archivos elegidos el navegador igual manda una parte vacía
+  private static List<MultipartFile> elegidas(List<MultipartFile> fotos) {
+    return fotos == null ? List.of() : fotos.stream().filter(foto -> !foto.isEmpty()).toList();
+  }
+
+  private static int estadoHttp(ServicioException e) {
+    return e.getCause() instanceof WebClientResponseException respuesta
+        ? respuesta.getStatusCode().value()
+        : 0;
   }
 }

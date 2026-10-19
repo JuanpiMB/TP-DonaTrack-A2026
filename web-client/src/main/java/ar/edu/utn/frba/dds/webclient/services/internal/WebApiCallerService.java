@@ -96,6 +96,28 @@ public class WebApiCallerService {
     cuerpo.part(parte, archivo.getResource())
         .filename(archivo.getOriginalFilename() != null ? archivo.getOriginalFilename() : parte);
 
+    return postMultipart(url, cuerpo, tipoRespuesta);
+  }
+
+  // Varios archivos en la misma parte; cada uno conserva su tipo para que la API lo valide
+  public <T> T postArchivos(String url, String parte, List<MultipartFile> archivos, Class<T> tipo) {
+    ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
+        respuestaDe(ResolvableType.forClass(tipo));
+
+    MultipartBodyBuilder cuerpo = new MultipartBodyBuilder();
+    for (MultipartFile archivo : archivos) {
+      MultipartBodyBuilder.PartBuilder pedazo = cuerpo.part(parte, archivo.getResource())
+          .filename(archivo.getOriginalFilename() != null ? archivo.getOriginalFilename() : parte);
+      if (archivo.getContentType() != null) {
+        pedazo.contentType(MediaType.parseMediaType(archivo.getContentType()));
+      }
+    }
+
+    return postMultipart(url, cuerpo, tipoRespuesta);
+  }
+
+  private <T> T postMultipart(String url, MultipartBodyBuilder cuerpo,
+                              ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta) {
     return datos(ejecutar(url, token -> webClient
         .post()
         .uri(url)

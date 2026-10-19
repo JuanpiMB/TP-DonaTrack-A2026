@@ -4,6 +4,8 @@ import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
+import com.mongodb.client.gridfs.GridFSBucket;
+import com.mongodb.client.gridfs.GridFSBuckets;
 import dev.morphia.Datastore;
 import dev.morphia.Morphia;
 import dev.morphia.mapping.MapperOptions;
@@ -38,6 +40,14 @@ public class MongoConfig {
 		datastore.getMapper().mapPackage(DOMINIO);
 		datastore.ensureIndexes();
 		return datastore;
+	}
+
+	@Bean
+	public GridFSBucket fotosBucket(
+			MongoClient mongoClient,
+			@Value("${logistica.mongodb.database:logistica-db}") String database
+	) {
+		return GridFSBuckets.create(mongoClient.getDatabase(database), "fotos");
 	}
 }
 

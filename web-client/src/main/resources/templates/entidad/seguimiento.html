@@ -187,17 +187,18 @@
             </div>
           </dl>
 
-          <form method="post"
+          <form method="post" enctype="multipart/form-data"
                 th:action="@{/entidad/seguimiento/{idEntrega}/confirmar(idEntrega=${entrega.idEntrega})}">
 
-            <div class="campo_texto">
-              <label class="campo_texto_etiqueta"
+            <div class="campo_archivo">
+              <label class="campo_archivo_etiqueta"
                      th:for="|fotos_${entrega.idEntrega}|">Fotos de la recepción</label>
-              <textarea class="campo_texto_control" rows="2"
-                        th:id="|fotos_${entrega.idEntrega}|" name="fotos"
-                        th:aria-describedby="|ayuda_fotos_${entrega.idEntrega}|"></textarea>
+              <input class="campo_archivo_control" type="file" multiple
+                     accept="image/jpeg,image/png,image/webp"
+                     th:id="|fotos_${entrega.idEntrega}|" name="fotos"
+                     th:aria-describedby="|ayuda_fotos_${entrega.idEntrega}|">
               <p class="campo_texto_ayuda" th:id="|ayuda_fotos_${entrega.idEntrega}|">
-                Pegá la dirección web de cada foto, una por línea. Podés dejarlo vacío.
+                Hasta 5 fotos JPG, PNG o WEBP de 10 MB cada una. Se ven en la galería pública.
               </p>
             </div>
 

@@ -65,8 +65,12 @@ public class Entrega {
         agregarCambioAlHistorial(EstadoEntrega.EN_TRASLADO);
     }
 
+    public boolean estaEnTraslado() {
+        return this.estadoEntrega == EstadoEntrega.EN_TRASLADO;
+    }
+
     private void validarEnTraslado() {
-        if (this.estadoEntrega != EstadoEntrega.EN_TRASLADO) {
+        if (!estaEnTraslado()) {
             throw new EntregaNoEnTrasladoException(this.estadoEntrega);
         }
     }

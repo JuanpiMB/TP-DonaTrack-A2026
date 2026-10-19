@@ -1,7 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services.api;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
-import ar.edu.utn.frba.dds.webclient.dto.logistica.ConfirmarEntregaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaNoSatisfactoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.PlanificacionEnviadaDTO;
@@ -13,6 +12,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class LogisticaApiService {
@@ -67,10 +67,11 @@ public class LogisticaApiService {
         logisticaServiceUrl + "/entregas/activas", EntregaActivaDTO.class);
   }
 
-  public void confirmarRecepcion(UUID idEntrega, List<String> fotos) {
-    webApiCallerService.post(
+  public void confirmarRecepcion(UUID idEntrega, List<MultipartFile> fotos) {
+    webApiCallerService.postArchivos(
         logisticaServiceUrl + "/entregas/" + idEntrega + "/confirmada",
-        new ConfirmarEntregaDTO(fotos),
+        "fotos",
+        fotos,
         Object.class);
   }
 
