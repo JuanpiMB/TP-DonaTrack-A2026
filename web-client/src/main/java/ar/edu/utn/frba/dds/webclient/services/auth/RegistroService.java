@@ -7,6 +7,7 @@ import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteNuevoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.EntidadNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.PerfilDeContactoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroForm;
+import ar.edu.utn.frba.dds.webclient.dto.views.entidad.RepresentanteForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import java.time.LocalDate;
@@ -17,12 +18,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
+import ar.edu.utn.frba.dds.webclient.services.OrganizacionEntidadService;
 import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -39,9 +42,16 @@ public class RegistroService {
   private static final Set<String> TIPOS_ORGANIZACION =
       Set.of("GUBERNAMENTAL", "ONG", "EMPRESA", "INSTITUCION");
   private static final String OBLIGATORIO = "Este campo es obligatorio.";
+  private static final Map<String, String> CAMPOS_REPRESENTANTE = Map.of(
+      "nombre", "entidadRepNombre",
+      "fechaNacimiento", "entidadRepFechaNacimiento",
+      "documento", "entidadRepDocumento",
+      "direccion", "entidadRepDireccion",
+      "correo", "entidadRepCorreo");
 
   private final AutenticacionApiService autenticacionApiService;
   private final DonacionesApiService donacionesApiService;
+  private final OrganizacionEntidadService organizacionEntidadService;
 
   public void registrarDonante(RegistroForm form, String idTokenGoogle) {
     boolean humana = "humana".equals(form.getTipoCuenta());
@@ -170,6 +180,29 @@ public class RegistroService {
         "Ingresá la razón social tal como figura en el CUIT.");
     obligatorio(errores, "entidadDireccion", form.getEntidadDireccion(),
         "Ingresá la dirección completa, con calle y número.");
+    obligatorio(errores, "entidadRepNombre", form.getEntidadRepNombre(), OBLIGATORIO);
+    obligatorio(errores, "entidadRepApellido", form.getEntidadRepApellido(), OBLIGATORIO);
+    try {
+      organizacionEntidadService.validarRepresentante(representanteDe(form));
+    } catch (ValidacionException e) {
+      e.getErrores().forEach((campo, mensaje) -> {
+        String campoRegistro = CAMPOS_REPRESENTANTE.get(campo);
+        if (campoRegistro != null) {
+          errores.putIfAbsent(campoRegistro, mensaje);
+        }
+      });
+    }
+  }
+
+  public RepresentanteForm representanteDe(RegistroForm form) {
+    RepresentanteForm representante = new RepresentanteForm();
+    representante.setNombre((Objects.toString(form.getEntidadRepNombre(), "").trim() + " "
+        + Objects.toString(form.getEntidadRepApellido(), "").trim()).trim());
+    representante.setFechaNacimiento(form.getEntidadRepFechaNacimiento());
+    representante.setDocumento(form.getEntidadRepDocumento());
+    representante.setDireccion(form.getEntidadRepDireccion());
+    representante.setCorreo(form.getEntidadRepCorreo());
+    return representante;
   }
 
   private static DonanteNuevoDTO donanteNuevo(RegistroForm form, boolean humana) {

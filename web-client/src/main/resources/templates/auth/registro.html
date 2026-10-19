@@ -334,11 +334,8 @@
               <input class="campo_texto_control" type="text" id="entidad_direccion"
                      name="entidadDireccion" th:value="${registro.entidadDireccion}" autocomplete="street-address"
                      placeholder="Belgrano 2450, Escobar, Buenos Aires"
-                     required aria-required="true" aria-describedby="ayuda_entidad_direccion entidad_direccion_error"
+                     required aria-required="true" aria-describedby="entidad_direccion_error"
                      th:aria-invalid="${errores['entidadDireccion'] != null} ? 'true'">
-              <p class="campo_texto_ayuda" id="ayuda_entidad_direccion">
-                Acá llegan los camiones con las donaciones.
-              </p>
               <p class="mensaje_error" id="entidad_direccion_error" th:if="${errores['entidadDireccion'] != null}"
                  th:text="${errores['entidadDireccion']}">Ingresá la dirección completa, con calle y número.</p>
             </div>
@@ -353,29 +350,75 @@
                   Nombre
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_nombre"
-                       name="entidad_rep_nombre" placeholder="Ej.: Laura" required aria-required="true" aria-describedby="entidad_rep_nombre_error">
+                       name="entidadRepNombre" th:value="${registro.entidadRepNombre}" placeholder="Ej.: Laura"
+                       required aria-required="true" aria-describedby="entidad_rep_nombre_error"
+                       th:aria-invalid="${errores['entidadRepNombre'] != null} ? 'true'">
+                <p class="mensaje_error" id="entidad_rep_nombre_error" th:if="${errores['entidadRepNombre'] != null}"
+                   th:text="${errores['entidadRepNombre']}">Este campo es obligatorio.</p>
               </div>
-              <p class="mensaje_error" id="entidad_rep_nombre_error">Este campo es obligatorio.</p>
 
               <div class="campo_texto">
                 <label class="campo_texto_etiqueta" for="entidad_rep_apellido">
                   Apellido
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_apellido"
-                       name="entidad_rep_apellido" placeholder="Ej.: Domínguez"
-                       required aria-required="true" aria-describedby="entidad_rep_apellido_error">
+                       name="entidadRepApellido" th:value="${registro.entidadRepApellido}" placeholder="Ej.: Domínguez"
+                       required aria-required="true" aria-describedby="entidad_rep_apellido_error"
+                       th:aria-invalid="${errores['entidadRepApellido'] != null} ? 'true'">
+                <p class="mensaje_error" id="entidad_rep_apellido_error" th:if="${errores['entidadRepApellido'] != null}"
+                   th:text="${errores['entidadRepApellido']}">Este campo es obligatorio.</p>
               </div>
-              <p class="mensaje_error" id="entidad_rep_apellido_error">Este campo es obligatorio.</p>
+
+              <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="entidad_rep_fecha_nacimiento">
+                  Fecha de nacimiento
+                </label>
+                <input class="campo_texto_control campo_texto_documento" type="date"
+                       id="entidad_rep_fecha_nacimiento" name="entidadRepFechaNacimiento"
+                       th:value="${registro.entidadRepFechaNacimiento}"
+                       required aria-required="true" aria-describedby="entidad_rep_fecha_nacimiento_error"
+                       th:aria-invalid="${errores['entidadRepFechaNacimiento'] != null} ? 'true'">
+                <p class="mensaje_error" id="entidad_rep_fecha_nacimiento_error" th:if="${errores['entidadRepFechaNacimiento'] != null}"
+                   th:text="${errores['entidadRepFechaNacimiento']}">Ingresá la fecha de nacimiento. Tiene que ser mayor de 18 años.</p>
+              </div>
+
+              <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="entidad_rep_documento">
+                  DNI
+                </label>
+                <input class="campo_texto_control" type="text" id="entidad_rep_documento"
+                       name="entidadRepDocumento" th:value="${registro.entidadRepDocumento}"
+                       inputmode="numeric" placeholder="Ej.: 30123456"
+                       required aria-required="true" aria-describedby="entidad_rep_documento_error"
+                       th:aria-invalid="${errores['entidadRepDocumento'] != null} ? 'true'">
+                <p class="mensaje_error" id="entidad_rep_documento_error" th:if="${errores['entidadRepDocumento'] != null}"
+                   th:text="${errores['entidadRepDocumento']}">Ingresá el número sin puntos ni espacios.</p>
+              </div>
+
+              <div class="campo_texto registro_grilla_completa">
+                <label class="campo_texto_etiqueta" for="entidad_rep_direccion">
+                  Dirección de la persona representante
+                </label>
+                <input class="campo_texto_control" type="text" id="entidad_rep_direccion"
+                       name="entidadRepDireccion" th:value="${registro.entidadRepDireccion}"
+                       placeholder="Ej.: Belgrano 2450, Escobar, Buenos Aires"
+                       required aria-required="true" aria-describedby="entidad_rep_direccion_error"
+                       th:aria-invalid="${errores['entidadRepDireccion'] != null} ? 'true'">
+                <p class="mensaje_error" id="entidad_rep_direccion_error" th:if="${errores['entidadRepDireccion'] != null}"
+                   th:text="${errores['entidadRepDireccion']}">Ingresá la dirección completa, con calle y número.</p>
+              </div>
 
               <div class="campo_texto registro_grilla_completa">
                 <label class="campo_texto_etiqueta" for="entidad_rep_correo">
                   Correo de la persona representante
                 </label>
                 <input class="campo_texto_control" type="email" id="entidad_rep_correo"
-                       name="entidad_rep_correo" placeholder="laura@escobarsonrisas.org"
-                       required aria-required="true" aria-describedby="entidad_rep_correo_error">
+                       name="entidadRepCorreo" th:value="${registro.entidadRepCorreo}" placeholder="laura@escobarsonrisas.org"
+                       required aria-required="true" aria-describedby="entidad_rep_correo_error"
+                       th:aria-invalid="${errores['entidadRepCorreo'] != null} ? 'true'">
+                <p class="mensaje_error" id="entidad_rep_correo_error" th:if="${errores['entidadRepCorreo'] != null}"
+                   th:text="${errores['entidadRepCorreo']}">Ingresá un correo válido, con arroba y dominio.</p>
               </div>
-              <p class="mensaje_error" id="entidad_rep_correo_error">Ingresá un correo válido, con arroba y dominio.</p>
             </div>
           </fieldset>
         </div>

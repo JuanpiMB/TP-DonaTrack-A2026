@@ -28,7 +28,8 @@ public class SecurityConfig {
         .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/auth", "/auth/refresh", "/auth/registro", "/auth/google",
-                "/auth/google/registro", "/error").permitAll()
+                "/auth/google/registro", "/auth/clave/recuperacion",
+                "/auth/clave/restablecimiento", "/error").permitAll()
             .anyRequest().authenticated())
         .addFilterBefore(new JwtAuthenticationFilter(secreto),
             UsernamePasswordAuthenticationFilter.class);

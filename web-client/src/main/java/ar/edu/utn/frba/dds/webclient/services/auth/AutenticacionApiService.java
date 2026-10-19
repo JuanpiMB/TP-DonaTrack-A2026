@@ -78,6 +78,26 @@ public class AutenticacionApiService {
         Map.of("claveActual", claveActual, "claveNueva", claveNueva), Void.class);
   }
 
+  public void pedirRecuperacionClave(String correo) {
+    enviarSinSesion(autenticacionServiceUrl + "/auth/clave/recuperacion",
+        Map.of("correo", correo));
+  }
+
+  public void restablecerClave(String token, String claveNueva) {
+    enviarSinSesion(autenticacionServiceUrl + "/auth/clave/restablecimiento",
+        Map.of("token", token, "claveNueva", claveNueva));
+  }
+
+  private void enviarSinSesion(String url, Object cuerpo) {
+    ejecutar(url, () -> webClient
+        .post()
+        .uri(url)
+        .bodyValue(cuerpo)
+        .retrieve()
+        .toBodilessEntity()
+        .block());
+  }
+
   private TokensDTO pedirTokens(String url, Object cuerpo) {
     ApiRespuesta<TokensDTO> respuesta = ejecutar(url, () -> webClient
         .post()

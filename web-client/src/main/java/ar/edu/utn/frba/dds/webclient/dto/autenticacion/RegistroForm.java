@@ -26,6 +26,12 @@ public class RegistroForm {
 
   private String entidadRazon;
   private String entidadDireccion;
+  private String entidadRepNombre;
+  private String entidadRepApellido;
+  private String entidadRepFechaNacimiento;
+  private String entidadRepDocumento;
+  private String entidadRepDireccion;
+  private String entidadRepCorreo;
 
   private boolean terminos;
 }

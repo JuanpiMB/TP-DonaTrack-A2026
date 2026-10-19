@@ -4,14 +4,17 @@ import ar.edu.utn.frba.dds.autenticacion.requests.CambioClaveRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.CuentaDonanteRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.IngresoGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.LoginRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.RecuperacionClaveRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RefreshRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.RegistroRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.RestablecimientoClaveRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.VincularDominioRequest;
 import ar.edu.utn.frba.dds.autenticacion.responses.CuentaCreadaResponse;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.services.ClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.LoginService;
+import ar.edu.utn.frba.dds.autenticacion.services.RecuperacionClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.RegistroService;
 import ar.edu.utn.frba.dds.autenticacion.utils.VerificadorGoogle;
 import jakarta.validation.Valid;
@@ -36,6 +39,7 @@ public class AuthController {
   private final LoginService loginService;
   private final RegistroService registroService;
   private final ClaveService claveService;
+  private final RecuperacionClaveService recuperacionClaveService;
   private final VerificadorGoogle verificadorGoogle;
 
   @PostMapping
@@ -95,6 +99,20 @@ public class AuthController {
                                            @Valid @RequestBody CambioClaveRequest request) {
     claveService.cambiar(autenticacion.getName(), request.getClaveActual(),
         request.getClaveNueva());
+    return ResponseEntity.noContent().build();
+  }
+
+  @PostMapping("/clave/recuperacion")
+  public ResponseEntity<Void> pedirRecuperacion(
+      @Valid @RequestBody RecuperacionClaveRequest request) {
+    recuperacionClaveService.solicitar(request.getCorreo());
+    return ResponseEntity.noContent().build();
+  }
+
+  @PostMapping("/clave/restablecimiento")
+  public ResponseEntity<Void> restablecerClave(
+      @Valid @RequestBody RestablecimientoClaveRequest request) {
+    recuperacionClaveService.restablecer(request.getToken(), request.getClaveNueva());
     return ResponseEntity.noContent().build();
   }
 

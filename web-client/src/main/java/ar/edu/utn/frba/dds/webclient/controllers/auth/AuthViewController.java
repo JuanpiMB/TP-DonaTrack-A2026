@@ -7,6 +7,7 @@ import ar.edu.utn.frba.dds.webclient.dto.autenticacion.RegistroGoogle;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
+import ar.edu.utn.frba.dds.webclient.services.OrganizacionEntidadService;
 import ar.edu.utn.frba.dds.webclient.services.auth.AutenticacionApiService;
 import ar.edu.utn.frba.dds.webclient.services.auth.CuentaService;
 import ar.edu.utn.frba.dds.webclient.services.auth.RegistroService;
@@ -15,6 +16,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.util.Map;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -38,6 +40,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class AuthViewController {
 
   private final RegistroService registroService;
+  private final OrganizacionEntidadService organizacionEntidadService;
   private final CuentaService cuentaService;
   private final AutenticacionApiService autenticacionApiService;
   private final SesionService sesionService;
@@ -125,7 +128,26 @@ public class AuthViewController {
     } catch (AuthenticationException | ServicioException e) {
       return "redirect:/login";
     }
+    if (entidad && !guardarRepresentante(registro, sesion)) {
+      avisar(redirect, "Creamos tu cuenta, pero no pudimos guardar a la persona representante. "
+          + "Cargala acá para empezar a recibir donaciones.", "error");
+      return "redirect:/entidad/organizacion";
+    }
     return entidad ? "redirect:/entidad" : "redirect:/donante";
+  }
+
+  private boolean guardarRepresentante(RegistroForm registro, HttpSession sesion) {
+    Object idEntidad = sesion.getAttribute("idDominio");
+    if (idEntidad == null) {
+      return false;
+    }
+    try {
+      organizacionEntidadService.agregar(UUID.fromString(idEntidad.toString()),
+          registroService.representanteDe(registro));
+      return true;
+    } catch (ServicioException | ValidacionException e) {
+      return false;
+    }
   }
 
   @PostMapping("/cuenta/clave")

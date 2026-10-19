@@ -6,9 +6,8 @@
 <th:block th:fragment="contenido">
 
   <h1 class="panel_titulo">Organización</h1>
-  <p class="panel_bajada">Los datos de tu organización y las personas que la representan ante DonaTrack.</p>
 
-  <div class="banner banner_info" role="status"
+  <div class="banner banner_info tablero_aviso" role="status"
        th:if="${representantesConError == null and #lists.isEmpty(representantes)}">
     <div class="banner_contenido">
       <p class="banner_titulo">Todavía no cargaste representantes</p>
@@ -104,7 +103,12 @@
     </ul>
 
     <div class="perfil_acciones" th:if="${representantesConError == null}">
-      <a class="boton boton_primario" href="#modal-alta-representante">Agregar representante</a>
+      <a class="boton boton_primario boton_compacto" href="#modal-alta-representante">
+        <svg class="boton_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Agregar representante
+      </a>
     </div>
   </section>
 

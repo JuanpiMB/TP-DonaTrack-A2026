@@ -91,6 +91,15 @@
       </div>
     </div>
 
+    <div class="banner banner_exito" id="aviso-clave-restablecida" role="status" th:if="${param.restablecida}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Listo, ya podés ingresar con tu contraseña nueva.</p>
+      </div>
+    </div>
+
     <div class="auth_acceso_rapido">
       <a class="boton_social" th:href="@{/oauth2/authorization/google}">
         <img class="boton_social_logo" th:src="@{/icons/google.svg}" alt="">
@@ -133,7 +142,7 @@
         </div>
         <p class="mensaje_error" id="clave_error">Ingresá una contraseña de al menos 8 caracteres.</p>
         <p class="login_recuperar">
-          <a class="auth_enlace" href="#">¿Olvidaste tu contraseña?</a>
+          <a class="auth_enlace" th:href="@{/recuperar-clave}">¿Olvidaste tu contraseña?</a>
         </p>
       </div>
 

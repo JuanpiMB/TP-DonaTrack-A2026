@@ -45,6 +45,9 @@ public class RabbitMQConfig {
     @Value("${donatrack.rabbit.routing.logistica}")
     private String logisticaRoutingPattern;
 
+    @Value("${donatrack.rabbit.routing.autenticacion}")
+    private String autenticacionRoutingPattern;
+
     @Bean
     public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
         RabbitAdmin rabbitAdmin = new RabbitAdmin(connectionFactory);
@@ -142,6 +145,17 @@ public class RabbitMQConfig {
                 .bind(notificacionesQueue)
                 .to(donatrackExchange)
                 .with(logisticaRoutingPattern);
+    }
+
+    @Bean
+    public Binding autenticacionBinding(
+            @Qualifier("notificacionesQueue") Queue notificacionesQueue,
+            @Qualifier("donatrackExchange") TopicExchange donatrackExchange
+    ) {
+        return BindingBuilder
+                .bind(notificacionesQueue)
+                .to(donatrackExchange)
+                .with(autenticacionRoutingPattern);
     }
 
     @Bean
