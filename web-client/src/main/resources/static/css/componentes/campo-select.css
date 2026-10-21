@@ -50,3 +50,10 @@
         border-color: var(--color-error);
     }
 }
+
+@media (min-width: 48em) {
+    .campo_select_control {
+        min-height: 42px;
+        font-size: var(--texto-sm);
+    }
+}

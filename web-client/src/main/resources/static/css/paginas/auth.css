@@ -98,7 +98,13 @@
 }
 
 .auth_tarjeta_angosta {
-    max-width: 29rem;
+    max-width: 37rem;
+}
+
+.auth_tarjeta .campo_texto_control:not(textarea),
+.auth_tarjeta .campo_select_control {
+    min-height: 52px;
+    font-size: var(--texto-base);
 }
 
 .auth_encabezado {

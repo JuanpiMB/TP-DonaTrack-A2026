@@ -1,3 +1,19 @@
+.panel_titulo + .panel_accesos {
+    margin-top: var(--espaciado-lg);
+}
+
+.panel_titulo + .camion_lista {
+    margin-top: var(--espaciado-lg);
+}
+
+.panel_titulo + .panel_bajada + .donacion_lista {
+    margin-top: var(--espaciado-lg);
+}
+
+.panel_titulo:has(+ .panel_bajada + .donacion_lista) + .panel_bajada {
+    margin-top: var(--espaciado-sm);
+}
+
 .panel_accesos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

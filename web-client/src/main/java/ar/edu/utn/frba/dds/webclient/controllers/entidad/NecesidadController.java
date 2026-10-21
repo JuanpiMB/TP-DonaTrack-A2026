@@ -50,10 +50,10 @@ public class NecesidadController {
 
 		try {
 
-			model.addAttribute(
-					"necesidades",
-					necesidadService.obtenerNecesidad(idEntidad)
-			);
+			List<NecesidadDTO> necesidades = necesidadService.obtenerNecesidad(idEntidad);
+
+			model.addAttribute("necesidades", necesidades);
+			cargarResumen(model, necesidades);
 
 		} catch (ServicioException e) {
 
@@ -77,6 +77,7 @@ public class NecesidadController {
 
 	@GetMapping("/nueva")
 	public String mostrarFormularioNuevaNecesidad(
+			@RequestParam(required = false) String tipo,
 			Model model,
 			HttpSession sesion) {
 
@@ -89,6 +90,11 @@ public class NecesidadController {
 		model.addAttribute(
 				"necesidad",
 				new NecesidadDTO()
+		);
+
+		model.addAttribute(
+				"tipoInicial",
+				"extraordinaria".equalsIgnoreCase(tipo) ? "EXTRAORDINARIA" : "RECURRENTE"
 		);
 
 		cargarCategorias(model);
@@ -407,5 +413,34 @@ public class NecesidadController {
 
 			return null;
 		}
+	}
+
+	private void cargarResumen(Model model, List<NecesidadDTO> necesidades) {
+
+		long extraordinarias = necesidades.stream()
+				.filter(NecesidadDTO::isEsExtraordinaria)
+				.count();
+
+		long solicitado = 0;
+		long cubierto = 0;
+
+		for (NecesidadDTO necesidad : necesidades) {
+			if (necesidad.getBienesPedidos() == null) {
+				continue;
+			}
+			for (BienPedidoDTO bien : necesidad.getBienesPedidos()) {
+				int pedido = bien.getCantidadSolicitada() != null ? bien.getCantidadSolicitada() : 0;
+				int cubiertoBien = bien.getCantidadCubierta() != null ? bien.getCantidadCubierta() : 0;
+				solicitado += pedido;
+				cubierto += Math.min(pedido, cubiertoBien);
+			}
+		}
+
+		model.addAttribute("totalExtraordinarias", extraordinarias);
+		model.addAttribute("totalRecurrentes", necesidades.size() - extraordinarias);
+		model.addAttribute(
+				"porcentajeCubierto",
+				solicitado > 0 ? Math.round(cubierto * 100.0 / solicitado) : 0
+		);
 	}
 }

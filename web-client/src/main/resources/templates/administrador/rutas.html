@@ -6,10 +6,6 @@
 <th:block th:fragment="contenido">
 
     <h1 class="panel_titulo">Rutas de reparto</h1>
-    <p class="panel_bajada">
-        Las rutas se planifican solas cada noche con las donaciones asignadas. Desde acá podés
-        adelantar ese proceso e iniciar el recorrido de un camión.
-    </p>
 
     <section class="panel_seccion" aria-labelledby="titulo_planificacion">
         <h2 class="panel_seccion_titulo" id="titulo_planificacion">Planificación</h2>
@@ -22,7 +18,7 @@
                     sin esperar al proceso de la noche.
                 </p>
                 <form class="camion_acciones" method="post" th:action="@{/admin/rutas/planificar}">
-                    <button type="submit" class="boton boton_primario">Planificar ahora</button>
+                    <button type="submit" class="boton boton_primario boton_compacto">Planificar ahora</button>
                 </form>
             </div>
 
@@ -33,7 +29,7 @@
                     donaciones incluidas pasan a Lista para entregar.
                 </p>
                 <form class="camion_acciones" method="post" th:action="@{/admin/rutas/resultados}">
-                    <button type="submit" class="boton boton_secundario">Traer resultados</button>
+                    <button type="submit" class="boton boton_secundario boton_compacto">Traer resultados</button>
                 </form>
             </div>
         </div>
@@ -71,7 +67,7 @@
 
                 <form class="camion_acciones" method="post" th:if="${ruta.iniciable}"
                       th:action="@{/admin/rutas/{id}/iniciar(id=${ruta.id})}">
-                    <button type="submit" class="boton boton_primario">Iniciar ruta</button>
+                    <button type="submit" class="boton boton_primario boton_compacto">Iniciar ruta</button>
                 </form>
             </li>
         </ul>

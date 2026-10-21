@@ -57,6 +57,19 @@
     color: var(--color-texto-secundario);
 }
 
+.panel_titulo + .banner {
+    margin-top: var(--espaciado-md);
+}
+
+.entidad_notificaciones_encabezado + .banner,
+.entidad_pagina_encabezado + .banner {
+    margin-top: var(--espaciado-lg);
+}
+
+.banner + .panel_bajada {
+    margin-top: var(--espaciado-md);
+}
+
 .panel_seccion {
     margin-top: var(--espaciado-xl);
 }
