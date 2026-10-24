@@ -87,21 +87,27 @@
 
               </span>
 
-              <span class="necesidad_cantidad"
-                    th:if="${!necesidad.esExtraordinaria}"
-                    th:text="${necesidad.periodo != null
-                        ? 'Periodicidad: ' + #strings.toLowerCase(necesidad.periodo)
-                        : 'Sin periodicidad'}">
-
-                Periodicidad
-
+                            <span class="necesidad_cantidad"
+                                  th:if="${!necesidad.esExtraordinaria}">
+                <span th:text="${necesidad.periodo == 'DIARIO' ? 'Se renueva cada día'
+                    : necesidad.periodo == 'SEMANAL' ? 'Se renueva cada semana'
+                    : necesidad.periodo == 'MENSUAL' ? 'Se renueva cada mes'
+                    : necesidad.periodo == 'ANUAL' ? 'Se renueva cada año'
+                    : 'Sin periodicidad'}">Se renueva cada semana</span>
+                <th:block th:if="${necesidad.inicioPeriodoActual != null and necesidad.proximaRenovacion != null}">
+                  · Período actual desde
+                  <span th:text="${#temporals.format(necesidad.inicioPeriodoActual, 'dd/MM')}">19/10</span>
+                  · Próxima renovación
+                  <span th:text="${#temporals.format(necesidad.proximaRenovacion, 'dd/MM')}">26/10</span>
+                </th:block>
               </span>
 
               <span class="necesidad_cantidad"
-                    th:if="${necesidad.esExtraordinaria}">
-
-                Necesidad puntual
-
+                    th:if="${necesidad.esExtraordinaria}"
+                    th:text="${necesidad.satisfecha
+                        ? 'Satisfecha: se recibió la cantidad total. No vuelve a pedir.'
+                        : 'Abierta hasta cubrir la cantidad total. No se renueva.'}">
+                Abierta hasta cubrir la cantidad total. No se renueva.
               </span>
 
             </span>
@@ -124,7 +130,9 @@
           <!-- DESCRIPCIÓN -->
 
           <p class="entidad_necesidad_descripcion"
-             th:text="${necesidad.descripcion}">
+             th:text="${necesidad.esExtraordinaria
+                 ? 'Motivo: ' + necesidad.descripcion
+                 : necesidad.descripcion}">
 
             Descripción de la necesidad.
 
@@ -156,12 +164,12 @@
                 <!-- CANTIDADES REALES -->
 
                 <span class="barra_progreso_valor"
-                      th:text="|${bien.cantidadCubierta != null
-                          ? bien.cantidadCubierta : 0} de ${bien.cantidadSolicitada != null
-                          ? bien.cantidadSolicitada : 0}|">
-
-                  0 de 0
-
+                      th:text="|${bien.cantidadCubierta != null ? bien.cantidadCubierta : 0}
+                      de ${bien.cantidadSolicitada != null ? bien.cantidadSolicitada : 0}
+                      ${bien.bienSolicitado != null and
+                      bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'}·
+                      ${bien.porcentajeCobertura} %|">
+                  0 de 0 unidades · 0 %
                 </span>
 
               </div>
@@ -192,16 +200,21 @@
 
               </p>
 
+              <p class="entidad_necesidad_nota"
+                 th:if="${!necesidad.esExtraordinaria and necesidad.proximaRenovacion != null}"
+                 th:text="|El ${#temporals.format(necesidad.proximaRenovacion, 'dd/MM')} la cobertura vuelve a 0 y se piden nuevamente ${bien.cantidadSolicitada} ${bien.bienSolicitado != null and bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'}.|">
+              </p>
+
 
               <!-- BIEN CUBIERTO -->
 
               <p class="entidad_necesidad_nota entidad_necesidad_nota_cubierta"
                  th:if="${bien.cantidadSolicitada != null
                      and bien.cantidadCubierta != null
-                     and bien.cantidadCubierta >= bien.cantidadSolicitada}">
-
-                ✓ Cantidad solicitada cubierta.
-
+                     and bien.cantidadCubierta >= bien.cantidadSolicitada}"
+                 th:text="${necesidad.esExtraordinaria
+                     ? '✓ Cantidad cubierta. La necesidad queda cerrada.'
+                     : '✓ Cubierta para este período.'}">
               </p>
 
             </div>
