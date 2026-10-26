@@ -1,13 +1,15 @@
 package ar.edu.utn.frba.dds.webclient.services.admin;
 
+import ar.edu.utn.frba.dds.webclient.dto.PaginaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienADonarDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.BienDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.CategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DocumentoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionNuevaDTO;
-import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteResumenDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.SubcategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.BienNuevoForm;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.BusquedaDonantesVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteOpcionVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
@@ -36,11 +38,20 @@ public class DonacionNuevaAdminService {
 
     private final DonacionesApiService donacionesApiService;
 
-    public List<DonanteOpcionVista> donantes() {
-        return donacionesApiService.obtenerDonantes().stream()
-                .map(donante -> new DonanteOpcionVista(donante.getId(), textoDonante(donante)))
-                .sorted(Comparator.comparing(DonanteOpcionVista::getTexto, String.CASE_INSENSITIVE_ORDER))
-                .toList();
+    public BusquedaDonantesVista buscarDonantes(String buscar, int pagina) {
+        String texto = buscar == null ? null : buscar.trim();
+        PaginaDTO<DonanteResumenDTO> resultado = donacionesApiService.buscarDonantes(texto, Math.max(pagina, 0));
+        return new BusquedaDonantesVista(texto,
+                resultado.getContenido().stream().map(this::opcion).toList(),
+                resultado.getPagina(),
+                resultado.getTotalPaginas(),
+                resultado.getTotalElementos());
+    }
+
+    public Optional<DonanteOpcionVista> donante(UUID id) {
+        return donacionesApiService.obtenerDonantesPorIds(List.of(id)).stream()
+                .findFirst()
+                .map(this::opcion);
     }
 
     public List<CategoriaDTO> categorias() {
@@ -143,13 +154,15 @@ public class DonacionNuevaAdminService {
         return item;
     }
 
-    private String textoDonante(DonanteDTO donante) {
+    private DonanteOpcionVista opcion(DonanteResumenDTO donante) {
         String nombre = Objects.requireNonNullElse(donante.getRazonSocial(),
                 Objects.requireNonNullElse(donante.getNombre(), "Donante sin nombre"));
-        return Objects.requireNonNullElse(donante.getDocumentos(), List.<DocumentoDTO>of()).stream()
-                .findFirst()
-                .map(documento -> nombre + " — " + documento.getTipo() + " " + documento.getNumero())
-                .orElse(nombre);
+        String tipo = "JURIDICO".equals(donante.getTipo()) ? "Organización" : "Persona";
+        DocumentoDTO documento = donante.getDocumento();
+        String detalle = documento == null
+                ? tipo
+                : documento.getTipo() + " " + documento.getNumero() + " · " + tipo;
+        return new DonanteOpcionVista(donante.getId(), nombre, detalle);
     }
 
     private static UUID uuid(String valor) {

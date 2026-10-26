@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Service
@@ -38,7 +39,7 @@ public class DonanteNuevoAdminService {
 
     private final DonacionesApiService donacionesApiService;
 
-    public void registrar(DonanteNuevoForm form) {
+    public UUID registrar(DonanteNuevoForm form) {
         boolean humana = !"juridica".equals(form.getTipoPersona());
         Map<String, String> errores = new LinkedHashMap<>();
 
@@ -55,7 +56,7 @@ public class DonanteNuevoAdminService {
         }
 
         try {
-            donacionesApiService.registrarDonanteConCuenta(humana ? humana(form) : juridica(form));
+            return donacionesApiService.registrarDonanteConCuenta(humana ? humana(form) : juridica(form)).getId();
         } catch (ServicioException e) {
             if (e.getCause() instanceof WebClientResponseException.Conflict) {
                 throw new ValidacionException(Map.of("correo",

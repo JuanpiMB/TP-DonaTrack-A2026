@@ -27,7 +27,7 @@ public class RankingAdminController {
     } catch (ServicioException e) {
       model.addAttribute("mensaje", "No pudimos cargar el ranking");
       model.addAttribute("detalleMensaje",
-          "El servicio de incentivos no está respondiendo. Probá de nuevo en unos minutos.");
+          "Algún servicio no está respondiendo. Probá de nuevo en unos minutos.");
       model.addAttribute("tipoMensaje", "error");
     }
     return "administrador/ranking";

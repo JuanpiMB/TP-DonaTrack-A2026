@@ -1,17 +1,25 @@
 
 package ar.edu.utn.frba.dds.webclient.services.api;
 
+import ar.edu.utn.frba.dds.webclient.dto.PaginaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.*;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.util.UriComponentsBuilder;
 
 @Service
 public class DonacionesApiService {
+
+  private static final int DONANTES_POR_PEDIDO = 50;
 
   private final WebApiCallerService webApiCallerService;
   private final String donacionesServiceUrl;
@@ -169,8 +177,28 @@ public class DonacionesApiService {
       donacionesServiceUrl + "/donantes/" + idDonante + "/donaciones", DonacionDonanteDTO.class);
   }
 
-  public List<DonanteDTO> obtenerDonantes() {
-    return webApiCallerService.getList(donacionesServiceUrl + "/donantes", DonanteDTO.class);
+  public PaginaDTO<DonanteResumenDTO> buscarDonantes(String buscar, int pagina) {
+    String url = UriComponentsBuilder.fromUriString(donacionesServiceUrl + "/donantes")
+        .queryParam("buscar", "{buscar}")
+        .queryParam("pagina", "{pagina}")
+        .encode()
+        .buildAndExpand(Objects.requireNonNullElse(buscar, ""), pagina)
+        .toUriString();
+    return webApiCallerService.getPagina(url, DonanteResumenDTO.class);
+  }
+
+  public List<DonanteResumenDTO> obtenerDonantesPorIds(Collection<UUID> ids) {
+    List<UUID> distintos = ids.stream().distinct().toList();
+    List<DonanteResumenDTO> donantes = new ArrayList<>();
+    for (int desde = 0; desde < distintos.size(); desde += DONANTES_POR_PEDIDO) {
+      List<UUID> tanda = distintos.subList(desde, Math.min(desde + DONANTES_POR_PEDIDO, distintos.size()));
+      String url = UriComponentsBuilder.fromUriString(donacionesServiceUrl + "/donantes")
+          .queryParam("ids", tanda.stream().map(UUID::toString).collect(Collectors.joining(",")))
+          .queryParam("tamanio", tanda.size())
+          .toUriString();
+      donantes.addAll(webApiCallerService.getPagina(url, DonanteResumenDTO.class).getContenido());
+    }
+    return donantes;
   }
 
   // Alta hecha por el administrador: donaciones le crea la cuenta y le manda la clave temporal
