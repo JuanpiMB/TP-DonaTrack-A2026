@@ -6,8 +6,6 @@
 
 <th:block th:fragment="contenido">
 
-  <!-- ENCABEZADO -->
-
   <div class="entidad_pagina_encabezado">
 
     <div class="entidad_pagina_presentacion">
@@ -23,7 +21,8 @@
 
     </div>
 
-    <a class="boton boton_primario entidad_pagina_accion"
+    <a class="boton boton_primario boton_compacto entidad_pagina_accion"
+       th:if="${!#lists.isEmpty(necesidades)}"
        th:href="@{/entidad/necesidades/nueva}">
       Publicar necesidad
     </a>
@@ -31,44 +30,114 @@
   </div>
 
 
-  <!-- LISTADO DE NECESIDADES -->
+  <div class="banner banner_error" role="alert"
+       th:if="${mensaje != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus necesidades</p>
+    </div>
+  </div>
+
 
   <section class="panel_seccion"
-           aria-labelledby="titulo_necesidades">
+           aria-labelledby="titulo_vacio"
+           th:if="${#lists.isEmpty(necesidades) and mensaje == null}">
 
-    <div class="entidad_seccion_encabezado">
+    <div class="estado_vacio entidad_necesidades_vacio">
 
-      <h2 class="panel_seccion_titulo"
-          id="titulo_necesidades">
-        Necesidades registradas
+      <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+        <path d="M9 3h6v4H9z"/>
+        <path d="M9 12h6"/>
+        <path d="M9 16h4"/>
+      </svg>
+
+      <h2 class="estado_vacio_titulo" id="titulo_vacio">
+        Todavía no publicaste necesidades
       </h2>
 
-      <p class="entidad_seccion_conteo"
-         th:text="|${#lists.size(necesidades)} registradas|">
-        0 registradas
-      </p>
+      <div class="entidad_necesidades_tipos">
+
+        <article class="entidad_necesidades_tipo">
+          <h3 class="entidad_necesidades_tipo_titulo">Recurrente</h3>
+          <p class="entidad_necesidades_tipo_texto">
+            Consumo habitual de tu organización, por ejemplo 100 paquetes de fideos por semana.
+          </p>
+          <a class="boton boton_primario boton_compacto"
+             th:href="@{/entidad/necesidades/nueva(tipo='recurrente')}">
+            Publicar recurrente
+          </a>
+        </article>
+
+        <article class="entidad_necesidades_tipo">
+          <h3 class="entidad_necesidades_tipo_titulo">Extraordinaria</h3>
+          <p class="entidad_necesidades_tipo_texto">
+            Situación puntual o de emergencia, por ejemplo reponer 30 sillas tras una inundación.
+          </p>
+          <a class="boton boton_primario boton_compacto"
+             th:href="@{/entidad/necesidades/nueva(tipo='extraordinaria')}">
+            Publicar extraordinaria
+          </a>
+        </article>
+
+      </div>
 
     </div>
 
-
-    <!-- SIN NECESIDADES -->
-
-    <p th:if="${#lists.isEmpty(necesidades) and mensaje == null}"
-       class="entidad_necesidad_descripcion">
-
-      Todavía no registraste necesidades materiales.
-      Podés publicar una desde el botón
-      "Publicar necesidad".
-
-    </p>
+  </section>
 
 
-    <!-- NECESIDADES REALES -->
+  <section class="panel_seccion entidad_necesidades_panel"
+           aria-labelledby="titulo_necesidades"
+           th:if="${!#lists.isEmpty(necesidades)}">
 
-    <ul class="entidad_necesidades_lista"
-        th:if="${!#lists.isEmpty(necesidades)}">
+    <h2 class="panel_seccion_titulo" id="titulo_necesidades">
+      Necesidades registradas
+    </h2>
 
-      <li th:each="necesidad : ${necesidades}">
+    <ul class="metrica_lista entidad_necesidades_metricas">
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${#lists.size(necesidades)}">0</p>
+        <p class="metrica_rotulo">Activas</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${totalRecurrentes}">0</p>
+        <p class="metrica_rotulo">Recurrentes</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${totalExtraordinarias}">0</p>
+        <p class="metrica_rotulo">Extraordinarias</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="|${porcentajeCubierto}%|">0%</p>
+        <p class="metrica_rotulo">Cubierto</p>
+      </li>
+
+    </ul>
+
+    <div class="entidad_necesidades_filtros" role="radiogroup" aria-label="Filtrar por tipo">
+
+      <input class="entidad_necesidades_filtro_radio" type="radio"
+             name="filtro_tipo" id="filtro_todas" checked>
+      <label class="filtros_rapido" for="filtro_todas">Todas</label>
+
+      <input class="entidad_necesidades_filtro_radio" type="radio"
+             name="filtro_tipo" id="filtro_recurrente">
+      <label class="filtros_rapido" for="filtro_recurrente">Recurrentes</label>
+
+      <input class="entidad_necesidades_filtro_radio" type="radio"
+             name="filtro_tipo" id="filtro_extraordinaria">
+      <label class="filtros_rapido" for="filtro_extraordinaria">Extraordinarias</label>
+
+    </div>
+
+    <ul class="entidad_necesidades_lista">
+
+      <li th:each="necesidad : ${necesidades}"
+          th:attr="data-tipo=${necesidad.esExtraordinaria ? 'extraordinaria' : 'recurrente'}">
 
         <article class="entidad_necesidad_card">
 

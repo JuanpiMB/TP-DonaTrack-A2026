@@ -6,7 +6,6 @@
 <th:block th:fragment="contenido">
 
     <h1 class="panel_titulo">Administrar camiones</h1>
-    <p class="panel_bajada">Administrá los vehículos disponibles para las entregas diarias.</p>
 
     <ul class="camion_lista" th:if="${camiones != null and !camiones.isEmpty()}">
         <li class="camion_tarjeta" th:each="camion : ${camiones}">
@@ -33,8 +32,8 @@
             </dl>
 
             <div class="camion_acciones">
-                <a th:href="|#modal-editar-${camion.idCamion}|" class="boton boton_secundario">Editar</a>
-                <a th:href="|#modal-baja-${camion.idCamion}|" class="boton boton_secundario admin_boton_peligro">Eliminar</a>
+                <a th:href="|#modal-editar-${camion.idCamion}|" class="boton boton_secundario boton_compacto">Editar</a>
+                <a th:href="|#modal-baja-${camion.idCamion}|" class="boton boton_secundario boton_compacto admin_boton_peligro">Eliminar</a>
             </div>
         </li>
     </ul>

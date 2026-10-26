@@ -93,3 +93,10 @@
         border-color: var(--color-error);
     }
 }
+
+@media (min-width: 48em) {
+    .campo_texto_control:not(textarea) {
+        min-height: 42px;
+        font-size: var(--texto-sm);
+    }
+}

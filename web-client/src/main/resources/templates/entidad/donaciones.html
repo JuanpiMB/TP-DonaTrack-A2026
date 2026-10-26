@@ -79,7 +79,7 @@
         <!-- CANTIDAD REAL DE ASIGNACIONES -->
 
         <p class="entidad_donaciones_conteo"
-           th:if="${totalDonacionesAsignadas != null}"
+           th:if="${totalDonacionesAsignadas != null and totalDonacionesAsignadas > 0}"
            th:text="|${totalDonacionesAsignadas} donaciones asignadas|">
             0 donaciones asignadas
         </p>

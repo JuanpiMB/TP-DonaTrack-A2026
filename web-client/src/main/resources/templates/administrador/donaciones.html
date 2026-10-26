@@ -44,11 +44,11 @@
                 <div class="donacion_acciones">
                     <form method="post"
                           th:action="@{/admin/donaciones/pendientes/{id}/rechazar(id=${pendiente.id})}">
-                        <button type="submit" class="boton boton_secundario admin_boton_peligro">Rechazar</button>
+                        <button type="submit" class="boton boton_secundario boton_compacto admin_boton_peligro">Rechazar</button>
                     </form>
                     <form method="post"
                           th:action="@{/admin/donaciones/pendientes/{id}/aceptar(id=${pendiente.id})}">
-                        <button type="submit" class="boton boton_primario">Recibida en depósito</button>
+                        <button type="submit" class="boton boton_primario boton_compacto">Recibida en depósito</button>
                     </form>
                 </div>
             </li>
@@ -103,7 +103,7 @@
                         </select>
                     </div>
                     <div class="donacion_acciones">
-                        <button type="submit" class="boton boton_primario">Asignar entidad</button>
+                        <button type="submit" class="boton boton_primario boton_compacto">Asignar entidad</button>
                     </div>
                 </form>
 
@@ -137,7 +137,7 @@
                            th:id="|motivo_${tarjeta.idResultante}|">
                 </div>
                 <div class="donacion_acciones">
-                    <button type="submit" class="boton boton_secundario">Cambiar estado</button>
+                    <button type="submit" class="boton boton_secundario boton_compacto">Cambiar estado</button>
                 </div>
             </form>
         </li>

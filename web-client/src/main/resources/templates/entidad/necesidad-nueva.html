@@ -21,11 +21,6 @@
       Publicar una necesidad
     </h1>
 
-    <p class="panel_bajada">
-      Indicá qué necesita tu organización para que
-      DonaTrack pueda considerarlo al asignar nuevas donaciones.
-    </p>
-
   </div>
 
   <!-- ERROR DEVUELTO POR EL CONTROLADOR -->
@@ -399,13 +394,14 @@
              id="tipo_recurrente"
              name="tipoNecesidad"
              value="RECURRENTE"
-             checked>
+             th:checked="${tipoInicial != 'EXTRAORDINARIA'}">
 
       <input class="entidad_form_radio"
              type="radio"
              id="tipo_extraordinaria"
              name="tipoNecesidad"
-             value="EXTRAORDINARIA">
+             value="EXTRAORDINARIA"
+             th:checked="${tipoInicial == 'EXTRAORDINARIA'}">
 
       <div class="selector_tipo">
 
@@ -424,19 +420,6 @@
       <!-- RECURRENTE -->
 
       <div class="entidad_tipo_info entidad_tipo_info_recurrente">
-
-        <div class="entidad_tipo_descripcion">
-
-          <p class="entidad_tipo_titulo">
-            Necesidad recurrente
-          </p>
-
-          <p class="entidad_tipo_texto">
-            Usala para bienes que la organización
-            necesita periódicamente.
-          </p>
-
-        </div>
 
         <div class="campo_select entidad_tipo_campo">
 
@@ -480,53 +463,18 @@
 
       </div>
 
-      <!-- EXTRAORDINARIA -->
-
-      <div class="entidad_tipo_info entidad_tipo_info_extraordinaria">
-
-        <div class="entidad_tipo_descripcion">
-
-          <p class="entidad_tipo_titulo">
-            Necesidad extraordinaria
-          </p>
-
-          <p class="entidad_tipo_texto">
-            Usala para una necesidad puntual o excepcional.
-            La cantidad solicitada puede cubrirse mediante
-            varias donaciones parciales.
-          </p>
-
-        </div>
-
-      </div>
-
     </fieldset>
-
-    <!-- RESUMEN -->
-
-    <div class="entidad_form_resumen">
-
-      <p class="entidad_form_resumen_titulo">
-        Antes de publicar
-      </p>
-
-      <p class="entidad_form_resumen_texto">
-        Revisá la subcategoría, cantidad, características
-        del bien y tipo de necesidad antes de continuar.
-      </p>
-
-    </div>
 
     <!-- BOTONES -->
 
     <div class="entidad_form_acciones">
 
-      <a class="boton boton_secundario"
+      <a class="boton boton_secundario boton_compacto"
          th:href="@{/entidad/necesidades}">
         Cancelar
       </a>
 
-      <button class="boton boton_primario"
+      <button class="boton boton_primario boton_compacto"
               type="submit"
               th:disabled="${categorias == null or #lists.isEmpty(categorias)}">
         Publicar necesidad
