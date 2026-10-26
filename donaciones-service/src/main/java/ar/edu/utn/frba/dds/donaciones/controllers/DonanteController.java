@@ -1,6 +1,8 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.dto.DonanteResumenDTO;
+import ar.edu.utn.frba.dds.donaciones.dto.PaginaDTO;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
@@ -29,8 +31,11 @@ public class DonanteController {
   }
 
   @GetMapping
-  public ResponseEntity<?> obtenerDonantes() {
-    List<Donante> donantes = donanteService.obtenerDonantes();
+  public ResponseEntity<?> obtenerDonantes(@RequestParam(required = false) String buscar,
+                                           @RequestParam(required = false) List<UUID> ids,
+                                           @RequestParam(defaultValue = "0") int pagina,
+                                           @RequestParam(defaultValue = "20") int tamanio) {
+    PaginaDTO<DonanteResumenDTO> donantes = donanteService.buscarDonantes(buscar, ids, pagina, tamanio);
     return ResponseEntity.ok(Map.of("status", "success", "data", donantes));
   }
 
