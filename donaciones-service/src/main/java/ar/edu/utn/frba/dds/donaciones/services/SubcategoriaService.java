@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Categoria;
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
+import ar.edu.utn.frba.dds.donaciones.exceptions.SolicitudInvalidaException;
 import ar.edu.utn.frba.dds.donaciones.repositories.CategoriaRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.SubcategoriaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.SubcategoriaRequest;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -32,6 +34,32 @@ public class SubcategoriaService {
     public Subcategoria obtenerPorId(UUID idSubcategoria) {
         return subcategoriaRepository.findById(idSubcategoria)
                 .orElseThrow(() -> new EntityNotFoundException("Subcategoría no encontrada con ID: " + idSubcategoria));
+    }
+
+    public Subcategoria resolverReferencia(Subcategoria referencia, String campo) {
+        if (referencia == null) {
+            throw new SolicitudInvalidaException(Map.of(campo, "La subcategoría es obligatoria"));
+        }
+        Subcategoria persistida;
+        if (referencia.getId_subcategoria() != null) {
+            persistida = subcategoriaRepository.findById(referencia.getId_subcategoria())
+                    .orElseThrow(() -> new SolicitudInvalidaException(
+                            Map.of(campo, "La subcategoría indicada no existe")));
+            if (referencia.getNombre() != null && !referencia.getNombre().isBlank()
+                    && !persistida.getNombre().equals(referencia.getNombre().trim())) {
+                throw new SolicitudInvalidaException(
+                        Map.of(campo, "El nombre y el identificador de subcategoría no coinciden"));
+            }
+        } else {
+            if (referencia.getNombre() == null || referencia.getNombre().isBlank()) {
+                throw new SolicitudInvalidaException(
+                        Map.of(campo, "La subcategoría debe indicar un identificador o nombre"));
+            }
+            persistida = subcategoriaRepository.findByNombre(referencia.getNombre().trim())
+                    .orElseThrow(() -> new SolicitudInvalidaException(
+                            Map.of(campo, "La subcategoría indicada no existe")));
+        }
+        return persistida;
     }
 
     public Subcategoria crear(UUID idCategoria, SubcategoriaRequest request) {

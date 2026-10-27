@@ -4,7 +4,6 @@ import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.Bien;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienADonar;
 import ar.edu.utn.frba.dds.donaciones.domain.bienes.BienPendiente;
-import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionPendiente;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
@@ -12,7 +11,6 @@ import ar.edu.utn.frba.dds.donaciones.dto.DonacionPendienteDTO;
 import ar.edu.utn.frba.dds.donaciones.dto.DonacionPendienteDTO.BienPendienteDTO;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonacionPendienteRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
-import ar.edu.utn.frba.dds.donaciones.repositories.SubcategoriaRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.DonacionRequest;
 
 import jakarta.transaction.Transactional;
@@ -28,13 +26,17 @@ import java.util.UUID;
 public class DonacionPendienteService {
 	private final DonacionPendienteRepository donacionPendienteRepository;
 	private final DonanteRepository donanteRepository;
-	private final SubcategoriaRepository subcategoriaRepository;
+	private final SubcategoriaService subcategoriaService;
 	private final DonacionService donacionService;
 
-	public DonacionPendienteService(DonacionPendienteRepository donacionPendienteRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, DonacionService donacionService){
+	public DonacionPendienteService(
+			DonacionPendienteRepository donacionPendienteRepository,
+			DonanteRepository donanteRepository,
+			SubcategoriaService subcategoriaService,
+			DonacionService donacionService) {
 		this.donacionPendienteRepository = donacionPendienteRepository;
 		this.donanteRepository = donanteRepository;
-		this.subcategoriaRepository = subcategoriaRepository;
+		this.subcategoriaService = subcategoriaService;
 		this.donacionService = donacionService;
 	}
 
@@ -46,8 +48,8 @@ public class DonacionPendienteService {
 						HttpStatus.NOT_FOUND, "El donante no fue encontrado"));
 
 		List<BienPendiente> bienes = new ArrayList<>();
-		for (BienADonar item : request.getItems()) {
-			bienes.add(aBienPendiente(item));
+		for (int i = 0; i < request.getItems().size(); i++) {
+			bienes.add(aBienPendiente(request.getItems().get(i), i));
 		}
 
 		DonacionPendiente pendiente = new DonacionPendiente(donante, request.descripcionGeneral(), bienes);
@@ -94,15 +96,10 @@ public class DonacionPendienteService {
 						HttpStatus.NOT_FOUND, "La donación pendiente no fue encontrada"));
 	}
 
-	private BienPendiente aBienPendiente(BienADonar item) {
+	private BienPendiente aBienPendiente(BienADonar item, int indice) {
 		Bien bien = item.getBien();
-		if (bien == null || bien.getSubcategoria() == null) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cada bien debe tener una subcategoría");
-		}
-		Subcategoria subcategoria = subcategoriaRepository.findByNombre(bien.getSubcategoria().getNombre())
-				.orElseThrow(() -> new ResponseStatusException(
-						HttpStatus.BAD_REQUEST, "La subcategoría no existe"));
-		bien.setSubcategoria(subcategoria);
+		bien.setSubcategoria(subcategoriaService.resolverReferencia(
+				bien.getSubcategoria(), "items[" + indice + "].bien.subcategoria"));
 		return new BienPendiente(item);
 	}
 
