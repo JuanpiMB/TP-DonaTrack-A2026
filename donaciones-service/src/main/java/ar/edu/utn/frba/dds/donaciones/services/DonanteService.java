@@ -2,12 +2,15 @@ package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.dto.DonanteResumenDTO;
+import ar.edu.utn.frba.dds.donaciones.dto.PaginaDTO;
 import ar.edu.utn.frba.dds.donaciones.events.DonanteRegistradoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteHumanoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteJuridicoRequest;
@@ -15,6 +18,9 @@ import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,6 +28,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class DonanteService {
+
+  private static final int TAMANIO_MAXIMO = 50;
+  private static final Pattern PARECE_DOCUMENTO = Pattern.compile("[\\d.\\-\\s]+");
 
   private final DonanteRepository donanteRepository;
   private final ApplicationEventPublisher publisherDonante;
@@ -38,8 +47,29 @@ public class DonanteService {
     this.diasInactividad = diasInactividad;
   }
 
-  public List<Donante> obtenerDonantes() {
-    return donanteRepository.findAll();
+  public PaginaDTO<DonanteResumenDTO> buscarDonantes(String buscar, List<UUID> ids,
+                                                     int pagina, int tamanio) {
+    validarBusqueda(buscar, ids, pagina, tamanio);
+    Pageable paginado = PageRequest.of(pagina, tamanio);
+
+    Page<Donante> donantes;
+    if (ids != null) {
+      donantes = ids.isEmpty() ? Page.empty(paginado) : donanteRepository.buscarPorIds(ids, paginado);
+    } else if (buscar != null && !buscar.isBlank()) {
+      String texto = buscar.trim();
+      String digitos = texto.replaceAll("\\D", "");
+      boolean esDocumento = PARECE_DOCUMENTO.matcher(texto).matches() && !digitos.isEmpty();
+      donantes = donanteRepository.buscarPorNombreODocumento(texto, esDocumento ? digitos : null, paginado);
+    } else {
+      donantes = donanteRepository.listarPorNombre(paginado);
+    }
+
+    return new PaginaDTO<>(
+        donantes.getContent().stream().map(this::resumen).toList(),
+        donantes.getNumber(),
+        donantes.getSize(),
+        donantes.getTotalElements(),
+        donantes.getTotalPages());
   }
 
   @Transactional
@@ -118,6 +148,32 @@ public class DonanteService {
         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
       }
     }
+
+  private void validarBusqueda(String buscar, List<UUID> ids, int pagina, int tamanio) {
+    if (pagina < 0) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La página no puede ser negativa");
+    }
+    if (tamanio < 1 || tamanio > TAMANIO_MAXIMO) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+          "El tamaño de página tiene que estar entre 1 y " + TAMANIO_MAXIMO);
+    }
+    if (ids != null && buscar != null && !buscar.isBlank()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Se busca por texto o por ids, no las dos cosas");
+    }
+    if (ids != null && ids.size() > TAMANIO_MAXIMO) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+          "Se pueden pedir hasta " + TAMANIO_MAXIMO + " ids por vez");
+    }
+  }
+
+  private DonanteResumenDTO resumen(Donante donante) {
+    return new DonanteResumenDTO(
+        donante.getId(),
+        donante.getTipo(),
+        donante.getNombre(),
+        donante.getRazonSocial(),
+        donante.getDocumentos().stream().findFirst().orElse(null));
+  }
 
   private void validarDonanteBody(DonanteRequest request) {
     if (request == null) {

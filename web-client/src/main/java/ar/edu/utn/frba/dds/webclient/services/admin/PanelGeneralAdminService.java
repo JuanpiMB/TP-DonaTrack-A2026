@@ -42,11 +42,15 @@ public class PanelGeneralAdminService {
             return List.of();
         }
 
-        Map<UUID, String> nombrePorDonante = rankingAdminService.nombresPorDonante();
-
-        return ranking.get().getEntradas().stream()
+        List<EntradaRankingDTO> podio = ranking.get().getEntradas().stream()
                 .sorted(Comparator.comparingInt(EntradaRankingDTO::getPosicion))
                 .limit(CANTIDAD_TOP_DONANTES)
+                .toList();
+        Map<UUID, String> nombrePorDonante = rankingAdminService.nombresPorDonante(podio.stream()
+                .map(EntradaRankingDTO::getDonanteId)
+                .toList());
+
+        return podio.stream()
                 .map(entrada -> new TopDonanteVista(
                         nombrePorDonante.getOrDefault(entrada.getDonanteId(), "Donante sin nombre"),
                         rankingAdminService.misiones(entrada.getCantidadMisionesCumplidas())))

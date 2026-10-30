@@ -1,11 +1,13 @@
 package ar.edu.utn.frba.dds.webclient.services.internal;
 
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
+import ar.edu.utn.frba.dds.webclient.dto.PaginaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.RecursoNoEncontradoException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.SesionVencidaException;
 import jakarta.servlet.http.HttpSession;
+import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -65,6 +67,19 @@ public class WebApiCallerService {
         .block()));
 
     return lista != null ? lista : List.of();
+  }
+
+  public <T> PaginaDTO<T> getPagina(String url, Class<T> tipo) {
+    ParameterizedTypeReference<ApiRespuesta<PaginaDTO<T>>> tipoRespuesta =
+        respuestaDe(ResolvableType.forClassWithGenerics(PaginaDTO.class, tipo));
+
+    return datos(ejecutar(url, token -> webClient
+        .get()
+        .uri(URI.create(url))
+        .header("Authorization", "Bearer " + token)
+        .retrieve()
+        .bodyToMono(tipoRespuesta)
+        .block()));
   }
 
   public <T> Optional<T> getOpcional(String url, Class<T> tipo) {

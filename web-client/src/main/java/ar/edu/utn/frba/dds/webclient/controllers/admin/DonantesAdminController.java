@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonanteNuevoAdminService;
 import java.util.Map;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -42,10 +43,11 @@ public class DonantesAdminController {
   public String registrarDonante(@ModelAttribute("form") DonanteNuevoForm form,
                                  RedirectAttributes redirect) {
     try {
-      donanteNuevoAdminService.registrar(form);
+      UUID idDonante = donanteNuevoAdminService.registrar(form);
       avisar(redirect, "Donante registrado",
           "Le enviamos un correo con su contraseña temporal para ingresar. Ya podés cargarle una donación.",
           "exito");
+      redirect.addAttribute("donante", idDonante);
       return "redirect:/admin/donaciones/nueva";
     } catch (ValidacionException e) {
       redirect.addFlashAttribute("form", form);

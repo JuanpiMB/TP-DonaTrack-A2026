@@ -6,7 +6,7 @@
 <th:block th:fragment="contenido">
 
     <h1 class="panel_titulo">Registrar donación recibida</h1>
-    <p class="panel_bajada">Cargá todos los bienes en una sola vez. El sistema los segmentará automáticamente por subcategoría.</p>
+    <p class="panel_bajada">Paso 2 de 2 · Cargá todos los bienes en una sola vez. El sistema los segmentará automáticamente por subcategoría.</p>
 
     <form class="registro_form" th:action="@{/admin/donaciones/nueva}" method="post" novalidate>
 
@@ -14,24 +14,16 @@
             <legend class="registro_bloque_titulo">Datos generales</legend>
 
             <div class="registro_grilla">
-                <div class="campo_select registro_grilla_completa">
-                    <label class="campo_select_etiqueta" for="donante">
-                        Persona donante <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                    </label>
-                    <select class="campo_select_control" id="donante" name="donanteId"
-                            required aria-required="true" aria-describedby="donante_ayuda donante_error"
-                            th:aria-invalid="${errores['donanteId'] != null} ? 'true'">
-                        <option value="">Buscá y seleccioná al donante…</option>
-                        <option th:each="donante : ${donantes}"
-                                th:value="${donante.id}"
-                                th:selected="${form.donanteId == donante.id.toString()}"
-                                th:text="${donante.texto}">Ana Pérez — DNI 12345678</option>
-                    </select>
-                    <p class="campo_texto_ayuda" id="donante_ayuda">
-                        ¿No está en la lista? <a th:href="@{/admin/donantes/nuevo}">Registralo primero</a>.
-                    </p>
-                    <p class="mensaje_error" id="donante_error" th:if="${errores['donanteId'] != null}"
-                       th:text="${errores['donanteId']}">Elegí una opción de la lista.</p>
+                <div class="donante_elegido registro_grilla_completa">
+                    <div class="donante_elegido_datos">
+                        <p class="campo_texto_etiqueta">Persona donante</p>
+                        <p class="donante_elegido_nombre" th:text="${donante.nombre}">Ana Pérez</p>
+                        <p class="campo_texto_ayuda" th:text="${donante.detalle}">DNI 22367781 · Persona</p>
+                        <p class="mensaje_error" th:if="${errores['donanteId'] != null}"
+                           th:text="${errores['donanteId']}">Elegí una opción de la lista.</p>
+                    </div>
+                    <a class="boton boton_secundario boton_compacto" th:href="@{/admin/donaciones/nueva}">Cambiar donante</a>
+                    <input type="hidden" name="donanteId" th:value="${donante.id}">
                 </div>
 
                 <div class="campo_texto registro_grilla_completa">
@@ -70,8 +62,8 @@
         <div class="registro_acciones">
             <p class="campo_texto_ayuda">Los campos con * son obligatorios.</p>
             <div class="modal_acciones">
-                <a th:href="@{/admin}" class="boton boton_secundario">Cancelar</a>
-                <button class="boton boton_primario" type="submit">Registrar donación</button>
+                <a th:href="@{/admin}" class="boton boton_secundario boton_compacto">Cancelar</a>
+                <button class="boton boton_primario boton_compacto" type="submit">Registrar donación</button>
             </div>
         </div>
 

@@ -8,5 +8,6 @@ import lombok.Data;
 @AllArgsConstructor
 public class DonanteOpcionVista {
     private UUID id;
-    private String texto;
+    private String nombre;
+    private String detalle;
 }

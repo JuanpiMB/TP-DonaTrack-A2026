@@ -1,7 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.services.admin;
 
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.EntradaRankingDTO;
-import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteResumenDTO;
 import ar.edu.utn.frba.dds.webclient.dto.incentivos.RankingMensualDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.ranking.EntradaRankingVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.ranking.PeriodoRankingVista;
@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Month;
 import java.time.format.TextStyle;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -58,9 +59,9 @@ public class RankingAdminService {
                 entradas.stream().limit(CANTIDAD_BARRAS).toList());
     }
 
-    public Map<UUID, String> nombresPorDonante() {
-        return donacionesApiService.obtenerDonantes().stream()
-                .collect(Collectors.toMap(DonanteDTO::getId, this::nombreDonante, (uno, otro) -> uno));
+    public Map<UUID, String> nombresPorDonante(Collection<UUID> ids) {
+        return donacionesApiService.obtenerDonantesPorIds(ids).stream()
+                .collect(Collectors.toMap(DonanteResumenDTO::getId, this::nombreDonante, (uno, otro) -> uno));
     }
 
     public String misiones(int cantidad) {
@@ -72,7 +73,9 @@ public class RankingAdminService {
             return List.of();
         }
 
-        Map<UUID, String> nombres = nombresPorDonante();
+        Map<UUID, String> nombres = nombresPorDonante(ranking.getEntradas().stream()
+                .map(EntradaRankingDTO::getDonanteId)
+                .toList());
         int maximo = ranking.getEntradas().stream()
                 .mapToInt(EntradaRankingDTO::getCantidadMisionesCumplidas)
                 .max()
@@ -94,7 +97,7 @@ public class RankingAdminService {
         return Character.toUpperCase(mes.charAt(0)) + mes.substring(1) + " " + ranking.getAnio();
     }
 
-    private String nombreDonante(DonanteDTO donante) {
+    private String nombreDonante(DonanteResumenDTO donante) {
         return Objects.requireNonNullElse(donante.getRazonSocial(),
                 Objects.requireNonNullElse(donante.getNombre(), "Donante sin nombre"));
     }

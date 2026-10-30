@@ -1,12 +1,13 @@
 package ar.edu.utn.frba.dds.webclient.controllers.admin;
 
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteOpcionVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionNuevaAdminService;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionesAdminService;
-import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -109,7 +110,15 @@ public class DonacionesViewController {
     }
 
     @GetMapping("/donaciones/nueva")
-    public String donacionNueva(Model model) {
+    public String donacionNueva(@RequestParam(required = false) String donante,
+                                @RequestParam(required = false) String buscar,
+                                @RequestParam(defaultValue = "0") int pagina,
+                                Model model, RedirectAttributes redirect) {
+        if (donante == null) {
+            return elegirDonante(buscar, pagina, model);
+        }
+
+        UUID idDonante = uuid(donante);
         // Si volvemos de un POST con errores, el formulario y los errores llegan como flash
         if (!model.containsAttribute("form")) {
             model.addAttribute("form", new DonacionNuevaForm());
@@ -118,17 +127,33 @@ public class DonacionesViewController {
             model.addAttribute("errores", Map.of());
         }
         try {
-            model.addAttribute("donantes", donacionNuevaAdminService.donantes());
+            Optional<DonanteOpcionVista> elegido = idDonante == null
+                    ? Optional.empty()
+                    : donacionNuevaAdminService.donante(idDonante);
+            if (elegido.isEmpty()) {
+                avisar(redirect, "No encontramos a ese donante", "Buscalo de nuevo en la lista.", "error");
+                return "redirect:/admin/donaciones/nueva";
+            }
+            model.addAttribute("donante", elegido.get());
             model.addAttribute("categorias", donacionNuevaAdminService.categorias());
         } catch (ServicioException e) {
-            model.addAttribute("donantes", List.of());
-            model.addAttribute("categorias", List.of());
-            model.addAttribute("mensaje", "No pudimos cargar los donantes y las categorías");
+            avisar(redirect, "No pudimos cargar el donante y las categorías",
+                    "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.", "error");
+            return "redirect:/admin/donaciones/nueva";
+        }
+        return "administrador/donacion-nueva";
+    }
+
+    private String elegirDonante(String buscar, int pagina, Model model) {
+        try {
+            model.addAttribute("busqueda", donacionNuevaAdminService.buscarDonantes(buscar, pagina));
+        } catch (ServicioException e) {
+            model.addAttribute("mensaje", "No pudimos cargar los donantes");
             model.addAttribute("detalleMensaje",
                     "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.");
             model.addAttribute("tipoMensaje", "error");
         }
-        return "administrador/donacion-nueva";
+        return "administrador/donacion-elegir-donante";
     }
 
     @PostMapping("/donaciones/nueva")
@@ -151,6 +176,9 @@ public class DonacionesViewController {
                 default -> "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.";
             }, "error");
         }
+        if (form.getDonanteId() != null) {
+            redirect.addAttribute("donante", form.getDonanteId());
+        }
         return "redirect:/admin/donaciones/nueva";
     }
 
@@ -164,6 +192,14 @@ public class DonacionesViewController {
         return estadoHttp(e) == 404
                 ? "Esa donación ya no está pendiente. Recargá la página."
                 : "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.";
+    }
+
+    private static UUID uuid(String valor) {
+        try {
+            return UUID.fromString(valor.trim());
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     private static String primerError(ValidacionException e) {
