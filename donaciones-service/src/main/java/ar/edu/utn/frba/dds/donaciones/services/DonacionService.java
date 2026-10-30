@@ -39,15 +39,25 @@ public class DonacionService {
 	private final ApplicationEventPublisher eventPublisher;
 	private final DonacionRepository donacionRepository;
 	private final DonanteRepository donanteRepository;
-	private final SubcategoriaRepository subcategoriaRepository;
+	private final SubcategoriaService subcategoriaService;
+	private final ValidadorSolicitudes validadorSolicitudes;
 	private final DonacionResultanteRepository donacionResultanteRepository;
 	private final TransicionadorEstados transicionador;
 	private final PropuestaRepository propuestaRepository;
 
-	public DonacionService(DonacionRepository donacionRepository, DonanteRepository donanteRepository, SubcategoriaRepository subcategoriaRepository, ApplicationEventPublisher publisher, DonacionResultanteRepository donacionResultanteRepository, TransicionadorEstados transicionador, PropuestaRepository propuestaRepository){
+	public DonacionService(
+			DonacionRepository donacionRepository,
+			DonanteRepository donanteRepository,
+			SubcategoriaService subcategoriaService,
+			ApplicationEventPublisher publisher,
+			DonacionResultanteRepository donacionResultanteRepository,
+			TransicionadorEstados transicionador,
+			PropuestaRepository propuestaRepository,
+			ValidadorSolicitudes validadorSolicitudes) {
 		this.donacionRepository = donacionRepository;
-        this.donanteRepository = donanteRepository;
-		this.subcategoriaRepository = subcategoriaRepository;
+		this.donanteRepository = donanteRepository;
+		this.subcategoriaService = subcategoriaService;
+		this.validadorSolicitudes = validadorSolicitudes;
 		this.eventPublisher = publisher;
 		this.donacionResultanteRepository = donacionResultanteRepository;
 		this.transicionador = transicionador;
@@ -75,19 +85,12 @@ public class DonacionService {
 
 		Donacion donacion = new Donacion(donante, request.getItems());
 		donacion.setDescripcionGeneral(request.descripcionGeneral());
-		for (BienADonar item : donacion.getBienesDonados()) {
+		for (int i = 0; i < donacion.getBienesDonados().size(); i++) {
+			BienADonar item = donacion.getBienesDonados().get(i);
 			item.setDonacion(donacion);
-
 			Bien bien = item.getBien();
-			if (bien != null) {
-				if (bien.getSubcategoria() != null) {
-					Subcategoria subcat = subcategoriaRepository.findByNombre(bien.getSubcategoria().getNombre())
-							.orElseGet(() -> subcategoriaRepository.save(bien.getSubcategoria()));
-					bien.setSubcategoria(subcat);
-				}
-
-				item.setBien(bien);
-			}
+			bien.setSubcategoria(subcategoriaService.resolverReferencia(
+					bien.getSubcategoria(), "items[" + i + "].bien.subcategoria"));
 		}
 		Donacion donacionGuardada = donacionRepository.save(donacion);
 		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacion));
@@ -307,13 +310,7 @@ public class DonacionService {
 	   ---------------------------------------------------------------------------------------- */
 
 	public void validarDonacionBody(DonacionRequest donacion) {
-		if (donacion.getDonanteId() == null) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del donante debe ser mayor a cero");
-		}
-
-		if(donacion.getItems().size() <= 0 || donacion.getItems() == null){
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La cantidad de items a donar debe ser mayor a cero");
-		}
+		validadorSolicitudes.validarDonacion(donacion);
 	}
 
 	private void validarId(UUID id) {

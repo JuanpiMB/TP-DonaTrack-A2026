@@ -8,7 +8,6 @@ import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
 import ar.edu.utn.frba.dds.donaciones.requests.NecesidadRequest;
 
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 
 import java.time.LocalDate;
@@ -22,18 +21,21 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class NecesidadService {
 
-	private NecesidadRepository necesidadRepository;
-	private EntidadBeneficiariaService entidadBeneficiariaService;
-	private SubcategoriaService subcategoriaService;
+	private final NecesidadRepository necesidadRepository;
+	private final EntidadBeneficiariaService entidadBeneficiariaService;
+	private final SubcategoriaService subcategoriaService;
+	private final ValidadorSolicitudes validadorSolicitudes;
 
 	public NecesidadService(
 			NecesidadRepository necesidadRepository,
 			EntidadBeneficiariaService entidadBeneficiariaService,
-			SubcategoriaService subcategoriaService) {
+			SubcategoriaService subcategoriaService,
+			ValidadorSolicitudes validadorSolicitudes) {
 
 		this.necesidadRepository = necesidadRepository;
 		this.entidadBeneficiariaService = entidadBeneficiariaService;
 		this.subcategoriaService = subcategoriaService;
+		this.validadorSolicitudes = validadorSolicitudes;
 	}
 
 	@Transactional
@@ -74,54 +76,7 @@ public class NecesidadService {
 			);
 		}
 
-		// BUSCAR SUBCATEGORIA PRINCIPAL POR UUID
-
-		if (request.subcategoria() == null
-				|| request.subcategoria().getId_subcategoria() == null) {
-
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"La necesidad debe tener una subcategoría válida"
-			);
-		}
-
-		Subcategoria subcategoriaEncontrada =
-				obtenerSubcategoriaPersistida(
-						request.subcategoria().getId_subcategoria()
-				);
-
-		// RESOLVER SUBCATEGORIAS DE LOS BIENES POR UUID
-
-		if (request.bienesPedidos() != null) {
-
-			for (BienPedido bien : request.bienesPedidos()) {
-
-				if (bien == null
-						|| bien.getBienSolicitado() == null
-						|| bien.getBienSolicitado().getSubcategoria() == null
-						|| bien.getBienSolicitado()
-						.getSubcategoria()
-						.getId_subcategoria() == null) {
-
-					throw new ResponseStatusException(
-							HttpStatus.BAD_REQUEST,
-							"Cada bien debe tener una subcategoría válida"
-					);
-				}
-
-				UUID idSubcategoriaBien =
-						bien.getBienSolicitado()
-								.getSubcategoria()
-								.getId_subcategoria();
-
-				Subcategoria subcategoriaPersistida =
-						obtenerSubcategoriaPersistida(idSubcategoriaBien);
-
-				bien.getBienSolicitado().setSubcategoria(
-						subcategoriaPersistida
-				);
-			}
-		}
+		Subcategoria subcategoriaEncontrada = resolverSubcategorias(request);
 
 		// CREAR Y GUARDAR NECESIDAD
 
@@ -162,25 +117,12 @@ public class NecesidadService {
 			);
 		}
 
+		Subcategoria subcategoria = resolverSubcategorias(request);
 		necesidadExistente.setDescripcion(request.descripcion());
 		necesidadExistente.setPeriodo(request.periodo());
-		necesidadExistente.setEsExtraordinaria(
-				request.esExtraordinaria()
-		);
-
-		if (request.subcategoria() != null) {
-			necesidadExistente.setSubcategoria(
-					request.subcategoria()
-			);
-		}
-
-		if (request.bienesPedidos() != null
-				&& !request.bienesPedidos().isEmpty()) {
-
-			necesidadExistente.setBienesPedidos(
-					request.bienesPedidos()
-			);
-		}
+		necesidadExistente.setEsExtraordinaria(request.esExtraordinaria());
+		necesidadExistente.setSubcategoria(subcategoria);
+		necesidadExistente.setBienesPedidos(request.bienesPedidos());
 
 		return necesidadRepository.save(necesidadExistente);
 	}
@@ -216,22 +158,16 @@ public class NecesidadService {
 		return necesidadAEliminar;
 	}
 
-	// BUSCAR SUBCATEGORIA REAL EN MYSQL
-
-	private Subcategoria obtenerSubcategoriaPersistida(
-			UUID idSubcategoria) {
-
-		try {
-			return subcategoriaService.obtenerPorId(idSubcategoria);
-
-		} catch (EntityNotFoundException e) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"No existe la subcategoría con ID: "
-							+ idSubcategoria,
-					e
-			);
+	private Subcategoria resolverSubcategorias(NecesidadRequest request) {
+		Subcategoria principal = subcategoriaService.resolverReferencia(
+				request.subcategoria(), "subcategoria");
+		for (int i = 0; i < request.bienesPedidos().size(); i++) {
+			BienPedido pedido = request.bienesPedidos().get(i);
+			pedido.getBienSolicitado().setSubcategoria(subcategoriaService.resolverReferencia(
+					pedido.getBienSolicitado().getSubcategoria(),
+					"bienesPedidos[" + i + "].bienSolicitado.subcategoria"));
 		}
+		return principal;
 	}
 
 	// BUSCAR NECESIDAD
@@ -248,30 +184,6 @@ public class NecesidadService {
 	// VALIDAR NECESIDAD
 
 	public void validarNecesidadBody(NecesidadRequest request) {
-
-		if (request == null) {
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"Los datos de la necesidad son obligatorios"
-			);
-		}
-
-		if (request.descripcion() == null
-				|| request.descripcion().trim().isEmpty()) {
-
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"La descripción no puede estar vacía"
-			);
-		}
-
-		if (!request.esExtraordinaria()
-				&& request.periodo() == null) {
-
-			throw new ResponseStatusException(
-					HttpStatus.BAD_REQUEST,
-					"Las necesidades recurrentes deben tener un período"
-			);
-		}
+		validadorSolicitudes.validarNecesidad(request);
 	}
 }
