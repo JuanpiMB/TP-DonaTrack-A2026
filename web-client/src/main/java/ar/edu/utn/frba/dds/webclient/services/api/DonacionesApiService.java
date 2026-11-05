@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
@@ -207,10 +208,16 @@ public class DonacionesApiService {
         donacionesServiceUrl + "/administrador/donantes", donante, DonanteDTO.class);
   }
 
-  public ResultadoImportacionDTO importarDonantes(MultipartFile archivo) {
+  public EstadoImportacionDTO importarDonantes(MultipartFile archivo) {
     return webApiCallerService.postArchivo(
         donacionesServiceUrl + "/administrador/donantes/importar", "archivo", archivo,
-        ResultadoImportacionDTO.class);
+        EstadoImportacionDTO.class);
+  }
+
+  public Optional<EstadoImportacionDTO> importacionActual() {
+    return webApiCallerService.getOpcional(
+        donacionesServiceUrl + "/administrador/donantes/importaciones/actual",
+        EstadoImportacionDTO.class);
   }
 
   public int contarCuentasPendientes() {

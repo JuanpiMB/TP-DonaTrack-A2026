@@ -288,6 +288,28 @@
   </form>
 </div>
 
+<div th:fragment="importacion_progreso" id="importacion_progreso"
+     class="banner banner_info panel_mensaje importacion_progreso" role="status" hidden
+     th:attr="data-estado=@{/admin/donantes/importacion/estado},data-detalle=@{/admin/donantes/importar}">
+  <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/>
+    <path d="M5 19h14"/>
+  </svg>
+  <div class="banner_contenido importacion_progreso_contenido">
+    <p class="banner_titulo" data-importacion-titulo>Importando donantes</p>
+    <div class="barra_progreso" data-importacion-avance>
+      <div class="barra_progreso_encabezado">
+        <span class="barra_progreso_rotulo" data-importacion-archivo>donantes.csv</span>
+        <span class="barra_progreso_valor" data-importacion-valor>0 de 0 filas · 0%</span>
+      </div>
+      <progress class="barra_progreso_control" data-importacion-barra max="100" value="0"
+                aria-label="Avance de la importación de donantes"></progress>
+    </div>
+    <p class="banner_texto" data-importacion-texto></p>
+    <a class="banner_texto" data-importacion-enlace th:href="@{/admin/donantes/importar}" hidden>Ver el detalle</a>
+  </div>
+</div>
+
 <div th:fragment="mensaje" th:if="${mensaje != null}"
      th:with="tipo=${tipoMensaje != null ? tipoMensaje : 'info'}"
      class="banner panel_mensaje" th:classappend="${'banner_' + tipo}"

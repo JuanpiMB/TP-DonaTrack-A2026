@@ -27,10 +27,15 @@ public class AutenticacionClient {
 
   public CuentaCreada crearCuentaDonante(String correo, String nombre, String tipoDonante,
                                          UUID idDonante) {
+    return crearCuentaDonante(correo, nombre, tipoDonante, idDonante, tokenDelPedido());
+  }
+
+  public CuentaCreada crearCuentaDonante(String correo, String nombre, String tipoDonante,
+                                         UUID idDonante, String autorizacion) {
     try {
       Respuesta respuesta = restClient.post()
           .uri("/auth/admin/cuentas")
-          .header(HttpHeaders.AUTHORIZATION, tokenDelPedido())
+          .header(HttpHeaders.AUTHORIZATION, autorizacion)
           .body(Map.of(
               "correo", correo,
               "nombre", nombre,

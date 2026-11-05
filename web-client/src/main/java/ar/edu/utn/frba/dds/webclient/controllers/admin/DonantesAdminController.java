@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.controllers.admin;
 
-import ar.edu.utn.frba.dds.webclient.dto.donaciones.ResultadoImportacionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.EstadoImportacionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteNuevoForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
@@ -8,6 +8,7 @@ import ar.edu.utn.frba.dds.webclient.services.admin.DonanteNuevoAdminService;
 import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -74,7 +76,20 @@ public class DonantesAdminController {
     } catch (ServicioException e) {
       model.addAttribute("cuentasPendientes", 0);
     }
+    try {
+      model.addAttribute("importacion", donanteNuevoAdminService.importacionActual().orElse(null));
+    } catch (ServicioException e) {
+      model.addAttribute("importacion", null);
+    }
     return "administrador/donantes-importar";
+  }
+
+  @GetMapping("/importacion/estado")
+  @ResponseBody
+  public ResponseEntity<EstadoImportacionDTO> estadoImportacion() {
+    return donanteNuevoAdminService.importacionActual()
+        .map(ResponseEntity::ok)
+        .orElseGet(() -> ResponseEntity.noContent().build());
   }
 
   @PostMapping("/importar/cuentas-pendientes")
@@ -92,8 +107,9 @@ public class DonantesAdminController {
   public String importarDonantes(@RequestParam(name = "archivo", required = false) MultipartFile archivo,
                                  RedirectAttributes redirect) {
     try {
-      ResultadoImportacionDTO resultado = donanteNuevoAdminService.importar(archivo);
-      redirect.addFlashAttribute("resultado", resultado);
+      donanteNuevoAdminService.importar(archivo);
+      avisar(redirect, "Empezamos a importar el archivo",
+          "Podés seguir usando el panel mientras tanto: el avance se ve arriba de cada página.", "info");
     } catch (ValidacionException e) {
       redirect.addFlashAttribute("errores", e.getErrores());
     } catch (ServicioException e) {

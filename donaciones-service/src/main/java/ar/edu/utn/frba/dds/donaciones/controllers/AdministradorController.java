@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
+import ar.edu.utn.frba.dds.donaciones.dto.EstadoImportacionDTO;
 import ar.edu.utn.frba.dds.donaciones.dto.PropuestaAsignacionDTO;
 import ar.edu.utn.frba.dds.donaciones.dto.ResultadoImportacionDonantes;
 import ar.edu.utn.frba.dds.donaciones.requests.AsignacionResultado;
@@ -11,6 +12,7 @@ import ar.edu.utn.frba.dds.donaciones.services.PropuestaService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -45,12 +47,23 @@ public class AdministradorController {
     }
 
     @PostMapping("/donantes/importar")
-    public ResponseEntity<?> importarDonantes(@RequestParam("archivo") MultipartFile archivo) {
-        ResultadoImportacionDonantes resultado = importacionDonantesService.importar(archivo);
-        return ResponseEntity.ok(Map.of(
+    public ResponseEntity<?> importarDonantes(@RequestParam("archivo") MultipartFile archivo,
+                                              @RequestHeader(HttpHeaders.AUTHORIZATION) String autorizacion) {
+        EstadoImportacionDTO importacion = importacionDonantesService.importar(archivo, autorizacion);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(Map.of(
                 "status", "success",
-                "data", resultado
+                "data", importacion
         ));
+    }
+
+    @GetMapping("/donantes/importaciones/actual")
+    public ResponseEntity<?> importacionActual() {
+        return importacionDonantesService.importacionActual()
+                .<ResponseEntity<?>>map(importacion -> ResponseEntity.ok(Map.of(
+                        "status", "success",
+                        "data", importacion
+                )))
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @GetMapping("/donantes/cuentas-pendientes")

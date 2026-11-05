@@ -158,8 +158,16 @@ button.camion_agregar {
 }
 
 .camion_agregar[hidden],
-[data-quitar-bien][hidden] {
+[data-quitar-bien][hidden],
+.importacion_progreso[hidden],
+.importacion_progreso [hidden] {
     display: none;
+}
+
+.importacion_progreso_contenido {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xs);
 }
 
 .donacion_lista {

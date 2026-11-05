@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.webclient.services.admin;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.ContactoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DocumentoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteNuevoDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.EstadoImportacionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.PerfilDeContactoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.ResultadoImportacionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteNuevoForm;
@@ -22,6 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -74,7 +76,7 @@ public class DonanteNuevoAdminService {
         return donacionesApiService.crearCuentasPendientes();
     }
 
-    public ResultadoImportacionDTO importar(MultipartFile archivo) {
+    public EstadoImportacionDTO importar(MultipartFile archivo) {
         if (archivo == null || archivo.isEmpty()) {
             throw new ValidacionException(Map.of("archivo", "Elegí un archivo CSV."));
         }
@@ -82,7 +84,19 @@ public class DonanteNuevoAdminService {
         if (!nombre.endsWith(".csv")) {
             throw new ValidacionException(Map.of("archivo", "El archivo tiene que ser .csv."));
         }
-        return donacionesApiService.importarDonantes(archivo);
+        try {
+            return donacionesApiService.importarDonantes(archivo);
+        } catch (ServicioException e) {
+            if (e.getCause() instanceof WebClientResponseException.Conflict) {
+                throw new ValidacionException(Map.of("archivo",
+                        "Ya hay una importación en curso. Esperá a que termine para subir otro archivo."));
+            }
+            throw e;
+        }
+    }
+
+    public Optional<EstadoImportacionDTO> importacionActual() {
+        return donacionesApiService.importacionActual();
     }
 
     private void validarHumana(DonanteNuevoForm form, Map<String, String> errores) {
