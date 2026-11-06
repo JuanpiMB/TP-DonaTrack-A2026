@@ -8,21 +8,27 @@
     <h1 class="panel_titulo">Importar personas donantes</h1>
     <p class="panel_bajada">Migrá el histórico de donantes desde un archivo CSV para otorgarles usuario en la plataforma.</p>
 
-    <!-- Resumen de la última importación: llega como flash después del POST -->
-    <div class="banner" role="status" th:if="${resultado != null}"
-         th:classappend="${resultado.errores.isEmpty()} ? 'banner_exito' : 'banner_advertencia'">
+    <!-- El avance de una importación en curso lo muestra el aviso del layout; acá solo el resultado final -->
+    <div class="banner" role="status" th:if="${importacion != null and !importacion.enCurso}"
+         th:classappend="${importacion.fallida} ? 'banner_error' : (${importacion.errores.isEmpty()} ? 'banner_exito' : 'banner_advertencia')">
         <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
             <path d="m8 12 3 3 5-6"/>
         </svg>
         <div class="banner_contenido">
-            <p class="banner_titulo"
-               th:text="|Importación terminada: ${resultado.creados} creados y ${resultado.actualizados} actualizados|">
-                Importación terminada: 12 creados y 3 actualizados</p>
-            <th:block th:unless="${resultado.errores.isEmpty()}">
-                <p class="banner_texto" th:text="|${resultado.errores.size()} filas no se pudieron importar:|">2 filas no se pudieron importar:</p>
+            <p class="banner_titulo" th:if="${!importacion.fallida}"
+               th:text="|Última importación (${importacion.nombreArchivo}): ${importacion.creados} creados y ${importacion.actualizados} actualizados|">
+                Última importación (donantes.csv): 12 creados y 3 actualizados</p>
+            <p class="banner_titulo" th:if="${importacion.fallida}"
+               th:text="|La importación de ${importacion.nombreArchivo} no terminó: llegó a ${importacion.procesados} de ${importacion.totalFilas} filas|">
+                La importación de donantes.csv no terminó: llegó a 400 de 1000 filas</p>
+            <p class="banner_texto" th:if="${importacion.fin != null}"
+               th:text="|Terminó el ${#temporals.format(importacion.fin, 'dd/MM/yyyy')} a las ${#temporals.format(importacion.fin, 'HH:mm')}.|">
+                Terminó el 05/11/2026 a las 14:32.</p>
+            <th:block th:unless="${importacion.errores.isEmpty()}">
+                <p class="banner_texto" th:text="|${importacion.errores.size()} filas no se pudieron importar:|">2 filas no se pudieron importar:</p>
                 <ul class="banner_texto">
-                    <li th:each="error : ${resultado.errores}" th:text="${error}">Línea 4: El email es obligatorio</li>
+                    <li th:each="error : ${importacion.errores}" th:text="${error}">Línea 4: El email es obligatorio</li>
                 </ul>
             </th:block>
         </div>
@@ -62,7 +68,7 @@
         </div>
     </div>
 
-    <div class="banner banner_info" role="status" th:if="${resultado == null}">
+    <div class="banner banner_info" role="status">
         <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 11v5M12 7.5v.5"/>
@@ -76,7 +82,8 @@
     </div>
 
     <!-- enctype multipart: sin esto el navegador manda solo el nombre del archivo, no el contenido -->
-    <form class="formulario" th:action="@{/admin/donantes/importar}" method="post" enctype="multipart/form-data" novalidate>
+    <form class="formulario" th:action="@{/admin/donantes/importar}" method="post" enctype="multipart/form-data" novalidate
+          data-recargar-al-terminar-importacion>
 
         <fieldset class="formulario_grupo">
             <legend class="formulario_leyenda">Archivo a importar</legend>
@@ -132,7 +139,9 @@
 
         <div class="formulario_acciones">
             <a th:href="@{/admin}" class="boton boton_secundario">Cancelar</a>
-            <button type="submit" class="boton boton_primario">Importar archivo</button>
+            <button type="submit" class="boton boton_primario"
+                    th:disabled="${importacion != null and importacion.enCurso}"
+                    th:text="${importacion != null and importacion.enCurso} ? 'Hay una importación en curso' : 'Importar archivo'">Importar archivo</button>
         </div>
 
     </form>

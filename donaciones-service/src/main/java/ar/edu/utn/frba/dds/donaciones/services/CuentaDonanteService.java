@@ -28,10 +28,21 @@ public class CuentaDonanteService {
     eventPublisher.publishEvent(new DonanteImportadoEvent(donante, cuenta.claveTemporal()));
   }
 
+  public void crearCuenta(Donante donante, String autorizacion) {
+    AutenticacionClient.CuentaCreada cuenta = autenticacionClient.crearCuentaDonante(
+        correoDe(donante), nombreDe(donante), donante.getTipo().name(), donante.getId(), autorizacion);
+    eventPublisher.publishEvent(new DonanteImportadoEvent(donante, cuenta.claveTemporal()));
+  }
+
   // Donante importado con el esquema viejo (contraseña guardada acá): se le crea la cuenta
   // real y se borra la vieja, que ya no servía para ingresar
   public void migrarCuentaVieja(Donante donante) {
     crearCuenta(donante);
+    donante.setUsuario(null);
+  }
+
+  public void migrarCuentaVieja(Donante donante, String autorizacion) {
+    crearCuenta(donante, autorizacion);
     donante.setUsuario(null);
   }
 

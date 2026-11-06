@@ -1,20 +1,19 @@
 package ar.edu.utn.frba.dds.donaciones.services;
 
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
-import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDocumento;
-import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
-import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
-import ar.edu.utn.frba.dds.donaciones.dto.FilaDonanteCsv;
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoImportacion;
+import ar.edu.utn.frba.dds.donaciones.domain.importacion.ImportacionDonantes;
+import ar.edu.utn.frba.dds.donaciones.dto.EstadoImportacionDTO;
 import ar.edu.utn.frba.dds.donaciones.dto.ResultadoImportacionDonantes;
-import java.io.BufferedReader;
+import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
+import ar.edu.utn.frba.dds.donaciones.repositories.ImportacionDonantesRepository;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import org.apache.commons.csv.CSVFormat;
-import org.apache.commons.csv.CSVParser;
-import org.apache.commons.csv.CSVRecord;
+import java.util.Optional;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,15 +22,19 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class ImportacionDonantesService {
 
-  private static final int COLUMNAS_ESPERADAS = 6;
-
   private final DonanteUpsertService donanteUpsertService;
   private final DonanteRepository donanteRepository;
+  private final ImportacionDonantesRepository importacionRepository;
+  private final ProcesadorImportacionDonantes procesador;
 
   public ImportacionDonantesService(DonanteUpsertService donanteUpsertService,
-                                    DonanteRepository donanteRepository) {
+                                    DonanteRepository donanteRepository,
+                                    ImportacionDonantesRepository importacionRepository,
+                                    ProcesadorImportacionDonantes procesador) {
     this.donanteUpsertService = donanteUpsertService;
     this.donanteRepository = donanteRepository;
+    this.importacionRepository = importacionRepository;
+    this.procesador = procesador;
   }
 
   public int cuentasPendientes() {
@@ -57,100 +60,47 @@ public class ImportacionDonantesService {
     return new ResultadoImportacionDonantes(creadas, 0, errores);
   }
 
-  public ResultadoImportacionDonantes importar(MultipartFile archivo) {
+  // Sin @Transactional: el registro tiene que estar commiteado antes de que el hilo async lo busque
+  public EstadoImportacionDTO importar(MultipartFile archivo, String autorizacion) {
     if (archivo == null || archivo.isEmpty()) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El archivo CSV no puede estar vacío");
     }
+    if (importacionRepository.existsByEstado(EstadoImportacion.EN_CURSO)) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT,
+          "Ya hay una importación en curso. Esperá a que termine para subir otro archivo.");
+    }
 
-    int creados = 0;
-    int actualizados = 0;
-    List<String> errores = new ArrayList<>();
-
-    try (
-        BufferedReader reader = new BufferedReader(
-            new InputStreamReader(archivo.getInputStream(), StandardCharsets.UTF_8));
-        CSVParser parser = CSVFormat.DEFAULT.parse(reader)
-    ) {
-      boolean esEncabezado = true;
-      int numeroLinea = 0;
-
-      for (CSVRecord record : parser) {
-        numeroLinea++;
-
-        if (esEncabezado) {
-          esEncabezado = false;
-          continue;
-        }
-
-        try {
-          FilaDonanteCsv fila = parsearFila(record);
-          boolean esNuevo = donanteUpsertService.upsertDesdeFilaCsv(fila);
-
-          if (esNuevo) {
-            creados++;
-          } else {
-            actualizados++;
-          }
-        } catch (ResponseStatusException e) {
-          errores.add("Línea " + numeroLinea + ": " + e.getReason());
-        } catch (RuntimeException e) {
-          errores.add("Línea " + numeroLinea + ": " + e.getMessage());
-        }
-      }
+    byte[] contenido;
+    try {
+      contenido = archivo.getBytes();
     } catch (IOException e) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No se pudo leer el archivo CSV", e);
     }
 
-    return new ResultadoImportacionDonantes(creados, actualizados, errores);
+    ImportacionDonantes importacion = new ImportacionDonantes();
+    importacion.setEstado(EstadoImportacion.EN_CURSO);
+    importacion.setNombreArchivo(archivo.getOriginalFilename());
+    importacion.setInicio(LocalDateTime.now());
+    importacion = importacionRepository.save(importacion);
+
+    procesador.procesar(importacion.getId(), contenido, autorizacion);
+
+    return EstadoImportacionDTO.de(importacion);
   }
 
-  private FilaDonanteCsv parsearFila(CSVRecord record) {
-    if (record.size() < COLUMNAS_ESPERADAS) {
-      throw new IllegalArgumentException(
-          "Se esperaban " + COLUMNAS_ESPERADAS + " columnas y se encontraron " + record.size());
-    }
-
-    TipoDonante tipoPersona = parsearTipoPersona(record.get(0));
-    TipoDocumento tipoDocumento = parsearTipoDocumento(record.get(1));
-    String numeroDocumento = record.get(2).trim();
-    String nombreORazonSocial = record.get(3).trim();
-    String email = record.get(4).trim();
-    String telefono = record.get(5).trim();
-
-    if (nombreORazonSocial.isBlank()) {
-      throw new IllegalArgumentException("El nombre/razón social es obligatorio");
-    }
-    if (email.isBlank()) {
-      throw new IllegalArgumentException("El email es obligatorio");
-    }
-
-    return new FilaDonanteCsv(tipoPersona, tipoDocumento, numeroDocumento, nombreORazonSocial, email, telefono);
+  public Optional<EstadoImportacionDTO> importacionActual() {
+    return importacionRepository.findFirstByOrderByInicioDesc().map(EstadoImportacionDTO::de);
   }
 
-  private TipoDonante parsearTipoPersona(String valor) {
-    String normalizado = normalizar(valor);
-    return switch (normalizado) {
-      case "HUMANA", "HUMANO" -> TipoDonante.HUMANO;
-      case "JURIDICA", "JURIDICO" -> TipoDonante.JURIDICO;
-      default -> throw new IllegalArgumentException("TipoPersona inválido: " + valor);
-    };
-  }
-
-  private TipoDocumento parsearTipoDocumento(String valor) {
-    if (valor == null || valor.isBlank()) {
-      return null;
+  // Si el servicio se reinició a mitad de una importación, el hilo que la procesaba ya no existe:
+  // sin esto quedaría EN_CURSO para siempre y bloquearía las siguientes con 409
+  @EventListener(ApplicationReadyEvent.class)
+  public void cerrarImportacionesInterrumpidas() {
+    for (ImportacionDonantes importacion : importacionRepository.findByEstado(EstadoImportacion.EN_CURSO)) {
+      importacion.setEstado(EstadoImportacion.FALLIDA);
+      importacion.getErrores().add("La importación se interrumpió porque el servicio se reinició.");
+      importacion.setFin(LocalDateTime.now());
+      importacionRepository.save(importacion);
     }
-
-    try {
-      return TipoDocumento.valueOf(normalizar(valor));
-    } catch (IllegalArgumentException e) {
-      throw new IllegalArgumentException("TipoDoc inválido: " + valor);
-    }
-  }
-
-  private String normalizar(String valor) {
-    return valor.trim().toUpperCase()
-        .replace("Á", "A").replace("É", "E").replace("Í", "I")
-        .replace("Ó", "O").replace("Ú", "U");
   }
 }

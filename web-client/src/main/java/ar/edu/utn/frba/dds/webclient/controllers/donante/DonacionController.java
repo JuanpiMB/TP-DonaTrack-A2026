@@ -34,7 +34,6 @@ public class DonacionController {
     public String donaciones(@RequestParam(required = false) String estado,
                              @RequestParam(required = false) String bien,
                              Model model, HttpSession session){
-        // aca lo que haya elegido el ususario/donante
         model.addAttribute("estados", EstadoDonacionVista.values());
         model.addAttribute("estadoElegido", estado);
         model.addAttribute("bienElegido", bien);

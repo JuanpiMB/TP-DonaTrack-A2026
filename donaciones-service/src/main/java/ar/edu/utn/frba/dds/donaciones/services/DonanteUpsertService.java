@@ -38,14 +38,14 @@ public class DonanteUpsertService {
    * @return true si se creó un donante nuevo, false si se actualizó uno existente.
    */
   @Transactional
-  public boolean upsertDesdeFilaCsv(FilaDonanteCsv fila) {
+  public boolean upsertDesdeFilaCsv(FilaDonanteCsv fila, String autorizacion) {
     return donanteRepository.findByEmail(fila.email(), TipoContacto.EMAIL)
         .map(donante -> {
-          actualizarDatos(donante, fila);
+          actualizarDatos(donante, fila, autorizacion);
           return false;
         })
         .orElseGet(() -> {
-          crearDonante(fila);
+          crearDonante(fila, autorizacion);
           return true;
         });
   }
@@ -57,7 +57,7 @@ public class DonanteUpsertService {
         .ifPresent(cuentaDonanteService::migrarCuentaVieja);
   }
 
-  private void actualizarDatos(Donante donante, FilaDonanteCsv fila) {
+  private void actualizarDatos(Donante donante, FilaDonanteCsv fila, String autorizacion) {
     if (donante.getTipo() == TipoDonante.JURIDICO) {
       donante.setRazonSocial(fila.nombreORazonSocial());
     } else {
@@ -68,11 +68,11 @@ public class DonanteUpsertService {
     agregarTelefonoSiFalta(donante, fila);
 
     if (donante.getUsuario() != null) {
-      cuentaDonanteService.migrarCuentaVieja(donante);
+      cuentaDonanteService.migrarCuentaVieja(donante, autorizacion);
     }
   }
 
-  private void crearDonante(FilaDonanteCsv fila) {
+  private void crearDonante(FilaDonanteCsv fila, String autorizacion) {
     Contacto contactoEmail = new Contacto(fila.email(), TipoContacto.EMAIL);
     PerfilDeContacto perfil = new PerfilDeContacto(List.of(contactoEmail), contactoEmail);
 
@@ -84,7 +84,7 @@ public class DonanteUpsertService {
     agregarTelefonoSiFalta(donante, fila);
 
     donanteRepository.save(donante);
-    cuentaDonanteService.crearCuenta(donante);
+    cuentaDonanteService.crearCuenta(donante, autorizacion);
   }
 
   private void agregarDocumentoSiFalta(Donante donante, FilaDonanteCsv fila) {
