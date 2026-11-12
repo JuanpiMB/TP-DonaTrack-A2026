@@ -22,7 +22,8 @@
 @supports selector(:has(*)) {
     .campo_texto:has(.campo_texto_control[aria-invalid="true"]) .mensaje_error,
     .campo_select:has(.campo_select_control[aria-invalid="true"]) .mensaje_error,
-    .campo_archivo:has(.campo_archivo_control[aria-invalid="true"]) .mensaje_error {
+    .campo_archivo:has(.campo_archivo_control[aria-invalid="true"]) .mensaje_error,
+    .campo_archivo:has(.campo_archivo_dropzone_control[aria-invalid="true"]) .mensaje_error {
         display: flex;
     }
 

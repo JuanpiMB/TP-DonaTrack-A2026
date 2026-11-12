@@ -111,6 +111,11 @@
 }
 
 
+.campo_archivo_dropzone_invalida {
+    border-color: var(--color-error);
+}
+
+
 .campo_archivo_dropzone_control {
     position: absolute;
     inset: 0;

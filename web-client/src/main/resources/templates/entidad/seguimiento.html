@@ -166,7 +166,9 @@
 
     <ul class="entidad_entregas">
       <li th:each="entrega : ${seguimiento.confirmables}">
-        <details class="entidad_entrega">
+        <details class="entidad_entrega"
+                 th:with="sinFotos=${entregaSinFotos != null and entregaSinFotos == entrega.idEntrega}"
+                 th:open="${sinFotos}">
 
           <summary class="entidad_entrega_resumen">
             <div class="entidad_entrega_info">
@@ -192,10 +194,13 @@
                 <label class="campo_archivo_etiqueta"
                        th:for="|fotos_${entrega.idEntrega}|">Fotos de la recepción</label>
 
-                <div class="campo_archivo_dropzone">
+                <div class="campo_archivo_dropzone"
+                     th:classappend="${sinFotos} ? 'campo_archivo_dropzone_invalida'">
                   <input class="campo_archivo_dropzone_control" type="file" multiple
                          accept="image/jpeg,image/png,image/webp"
-                         th:id="|fotos_${entrega.idEntrega}|" name="fotos">
+                         th:id="|fotos_${entrega.idEntrega}|" name="fotos"
+                         th:attr="aria-describedby=|fotos_${entrega.idEntrega}_error|"
+                         th:aria-invalid="${sinFotos} ? 'true'">
 
                   <svg class="campo_archivo_dropzone_icono" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/>
@@ -209,6 +214,9 @@
                   </p>
                   <p class="campo_archivo_dropzone_ayuda">Hasta 5 fotos JPG, PNG o WEBP de 10 MB cada una. Se ven en la galería pública.</p>
                 </div>
+
+                <p class="mensaje_error" th:if="${sinFotos}"
+                   th:id="|fotos_${entrega.idEntrega}_error|">Subí al menos una foto de lo que recibiste.</p>
 
                 <div class="campo_archivo_previsualizaciones"></div>
               </div>
