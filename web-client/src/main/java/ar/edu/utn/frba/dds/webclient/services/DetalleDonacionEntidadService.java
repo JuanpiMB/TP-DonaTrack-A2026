@@ -6,6 +6,7 @@ import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVi
 import ar.edu.utn.frba.dds.webclient.dto.views.entidad.DetalleDonacionEntidadVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.entidad.PasoTrazabilidadVista;
 import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.utils.Medidas;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -93,8 +94,8 @@ public class DetalleDonacionEntidadService {
         donacion.categoria(),
         donacion.subcategoria(),
         donacion.cantidad(),
-        donacion.pesoTotalKg() != null ? donacion.pesoTotalKg() + " kg" : null,
-        donacion.volumenTotalM3() != null ? donacion.volumenTotalM3() + " m³" : null,
+        donacion.pesoTotalKg() != null ? Medidas.formatear(donacion.pesoTotalKg()) + " kg" : null,
+        donacion.volumenTotalM3() != null ? Medidas.formatear(donacion.volumenTotalM3()) + " m³" : null,
         donacion.direccionEntidad(),
         formatear(asignada, FECHA),
         asignada != null ? asignada.toString() : null,

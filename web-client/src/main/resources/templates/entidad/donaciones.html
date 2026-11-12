@@ -217,7 +217,7 @@
 
                                 <th:block th:if="${donacion.pesoTotalKg != null}">
 
-                                    <span th:text="${donacion.pesoTotalKg}">
+                                    <span th:text="${@medidas.numero(donacion.pesoTotalKg)}">
                                         0
                                     </span>
                                     kg
@@ -245,7 +245,7 @@
 
                                 <th:block th:if="${donacion.volumenTotalM3 != null}">
 
-                                    <span th:text="${donacion.volumenTotalM3}">
+                                    <span th:text="${@medidas.numero(donacion.volumenTotalM3)}">
                                         0
                                     </span>
                                     m³
