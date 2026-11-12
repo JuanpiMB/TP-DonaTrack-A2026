@@ -88,6 +88,7 @@ public class NecesidadService {
 				request.periodo(),
 				request.esExtraordinaria()
 		);
+		necesidad.setMotivo(motivoDe(request));
 
 		entidadEncontrada.agregarNecesidad(necesidad);
 
@@ -121,10 +122,15 @@ public class NecesidadService {
 		necesidadExistente.setDescripcion(request.descripcion());
 		necesidadExistente.setPeriodo(request.periodo());
 		necesidadExistente.setEsExtraordinaria(request.esExtraordinaria());
+		necesidadExistente.setMotivo(motivoDe(request));
 		necesidadExistente.setSubcategoria(subcategoria);
 		necesidadExistente.setBienesPedidos(request.bienesPedidos());
 
 		return necesidadRepository.save(necesidadExistente);
+	}
+
+	private static String motivoDe(NecesidadRequest request) {
+		return request.esExtraordinaria() ? request.motivo().trim() : null;
 	}
 
 	// ELIMINAR NECESIDAD
@@ -171,6 +177,28 @@ public class NecesidadService {
 	}
 
 	// BUSCAR NECESIDAD
+
+	@Transactional
+	public void simularFinDePeriodo(UUID idEntidad, UUID idNecesidad) {
+		Necesidad necesidad = this.buscarNecesidadPorId(idNecesidad);
+
+		if (!necesidad.getEntidad().getId_entidad_beneficiaria().equals(idEntidad)) {
+			throw new ResponseStatusException(
+					HttpStatus.FORBIDDEN,
+					"La necesidad no pertenece a esta entidad"
+			);
+		}
+
+		if (necesidad.isEsExtraordinaria() || necesidad.getPeriodo() == null) {
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST,
+					"Solo las necesidades recurrentes tienen períodos"
+			);
+		}
+
+		necesidad.retrocederPeriodo(LocalDate.now());
+		necesidadRepository.save(necesidad);
+	}
 
 	private Necesidad buscarNecesidadPorId(UUID id) {
 

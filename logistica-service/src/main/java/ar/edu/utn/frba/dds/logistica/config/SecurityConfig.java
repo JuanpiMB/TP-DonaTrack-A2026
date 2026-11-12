@@ -26,7 +26,7 @@ public class SecurityConfig {
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(pedidos -> pedidos
-            .requestMatchers("/error", "/ws-rutas/**").permitAll()
+            .requestMatchers("/error").permitAll()
             .requestMatchers(HttpMethod.GET, "/entregas/recibidas", "/fotos/*").permitAll()
             .requestMatchers(HttpMethod.POST, "/logistica/rutas/callback").permitAll()
             .anyRequest().authenticated())
