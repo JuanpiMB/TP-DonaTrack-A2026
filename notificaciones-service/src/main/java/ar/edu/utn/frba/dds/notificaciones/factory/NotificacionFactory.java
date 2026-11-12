@@ -71,7 +71,7 @@ public class NotificacionFactory {
 
 		templates.put(
 				"entrega.exitosa.donante",
-				"¡Genial {{nombre}}! Tu donación fue entregada con éxito a '{{entidad}}' el {{fecha}} a las {{hora}}. Camión: {{nroPatente}}. Comprobante: {{comprobante}}."
+				"¡Gracias, {{nombre}}! Tu donación llegó a '{{entidad}}' el {{fecha}} a las {{hora}}. Camión: {{nroPatente}}. Comprobante de entrega: {{comprobante}}."
 		);
 
 		templates.put(
