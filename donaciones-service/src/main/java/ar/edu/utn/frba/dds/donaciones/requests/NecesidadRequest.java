@@ -37,7 +37,9 @@ public record NecesidadRequest(
 
 		Periodo periodo,
 
-		boolean esExtraordinaria
+		boolean esExtraordinaria,
+
+		String motivo
 
 ) {
 
