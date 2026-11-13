@@ -15,6 +15,7 @@ public class NecesidadDTO {
 	private List<BienPedidoDTO> bienesPedidos;
 	private String periodo;
 	private boolean esExtraordinaria;
+	private String motivo;
 
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	private LocalDate inicioPeriodoActual;

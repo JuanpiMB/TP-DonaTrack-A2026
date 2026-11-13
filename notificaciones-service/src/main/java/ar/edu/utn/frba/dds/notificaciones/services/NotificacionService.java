@@ -11,10 +11,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
 public class NotificacionService {
+
+    private static final Set<String> FUERA_DE_LA_BANDEJA =
+            Set.of("donante.credenciales", "clave.recuperacion", "clave.recuperacion.google");
 
     private final MedioNotificacionRegistry medioNotificacionRegistry;
     private final NotificacionRepository notificacionRepository;
@@ -102,6 +106,9 @@ public class NotificacionService {
             UUID idDestinatario
     ) {
         return notificacionRepository
-                .findByDestinatarioId(idDestinatario);
+                .findByDestinatarioId(idDestinatario)
+                .stream()
+                .filter(notificacion -> !FUERA_DE_LA_BANDEJA.contains(notificacion.getClaveEvento()))
+                .toList();
     }
 }

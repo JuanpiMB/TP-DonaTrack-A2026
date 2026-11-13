@@ -1,6 +1,5 @@
 package ar.edu.utn.frba.dds.logistica.services;
 
-import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.CambioEstadoDonacionEventoDTO;
 import ar.edu.utn.frba.dds.logistica.pubs.PublicadorCambioEstadoDonacion;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
@@ -26,7 +25,6 @@ import java.util.Set;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -35,13 +33,13 @@ public class RutaService {
 
 	private final RutaRepository rutaRepository;
 	private final EntregaRepository entregaRepository;
-	private final SimpMessagingTemplate messagingTemplate;
 	private final PosicionCamionRepository posicionCamionRepository;
 	private final CamionRepository camionRepository;
 	private final DonacionAsignadaRepository donacionesAsignadas;
 	private final PublicadorEventosDeNotificacion publicadorEventos;
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
-	private final String baseUrl;
+	private final String seguimientoUrlEntidad;
+	private final String seguimientoUrlDonante;
 
 	public RutaService(
 			RutaRepository rutaRepository,
@@ -51,8 +49,8 @@ public class RutaService {
 			DonacionAsignadaRepository donacionesAsignadas,
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
-			SimpMessagingTemplate messagingTemplate,
-			@Value("${logistica.base-url}") String baseUrl
+			@Value("${seguimiento.url-entidad}") String seguimientoUrlEntidad,
+			@Value("${seguimiento.url-donante}") String seguimientoUrlDonante
 	) {
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
@@ -60,9 +58,9 @@ public class RutaService {
 		this.posicionCamionRepository = posicionCamionRepository;
 		this.donacionesAsignadas = donacionesAsignadas;
 		this.publicadorEventos = publicadorEventos;
-		this.messagingTemplate = messagingTemplate;
 		this.publicadorCambioEstado = publicadorCambioEstado;
-		this.baseUrl = baseUrl;
+		this.seguimientoUrlEntidad = seguimientoUrlEntidad;
+		this.seguimientoUrlDonante = seguimientoUrlDonante;
 	}
 
 	public List<Ruta> obtenerRutas() {
@@ -132,6 +130,8 @@ public class RutaService {
 		ruta.iniciar();
 		rutaRepository.modificarRuta(ruta);
 
+		Set<UUID> entidadesNotificadas = new HashSet<>();
+		Set<UUID> donantesNotificados = new HashSet<>();
 		for (Entrega entrega : entregaRepository.buscarPorIdRuta(idRuta)) {
 			entrega.iniciarTraslado();
 			entregaRepository.modificarEntrega(entrega);
@@ -142,8 +142,8 @@ public class RutaService {
 						"El chofer inicio el recorrido"
 				));
 			}
-			publicarNotificacionInicioRutaParaEntidad(ruta, entrega);
-			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega);
+			publicarNotificacionInicioRutaParaEntidad(ruta, entrega, entidadesNotificadas);
+			publicarNotificacionesInicioRutaParaDonantes(ruta, entrega, donantesNotificados);
 		}
 
 		return ruta;
@@ -162,7 +162,6 @@ public class RutaService {
 
 		PosicionCamion posicion = ruta.actualizarPosicion(request.latitud(), request.longitud(), request.velocidadKmh(), request.timestamp());
 		posicionCamionRepository.guardar(posicion);
-		messagingTemplate.convertAndSend("/topic/rutas/" + idRuta + "/posicion", posicion);
 
 		return ruta;
 	}
@@ -207,27 +206,31 @@ public class RutaService {
 					.toList();
 		}
 
-		private void publicarNotificacionInicioRutaParaEntidad (Ruta ruta, Entrega entrega){
+		private void publicarNotificacionInicioRutaParaEntidad (Ruta ruta, Entrega entrega,
+				Set<UUID> entidadesNotificadas){
+			DonacionAsignadaLogistica datos = primeraDonacionDe(entrega);
+			if (!entidadesNotificadas.add(datos.getEntidadId())) {
+				return;
+			}
+
 			EventoNotificacionDTO evento = new EventoNotificacionDTO(
 					"ruta.iniciada.entidad",
-					entidadDestinatarioDe(entrega)
+					datos.getEntidadDestinatario()
 			);
 
 			evento.agregarDato("idRuta", String.valueOf(ruta.getIdRuta()));
-			evento.agregarDato("entregaId", String.valueOf(entrega.getIdEntrega()));
 			evento.agregarDato("nroPatente", obtenerPatenteCamion(ruta.getIdCamion()));
-			evento.agregarDato("mapaUrl", generarMapaUrl(ruta.getIdRuta()));
+			evento.agregarDato("mapaUrl", seguimientoUrlEntidad);
 
 			publicadorEventos.publicarEventoDeLogistica("ruta.iniciada", evento);
 		}
 
-		private void publicarNotificacionesInicioRutaParaDonantes (Ruta ruta, Entrega entrega){
-			Set<UUID> idsDonantesNotificados = new HashSet<>();
-
+		private void publicarNotificacionesInicioRutaParaDonantes (Ruta ruta, Entrega entrega,
+				Set<UUID> idsDonantesNotificados){
 			for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()) {
 				DonacionAsignadaLogistica datos = datosDe(idDonacionResultante);
 
-				if (idsDonantesNotificados.contains(datos.getDonanteId())) {
+				if (!idsDonantesNotificados.add(datos.getDonanteId())) {
 					continue;
 				}
 
@@ -237,12 +240,10 @@ public class RutaService {
 				);
 
 				evento.agregarDato("idRuta", String.valueOf(ruta.getIdRuta()));
-				evento.agregarDato("entregaId", String.valueOf(entrega.getIdEntrega()));
 				evento.agregarDato("nroPatente", obtenerPatenteCamion(ruta.getIdCamion()));
-				evento.agregarDato("mapaUrl", generarMapaUrl(ruta.getIdRuta()));
+				evento.agregarDato("mapaUrl", seguimientoUrlDonante);
 
 				publicadorEventos.publicarEventoDeLogistica("ruta.iniciada", evento);
-				idsDonantesNotificados.add(datos.getDonanteId());
 			}
 		}
 
@@ -255,14 +256,14 @@ public class RutaService {
 					));
 		}
 
-		private DestinatarioNotificacionDTO entidadDestinatarioDe (Entrega entrega){
+		private DonacionAsignadaLogistica primeraDonacionDe (Entrega entrega){
 			if (entrega.getIdsDonacionesResultantes() == null || entrega.getIdsDonacionesResultantes().isEmpty()) {
 				throw new ResponseStatusException(
 						HttpStatus.BAD_REQUEST,
 						"La entrega no tiene donaciones resultantes asociadas"
 				);
 			}
-			return datosDe(entrega.getIdsDonacionesResultantes().get(0)).getEntidadDestinatario();
+			return datosDe(entrega.getIdsDonacionesResultantes().get(0));
 		}
 
 	public String obtenerPatenteCamion (UUID idCamion){
@@ -303,9 +304,5 @@ public class RutaService {
 	}
 	public void validarRequestCreacion (RutaRequest request){
 		validarRequestModificacion(request);
-	}
-
-	public String generarMapaUrl (UUID idRuta){
-		return baseUrl + "/rutas/" + idRuta + "/mapa";
 	}
 }

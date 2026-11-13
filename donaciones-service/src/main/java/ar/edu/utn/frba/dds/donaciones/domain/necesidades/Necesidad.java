@@ -32,6 +32,9 @@ public class Necesidad {
     @Column
     private String descripcion;
 
+    @Column
+    private String motivo;
+
     @ManyToOne
     @JoinColumn(name = "id_subcategoria")
     private Subcategoria subcategoria;
@@ -71,6 +74,11 @@ public class Necesidad {
             this.bienesPedidos.forEach(BienPedido::reiniciarCobertura);
         }
         this.inicioPeriodoActual = this.periodo.inicioDe(hoy);
+    }
+
+    public void retrocederPeriodo(LocalDate hoy) {
+        LocalDate inicio = this.inicioPeriodoActual != null ? this.inicioPeriodoActual : this.periodo.inicioDe(hoy);
+        this.inicioPeriodoActual = this.periodo.inicioDe(inicio.minusDays(1));
     }
 
     public boolean estaSatisfecha() {

@@ -52,8 +52,13 @@ public class SeguimientoEntidadController {
   public String confirmar(@PathVariable UUID idEntrega,
                           @RequestParam(name = "fotos", required = false) List<MultipartFile> fotos,
                           RedirectAttributes atributos) {
+    List<MultipartFile> elegidas = elegidas(fotos);
+    if (elegidas.isEmpty()) {
+      atributos.addFlashAttribute("entregaSinFotos", idEntrega);
+      return "redirect:/entidad/seguimiento";
+    }
     try {
-      logisticaApiService.confirmarRecepcion(idEntrega, elegidas(fotos));
+      logisticaApiService.confirmarRecepcion(idEntrega, elegidas);
       atributos.addFlashAttribute("mensajeExito",
           "Confirmamos la recepción. Les avisamos a los donantes.");
     } catch (ServicioException e) {

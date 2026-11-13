@@ -31,14 +31,14 @@ public class NecesidadController {
 	}
 
 	@GetMapping
-	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
+	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
 	public ResponseEntity<?> obtenerNecesidades(@PathVariable UUID idEntidad){
 		List<Necesidad> necesidades = necesidadService.obtenerNecesidades(idEntidad);
 		return ResponseEntity.ok(Map.of("status", "success", "data", necesidades));
 	}
 
 	@PostMapping
-	@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+	@PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
 	public ResponseEntity<?> crearNecesidad(
 			@PathVariable UUID idEntidad,
 			@Valid @RequestBody NecesidadRequest request) {
@@ -48,7 +48,7 @@ public class NecesidadController {
 	}
 
 	@PatchMapping("/{idNecesidad}")
-	@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+	@PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
 	public ResponseEntity<?> modificarNecesidad(
 			@PathVariable UUID idEntidad,
 			@PathVariable UUID idNecesidad,
@@ -58,7 +58,7 @@ public class NecesidadController {
 	}
 
 	@DeleteMapping("/{idNecesidad}")
-	@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD')")
+	@PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
 	public ResponseEntity<?> eliminarNecesidad(
 			@PathVariable UUID idEntidad,
 			@PathVariable UUID idNecesidad) {

@@ -59,6 +59,9 @@ public class ValidadorSolicitudes {
     if (!request.esExtraordinaria() && request.periodo() == null) {
       errores.put("periodo", "Las necesidades recurrentes deben tener un período");
     }
+    if (request.esExtraordinaria() && (request.motivo() == null || request.motivo().isBlank())) {
+      errores.put("motivo", "Las necesidades extraordinarias deben indicar un motivo");
+    }
     if (request.bienesPedidos() == null || request.bienesPedidos().isEmpty()) {
       errores.put("bienesPedidos", "La necesidad debe tener al menos un bien solicitado");
     } else {

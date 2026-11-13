@@ -9,6 +9,7 @@ import ar.edu.utn.frba.dds.logistica.domain.camion.Camion;
 import ar.edu.utn.frba.dds.logistica.domain.camion.PosicionCamion;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.Entrega;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.EntregaNoEnTrasladoException;
+import ar.edu.utn.frba.dds.logistica.domain.entrega.EntregaSinFotosException;
 import ar.edu.utn.frba.dds.logistica.domain.entrega.HistorialEstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.enums.EstadoEntrega;
 import ar.edu.utn.frba.dds.logistica.domain.ruta.Ruta;
@@ -202,6 +203,8 @@ public class EntregaService {
 			entrega.confirmarRecepcion(fotosSeguras);
 		} catch (EntregaNoEnTrasladoException e) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
+		} catch (EntregaSinFotosException e) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
 		}
 		entregaRepository.modificarEntrega(entrega);
 

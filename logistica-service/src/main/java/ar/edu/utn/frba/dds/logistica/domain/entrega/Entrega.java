@@ -39,6 +39,9 @@ public class Entrega {
 
     public void confirmarRecepcion(List<String> fotos) {
         validarEnTraslado();
+        if (fotos == null || fotos.isEmpty()) {
+            throw new EntregaSinFotosException();
+        }
         this.estadoEntrega = EstadoEntrega.RECIBIDA;
         this.fotos = fotos;
         agregarCambioAlHistorial(EstadoEntrega.RECIBIDA);

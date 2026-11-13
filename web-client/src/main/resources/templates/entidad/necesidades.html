@@ -30,14 +30,6 @@
   </div>
 
 
-  <div class="banner banner_error" role="alert"
-       th:if="${mensaje != null}">
-    <div class="banner_contenido">
-      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus necesidades</p>
-    </div>
-  </div>
-
-
   <section class="panel_seccion"
            aria-labelledby="titulo_vacio"
            th:if="${#lists.isEmpty(necesidades) and mensaje == null}">
@@ -97,7 +89,7 @@
     <ul class="metrica_lista entidad_necesidades_metricas">
 
       <li class="metrica">
-        <p class="metrica_valor" th:text="${#lists.size(necesidades)}">0</p>
+        <p class="metrica_valor" th:text="${totalActivas}">0</p>
         <p class="metrica_rotulo">Activas</p>
       </li>
 
@@ -199,11 +191,17 @@
           <!-- DESCRIPCIÓN -->
 
           <p class="entidad_necesidad_descripcion"
-             th:text="${necesidad.esExtraordinaria
-                 ? 'Motivo: ' + necesidad.descripcion
-                 : necesidad.descripcion}">
+             th:text="${necesidad.descripcion}">
 
             Descripción de la necesidad.
+
+          </p>
+
+          <p class="entidad_necesidad_descripcion"
+             th:if="${necesidad.esExtraordinaria and !#strings.isEmpty(necesidad.motivo)}"
+             th:text="|Motivo: ${necesidad.motivo}|">
+
+            Motivo: inundación en el comedor.
 
           </p>
 

@@ -26,7 +26,7 @@ public class NotificacionController {
 
   // El destinatario sale del idDominio del token, nunca de un parámetro
   @GetMapping("/mias")
-  @PreAuthorize("hasRole('ENTIDAD')")
+  @PreAuthorize("hasAnyRole('ENTIDAD', 'DONANTE')")
   public ResponseEntity<?> obtenerMisNotificaciones(Authentication authentication) {
     List<NotificacionResponse> notificaciones = notificacionService
         .obtenerNotificacionesPorDestinatario(idDominio(authentication))
