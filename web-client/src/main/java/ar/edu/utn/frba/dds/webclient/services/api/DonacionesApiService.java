@@ -83,6 +83,12 @@ public class DonacionesApiService {
   }
 
 
+  // Solo con demo.simular-periodos prendido en donaciones-service
+  public void simularFinDePeriodo(UUID idEntidad, UUID idNecesidad) {
+    webApiCallerService.post(donacionesServiceUrl + "/entidades/" + idEntidad + "/necesidades/"
+        + idNecesidad + "/fin-de-periodo", Map.of(), Object.class);
+  }
+
   public ResultadoMatchmakingDTO ejecutarMatchmaking() {
     return webApiCallerService.post(
         donacionesServiceUrl + "/administrador/matchmaking", Map.of(), ResultadoMatchmakingDTO.class);

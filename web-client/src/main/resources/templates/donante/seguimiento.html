@@ -18,7 +18,8 @@
          role="region"
          aria-label="Mapa de seguimiento de los camiones con tus donaciones"
          th:data-posiciones="@{/donante/seguimiento/posiciones}"
-         th:data-iconos="@{/icons}"></div>
+         th:data-iconos="@{/icons}"
+            th:data-intervalo="${@environment.getProperty('seguimiento.intervalo-ms', '5000')}"></div>
   </figure>
 
   <script type="application/json"

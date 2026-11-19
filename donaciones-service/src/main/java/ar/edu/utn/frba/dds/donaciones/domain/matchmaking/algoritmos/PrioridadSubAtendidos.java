@@ -6,12 +6,14 @@ import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import lombok.Data;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.UUID;
 
 @Component
+@Order(2)
 @Data
 public class PrioridadSubAtendidos implements Algoritmo {
 

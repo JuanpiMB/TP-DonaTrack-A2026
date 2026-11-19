@@ -3,13 +3,13 @@
   const MAPA_BASE = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   const ATRIBUCION =
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-  const INTERVALO = 30000;
   const ENCUADRE = {padding: [48, 48], maxZoom: 15, animate: false};
 
   const lienzo = document.getElementById('seguimiento_mapa');
   if (!lienzo || typeof L === 'undefined') {
     return;
   }
+  const INTERVALO = Number(lienzo.dataset.intervalo) || 5000;
 
   const mapa = L.map(lienzo);
   mapa.fitBounds(AMBA);

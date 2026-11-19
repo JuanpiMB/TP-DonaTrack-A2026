@@ -19,6 +19,8 @@ import ar.edu.utn.frba.dds.logistica.repositories.RutaRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
+import ar.edu.utn.frba.dds.logistica.responses.RutaChoferResponse;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -40,6 +42,7 @@ public class RutaService {
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 	private final String seguimientoUrlEntidad;
 	private final String seguimientoUrlDonante;
+	private final RutaChoferResponse.Lugar deposito;
 
 	public RutaService(
 			RutaRepository rutaRepository,
@@ -50,8 +53,12 @@ public class RutaService {
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
 			@Value("${seguimiento.url-entidad}") String seguimientoUrlEntidad,
-			@Value("${seguimiento.url-donante}") String seguimientoUrlDonante
+			@Value("${seguimiento.url-donante}") String seguimientoUrlDonante,
+			@Value("${route-generator.warehouse.address}") String depositoNombre,
+			@Value("${route-generator.warehouse.latitude}") Double depositoLatitud,
+			@Value("${route-generator.warehouse.longitude}") Double depositoLongitud
 	) {
+		this.deposito = new RutaChoferResponse.Lugar(depositoNombre, depositoLatitud, depositoLongitud);
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
 		this.camionRepository = camionRepository;
@@ -164,6 +171,42 @@ public class RutaService {
 		posicionCamionRepository.guardar(posicion);
 
 		return ruta;
+	}
+
+	// Las rutas que el chofer todavía tiene que hacer o está haciendo, la más próxima primero
+	public List<RutaChoferResponse> rutasDelCamion(UUID idCamion) {
+		if (idCamion == null) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Tu cuenta no tiene un camión asignado");
+		}
+		String patente = camionRepository.buscarCamionPorId(idCamion).getPatente();
+		return rutaRepository.obtenerRutas().stream()
+				.filter(ruta -> idCamion.equals(ruta.getIdCamion()))
+				.filter(ruta -> ruta.getEstadoRuta() != EstadoRuta.FINALIZADA)
+				.sorted(Comparator.comparing(Ruta::getFecha, Comparator.nullsLast(Comparator.naturalOrder())))
+				.map(ruta -> new RutaChoferResponse(ruta.getIdRuta(), ruta.getFecha(),
+						ruta.getEstadoRuta().name(), patente, deposito, paradas(ruta)))
+				.toList();
+	}
+
+	private List<RutaChoferResponse.Parada> paradas(Ruta ruta) {
+		return entregaRepository.buscarPorIdRuta(ruta.getIdRuta()).stream()
+				.sorted(Comparator.comparing(Entrega::getOrden, Comparator.nullsLast(Comparator.naturalOrder())))
+				.map(entrega -> {
+					List<DonacionAsignadaLogistica> donaciones = entrega.getIdsDonacionesResultantes() == null
+							? List.of()
+							: donacionesAsignadas.buscarPorIds(entrega.getIdsDonacionesResultantes());
+					DonacionAsignadaLogistica destino = donaciones.isEmpty() ? null : donaciones.get(0);
+					return new RutaChoferResponse.Parada(entrega.getOrden(), entrega.getDireccionEntrega(),
+							destino != null ? destino.getEntidadRazonSocial() : null,
+							entrega.getEstadoEntrega().name(),
+							destino != null ? destino.getLatitudEntidad() : null,
+							destino != null ? destino.getLongitudEntidad() : null,
+							donaciones.stream()
+									.map(donacion -> new RutaChoferResponse.Bien(
+											donacion.getDescripcionBien(), donacion.getCantidad()))
+									.toList());
+				})
+				.toList();
 	}
 
 	public Ruta iniciarRutaDelCamion(UUID idRuta, UUID idCamion) {

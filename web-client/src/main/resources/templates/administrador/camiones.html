@@ -31,6 +31,13 @@
                 </div>
             </dl>
 
+            <p class="camion_chofer" th:with="chofer=${choferes != null ? choferes[camion.idCamion.toString()] : null}">
+                <th:block th:if="${chofer != null}">
+                    <strong>Chofer:</strong> <span th:text="|${chofer.nombre} · ${chofer.correo}|">Ana · ana@mail.com</span>
+                </th:block>
+                <a th:unless="${chofer != null}" th:href="|#modal-chofer-${camion.idCamion}|">Dar de alta chofer</a>
+            </p>
+
             <div class="camion_acciones">
                 <a th:href="|#modal-editar-${camion.idCamion}|" class="boton boton_secundario boton_compacto">Editar</a>
                 <a th:href="|#modal-baja-${camion.idCamion}|" class="boton boton_secundario boton_compacto admin_boton_peligro">Eliminar</a>
@@ -159,6 +166,43 @@
             <div class="modal_acciones">
                 <a th:href="@{/admin/camiones}" class="boton boton_secundario">Cancelar</a>
                 <button type="submit" class="boton boton_primario">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:each="camion : ${camiones}" th:id="|modal-chofer-${camion.idCamion}|" class="modal_fondo"
+     th:with="conErrores=${modalConErrores == 'modal-chofer-' + camion.idCamion}, id=${camion.idCamion}">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_chofer_${id}|">
+        <h2 th:id="|titulo_chofer_${id}|" th:text="|Chofer del camión ${camion.patente}|">Chofer del camión AF 321 HZ</h2>
+        <p>Le creamos una cuenta con una clave temporal, que vas a ver una sola vez al guardar.</p>
+
+        <form class="modal_formulario" method="post" th:action="@{/admin/camiones/{id}/chofer(id=${id})}">
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|chofer_nombre_${id}|">
+                    Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="text" th:id="|chofer_nombre_${id}|" name="nombre" required aria-required="true"
+                       th:value="${conErrores} ? ${choferConErrores.nombre}"
+                       th:aria-invalid="${conErrores and errores['nombre'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['nombre'] != null} ? |chofer_nombre_${id}_error|">
+                <p class="mensaje_error" th:id="|chofer_nombre_${id}_error|" th:if="${conErrores and errores['nombre'] != null}" th:text="${errores['nombre']}">Ingresá el nombre</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|chofer_correo_${id}|">
+                    Correo <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="email" th:id="|chofer_correo_${id}|" name="correo" required aria-required="true"
+                       th:value="${conErrores} ? ${choferConErrores.correo}"
+                       th:aria-invalid="${conErrores and errores['correo'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['correo'] != null} ? |chofer_correo_${id}_error|">
+                <p class="mensaje_error" th:id="|chofer_correo_${id}_error|" th:if="${conErrores and errores['correo'] != null}" th:text="${errores['correo']}">Ingresá un correo válido</p>
+            </div>
+
+            <div class="modal_acciones">
+                <a th:href="@{/admin/camiones}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario">Dar de alta</button>
             </div>
         </form>
     </div>

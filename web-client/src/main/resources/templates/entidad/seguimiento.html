@@ -40,6 +40,7 @@
             th:aria-label="|Mapa de seguimiento de los camiones con entregas para ${session.nombre}|"
             th:data-posiciones="@{/entidad/seguimiento/posiciones}"
             th:data-iconos="@{/icons}"
+            th:data-intervalo="${@environment.getProperty('seguimiento.intervalo-ms', '5000')}"
     ></div>
 
   </figure>

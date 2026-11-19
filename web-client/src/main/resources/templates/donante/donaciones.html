@@ -43,6 +43,9 @@
               <dt class="card_donacion_rotulo" th:text="${bien.subcategoria}">Fideos secos</dt>
               <dd class="card_donacion_valor"
                   th:text="|${bien.descripcion} · ${bien.cantidad} ${bien.unidad}|">Fideos · 100 paquetes</dd>
+              <dd th:if="${bien.foto != null}">
+                <img class="donacion_foto_miniatura" th:src="${bien.foto}" th:alt="|Foto de ${bien.descripcion}|" loading="lazy">
+              </dd>
             </div>
           </dl>
         </article>

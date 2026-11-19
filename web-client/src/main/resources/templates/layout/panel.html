@@ -17,6 +17,9 @@
   <th:block th:case="'entidad'">
     <nav th:replace="~{fragments/panel :: sidebar_entidad(${activo})}"></nav>
   </th:block>
+  <th:block th:case="'chofer'">
+    <nav th:replace="~{fragments/panel :: sidebar_chofer(${activo})}"></nav>
+  </th:block>
 </th:block>
 
 <main class="panel_principal" id="contenido">

@@ -39,7 +39,8 @@ public class DonacionesDonanteService {
 
 	public void cargarPendiente(UUID idDonante, DonacionNuevaForm form){
 		form.setDonanteId(idDonante.toString());
-		donacionesApiService.cargarDonacionPendiente(donacionNuevaAdminService.validar(form));
+		donacionesApiService.cargarDonacionPendiente(donacionNuevaAdminService.validar(form),
+				donacionNuevaAdminService.fotos(form));
 	}
 
 	public List<DonacionPendienteDTO> pendientes(){

@@ -1,0 +1,26 @@
+.recorrido_paradas {
+    margin: 0;
+    padding-left: var(--espaciado-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+}
+
+.recorrido_parada_destino {
+    margin: 0;
+    color: var(--color-texto-primario);
+}
+
+.recorrido_parada_bienes {
+    margin: var(--espaciado-xs) 0 0;
+    padding-left: var(--espaciado-md);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.recorrido_parada_estado {
+    margin: var(--espaciado-xs) 0 0;
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-medio);
+    color: var(--color-etiqueta);
+}

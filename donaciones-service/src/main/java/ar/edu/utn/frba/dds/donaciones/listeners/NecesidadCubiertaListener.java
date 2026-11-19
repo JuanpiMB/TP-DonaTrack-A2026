@@ -11,8 +11,10 @@ import ar.edu.utn.frba.dds.donaciones.events.DonacionResultanteCambioEstadoEvent
 import ar.edu.utn.frba.dds.donaciones.repositories.NecesidadRepository;
 import ar.edu.utn.frba.dds.donaciones.repositories.PropuestaRepository;
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -50,7 +52,8 @@ public class NecesidadCubiertaListener {
         necesidadRepository.save(necesidad.get());
     }
 
-    // La necesidad de la entidad elegida que figuraba en la propuesta; si hay varias, la de mayor score
+    // La necesidad de la entidad elegida que figuraba en la propuesta; si hay varias, la de mayor
+    // puntaje sumando todos los rankings
     private Optional<Necesidad> necesidadQueMotivoLaAsignacion(DonacionResultante resultante) {
         Optional<PropuestaAsignacion> propuesta = propuestaRepository
                 .findByIdDonacionResultante(resultante.getId_donacion_resultante()).stream()
@@ -65,8 +68,11 @@ public class NecesidadCubiertaListener {
                 .filter(ranking -> ranking.getNecesidades() != null)
                 .flatMap(ranking -> ranking.getNecesidades().stream())
                 .filter(puntuada -> idEntidad.equals(puntuada.idEntidad()))
-                .sorted()
-                .map(NecesidadPuntuada::idNecesidad)
+                .collect(Collectors.groupingBy(NecesidadPuntuada::idNecesidad,
+                        Collectors.summingDouble(NecesidadPuntuada::score)))
+                .entrySet().stream()
+                .sorted(Map.Entry.<UUID, Double>comparingByValue().reversed())
+                .map(Map.Entry::getKey)
                 .map(necesidadRepository::findById)
                 .flatMap(Optional::stream)
                 .findFirst();

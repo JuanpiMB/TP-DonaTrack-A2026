@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services.api;
 
+import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaChoferDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaNoSatisfactoriaDTO;
@@ -7,6 +8,7 @@ import ar.edu.utn.frba.dds.webclient.dto.logistica.PlanificacionEnviadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.ResultadosPlanificacionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaDTO;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -45,6 +47,18 @@ public class LogisticaApiService {
 
   public List<RutaDTO> obtenerRutas() {
     return webApiCallerService.getList(logisticaServiceUrl + "/rutas", RutaDTO.class);
+  }
+
+  public List<RutaChoferDTO> obtenerMisRutas() {
+    return webApiCallerService.getList(logisticaServiceUrl + "/rutas/mias", RutaChoferDTO.class);
+  }
+
+  public void enviarPosicion(UUID idRuta, double latitud, double longitud, double velocidadKmh,
+                             LocalDateTime hora) {
+    webApiCallerService.post(logisticaServiceUrl + "/rutas/" + idRuta + "/posicion",
+        Map.of("latitud", latitud, "longitud", longitud, "velocidadKmh", velocidadKmh,
+            "timestamp", hora.toString()),
+        Object.class);
   }
 
   public void iniciarRuta(UUID idRuta) {

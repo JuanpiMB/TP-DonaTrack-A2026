@@ -1,9 +1,11 @@
 
 package ar.edu.utn.frba.dds.donaciones.repositories;
 
+import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoDonacion;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.EstadoPropuesta;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -53,5 +55,34 @@ public interface PropuestaRepository
   List<PropuestaAsignacion> buscarPorEntidadYEstado(
           @Param("idEntidad") UUID idEntidad,
           @Param("estado") EstadoPropuesta estado
+  );
+
+  // Las propuestas sin resolver de las donaciones que siguen en depósito: las que se recalculan
+  @Query("""
+            SELECT propuesta
+            FROM PropuestaAsignacion propuesta
+            WHERE propuesta.estado = :estado
+              AND propuesta.donacion.estado = :estadoDonacion
+            """)
+  List<PropuestaAsignacion> buscarPorEstadoYEstadoDonacion(
+          @Param("estado") EstadoPropuesta estado,
+          @Param("estadoDonacion") EstadoDonacion estadoDonacion
+  );
+
+  // Por entidad, cuántas donaciones se le asignaron desde una fecha (según el historial de estados)
+  @Query("""
+            SELECT propuesta.entidadFinal.id_entidad_beneficiaria, COUNT(DISTINCT propuesta)
+            FROM PropuestaAsignacion propuesta
+            JOIN propuesta.donacion resultante
+            JOIN resultante.historialEstados cambio
+            WHERE propuesta.estado = :confirmada
+              AND cambio.estadoCambiado = :asignada
+              AND cambio.fechaCambio >= :desde
+            GROUP BY propuesta.entidadFinal.id_entidad_beneficiaria
+            """)
+  List<Object[]> contarAsignacionesPorEntidadDesde(
+          @Param("confirmada") EstadoPropuesta confirmada,
+          @Param("asignada") EstadoDonacion asignada,
+          @Param("desde") Date desde
   );
 }

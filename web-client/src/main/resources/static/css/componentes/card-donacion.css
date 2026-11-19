@@ -85,3 +85,14 @@
         gap: var(--espaciado-md);
     }
 }
+
+/* Foto que el donante adjuntó a un bien, en las tarjetas de donaciones pendientes */
+.donacion_foto_miniatura {
+    display: block;
+    width: 96px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: var(--espaciado-xs);
+    border: 1px solid var(--color-borde-header);
+    margin-top: var(--espaciado-xs);
+}
