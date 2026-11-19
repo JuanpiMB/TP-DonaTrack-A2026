@@ -16,7 +16,7 @@ public class RecuperacionClaveService {
 
   public static final String ENLACE_VENCIDO = "enlace";
 
-  private static final Pattern CORREO = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+  private static final Pattern CORREO = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
   private static final int GONE = 410;
 
   private final AutenticacionApiService autenticacionApiService;

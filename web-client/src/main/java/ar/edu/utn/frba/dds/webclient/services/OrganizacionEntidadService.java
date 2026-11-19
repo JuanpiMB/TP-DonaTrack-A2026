@@ -28,7 +28,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class OrganizacionEntidadService {
 
-  private static final Pattern CORREO = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+  private static final Pattern CORREO = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
   private static final Pattern SOLO_NUMEROS = Pattern.compile("^\\d{6,9}$");
   private static final String OBLIGATORIO = "Este campo es obligatorio.";
 

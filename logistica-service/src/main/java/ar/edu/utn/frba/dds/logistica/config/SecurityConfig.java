@@ -27,7 +27,7 @@ public class SecurityConfig {
         .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/error").permitAll()
-            .requestMatchers(HttpMethod.GET, "/entregas/recibidas", "/fotos/*").permitAll()
+            .requestMatchers(HttpMethod.GET, "/entregas/recibidas").permitAll()
             .requestMatchers(HttpMethod.POST, "/logistica/rutas/callback").permitAll()
             .anyRequest().authenticated())
         .addFilterBefore(new JwtAuthenticationFilter(secreto),

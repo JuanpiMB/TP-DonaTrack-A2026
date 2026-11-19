@@ -8,7 +8,8 @@
     <h1 class="panel_titulo">Cargar una donación</h1>
     <p class="panel_bajada">Cargá todos los bienes que vas a llevar al depósito. La donación queda pendiente hasta que una persona administradora confirme que los recibió.</p>
 
-    <form class="registro_form" th:action="@{/donante/donaciones/nueva}" method="post" novalidate>
+    <form class="registro_form" th:action="@{/donante/donaciones/nueva}" method="post"
+          enctype="multipart/form-data" novalidate>
 
         <fieldset class="registro_bloque">
             <legend class="registro_bloque_titulo">Datos generales</legend>
@@ -30,12 +31,12 @@
 
         <div class="registro_form" data-bienes>
             <th:block th:each="bien, iter : ${form.bienes}">
-                <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${bien}, ${iter.index})}"></fieldset>
+                <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${bien}, ${iter.index}, true)}"></fieldset>
             </th:block>
         </div>
 
         <template id="bien_plantilla">
-            <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${null}, 'X')}"></fieldset>
+            <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${null}, 'X', true)}"></fieldset>
         </template>
 
         <button type="button" class="camion_agregar" data-agregar-bien hidden>

@@ -8,6 +8,12 @@
     <h1 class="panel_titulo">Donaciones disponibles</h1>
     <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final.</p>
 
+    <!-- Cada minuto se arma el ranking de las donaciones nuevas; esto además rehace los que no se asignaron -->
+    <form class="donacion_matchmaking" method="post" th:action="@{/admin/donaciones/matchmaking}">
+        <button type="submit" class="boton boton_secundario boton_compacto">Generar propuestas ahora</button>
+        <p class="campo_texto_ayuda">Recalcula el ranking de las donaciones en depósito sin entidad asignada, con las necesidades de ahora.</p>
+    </form>
+
     <!-- Las cargaron los donantes desde su cuenta: son donaciones recién cuando se confirma la recepción -->
     <section class="panel_seccion" aria-labelledby="titulo_pendientes"
              th:if="${pendientes != null and !pendientes.isEmpty()}">
@@ -38,6 +44,10 @@
                             <th:block th:if="${bien.fechaDeVencimiento != null}"
                                       th:text="| · vence el ${#temporals.format(bien.fechaDeVencimiento, 'dd/MM/yyyy')}|"></th:block>
                         </dd>
+                        <dd th:if="${bien.foto != null}">
+                            <img class="donacion_foto_miniatura" th:src="${bien.foto}"
+                                 th:alt="|Foto de ${bien.descripcion}|" loading="lazy">
+                        </dd>
                     </div>
                 </dl>
 
@@ -67,6 +77,9 @@
                       th:text="${tarjeta.estadoTexto}"></span>
             </div>
 
+            <img class="donacion_foto" th:if="${tarjeta.foto != null}" th:src="${tarjeta.foto}"
+                 th:alt="|Foto de ${tarjeta.bien}|" loading="lazy">
+
             <h2 class="donacion_titulo" th:text="${tarjeta.bien}"></h2>
 
             <dl class="donacion_datos">
@@ -90,6 +103,25 @@
 
             <!-- Asignar entidad: solo mientras está en depósito y sin asignar -->
             <th:block th:if="${tarjeta.estado == 'EN_DEPOSITO' and tarjeta.entidad == null}">
+                <div class="donacion_ranking" th:if="${tarjeta.idPropuesta != null and !tarjeta.candidatas.isEmpty()}">
+                    <table class="donacion_ranking_tabla">
+                        <caption>Ranking de entidades candidatas por algoritmo (puntaje y posición)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Entidad</th>
+                                <th scope="col" th:each="algoritmo : ${tarjeta.algoritmos}" th:text="${algoritmo}">Compatibilidad Semántica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="candidata : ${tarjeta.candidatas}">
+                                <th scope="row" th:text="${candidata.nombre}">Compañía Rivero</th>
+                                <td th:each="puntaje : ${candidata.puntajes}"
+                                    th:text="${puntaje.score() != null} ? |${#numbers.formatDecimal(puntaje.score(), 1, 2)} (${puntaje.posicion()}.º)| : '—'">0,72 (1.º)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
                 <form class="donacion_formulario" method="post"
                       th:if="${tarjeta.idPropuesta != null and !tarjeta.candidatas.isEmpty()}"
                       th:action="@{/admin/donaciones/propuestas/{id}/asignar(id=${tarjeta.idPropuesta})}">
@@ -99,7 +131,7 @@
                             <option value="">Seleccioná una entidad…</option>
                             <option th:each="candidata : ${tarjeta.candidatas}"
                                     th:value="${candidata.idEntidad}"
-                                    th:text="|${candidata.nombre} — score ${#numbers.formatDecimal(candidata.score, 1, 2)}|"></option>
+                                    th:text="|${candidata.nombre} — promedio ${#numbers.formatDecimal(candidata.score, 1, 2)}|"></option>
                         </select>
                     </div>
                     <div class="donacion_acciones">

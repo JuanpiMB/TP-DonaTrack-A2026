@@ -8,7 +8,8 @@
     <h1 class="panel_titulo">Registrar donación recibida</h1>
     <p class="panel_bajada">Paso 2 de 2 · Cargá todos los bienes en una sola vez. El sistema los segmentará automáticamente por subcategoría.</p>
 
-    <form class="registro_form" th:action="@{/admin/donaciones/nueva}" method="post" novalidate>
+    <form class="registro_form" th:action="@{/admin/donaciones/nueva}" method="post"
+          enctype="multipart/form-data" novalidate>
 
         <fieldset class="registro_bloque">
             <legend class="registro_bloque_titulo">Datos generales</legend>
@@ -43,13 +44,13 @@
         <!-- Un bloque por bien. Si volvemos con errores, se dibujan todos los que se habían cargado. -->
         <div class="registro_form" data-bienes>
             <th:block th:each="bien, iter : ${form.bienes}">
-                <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${bien}, ${iter.index})}"></fieldset>
+                <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${bien}, ${iter.index}, true)}"></fieldset>
             </th:block>
         </div>
 
         <!-- Lo que copia el JavaScript al agregar un bien. El navegador no muestra lo que está dentro de <template>. -->
         <template id="bien_plantilla">
-            <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${null}, 'X')}"></fieldset>
+            <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${null}, 'X', true)}"></fieldset>
         </template>
 
         <button type="button" class="camion_agregar" data-agregar-bien hidden>

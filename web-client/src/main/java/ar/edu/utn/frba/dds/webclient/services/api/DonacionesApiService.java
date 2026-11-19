@@ -83,6 +83,11 @@ public class DonacionesApiService {
   }
 
 
+  public ResultadoMatchmakingDTO ejecutarMatchmaking() {
+    return webApiCallerService.post(
+        donacionesServiceUrl + "/administrador/matchmaking", Map.of(), ResultadoMatchmakingDTO.class);
+  }
+
   public List<PropuestaDTO> obtenerPropuestas() {
     return webApiCallerService.getList(
             donacionesServiceUrl + "/administrador" + "/propuestas",
@@ -237,9 +242,27 @@ public class DonacionesApiService {
         donacionesServiceUrl + "/donaciones", donacion, DonacionDTO.class);
   }
 
+  // Cada clave es "foto_N", con N la posición del bien en la donación
+  public DonacionDTO crearDonacion(DonacionNuevaDTO donacion, Map<String, MultipartFile> fotos) {
+    if (fotos.isEmpty()) {
+      return crearDonacion(donacion);
+    }
+    return webApiCallerService.postDatosConArchivos(
+        donacionesServiceUrl + "/donaciones", "donacion", donacion, fotos, DonacionDTO.class);
+  }
+
   // Lo que carga el donante: queda pendiente hasta que el admin confirma que llegó al depósito
   public void cargarDonacionPendiente(DonacionNuevaDTO donacion) {
     webApiCallerService.post(urlPendientes(), donacion, Object.class);
+  }
+
+  // Cada clave es "foto_N", con N la posición del bien en la donación
+  public void cargarDonacionPendiente(DonacionNuevaDTO donacion, Map<String, MultipartFile> fotos) {
+    if (fotos.isEmpty()) {
+      cargarDonacionPendiente(donacion);
+      return;
+    }
+    webApiCallerService.postDatosConArchivos(urlPendientes(), "donacion", donacion, fotos, Object.class);
   }
 
   public List<DonacionPendienteDTO> obtenerDonacionesPendientes() {

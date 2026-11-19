@@ -131,6 +131,25 @@ public class WebApiCallerService {
     return postMultipart(url, cuerpo, tipoRespuesta);
   }
 
+  // Datos en JSON en una parte y cada archivo en la suya, todo en el mismo pedido
+  public <T> T postDatosConArchivos(String url, String parteDatos, Object datos,
+                                    Map<String, MultipartFile> archivos, Class<T> tipo) {
+    ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta =
+        respuestaDe(ResolvableType.forClass(tipo));
+
+    MultipartBodyBuilder cuerpo = new MultipartBodyBuilder();
+    cuerpo.part(parteDatos, datos, MediaType.APPLICATION_JSON);
+    archivos.forEach((parte, archivo) -> {
+      MultipartBodyBuilder.PartBuilder pedazo = cuerpo.part(parte, archivo.getResource())
+          .filename(archivo.getOriginalFilename() != null ? archivo.getOriginalFilename() : parte);
+      if (archivo.getContentType() != null) {
+        pedazo.contentType(MediaType.parseMediaType(archivo.getContentType()));
+      }
+    });
+
+    return postMultipart(url, cuerpo, tipoRespuesta);
+  }
+
   private <T> T postMultipart(String url, MultipartBodyBuilder cuerpo,
                               ParameterizedTypeReference<ApiRespuesta<T>> tipoRespuesta) {
     return datos(ejecutar(url, token -> webClient
