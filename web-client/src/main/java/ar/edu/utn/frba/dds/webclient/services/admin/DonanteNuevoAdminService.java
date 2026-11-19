@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class DonanteNuevoAdminService {
 
-    private static final Pattern CORREO = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
+    private static final Pattern CORREO = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
     private static final Pattern SOLO_NUMEROS = Pattern.compile("^\\d{6,9}$");
     private static final Pattern CUIT = Pattern.compile("^\\d{2}-\\d{8}-\\d$");
     private static final Set<String> TIPOS_ORGANIZACION =

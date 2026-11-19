@@ -29,11 +29,14 @@ public class NominatimGeocodificador implements Geocodificador {
       .build();
   private final ObjectMapper objectMapper;
   private final String url;
+  private final String zona;
 
   public NominatimGeocodificador(ObjectMapper objectMapper,
-                                 @Value("${geocodificacion.url}") String url) {
+                                 @Value("${geocodificacion.url}") String url,
+                                 @Value("${geocodificacion.zona:}") String zona) {
     this.objectMapper = objectMapper;
     this.url = url;
+    this.zona = zona;
   }
 
   @Override
@@ -42,7 +45,8 @@ public class NominatimGeocodificador implements Geocodificador {
       return Optional.empty();
     }
     URI consulta = URI.create(url + "/search?format=json&limit=1&countrycodes=ar&q="
-        + URLEncoder.encode(direccion, StandardCharsets.UTF_8));
+        + URLEncoder.encode(direccion, StandardCharsets.UTF_8)
+        + (zona.isBlank() ? "" : "&bounded=1&viewbox=" + zona));
     try {
       HttpResponse<String> respuesta = httpClient.send(
           HttpRequest.newBuilder(consulta)

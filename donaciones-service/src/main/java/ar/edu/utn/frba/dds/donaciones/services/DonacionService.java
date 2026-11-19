@@ -44,6 +44,7 @@ public class DonacionService {
 	private final DonacionResultanteRepository donacionResultanteRepository;
 	private final TransicionadorEstados transicionador;
 	private final PropuestaRepository propuestaRepository;
+	private final FotoService fotoService;
 
 	public DonacionService(
 			DonacionRepository donacionRepository,
@@ -53,7 +54,9 @@ public class DonacionService {
 			DonacionResultanteRepository donacionResultanteRepository,
 			TransicionadorEstados transicionador,
 			PropuestaRepository propuestaRepository,
-			ValidadorSolicitudes validadorSolicitudes) {
+			ValidadorSolicitudes validadorSolicitudes,
+			FotoService fotoService) {
+		this.fotoService = fotoService;
 		this.donacionRepository = donacionRepository;
 		this.donanteRepository = donanteRepository;
 		this.subcategoriaService = subcategoriaService;
@@ -77,6 +80,11 @@ public class DonacionService {
 
 	@Transactional
 	public Donacion crearDonacion(DonacionRequest request) {
+		return crearDonacion(request, Map.of());
+	}
+
+	@Transactional
+	public Donacion crearDonacion(DonacionRequest request, Map<Integer, FotoSubida> fotosPorBien) {
 		this.validarDonacionBody(request);
 		Donante donante = this.donanteRepository.findById(request.getDonanteId())
 				.orElseThrow(() -> new ResponseStatusException(
@@ -92,6 +100,8 @@ public class DonacionService {
 			bien.setSubcategoria(subcategoriaService.resolverReferencia(
 					bien.getSubcategoria(), "items[" + i + "].bien.subcategoria"));
 		}
+		fotoService.guardarFotosDeBienes(fotosPorBien, donacion.getBienesDonados().size()).forEach((indice, url) ->
+				donacion.getBienesDonados().get(indice).getBien().setFoto(url));
 		Donacion donacionGuardada = donacionRepository.save(donacion);
 		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacion));
 		return donacionGuardada;

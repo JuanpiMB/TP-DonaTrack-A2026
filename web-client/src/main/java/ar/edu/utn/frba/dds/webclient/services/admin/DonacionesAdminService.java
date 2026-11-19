@@ -9,6 +9,8 @@ import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.EntidadDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.NecesidadPuntuadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.PropuestaDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.RankingAlgoritmoDTO;
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.ResultadoMatchmakingDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.CandidataVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.TarjetaDonacionVista;
@@ -21,6 +23,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -75,6 +78,10 @@ public class DonacionesAdminService {
         return donacionesApiService.obtenerDonacionesPendientes();
     }
 
+    public ResultadoMatchmakingDTO ejecutarMatchmaking() {
+        return donacionesApiService.ejecutarMatchmaking();
+    }
+
     public void aceptarPendiente(UUID idPendiente) {
         donacionesApiService.aceptarDonacionPendiente(idPendiente);
     }
@@ -114,6 +121,7 @@ public class DonacionesAdminService {
         tarjeta.setIdResultante(resultante.getId());
         tarjeta.setCodigo("#" + resultante.getId().toString().substring(0, 8).toUpperCase());
         tarjeta.setBien(bienADonar.getBien().getDescripcion());
+        tarjeta.setFoto(bienADonar.getBien().getFoto());
         tarjeta.setDonante(nombreDonante(donacion.getDonanteAsociado()));
         tarjeta.setCantidad(cantidad(bienADonar, resultante.getEsUsado()));
         tarjeta.setVencimiento(bienADonar.getFechaDeVencimiento() != null
@@ -127,34 +135,63 @@ public class DonacionesAdminService {
                 .toList());
 
         if (propuesta == null) {
+            tarjeta.setAlgoritmos(List.of());
             tarjeta.setCandidatas(List.of());
         } else {
+            List<RankingAlgoritmoDTO> rankings = rankings(propuesta);
             tarjeta.setIdPropuesta(propuesta.getIdPropuesta());
-            tarjeta.setCandidatas(candidatas(propuesta, nombreEntidad));
+            tarjeta.setAlgoritmos(rankings.stream().map(RankingAlgoritmoDTO::getNombreAlgoritmo).toList());
+            tarjeta.setCandidatas(candidatas(rankings, nombreEntidad));
             tarjeta.setEntidad(propuesta.getRazonSocialEntidadFinal());
         }
         return tarjeta;
     }
 
-    private List<CandidataVista> candidatas(PropuestaDTO propuesta, Map<UUID, String> nombreEntidad) {
+    private static List<RankingAlgoritmoDTO> rankings(PropuestaDTO propuesta) {
         if (propuesta.getPosiblesRankings() == null) {
             return List.of();
         }
-
-        Map<UUID, Double> mejorScorePorEntidad = propuesta.getPosiblesRankings().stream()
+        return propuesta.getPosiblesRankings().stream()
                 .filter(ranking -> ranking.getNecesidades() != null)
-                .flatMap(ranking -> ranking.getNecesidades().stream())
-                .filter(necesidad -> necesidad.getIdEntidad() != null)
-                .collect(Collectors.toMap(
-                        NecesidadPuntuadaDTO::getIdEntidad,
-                        NecesidadPuntuadaDTO::getScore,
-                        Math::max));
+                .toList();
+    }
 
-        return mejorScorePorEntidad.entrySet().stream()
-                .map(entrada -> new CandidataVista(
-                        entrada.getKey(),
-                        nombreEntidad.getOrDefault(entrada.getKey(), "Entidad sin nombre"),
-                        entrada.getValue()))
+    // Una fila por entidad y una columna por algoritmo, para comparar los rankings
+    private List<CandidataVista> candidatas(List<RankingAlgoritmoDTO> rankings, Map<UUID, String> nombreEntidad) {
+        List<Map<UUID, Double>> mejorScorePorRanking = rankings.stream()
+                .map(ranking -> ranking.getNecesidades().stream()
+                        .filter(necesidad -> necesidad.getIdEntidad() != null)
+                        .collect(Collectors.toMap(
+                                NecesidadPuntuadaDTO::getIdEntidad,
+                                NecesidadPuntuadaDTO::getScore,
+                                Math::max)))
+                .toList();
+        List<List<UUID>> ordenPorRanking = mejorScorePorRanking.stream()
+                .map(scores -> scores.entrySet().stream()
+                        .sorted(Map.Entry.<UUID, Double>comparingByValue().reversed())
+                        .map(Map.Entry::getKey)
+                        .toList())
+                .toList();
+
+        Set<UUID> entidades = new LinkedHashSet<>();
+        mejorScorePorRanking.forEach(scores -> entidades.addAll(scores.keySet()));
+
+        return entidades.stream()
+                .map(idEntidad -> {
+                    List<CandidataVista.PuntajeVista> puntajes = new ArrayList<>();
+                    for (int i = 0; i < rankings.size(); i++) {
+                        Double score = mejorScorePorRanking.get(i).get(idEntidad);
+                        puntajes.add(new CandidataVista.PuntajeVista(score,
+                                score == null ? null : ordenPorRanking.get(i).indexOf(idEntidad) + 1));
+                    }
+                    double promedio = puntajes.stream()
+                            .filter(puntaje -> puntaje.score() != null)
+                            .mapToDouble(CandidataVista.PuntajeVista::score)
+                            .average()
+                            .orElse(0);
+                    return new CandidataVista(idEntidad,
+                            nombreEntidad.getOrDefault(idEntidad, "Entidad sin nombre"), promedio, puntajes);
+                })
                 .sorted(Comparator.comparingDouble(CandidataVista::getScore).reversed())
                 .limit(MAXIMO_CANDIDATAS)
                 .toList();

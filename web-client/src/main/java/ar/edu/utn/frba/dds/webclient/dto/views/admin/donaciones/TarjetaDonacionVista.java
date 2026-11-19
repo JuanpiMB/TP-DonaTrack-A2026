@@ -10,6 +10,7 @@ public class TarjetaDonacionVista {
     private UUID idResultante;
     private String codigo;
     private String bien;
+    private String foto;
     private String donante;
     private String cantidad;
     private String vencimiento;
@@ -17,6 +18,7 @@ public class TarjetaDonacionVista {
     private String estadoTexto;
     private String estadoClase;
     private UUID idPropuesta;
+    private List<String> algoritmos;
     private List<CandidataVista> candidatas;
     private String entidad;
     private List<EstadoDonacionVista> estados;

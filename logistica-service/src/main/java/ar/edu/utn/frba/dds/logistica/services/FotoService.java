@@ -1,10 +1,9 @@
 package ar.edu.utn.frba.dds.logistica.services;
 
 import ar.edu.utn.frba.dds.logistica.services.ports.fotos.AlmacenFotos;
-import ar.edu.utn.frba.dds.logistica.services.ports.fotos.FotoAlmacenada;
+import ar.edu.utn.frba.dds.logistica.services.ports.fotos.FotoNoGuardadaException;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
@@ -14,8 +13,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class FotoService {
-
-	public static final String PREFIJO_URL = "/fotos/";
 
 	private final AlmacenFotos almacenFotos;
 	private final int maximoPorEntrega;
@@ -38,14 +35,16 @@ public class FotoService {
 			return List.of();
 		}
 		validar(fotos);
-		return fotos.stream()
-				.map(foto -> PREFIJO_URL + almacenFotos.guardar(
-						foto.contenido(), foto.nombreArchivo(), foto.tipoContenido()))
-				.toList();
+		return fotos.stream().map(this::guardar).toList();
 	}
 
-	public Optional<FotoAlmacenada> buscar(String idFoto) {
-		return almacenFotos.buscar(idFoto);
+	private String guardar(FotoSubida foto) {
+		try {
+			return almacenFotos.guardar(foto.contenido());
+		} catch (FotoNoGuardadaException e) {
+			throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+					"No se pudo guardar la foto " + foto.nombreArchivo(), e);
+		}
 	}
 
 	private void validar(List<FotoSubida> fotos) {

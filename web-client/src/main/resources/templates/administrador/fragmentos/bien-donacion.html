@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<fieldset class="registro_bloque" data-bien th:fragment="bien(bien, i)"
+<fieldset class="registro_bloque" data-bien th:fragment="bien(bien, i, conFoto)"
           th:with="p=|bienes[${i}].|">
     <legend class="registro_bloque_titulo" th:text="${bien != null} ? |Bien ${i + 1}| : 'Bien'">Bien 1</legend>
 
@@ -130,6 +130,19 @@
                    th:aria-describedby="${errores[p + 'vencimiento'] != null} ? |bien_${i}_vencimiento_error|">
             <p class="mensaje_error" th:id="|bien_${i}_vencimiento_error|" th:if="${errores[p + 'vencimiento'] != null}"
                th:text="${errores[p + 'vencimiento']}">La fecha de vencimiento ya pasó.</p>
+        </div>
+
+        <div class="campo_texto registro_grilla_completa" th:if="${conFoto}">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_foto|">
+                Foto del bien <span class="campo_texto_opcional">(opcional)</span>
+            </label>
+            <input class="campo_texto_control" type="file" accept="image/jpeg,image/png,image/webp"
+                   th:id="|bien_${i}_foto|" th:name="|${p}foto|"
+                   th:aria-describedby="|bien_${i}_foto_ayuda bien_${i}_foto_error|"
+                   th:aria-invalid="${errores[p + 'foto'] != null} ? 'true'">
+            <p class="campo_texto_ayuda" th:id="|bien_${i}_foto_ayuda|">JPG, PNG o WEBP de hasta 5 MB. Si el formulario vuelve con errores, adjuntala de nuevo.</p>
+            <p class="mensaje_error" th:id="|bien_${i}_foto_error|" th:if="${errores[p + 'foto'] != null}"
+               th:text="${errores[p + 'foto']}">Subí una imagen JPG, PNG o WEBP.</p>
         </div>
     </div>
 

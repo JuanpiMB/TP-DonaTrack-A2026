@@ -15,7 +15,10 @@ import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteOpcionVista
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.util.unit.DataSize;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -23,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -35,8 +39,12 @@ public class DonacionNuevaAdminService {
 
     private static final Set<String> UNIDADES = Set.of("unidades", "kilogramos", "paquetes", "litros");
     private static final String ELEGIR = "Elegí una opción de la lista.";
+    private static final Set<String> TIPOS_FOTO = Set.of("image/jpeg", "image/png", "image/webp");
 
     private final DonacionesApiService donacionesApiService;
+
+    @Value("${donaciones.fotos.tamanio-maximo}")
+    private DataSize tamanioMaximoFoto;
 
     public BusquedaDonantesVista buscarDonantes(String buscar, int pagina) {
         String texto = buscar == null ? null : buscar.trim();
@@ -61,7 +69,28 @@ public class DonacionNuevaAdminService {
     }
 
     public void registrar(DonacionNuevaForm form) {
-        donacionesApiService.crearDonacion(validar(form));
+        DonacionNuevaDTO donacion = validar(form);
+        donacionesApiService.crearDonacion(donacion, fotos(form));
+    }
+
+    // La clave lleva la posición del bien, la misma que tiene en la lista que se manda
+    public Map<String, MultipartFile> fotos(DonacionNuevaForm form) {
+        List<BienNuevoForm> bienes = bienesCargados(form);
+        Map<String, MultipartFile> fotos = new LinkedHashMap<>();
+        for (int i = 0; i < bienes.size(); i++) {
+            if (tieneFoto(bienes.get(i))) {
+                fotos.put("foto_" + i, bienes.get(i).getFoto());
+            }
+        }
+        return fotos;
+    }
+
+    private static List<BienNuevoForm> bienesCargados(DonacionNuevaForm form) {
+        return form.getBienes().stream().filter(Objects::nonNull).toList();
+    }
+
+    private static boolean tieneFoto(BienNuevoForm bien) {
+        return bien.getFoto() != null && !bien.getFoto().isEmpty();
     }
 
     public DonacionNuevaDTO validar(DonacionNuevaForm form) {
@@ -77,7 +106,7 @@ public class DonacionNuevaAdminService {
         }
 
         List<BienADonarDTO> items = new ArrayList<>();
-        List<BienNuevoForm> bienes = form.getBienes().stream().filter(Objects::nonNull).toList();
+        List<BienNuevoForm> bienes = bienesCargados(form);
         for (int i = 0; i < bienes.size(); i++) {
             items.add(item(bienes.get(i), "bienes[" + i + "].", categorias, errores));
         }
@@ -135,6 +164,16 @@ public class DonacionNuevaAdminService {
                 }
             } catch (DateTimeParseException e) {
                 errores.put(prefijo + "vencimiento", "Ingresá una fecha válida.");
+            }
+        }
+
+        if (tieneFoto(bien)) {
+            String tipo = String.valueOf(bien.getFoto().getContentType()).toLowerCase(Locale.ROOT);
+            if (!TIPOS_FOTO.contains(tipo)) {
+                errores.put(prefijo + "foto", "Subí una imagen JPG, PNG o WEBP.");
+            } else if (bien.getFoto().getSize() > tamanioMaximoFoto.toBytes()) {
+                errores.put(prefijo + "foto",
+                        "La foto puede pesar hasta " + tamanioMaximoFoto.toMegabytes() + " MB.");
             }
         }
 

@@ -205,6 +205,55 @@ button.camion_agregar {
     font-variant-numeric: var(--numeros-tabulares);
 }
 
+.donacion_matchmaking {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    flex-wrap: wrap;
+    margin-bottom: var(--espaciado-lg);
+}
+
+.donacion_ranking {
+    overflow-x: auto;
+}
+
+.donacion_ranking_tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-sm);
+}
+
+.donacion_ranking_tabla caption {
+    text-align: left;
+    color: var(--color-texto-secundario);
+    margin-bottom: var(--espaciado-xs);
+}
+
+.donacion_ranking_tabla th,
+.donacion_ranking_tabla td {
+    padding: var(--espaciado-xs) var(--espaciado-sm);
+    border-bottom: 1px solid var(--color-borde-header);
+    text-align: left;
+}
+
+.donacion_ranking_tabla thead th {
+    color: var(--color-etiqueta);
+    font-weight: var(--peso-semibold);
+}
+
+.donacion_ranking_tabla tbody th {
+    font-weight: var(--peso-medio);
+    color: var(--color-texto-primario);
+}
+
+.donacion_foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--espaciado-sm);
+    border: 1px solid var(--color-borde-header);
+}
+
 .donacion_titulo {
     margin: 0;
     font-family: var(--fuente-titulos);
@@ -715,4 +764,10 @@ button.camion_agregar {
         flex: 0 0 auto;
         width: auto;
     }
+}
+
+.camion_chofer {
+    margin: 0;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
 }

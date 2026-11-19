@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.controllers.admin;
 
+import ar.edu.utn.frba.dds.webclient.dto.donaciones.ResultadoMatchmakingDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteOpcionVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
@@ -7,6 +8,7 @@ import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionNuevaAdminService;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionesAdminService;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -46,6 +48,26 @@ public class DonacionesViewController {
             model.addAttribute("tipoMensaje", "error");
         }
         return "administrador/donaciones";
+    }
+
+    @PostMapping("/donaciones/matchmaking")
+    public String ejecutarMatchmaking(RedirectAttributes redirect) {
+        try {
+            ResultadoMatchmakingDTO resultado = donacionesAdminService.ejecutarMatchmaking();
+            if (resultado.getProcesadas() == 0) {
+                avisar(redirect, "No hay donaciones para rankear",
+                        "No quedan donaciones en depósito sin entidad asignada.", "info");
+            } else {
+                avisar(redirect, "Ranking calculado",
+                        resultado.getGeneradas() + " de " + resultado.getProcesadas()
+                                + " donación(es) tienen entidades candidatas. Las demás esperan una necesidad compatible.",
+                        "exito");
+            }
+        } catch (ServicioException e) {
+            avisar(redirect, "No pudimos calcular el ranking",
+                    "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.", "error");
+        }
+        return "redirect:/admin/donaciones";
     }
 
     @PostMapping("/donaciones/pendientes/{idPendiente}/aceptar")
@@ -165,14 +187,15 @@ public class DonacionesViewController {
                     "El sistema la separó por subcategoría. Ya la podés asignar desde acá.", "exito");
             return "redirect:/admin/donaciones";
         } catch (ValidacionException e) {
-            redirect.addFlashAttribute("form", form);
+            redirect.addFlashAttribute("form", sinFotos(form));
             redirect.addFlashAttribute("errores", e.getErrores());
             avisar(redirect, "Revisá los datos marcados", null, "error");
         } catch (ServicioException e) {
-            redirect.addFlashAttribute("form", form);
+            redirect.addFlashAttribute("form", sinFotos(form));
             avisar(redirect, "No pudimos registrar la donación", switch (estadoHttp(e)) {
                 case 404 -> "No encontramos al donante elegido. Recargá la página.";
                 case 400 -> "El servicio rechazó los datos. Revisá los bienes cargados.";
+                case 503 -> "No pudimos guardar la foto. Probá de nuevo en unos minutos.";
                 default -> "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.";
             }, "error");
         }
@@ -180,6 +203,12 @@ public class DonacionesViewController {
             redirect.addAttribute("donante", form.getDonanteId());
         }
         return "redirect:/admin/donaciones/nueva";
+    }
+
+    // El archivo subido no sobrevive al redirect: no se guarda en la sesión
+    private static DonacionNuevaForm sinFotos(DonacionNuevaForm form) {
+        form.getBienes().stream().filter(Objects::nonNull).forEach(bien -> bien.setFoto(null));
+        return form;
     }
 
     private void avisar(RedirectAttributes redirect, String mensaje, String detalle, String tipo) {
