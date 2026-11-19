@@ -20,6 +20,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -153,6 +154,26 @@ public class NecesidadController {
 					Collections.emptyList()
 			);
 		}
+	}
+
+	// Demo: adelanta el período de una necesidad recurrente para ver cómo se renueva sola
+	@PostMapping("/{idNecesidad}/fin-de-periodo")
+	public String simularFinDePeriodo(@PathVariable UUID idNecesidad, HttpSession sesion,
+	                                  RedirectAttributes redirect) {
+		UUID idEntidad = obtenerIdEntidad(sesion);
+		try {
+			donacionesApiService.simularFinDePeriodo(idEntidad, idNecesidad);
+			redirect.addFlashAttribute("mensaje", "Período renovado");
+			redirect.addFlashAttribute("detalleMensaje",
+					"Simulamos que terminó el período: la necesidad vuelve a pedir la cantidad completa.");
+			redirect.addFlashAttribute("tipoMensaje", "exito");
+		} catch (ServicioException e) {
+			redirect.addFlashAttribute("mensaje", "No pudimos simular el fin de período");
+			redirect.addFlashAttribute("detalleMensaje",
+					"Revisá que donaciones-service tenga demo.simular-periodos=true.");
+			redirect.addFlashAttribute("tipoMensaje", "error");
+		}
+		return "redirect:/entidad/necesidades";
 	}
 
 	// OBTENER ID DE LA ENTIDAD AUTENTICADA

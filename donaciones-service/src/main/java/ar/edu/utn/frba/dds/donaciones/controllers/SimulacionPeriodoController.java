@@ -21,7 +21,9 @@ public class SimulacionPeriodoController {
 		this.necesidadService = necesidadService;
 	}
 
+	// Solo para la demo: la entidad (o el admin) adelanta el tiempo para ver la renovación
 	@PostMapping
+	@PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #idEntidad.toString() == authentication.details)")
 	public ResponseEntity<Void> simularFinDePeriodo(
 			@PathVariable UUID idEntidad,
 			@PathVariable UUID idNecesidad) {

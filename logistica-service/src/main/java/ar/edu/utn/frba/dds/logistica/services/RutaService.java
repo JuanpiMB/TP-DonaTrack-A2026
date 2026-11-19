@@ -23,7 +23,6 @@ import ar.edu.utn.frba.dds.logistica.responses.RutaChoferResponse;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
@@ -43,6 +42,7 @@ public class RutaService {
 	private final PublicadorCambioEstadoDonacion publicadorCambioEstado;
 	private final String seguimientoUrlEntidad;
 	private final String seguimientoUrlDonante;
+	private final RutaChoferResponse.Lugar deposito;
 
 	public RutaService(
 			RutaRepository rutaRepository,
@@ -53,8 +53,12 @@ public class RutaService {
 			PublicadorEventosDeNotificacion publicadorEventos,
 			PublicadorCambioEstadoDonacion publicadorCambioEstado,
 			@Value("${seguimiento.url-entidad}") String seguimientoUrlEntidad,
-			@Value("${seguimiento.url-donante}") String seguimientoUrlDonante
+			@Value("${seguimiento.url-donante}") String seguimientoUrlDonante,
+			@Value("${route-generator.warehouse.address}") String depositoNombre,
+			@Value("${route-generator.warehouse.latitude}") Double depositoLatitud,
+			@Value("${route-generator.warehouse.longitude}") Double depositoLongitud
 	) {
+		this.deposito = new RutaChoferResponse.Lugar(depositoNombre, depositoLatitud, depositoLongitud);
 		this.rutaRepository = rutaRepository;
 		this.entregaRepository = entregaRepository;
 		this.camionRepository = camionRepository;
@@ -180,7 +184,7 @@ public class RutaService {
 				.filter(ruta -> ruta.getEstadoRuta() != EstadoRuta.FINALIZADA)
 				.sorted(Comparator.comparing(Ruta::getFecha, Comparator.nullsLast(Comparator.naturalOrder())))
 				.map(ruta -> new RutaChoferResponse(ruta.getIdRuta(), ruta.getFecha(),
-						ruta.getEstadoRuta().name(), patente, paradas(ruta)))
+						ruta.getEstadoRuta().name(), patente, deposito, paradas(ruta)))
 				.toList();
 	}
 
@@ -191,13 +195,12 @@ public class RutaService {
 					List<DonacionAsignadaLogistica> donaciones = entrega.getIdsDonacionesResultantes() == null
 							? List.of()
 							: donacionesAsignadas.buscarPorIds(entrega.getIdsDonacionesResultantes());
-					String entidad = donaciones.stream()
-							.map(DonacionAsignadaLogistica::getEntidadRazonSocial)
-							.filter(Objects::nonNull)
-							.findFirst()
-							.orElse(null);
+					DonacionAsignadaLogistica destino = donaciones.isEmpty() ? null : donaciones.get(0);
 					return new RutaChoferResponse.Parada(entrega.getOrden(), entrega.getDireccionEntrega(),
-							entidad, entrega.getEstadoEntrega().name(),
+							destino != null ? destino.getEntidadRazonSocial() : null,
+							entrega.getEstadoEntrega().name(),
+							destino != null ? destino.getLatitudEntidad() : null,
+							destino != null ? destino.getLongitudEntidad() : null,
 							donaciones.stream()
 									.map(donacion -> new RutaChoferResponse.Bien(
 											donacion.getDescripcionBien(), donacion.getCantidad()))

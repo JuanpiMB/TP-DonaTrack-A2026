@@ -10,13 +10,19 @@ public record RutaChoferResponse(
     LocalDate fecha,
     String estado,
     String patente,
+    Lugar deposito,
     List<Parada> paradas) {
+
+  public record Lugar(String nombre, Double latitud, Double longitud) {
+  }
 
   public record Parada(
       Integer orden,
       String direccion,
       String entidad,
       String estado,
+      Double latitud,
+      Double longitud,
       List<Bien> bienes) {
   }
 

@@ -34,7 +34,8 @@
             </dl>
 
             <ol class="recorrido_paradas" th:unless="${#lists.isEmpty(ruta.paradas)}">
-                <li class="recorrido_parada" th:each="parada : ${ruta.paradas}">
+                <li class="recorrido_parada" th:each="parada : ${ruta.paradas}"
+                    th:attr="data-latitud=${parada.latitud},data-longitud=${parada.longitud}">
                     <p class="recorrido_parada_destino">
                         <strong th:text="${parada.entidad != null} ? ${parada.entidad} : 'Entidad'">Comedor</strong>
                         <span th:text="| · ${parada.direccion}|"> · Dirección</span>
@@ -52,12 +53,26 @@
                 </li>
             </ol>
 
+            <!-- Con el recorrido en curso, el navegador manda la posición del camión cada pocos segundos -->
+            <div class="recorrido_posicion" th:if="${ruta.estado == 'EN_CURSO'}"
+                 th:attr="data-posicion=@{/chofer/rutas/{id}/posicion(id=${ruta.idRuta})},data-deposito-latitud=${ruta.deposito?.latitud},data-deposito-longitud=${ruta.deposito?.longitud},data-csrf=${_csrf.token},data-csrf-header=${_csrf.headerName}">
+                <div class="camion_acciones">
+                    <button type="button" class="boton boton_primario" data-compartir>Compartir mi ubicación</button>
+                    <button type="button" class="boton boton_secundario" data-simular>Simular recorrido</button>
+                </div>
+                <p class="campo_texto_ayuda" data-estado-posicion role="status">
+                    Todavía no mandaste tu ubicación. "Simular recorrido" mueve el camión del depósito a cada parada, para probar sin moverte.
+                </p>
+            </div>
+
             <form class="camion_acciones" method="post" th:if="${ruta.estado == 'PLANIFICADA'}"
                   th:action="@{/chofer/rutas/{id}/iniciar(id=${ruta.idRuta})}">
                 <button type="submit" class="boton boton_primario">Iniciar recorrido</button>
             </form>
         </li>
     </ul>
+
+    <script th:src="@{/js/chofer-posicion.js}" defer></script>
 
 </th:block>
 

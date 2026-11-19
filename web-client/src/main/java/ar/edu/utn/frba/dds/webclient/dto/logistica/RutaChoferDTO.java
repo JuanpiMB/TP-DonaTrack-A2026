@@ -11,7 +11,15 @@ public class RutaChoferDTO {
   private LocalDate fecha;
   private String estado;
   private String patente;
+  private Lugar deposito;
   private List<Parada> paradas;
+
+  @Data
+  public static class Lugar {
+    private String nombre;
+    private Double latitud;
+    private Double longitud;
+  }
 
   @Data
   public static class Parada {
@@ -19,6 +27,8 @@ public class RutaChoferDTO {
     private String direccion;
     private String entidad;
     private String estado;
+    private Double latitud;
+    private Double longitud;
     private List<Bien> bienes;
   }
 

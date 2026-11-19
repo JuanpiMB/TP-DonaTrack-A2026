@@ -1,17 +1,22 @@
 package ar.edu.utn.frba.dds.webclient.controllers.chofer;
 
+import ar.edu.utn.frba.dds.webclient.dto.logistica.PosicionChoferForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.chofer.RecorridoChoferService;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -59,6 +64,22 @@ public class RecorridoChoferController {
       redirect.addFlashAttribute("tipoMensaje", "error");
     }
     return "redirect:/chofer";
+  }
+
+  // La llama el navegador del chofer (GPS o simulación) cada pocos segundos
+  @PostMapping("/rutas/{idRuta}/posicion")
+  @ResponseBody
+  public ResponseEntity<Void> posicion(@PathVariable UUID idRuta,
+                                       @RequestBody PosicionChoferForm posicion) {
+    try {
+      recorridoChoferService.enviarPosicion(idRuta, posicion);
+      return ResponseEntity.noContent().build();
+    } catch (IllegalArgumentException e) {
+      return ResponseEntity.badRequest().build();
+    } catch (ServicioException e) {
+      int estado = estadoHttp(e);
+      return ResponseEntity.status(estado == 0 ? HttpStatus.SERVICE_UNAVAILABLE.value() : estado).build();
+    }
   }
 
   private static int estadoHttp(ServicioException e) {

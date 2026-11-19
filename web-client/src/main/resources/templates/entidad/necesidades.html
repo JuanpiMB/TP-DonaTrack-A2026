@@ -289,6 +289,13 @@
           </div>
 
 
+          <!-- Solo en la demo: adelanta el tiempo para mostrar la renovación del período -->
+          <form class="entidad_necesidad_demo" method="post"
+                th:if="${!necesidad.esExtraordinaria and @environment.getProperty('demo.simular-periodos') == 'true'}"
+                th:action="@{/entidad/necesidades/{id}/fin-de-periodo(id=${necesidad.idNecesidad})}">
+            <button type="submit" class="boton boton_secundario boton_compacto">Simular fin de período (demo)</button>
+          </form>
+
           <!-- NECESIDAD SIN BIENES -->
 
           <p class="entidad_necesidad_nota"
