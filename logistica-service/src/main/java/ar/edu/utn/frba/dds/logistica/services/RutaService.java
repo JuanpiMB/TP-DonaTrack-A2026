@@ -19,8 +19,11 @@ import ar.edu.utn.frba.dds.logistica.repositories.RutaRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
+import ar.edu.utn.frba.dds.logistica.responses.RutaChoferResponse;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
@@ -164,6 +167,43 @@ public class RutaService {
 		posicionCamionRepository.guardar(posicion);
 
 		return ruta;
+	}
+
+	// Las rutas que el chofer todavía tiene que hacer o está haciendo, la más próxima primero
+	public List<RutaChoferResponse> rutasDelCamion(UUID idCamion) {
+		if (idCamion == null) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Tu cuenta no tiene un camión asignado");
+		}
+		String patente = camionRepository.buscarCamionPorId(idCamion).getPatente();
+		return rutaRepository.obtenerRutas().stream()
+				.filter(ruta -> idCamion.equals(ruta.getIdCamion()))
+				.filter(ruta -> ruta.getEstadoRuta() != EstadoRuta.FINALIZADA)
+				.sorted(Comparator.comparing(Ruta::getFecha, Comparator.nullsLast(Comparator.naturalOrder())))
+				.map(ruta -> new RutaChoferResponse(ruta.getIdRuta(), ruta.getFecha(),
+						ruta.getEstadoRuta().name(), patente, paradas(ruta)))
+				.toList();
+	}
+
+	private List<RutaChoferResponse.Parada> paradas(Ruta ruta) {
+		return entregaRepository.buscarPorIdRuta(ruta.getIdRuta()).stream()
+				.sorted(Comparator.comparing(Entrega::getOrden, Comparator.nullsLast(Comparator.naturalOrder())))
+				.map(entrega -> {
+					List<DonacionAsignadaLogistica> donaciones = entrega.getIdsDonacionesResultantes() == null
+							? List.of()
+							: donacionesAsignadas.buscarPorIds(entrega.getIdsDonacionesResultantes());
+					String entidad = donaciones.stream()
+							.map(DonacionAsignadaLogistica::getEntidadRazonSocial)
+							.filter(Objects::nonNull)
+							.findFirst()
+							.orElse(null);
+					return new RutaChoferResponse.Parada(entrega.getOrden(), entrega.getDireccionEntrega(),
+							entidad, entrega.getEstadoEntrega().name(),
+							donaciones.stream()
+									.map(donacion -> new RutaChoferResponse.Bien(
+											donacion.getDescripcionBien(), donacion.getCantidad()))
+									.toList());
+				})
+				.toList();
 	}
 
 	public Ruta iniciarRutaDelCamion(UUID idRuta, UUID idCamion) {

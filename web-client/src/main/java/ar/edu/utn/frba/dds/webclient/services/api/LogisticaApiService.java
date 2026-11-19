@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.webclient.services.api;
 
+import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaChoferDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaNoSatisfactoriaDTO;
@@ -45,6 +46,10 @@ public class LogisticaApiService {
 
   public List<RutaDTO> obtenerRutas() {
     return webApiCallerService.getList(logisticaServiceUrl + "/rutas", RutaDTO.class);
+  }
+
+  public List<RutaChoferDTO> obtenerMisRutas() {
+    return webApiCallerService.getList(logisticaServiceUrl + "/rutas/mias", RutaChoferDTO.class);
   }
 
   public void iniciarRuta(UUID idRuta) {

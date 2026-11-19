@@ -36,6 +36,15 @@ public class RutaController {
 		));
 	}
 
+	@GetMapping("/mias")
+	@PreAuthorize("hasRole('CHOFER')")
+	public ResponseEntity<?> obtenerMisRutas(Authentication autenticacion) {
+		return ResponseEntity.ok(Map.of(
+				"status", "success",
+				"data", rutaService.rutasDelCamion(camionDelChofer(autenticacion))
+		));
+	}
+
 	@GetMapping("/{idRuta}")
 	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
 	public ResponseEntity<?> obtenerRuta(@PathVariable UUID idRuta) {

@@ -12,4 +12,5 @@ public class BienPendienteDTO {
 	private String unidad;
 	private Boolean esUsado;
 	private LocalDate fechaDeVencimiento;
+	private String foto;
 }

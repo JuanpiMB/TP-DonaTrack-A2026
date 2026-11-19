@@ -19,6 +19,7 @@ public record DonacionPendienteDTO(
 		Integer cantidad,
 		String unidad,
 		Boolean esUsado,
-		LocalDate fechaDeVencimiento
+		LocalDate fechaDeVencimiento,
+		String foto
 	){}
 }

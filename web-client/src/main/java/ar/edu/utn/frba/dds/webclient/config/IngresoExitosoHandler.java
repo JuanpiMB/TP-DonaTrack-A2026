@@ -22,6 +22,9 @@ public class IngresoExitosoHandler extends SavedRequestAwareAuthenticationSucces
     if (roles.contains("ROLE_DONANTE")) {
       return "/donante";
     }
+    if (roles.contains("ROLE_CHOFER")) {
+      return "/chofer";
+    }
     return "/";
   }
 }

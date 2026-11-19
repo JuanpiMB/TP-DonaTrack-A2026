@@ -7,10 +7,12 @@ import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 import java.util.UUID;
@@ -34,16 +36,34 @@ public class DonacionPendienteController {
 			@Valid @RequestBody DonacionRequest request,
 			Authentication autenticacion) {
 
+		validarQueSeaSuya(request, autenticacion);
+		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+				"status", "success",
+				"data", donacionPendienteService.cargar(request)
+		));
+	}
+
+	// Misma carga, con fotos: la parte "donacion" es el JSON y cada "foto_N" es la foto del bien N
+	@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
+	public ResponseEntity<?> cargarConFotos(
+			@Valid @RequestPart("donacion") DonacionRequest request,
+			@RequestParam Map<String, MultipartFile> archivos,
+			Authentication autenticacion) {
+
+		validarQueSeaSuya(request, autenticacion);
+		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+				"status", "success",
+				"data", donacionPendienteService.cargar(request, FotosDeBienes.desde(archivos))
+		));
+	}
+
+	private void validarQueSeaSuya(DonacionRequest request, Authentication autenticacion) {
 		boolean esAdmin = autenticacion.getAuthorities().stream()
 				.anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_ADMIN"));
 		if (!esAdmin) {
 			donacionService.validarQueDonacionSeaSuyo(request.getDonanteId(), autenticacion.getName());
 		}
-
-		return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-				"status", "success",
-				"data", donacionPendienteService.cargar(request)
-		));
 	}
 
 	@GetMapping

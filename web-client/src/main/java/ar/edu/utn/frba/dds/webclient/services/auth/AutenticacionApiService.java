@@ -1,11 +1,14 @@
 package ar.edu.utn.frba.dds.webclient.services.auth;
 
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.ChoferDTO;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CuentaCreadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.ApiRespuesta;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.CuentaGoogleNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.CuentaNuevaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.services.internal.WebApiCallerService;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -71,6 +74,15 @@ public class AutenticacionApiService {
         .retrieve()
         .toBodilessEntity()
         .block());
+  }
+
+  public List<ChoferDTO> obtenerChoferes() {
+    return webApiCallerService.getList(autenticacionServiceUrl + "/auth/admin/choferes", ChoferDTO.class);
+  }
+
+  public CuentaCreadaDTO crearChofer(UUID idCamion, String nombre, String correo) {
+    return webApiCallerService.post(autenticacionServiceUrl + "/auth/admin/choferes",
+        Map.of("idCamion", idCamion, "nombre", nombre, "correo", correo), CuentaCreadaDTO.class);
   }
 
   public void cambiarClave(String claveActual, String claveNueva) {

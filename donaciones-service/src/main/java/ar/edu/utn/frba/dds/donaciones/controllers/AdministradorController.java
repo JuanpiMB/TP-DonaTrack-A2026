@@ -8,6 +8,7 @@ import ar.edu.utn.frba.dds.donaciones.requests.AsignacionResultado;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
 import ar.edu.utn.frba.dds.donaciones.services.ImportacionDonantesService;
+import ar.edu.utn.frba.dds.donaciones.services.MatchmakingService;
 import ar.edu.utn.frba.dds.donaciones.services.PropuestaService;
 import jakarta.validation.Valid;
 import lombok.NonNull;
@@ -36,6 +37,9 @@ public class AdministradorController {
 
     @NonNull
     private final DonanteService donanteService;
+
+    @NonNull
+    private final MatchmakingService matchmakingService;
 
     @PostMapping("/donantes")
     public ResponseEntity<?> registrarDonante(@Valid @RequestBody DonanteRequest request) {
@@ -80,6 +84,15 @@ public class AdministradorController {
         return ResponseEntity.ok(Map.of(
                 "status", "success",
                 "data", resultado
+        ));
+    }
+
+    // A demanda: además de lo que el job hace cada minuto, rehace las propuestas sin resolver
+    @PostMapping("/matchmaking")
+    public ResponseEntity<?> ejecutarMatchmaking() {
+        return ResponseEntity.ok(Map.of(
+                "status", "success",
+                "data", matchmakingService.recalcular()
         ));
     }
 

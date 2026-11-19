@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Mi recorrido · DonaTrack', rol='chofer', activo='recorrido', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Mi recorrido</h1>
+    <p class="panel_bajada">Las paradas de tu camión, en el orden en que tenés que hacerlas.</p>
+
+    <p class="estado_vacio" role="status" th:if="${#lists.isEmpty(rutas)}">
+        No tenés recorridos asignados por ahora.
+    </p>
+
+    <ul class="camion_lista" th:unless="${#lists.isEmpty(rutas)}">
+        <li class="camion_tarjeta" th:each="ruta : ${rutas}">
+            <div class="camion_tarjeta_encabezado">
+                <p class="camion_patente" th:text="${ruta.patente}">AF 321 HZ</p>
+                <span class="badge_estado"
+                      th:classappend="${ruta.estado == 'EN_CURSO'} ? 'badge_estado_traslado' : 'badge_estado_lista'"
+                      th:text="${ruta.estado == 'EN_CURSO'} ? 'En curso' : 'Planificada'">Planificada</span>
+            </div>
+
+            <dl class="camion_datos">
+                <div class="camion_dato" th:if="${ruta.fecha != null}">
+                    <dt>Jornada</dt>
+                    <dd><time th:attr="datetime=${ruta.fecha}"
+                              th:text="${#temporals.format(ruta.fecha, 'dd/MM/yyyy')}">00/00/0000</time></dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Paradas</dt>
+                    <dd th:text="${#lists.size(ruta.paradas)}">0</dd>
+                </div>
+            </dl>
+
+            <ol class="recorrido_paradas" th:unless="${#lists.isEmpty(ruta.paradas)}">
+                <li class="recorrido_parada" th:each="parada : ${ruta.paradas}">
+                    <p class="recorrido_parada_destino">
+                        <strong th:text="${parada.entidad != null} ? ${parada.entidad} : 'Entidad'">Comedor</strong>
+                        <span th:text="| · ${parada.direccion}|"> · Dirección</span>
+                    </p>
+                    <ul class="recorrido_parada_bienes" th:unless="${#lists.isEmpty(parada.bienes)}">
+                        <li th:each="bien : ${parada.bienes}"
+                            th:text="|${bien.descripcion} · ${bien.cantidad}|">Sillas · 4</li>
+                    </ul>
+                    <p class="recorrido_parada_estado" th:switch="${parada.estado}">
+                        <span th:case="'RECIBIDA'">Entregada</span>
+                        <span th:case="'NO_RECIBIDA'">No se pudo entregar</span>
+                        <span th:case="'EN_TRASLADO'">En camino</span>
+                        <span th:case="*">Pendiente</span>
+                    </p>
+                </li>
+            </ol>
+
+            <form class="camion_acciones" method="post" th:if="${ruta.estado == 'PLANIFICADA'}"
+                  th:action="@{/chofer/rutas/{id}/iniciar(id=${ruta.idRuta})}">
+                <button type="submit" class="boton boton_primario">Iniciar recorrido</button>
+            </form>
+        </li>
+    </ul>
+
+</th:block>
+
+</body>
+</html>

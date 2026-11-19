@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -28,12 +29,15 @@ public class DonacionPendienteService {
 	private final DonanteRepository donanteRepository;
 	private final SubcategoriaService subcategoriaService;
 	private final DonacionService donacionService;
+	private final FotoService fotoService;
 
 	public DonacionPendienteService(
 			DonacionPendienteRepository donacionPendienteRepository,
 			DonanteRepository donanteRepository,
 			SubcategoriaService subcategoriaService,
-			DonacionService donacionService) {
+			DonacionService donacionService,
+			FotoService fotoService) {
+		this.fotoService = fotoService;
 		this.donacionPendienteRepository = donacionPendienteRepository;
 		this.donanteRepository = donanteRepository;
 		this.subcategoriaService = subcategoriaService;
@@ -42,6 +46,12 @@ public class DonacionPendienteService {
 
 	@Transactional
 	public DonacionPendienteDTO cargar(DonacionRequest request) {
+		return cargar(request, Map.of());
+	}
+
+	// Las fotos se suben al cargarla: viajan en el Bien y pasan tal cual a la donación al aceptarla
+	@Transactional
+	public DonacionPendienteDTO cargar(DonacionRequest request, Map<Integer, FotoSubida> fotosPorBien) {
 		donacionService.validarDonacionBody(request);
 		Donante donante = donanteRepository.findById(request.getDonanteId())
 				.orElseThrow(() -> new ResponseStatusException(
@@ -51,6 +61,8 @@ public class DonacionPendienteService {
 		for (int i = 0; i < request.getItems().size(); i++) {
 			bienes.add(aBienPendiente(request.getItems().get(i), i));
 		}
+		fotoService.guardarFotosDeBienes(fotosPorBien, bienes.size()).forEach((indice, url) ->
+				bienes.get(indice).getBien().setFoto(url));
 
 		DonacionPendiente pendiente = new DonacionPendiente(donante, request.descripcionGeneral(), bienes);
 		return aDTO(donacionPendienteRepository.save(pendiente));
@@ -115,7 +127,8 @@ public class DonacionPendienteService {
 						item.getCantidad(),
 						item.getBien().getUnidad(),
 						item.getEsUsado(),
-						item.getFechaDeVencimiento()))
+						item.getFechaDeVencimiento(),
+						item.getBien().getFoto()))
 				.toList();
 
 		return new DonacionPendienteDTO(

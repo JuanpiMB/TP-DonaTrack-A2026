@@ -17,10 +17,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @Controller
@@ -91,18 +93,27 @@ public class DonacionController {
             redirect.addFlashAttribute("tipoMensaje", "exito");
             return "redirect:/donante/donaciones";
         } catch(ValidacionException e){
-            redirect.addFlashAttribute("form", form);
+            redirect.addFlashAttribute("form", sinFotos(form));
             redirect.addFlashAttribute("errores", e.getErrores());
             redirect.addFlashAttribute("mensaje", "Revisá los datos marcados");
             redirect.addFlashAttribute("tipoMensaje", "error");
         } catch(ServicioException | NullPointerException e){
-            redirect.addFlashAttribute("form", form);
+            redirect.addFlashAttribute("form", sinFotos(form));
             redirect.addFlashAttribute("mensaje", "No pudimos cargar la donación");
-            redirect.addFlashAttribute("detalleMensaje",
-                "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.");
+            redirect.addFlashAttribute("detalleMensaje", e instanceof ServicioException servicio
+                    && servicio.getCause() instanceof WebClientResponseException respuesta
+                    && respuesta.getStatusCode().value() == 503
+                ? "No pudimos guardar la foto. Probá de nuevo en unos minutos."
+                : "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.");
             redirect.addFlashAttribute("tipoMensaje", "error");
         }
         return "redirect:/donante/donaciones/nueva";
+    }
+
+    // El archivo subido no sobrevive al redirect: no se guarda en la sesión
+    private static DonacionNuevaForm sinFotos(DonacionNuevaForm form) {
+        form.getBienes().stream().filter(Objects::nonNull).forEach(bien -> bien.setFoto(null));
+        return form;
     }
 
     @GetMapping("/{idResultante}")
