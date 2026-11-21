@@ -49,7 +49,7 @@ public class PerfilController {
 		if ("HUMANO".equals(sesion.getAttribute("tipoDonante"))) {
 			try {
 				model.addAttribute("metricas", incentivoService.metricas(donanteId).orElse(null));
-				model.addAttribute("topeDonaciones", topeDonacionesDe(metricas));
+				model.addAttribute("topeDonaciones", topeDonacionesDe(incentivoService.metricas(donanteId).orElse(null)));
 			} catch (ServicioException e) {
 				model.addAttribute("metricas", null);
 				model.addAttribute("topeDonaciones", 1);
