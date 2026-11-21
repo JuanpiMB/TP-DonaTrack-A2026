@@ -107,4 +107,8 @@ public class DonacionAsignadaLogistica {
         }
         this.estado = nuevo;
     }
+
+    public void replanificar(){
+        transicionar(EstadoPlanificacionDonacion.RUTEADA, EstadoPlanificacionDonacion.PENDIENTE);
+    }
 }

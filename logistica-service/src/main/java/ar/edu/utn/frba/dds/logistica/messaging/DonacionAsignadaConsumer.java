@@ -22,8 +22,11 @@ public class DonacionAsignadaConsumer {
 
         // Reentrega del mismo evento: no pisar el documento, porque volvería a PENDIENTE y se replanificaría
         if (donacionAsignadaRepository.existe(evento.getIdDonacionResultante())) {
-            System.out.println("[RABBITMQ] Donación asignada ya registrada, se ignora. idDonacionResultante="
-                    + evento.getIdDonacionResultante());
+            var existente = donacionAsignadaRepository.buscarPorId(evento.getIdDonacionResultante());
+            if(existente.isPresent() && (existente.get().estaPendiente() || existente.get().estaEnPlanificacion())){
+                System.out.println("[RABBITMQ] Donación asignada ya en curso, se ignora. idDonacionResultante="
+                + evento.getIdDonacionResultante());
+            }
             return;
         }
 

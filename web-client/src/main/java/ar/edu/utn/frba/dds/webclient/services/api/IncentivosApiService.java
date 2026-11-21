@@ -60,6 +60,13 @@ public class IncentivosApiService {
 		return webApiCallerService.getOpcional(urlRankings() + "/ultimo", RankingMensualDTO.class);
 	}
 
+	public RankingMensualDTO generarRanking(int anio, int mes){
+		return webApiCallerService.post(
+				urlRankings() + "/" + anio + "/" + mes,
+				Map.of(),
+				RankingMensualDTO.class);
+	}
+
 	private String urlDonante(UUID donanteId) {
 		return incentivoServiceUrl + "/incentivos/donantes/" + donanteId;
 	}

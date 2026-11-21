@@ -35,7 +35,7 @@ public class TransicionadorEstados {
                 EnumSet.of(EstadoDonacion.ENTREGADA, EstadoDonacion.ENTREGA_FALLIDA));
 
         TRANSICIONES_PERMITIDAS.put(EstadoDonacion.ENTREGA_FALLIDA,
-                EnumSet.of(EstadoDonacion.EN_DEPOSITO));
+                EnumSet.of(EstadoDonacion.EN_DEPOSITO, EstadoDonacion.LISTA_PARA_ENTREGAR));
 
         TRANSICIONES_PERMITIDAS.put(EstadoDonacion.ENTREGADA,
                 EnumSet.noneOf(EstadoDonacion.class));
