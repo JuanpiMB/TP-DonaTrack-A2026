@@ -1,0 +1,261 @@
+name: donatrack
+
+x-servicio-java: &servicio-java
+  restart: unless-stopped
+  mem_limit: ${MEMORIA_SERVICIO:-640m}
+  environment: &entorno-java
+    TZ: America/Argentina/Buenos_Aires
+    JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
+    DB_USERNAME: ${MYSQL_USUARIO:-donatrack}
+    DB_PASSWORD: ${MYSQL_CLAVE:?Falta MYSQL_CLAVE en .env}
+    RABBITMQ_USERNAME: ${RABBITMQ_USUARIO:-donatrack}
+    RABBITMQ_PASSWORD: ${RABBITMQ_CLAVE:?Falta RABBITMQ_CLAVE en .env}
+    SPRING_RABBITMQ_HOST: rabbitmq
+  depends_on: &dependencias-java
+    mysql:
+      condition: service_healthy
+      required: false
+    rabbitmq:
+      condition: service_healthy
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: donatrack-mysql
+    profiles: ["mysql-local"]
+    restart: unless-stopped
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      MYSQL_ROOT_PASSWORD: ${MYSQL_CLAVE_ROOT:-}
+      MYSQL_USER: ${MYSQL_USUARIO:-donatrack}
+      MYSQL_PASSWORD: ${MYSQL_CLAVE:?Falta MYSQL_CLAVE en .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql-datos:/var/lib/mysql
+      - ./init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${MYSQL_PUERTO:-3306}:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  mongo:
+    image: mongo:7
+    container_name: donatrack-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USUARIO:-donatrack}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_CLAVE:?Falta MONGO_CLAVE en .env}
+    volumes:
+      - mongo-datos:/data/db
+    ports:
+      - "127.0.0.1:${MONGO_PUERTO:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: donatrack-rabbitmq
+    hostname: donatrack-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USUARIO:-donatrack}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_CLAVE:?Falta RABBITMQ_CLAVE en .env}
+    volumes:
+      - rabbitmq-datos:/var/lib/rabbitmq
+    ports:
+      - "127.0.0.1:${RABBITMQ_PUERTO:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_PUERTO_PANEL:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5672"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  autenticacion-service:
+    <<: *servicio-java
+    build:
+      context: .
+      args:
+        MODULO: autenticacion-service
+    image: donatrack/autenticacion-service
+    environment:
+      <<: *entorno-java
+      SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PUERTO_DB:-3306}/donatrack_autenticacion?serverTimezone=America/Argentina/Buenos_Aires
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-sin-configurar}
+      ADMIN_CORREO: ${ADMIN_CORREO:?Falta ADMIN_CORREO en .env}
+      ADMIN_CLAVE: ${ADMIN_CLAVE:?Falta ADMIN_CLAVE en .env}
+      RECUPERACION_URLRESTABLECER: ${URL_PUBLICA:-http://localhost:8086}/restablecer-clave
+    ports:
+      - "127.0.0.1:8085:8085"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8085"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  donaciones-service:
+    <<: *servicio-java
+    build:
+      context: .
+      args:
+        MODULO: donaciones-service
+    image: donatrack/donaciones-service
+    environment:
+      <<: *entorno-java
+      SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PUERTO_DB:-3306}/donatrack_donaciones?serverTimezone=America/Argentina/Buenos_Aires
+      AUTENTICACION_SERVICE_URL: http://autenticacion-service:8085
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-sin-configurar}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-sin-configurar}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-sin-configurar}
+    ports:
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  logistica-service:
+    <<: *servicio-java
+    build:
+      context: .
+      args:
+        MODULO: logistica-service
+    image: donatrack/logistica-service
+    environment:
+      <<: *entorno-java
+      MONGODB_URI: mongodb://${MONGO_USUARIO:-donatrack}:${MONGO_CLAVE}@mongo:27017/?authSource=admin
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-sin-configurar}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-sin-configurar}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-sin-configurar}
+      ROUTE_GENERATOR_API_KEY: ${ROUTE_GENERATOR_API_KEY:-sin-configurar}
+      ROUTE_GENERATOR_CLIENT_SECRET: ${ROUTE_GENERATOR_CLIENT_SECRET:-sin-configurar}
+      ADMIN_EMAIL: ${ADMIN_CORREO:?Falta ADMIN_CORREO en .env}
+      SEGUIMIENTO_URLENTIDAD: ${URL_PUBLICA:-http://localhost:8086}/entidad/seguimiento
+      SEGUIMIENTO_URLDONANTE: ${URL_PUBLICA:-http://localhost:8086}/donante/seguimiento
+    depends_on:
+      <<: *dependencias-java
+      mongo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  incentivos-service:
+    <<: *servicio-java
+    build:
+      context: .
+      args:
+        MODULO: incentivos-service
+    image: donatrack/incentivos-service
+    environment:
+      <<: *entorno-java
+      SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PUERTO_DB:-3306}/donatrack_incentivos?serverTimezone=America/Argentina/Buenos_Aires
+      N8N_WEBHOOK_INSIGNIA_OBTENIDA: ${N8N_WEBHOOK_INSIGNIA_OBTENIDA:-http://n8n:5678/webhook/insignia-obtenida}
+    ports:
+      - "127.0.0.1:8084:8084"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8084"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  notificaciones-service:
+    <<: *servicio-java
+    build:
+      context: .
+      args:
+        MODULO: notificaciones-service
+    image: donatrack/notificaciones-service
+    environment:
+      <<: *entorno-java
+      SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PUERTO_DB:-3306}/donatrack_notificaciones?serverTimezone=America/Argentina/Buenos_Aires
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-ACsinconfigurar}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-sin-configurar}
+      TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-whatsapp:+10000000000}
+      TWILIO_SMS_FROM: ${TWILIO_SMS_FROM:-+10000000000}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-sin-configurar}
+      SENDGRID_EMAIL_FROM: ${SENDGRID_EMAIL_FROM:-sin-configurar@donatrack.test}
+    ports:
+      - "127.0.0.1:8082:8082"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8082"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  web-client:
+    <<: *servicio-java
+    build:
+      context: .
+      args:
+        MODULO: web-client
+    image: donatrack/web-client
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-sin-configurar}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-sin-configurar}
+      AUTENTICACION_SERVICE_URL: http://autenticacion-service:8085
+      DONACIONES_SERVICE_URL: http://donaciones-service:8081
+      LOGISTICA_SERVICE_URL: http://logistica-service:8080
+      INCENTIVOS_SERVICE_URL: http://incentivos-service:8084
+      NOTIFICACIONES_SERVICE_URL: http://notificaciones-service:8082
+    depends_on:
+      autenticacion-service:
+        condition: service_started
+      donaciones-service:
+        condition: service_started
+      logistica-service:
+        condition: service_started
+      incentivos-service:
+        condition: service_started
+      notificaciones-service:
+        condition: service_started
+    ports:
+      - "${WEB_PUERTO:-8086}:8086"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8086"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-1.123.4}
+    container_name: donatrack-n8n
+    profiles: ["redes"]
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      GENERIC_TIMEZONE: America/Argentina/Buenos_Aires
+      N8N_SECURE_COOKIE: "false"
+    volumes:
+      - n8n-datos:/home/node/.n8n
+    ports:
+      - "127.0.0.1:5678:5678"
+
+volumes:
+  mysql-datos:
+  mongo-datos:
+  rabbitmq-datos:
+  n8n-datos:
