@@ -1,0 +1,67 @@
+enum EstadoDonacion{
+    EN_DEPOSITO,
+    LISTA_PARA_ENTREGAR,
+    EN_TRASLADO,
+    ENTREGADA,
+    ENTREGA_FALLIDA
+}
+
+input FiltroDonacionesInput{
+    donanteId: ID
+    estado: EstadoDonacion
+    subcategoria: String
+    descripcionBien: String
+    fechaDesde: String
+    fechaHasta: String
+}
+
+type Query {
+    donaciones(filtro: FiltroDonacionesInput) : [Donacion!]!
+    donacionPorId(id: ID!): Donacion
+}
+
+type Donacion{
+    id: ID!
+    descripcionGeneral: String
+    fechaDonacion: String!
+    donanteAsociado: Donante!
+    bienesDonados: [BienADonar!]!
+    donacionesResultantes: [DonacionResultante!]!
+}
+
+type Donante{
+    id: ID!
+    nombre: String
+    razonSocial: String
+}
+
+type BienADonar{
+    id: ID!
+    cantidad: Int!
+    esUsado: Boolean
+    fechaVencimiento: String
+    bien: Bien!
+}
+
+type Bien{
+    descripcion: String!
+    unidad: String!
+    foto: String
+    esPerecedero: Boolean!
+    pesoKg: Float
+    volumenM3: Float
+    subcategoria: Subcategoria!
+}
+
+type Subcategoria{
+    id: ID!
+    nombre: String!
+}
+
+type DonacionResultante{
+    id: ID!
+    estado: EstadoDonacion!
+    esUsado: Boolean
+    subcategoria: Subcategoria!
+    bienADonar: BienADonar!
+}

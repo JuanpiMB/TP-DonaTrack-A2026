@@ -28,7 +28,7 @@ public class SecurityConfig {
         .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
-            .requestMatchers("/error").permitAll()
+            .requestMatchers("/error", "/graphiql", "/vendor/graphiql/**").permitAll()
             .anyRequest().authenticated())
         .exceptionHandling(errores -> errores.authenticationEntryPoint(new NoAutenticadoEntryPoint()))
         .addFilterBefore(new JwtAuthenticationFilter(secreto),
