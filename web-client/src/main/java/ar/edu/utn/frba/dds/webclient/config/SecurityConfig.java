@@ -32,7 +32,7 @@ public class SecurityConfig {
     http
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
-            .requestMatchers("/", "/galeria", "/legal/**",
+            .requestMatchers("/", "/galeria", "/ayuda", "/legal/**",
                 "/login", "/registro", "/recuperar-clave", "/restablecer-clave",
                 "/error").permitAll()
             .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**", "/js/**",

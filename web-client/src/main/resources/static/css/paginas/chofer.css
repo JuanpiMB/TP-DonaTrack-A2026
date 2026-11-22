@@ -39,8 +39,6 @@
     margin: 0;
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-terciario);
 }
 
@@ -139,7 +137,7 @@
     background-color: var(--azul-600);
     color: var(--neutro-0);
     box-shadow: 0 0 0 5px rgba(31, 111, 168, 0.15);
-    animation: recorrido_pulso 1.8s ease-in-out infinite;
+    animation: recorrido_pulso 1.8s ease-in-out 3;
 }
 
 .recorrido_parada_entregada {

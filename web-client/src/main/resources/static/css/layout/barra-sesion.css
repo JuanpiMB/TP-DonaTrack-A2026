@@ -149,3 +149,9 @@
         display: none;
     }
 }
+
+@media (max-width: 26em) {
+    .barra_sesion_nombre {
+        display: none;
+    }
+}

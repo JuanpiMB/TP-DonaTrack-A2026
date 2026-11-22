@@ -62,7 +62,10 @@
 
                 <div class="donacion_acciones">
                     <form method="post"
-                          th:action="@{/admin/donaciones/pendientes/{id}/rechazar(id=${pendiente.id})}">
+                          th:action="@{/admin/donaciones/pendientes/{id}/rechazar(id=${pendiente.id})}"
+                          data-confirmar-titulo="¿Rechazar esta donación?"
+                          data-confirmar-aceptar="Sí, rechazar"
+                          th:attr="data-confirmar=|La donación de ${pendiente.donante} no va a quedar registrada. Esta acción no se puede deshacer.|">
                         <button type="submit" class="boton boton_secundario boton_compacto admin_boton_peligro">Rechazar</button>
                     </form>
                     <form method="post"

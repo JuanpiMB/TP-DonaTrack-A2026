@@ -5,6 +5,14 @@
 
 <th:block th:fragment="contenido">
 
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/admin}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Registrar persona donante</span></li>
+      </ol>
+    </nav>
+
     <h1 class="panel_titulo">Registrar persona donante</h1>
     <p class="panel_bajada">Cargá los datos de la persona que se acercó al depósito. Se le enviará un correo de bienvenida para que acceda por primera vez.</p>
 

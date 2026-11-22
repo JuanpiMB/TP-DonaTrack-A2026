@@ -41,8 +41,8 @@
 }
 
 .estadisticas-titulo {
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: var(--texto-xs);
+    letter-spacing: 0.01em;
     font-weight: 600;
     color: var(--gris-600);
 }

@@ -5,6 +5,14 @@
 
 <th:block th:fragment="contenido">
 
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/donante}">Inicio</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Cómo donar</span></li>
+    </ol>
+  </nav>
+
   <h1 class="panel_titulo">Cómo donar</h1>
   <p class="panel_bajada">
     Cargá desde tu cuenta lo que querés donar y acercá los bienes al depósito. Cuando una

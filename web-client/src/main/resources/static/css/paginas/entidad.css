@@ -618,8 +618,6 @@
     max-width: none;
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
     font-feature-settings: var(--numeros-tabulares);
 }
@@ -699,8 +697,6 @@
     margin-bottom: var(--espaciado-sm);
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
 }
 

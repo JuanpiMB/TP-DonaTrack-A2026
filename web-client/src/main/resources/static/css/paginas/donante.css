@@ -8,8 +8,6 @@
     background-color: var(--color-info-fondo);
     font-size: var(--texto-xs);
     font-weight: var(--peso-bold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-marca);
 }
 
@@ -201,10 +199,8 @@
     padding: 0.1875rem 0.625rem;
     border-radius: var(--radio-completo);
     background-color: rgba(255, 255, 255, 0.16);
-    font-size: 0.6875rem;
+    font-size: var(--texto-xs);
     font-weight: var(--peso-bold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--neutro-0);
 }
 
@@ -310,8 +306,6 @@
 .incentivos_grupo_estado {
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
 }
 
@@ -448,8 +442,6 @@
     margin-bottom: var(--espaciado-sm);
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
 }
 
@@ -566,4 +558,170 @@
 
 .incentivos_nota + .tablero_bloque {
     margin-top: var(--espaciado-md);
+}
+
+.recorrido_donacion {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-xl);
+    border-radius: var(--radio-xl);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.recorrido_donacion::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 9rem;
+    background-image: radial-gradient(30rem 9rem at 0% 0%, rgba(var(--verde-rgb), 0.1), transparent 70%);
+}
+
+.recorrido_donacion_etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radio-completo);
+    background-color: var(--verde-50);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+}
+
+.recorrido_donacion_etiqueta::before {
+    content: "\2713";
+}
+
+.recorrido_donacion_titulo {
+    margin: 0;
+    font-size: var(--texto-2xl);
+    line-height: var(--interlineado-titulo);
+    letter-spacing: -0.02em;
+    color: var(--color-texto-primario);
+    text-wrap: balance;
+}
+
+.recorrido_donacion_titulo span {
+    background-image: var(--degradado-destacado);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.recorrido_donacion_bajada {
+    margin: 0;
+    max-width: 60ch;
+    line-height: var(--interlineado-normal);
+    color: var(--color-texto-secundario);
+}
+
+.recorrido_donacion_mapa {
+    margin: var(--espaciado-md) 0 0;
+}
+
+.recorrido_donacion_mapa .mapa_lienzo {
+    aspect-ratio: 16 / 9;
+    min-height: 16rem;
+}
+
+.recorrido_donacion_leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaciado-xs) 0;
+    margin-top: var(--espaciado-sm);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.recorrido_donacion_punto {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: var(--radio-completo);
+}
+
+.recorrido_donacion_referencia {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    margin-right: var(--espaciado-md);
+}
+
+.recorrido_donacion_punto_deposito {
+    background-color: #616161;
+}
+
+.recorrido_donacion_punto_entidad {
+    background-color: #005133;
+}
+
+.recorrido_donacion_fotos_bloque {
+    margin-top: var(--espaciado-lg);
+}
+
+.recorrido_donacion_subtitulo {
+    margin: 0 0 var(--espaciado-sm);
+    font-size: var(--texto-lg);
+    color: var(--color-texto-primario);
+}
+
+.recorrido_donacion_fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--espaciado-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recorrido_donacion_foto {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.recorrido_donacion_foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transicion);
+}
+
+.recorrido_donacion_foto:hover img {
+    transform: scale(1.05);
+}
+
+.recorrido_donacion_espera {
+    border-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .recorrido_donacion_trazo {
+        animation: recorrido_donacion_avance 1.6s linear 3;
+    }
+}
+
+@keyframes recorrido_donacion_avance {
+    to { stroke-dashoffset: -48; }
+}
+
+@media (max-width: 47.99em) {
+    .recorrido_donacion {
+        padding: var(--espaciado-lg);
+    }
+
+    .recorrido_donacion_titulo {
+        font-size: var(--texto-xl);
+    }
+
+    .recorrido_donacion_mapa .mapa_lienzo {
+        aspect-ratio: 4 / 3;
+    }
 }

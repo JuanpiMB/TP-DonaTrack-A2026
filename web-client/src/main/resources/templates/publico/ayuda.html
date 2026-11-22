@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <script th:src="@{/js/interfaz.js}" defer></script>
+</head>
+<body class="publico">
+
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
+
+<header class="publico_barra">
+  <a class="publico_marca" th:href="@{/}">
+    <img class="publico_marca_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
+    <span class="publico_marca_nombre">DonaTrack</span>
+  </a>
+</header>
+
+<main class="publico_contenido ayuda" id="contenido"
+      th:with="rol=${rolAyuda != null ? rolAyuda : ''}">
+
+  <div class="publico_cabecera">
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item" sec:authorize="isAuthenticated()">
+          <a class="jerarquia_enlace" th:href="@{/panel}">Mi panel</a>
+        </li>
+        <li class="jerarquia_item" sec:authorize="!isAuthenticated()">
+          <a class="jerarquia_enlace" th:href="@{/}">Inicio</a>
+        </li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Ayuda</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="publico_titulo">¿En qué te podemos ayudar?</h1>
+    <p class="ayuda_bajada">Respuestas cortas a las dudas más comunes. Si no encontrás lo que buscás, al final tenés cómo escribirnos.</p>
+  </div>
+
+  <div class="ayuda_layout">
+
+    <nav class="ayuda_indice" aria-label="Temas de ayuda">
+      <p class="ayuda_indice_titulo">Temas</p>
+      <ul class="ayuda_indice_lista">
+        <li><a class="ayuda_indice_enlace" href="#donar">Donar</a></li>
+        <li><a class="ayuda_indice_enlace" href="#entidades">Entidades beneficiarias</a></li>
+        <li><a class="ayuda_indice_enlace" href="#choferes">Choferes</a></li>
+        <li><a class="ayuda_indice_enlace" href="#cuenta">Tu cuenta</a></li>
+      </ul>
+    </nav>
+
+    <div class="ayuda_temas">
+
+      <section class="ayuda_tema" id="donar" aria-labelledby="titulo_donar">
+        <h2 class="ayuda_tema_titulo" id="titulo_donar">Donar</h2>
+
+        <details class="ayuda_pregunta" th:open="${rol == 'donante'}">
+          <summary class="ayuda_pregunta_resumen">¿Cómo hago una donación?</summary>
+          <div class="ayuda_respuesta">
+            <p>Cargá desde tu cuenta los bienes que vas a llevar y acercalos al depósito de Av. Medrano 951 (CABA), de lunes a viernes de 10 a 18 o los sábados de 10 a 14. Cuando una persona administradora confirma que los recibió, la donación queda registrada a tu nombre.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Qué se puede donar y qué no?</summary>
+          <div class="ayuda_respuesta">
+            <p>Se reciben alimentos no perecederos sin abrir y con vencimiento legible, vestimenta en condiciones de uso, mobiliario completo y medicinas cerradas y sin vencer.</p>
+            <p>No se reciben bienes vencidos o en mal estado, alimentos abiertos o que necesiten frío, medicamentos sin envase original ni bienes peligrosos.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Cómo sé a quién le llegó mi donación?</summary>
+          <div class="ayuda_respuesta">
+            <p>Cada donación pasa por estos estados: en depósito, asignada a una entidad, en traslado y entregada. Los ves en <strong>Donaciones</strong>, y mientras viaja podés seguir el camión en <strong>Seguimiento</strong>. Cuando la entidad confirma la recepción, carga fotos de lo que recibió.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Quién elige la entidad que recibe mi donación?</summary>
+          <div class="ayuda_respuesta">
+            <p>El sistema cruza tu donación con las necesidades publicadas por las entidades y propone los mejores destinos. Una persona administradora confirma cuál.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Qué son las misiones y las insignias?</summary>
+          <div class="ayuda_respuesta">
+            <p>Si sos persona humana donante, cada donación suma a misiones que te dan insignias y te hacen subir de categoría. Al cierre de cada mes se publica un ranking de las personas más activas. Lo ves en <strong>Incentivos</strong>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="ayuda_tema" id="entidades" aria-labelledby="titulo_entidades">
+        <h2 class="ayuda_tema_titulo" id="titulo_entidades">Entidades beneficiarias</h2>
+
+        <details class="ayuda_pregunta" th:open="${rol == 'entidad'}">
+          <summary class="ayuda_pregunta_resumen">¿Cómo pido lo que necesita mi organización?</summary>
+          <div class="ayuda_respuesta">
+            <p>Entrá a <strong>Necesidades</strong> y publicá una nueva. Indicá qué bien necesitás, cuánto y si es un consumo habitual (recurrente) o una situación puntual (extraordinaria).</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Qué hago cuando llega una donación?</summary>
+          <div class="ayuda_respuesta">
+            <p>Confirmá la recepción el mismo día desde <strong>Donaciones</strong> y cargá las fotos de lo que recibiste. Con eso la persona donante recibe el comprobante.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Puedo sumar a otra persona de mi organización?</summary>
+          <div class="ayuda_respuesta">
+            <p>Sí. En <strong>Organización</strong> podés agregar representantes. Todos reciben los avisos de tu organización.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="ayuda_tema" id="choferes" aria-labelledby="titulo_choferes">
+        <h2 class="ayuda_tema_titulo" id="titulo_choferes">Choferes</h2>
+
+        <details class="ayuda_pregunta" th:open="${rol == 'chofer'}">
+          <summary class="ayuda_pregunta_resumen">¿Cómo empiezo mi recorrido?</summary>
+          <div class="ayuda_respuesta">
+            <p>En <strong>Mi recorrido</strong> ves las paradas en el orden en que tenés que hacerlas. Tocá <strong>Iniciar recorrido</strong> y después <strong>Compartir mi ubicación</strong> para que las entidades y las personas donantes vean dónde está el camión.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Qué hago si no puedo entregar en una parada?</summary>
+          <div class="ayuda_respuesta">
+            <p>En esa parada tocá <strong>No se pudo entregar</strong>, contá qué pasó y registrá la entrega fallida. La donación vuelve al depósito para planificarla de nuevo.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="ayuda_tema" id="cuenta" aria-labelledby="titulo_cuenta">
+        <h2 class="ayuda_tema_titulo" id="titulo_cuenta">Tu cuenta</h2>
+
+        <details class="ayuda_pregunta" th:open="${rol == 'admin'}">
+          <summary class="ayuda_pregunta_resumen">Me olvidé la contraseña</summary>
+          <div class="ayuda_respuesta">
+            <p>En la pantalla de ingreso tocá <a class="ayuda_enlace" th:href="@{/recuperar-clave}">¿Olvidaste tu contraseña?</a> y te mandamos un enlace a tu correo para crear una nueva.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Por qué medio me llegan los avisos?</summary>
+          <div class="ayuda_respuesta">
+            <p>Por el medio que elegiste al crear tu cuenta: correo electrónico, SMS o WhatsApp. Lo ves en tu perfil.</p>
+          </div>
+        </details>
+
+        <details class="ayuda_pregunta">
+          <summary class="ayuda_pregunta_resumen">¿Qué datos guardan sobre mí?</summary>
+          <div class="ayuda_respuesta">
+            <p>Lo explicamos en la <a class="ayuda_enlace" th:href="@{/legal/privacidad}">política de privacidad</a> y en los <a class="ayuda_enlace" th:href="@{/legal/terminos}">términos del servicio</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <aside class="ayuda_contacto" aria-labelledby="titulo_contacto">
+        <h2 class="ayuda_contacto_titulo" id="titulo_contacto">¿No encontraste tu respuesta?</h2>
+        <p class="ayuda_contacto_texto">Contanos qué estabas intentando hacer y te ayudamos.</p>
+        <a class="boton boton_primario" href="mailto:solidaria@frba.utn.edu.ar">Escribir a solidaria@frba.utn.edu.ar</a>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="pie__contenido">
+    <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
+    <nav class="pie__links" aria-label="Información legal">
+      <a th:href="@{/ayuda}" class="pie__link" aria-current="page">Ayuda</a>
+      <a th:href="@{/legal/privacidad}" class="pie__link">Política de privacidad</a>
+      <a th:href="@{/legal/terminos}" class="pie__link">Términos de uso</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

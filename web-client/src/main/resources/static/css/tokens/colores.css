@@ -24,8 +24,8 @@
   --neutro-100: #EDF0EA;
   --neutro-200: #E1E5DE;
   --neutro-300: #CDD3CA;
-  --neutro-400: #A9B0A6;
-  --neutro-500: #7C847A;
+  --neutro-400: #8F968C;
+  --neutro-500: #656D63;
   --neutro-600: #5A6258;
   --neutro-700: #3F463E;
   --neutro-900: #18201A;
@@ -87,10 +87,10 @@
   --color-etiqueta: var(--neutro-700);
 
   --color-campo-fondo: var(--neutro-0);
-  --color-borde-campo: var(--neutro-300);
-  --color-borde-campo-hover: var(--neutro-400);
-  --color-borde-campo-foco: var(--verde-500);
-  --color-anillo-foco: rgba(var(--verde-rgb), 0.18);
+  --color-borde-campo: var(--neutro-400);
+  --color-borde-campo-hover: var(--neutro-500);
+  --color-borde-campo-foco: var(--verde-600);
+  --color-anillo-foco: rgba(var(--verde-rgb), 0.22);
   --color-texto-placeholder: var(--neutro-500);
 
   --color-error: var(--rojo-600);

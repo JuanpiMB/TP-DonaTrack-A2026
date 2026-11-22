@@ -82,7 +82,7 @@ textarea.campo_texto_control {
 .campo_texto_control:focus {
     outline: none;
     border-color: var(--color-borde-campo-foco);
-    box-shadow: 0 0 0 4px var(--color-anillo-foco);
+    box-shadow: 0 0 0 1px var(--color-borde-campo-foco), 0 0 0 5px var(--color-anillo-foco);
 }
 
 .campo_texto_control:disabled {

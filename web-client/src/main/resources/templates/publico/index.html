@@ -9,6 +9,7 @@
   <title>DonaTrack · Transparencia radical para un impacto real</title>
   <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 
 <body class="landing">
@@ -344,9 +345,10 @@
 <footer class="pie" id="footer">
   <div class="pie__contenido">
     <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
-    <nav class="pie__links">
-      <a th:href="@{/legal/privacidad}" class="pie__link">Política de Privacidad</a>
-      <a th:href="@{/legal/terminos}" class="pie__link">Términos de Uso</a>
+    <nav class="pie__links" aria-label="Información legal">
+      <a th:href="@{/ayuda}" class="pie__link">Ayuda</a>
+      <a th:href="@{/legal/privacidad}" class="pie__link">Política de privacidad</a>
+      <a th:href="@{/legal/terminos}" class="pie__link">Términos de uso</a>
     </nav>
   </div>
 </footer>

@@ -23,10 +23,8 @@
 
 .card_donacion_categoria {
     display: inline-block;
-    font-size: 0.6875rem;
+    font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-acento);
 }
 

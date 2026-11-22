@@ -362,8 +362,6 @@ button.camion_agregar {
     border-radius: 999px;
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-mayusculas);
 }
 
 .badge_estado_activo {
@@ -404,8 +402,6 @@ button.camion_agregar {
 .ranking_historial_titulo {
     margin: 0 0 var(--espaciado-md);
     font-size: var(--texto-xs);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-mayusculas);
     color: var(--color-texto-secundario);
 }
 

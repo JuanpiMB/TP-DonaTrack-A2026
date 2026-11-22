@@ -44,7 +44,7 @@
 }
 
 .badge_estado_traslado::before {
-    animation: badge_latido 1.6s ease-in-out infinite;
+    animation: badge_latido 1.6s ease-in-out 3;
 }
 
 .badge_estado_entregada {

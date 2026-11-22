@@ -189,3 +189,7 @@
         font-size: var(--texto-base);
     }
 }
+
+.legal_jerarquia {
+    margin-bottom: var(--espaciado-sm);
+}

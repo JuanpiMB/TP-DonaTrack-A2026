@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galería de donaciones entregadas · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 <body class="publico">
 
@@ -136,8 +137,9 @@
   <div class="pie__contenido">
     <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
     <nav class="pie__links" aria-label="Información legal">
-      <a th:href="@{/legal/privacidad}" class="pie__link">Política de Privacidad</a>
-      <a th:href="@{/legal/terminos}" class="pie__link">Términos de Uso</a>
+      <a th:href="@{/ayuda}" class="pie__link">Ayuda</a>
+      <a th:href="@{/legal/privacidad}" class="pie__link">Política de privacidad</a>
+      <a th:href="@{/legal/terminos}" class="pie__link">Términos de uso</a>
     </nav>
   </div>
 </footer>
