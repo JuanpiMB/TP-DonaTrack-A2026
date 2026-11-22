@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.config;
 
 import ar.edu.utn.frba.dds.webclient.providers.CustomAuthProvider;
+import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -29,6 +30,7 @@ public class SecurityConfig {
       throws Exception {
     http
         .authorizeHttpRequests(pedidos -> pedidos
+            .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
             .requestMatchers("/", "/galeria", "/legal/**",
                 "/login", "/registro", "/recuperar-clave", "/restablecer-clave",
                 "/error").permitAll()

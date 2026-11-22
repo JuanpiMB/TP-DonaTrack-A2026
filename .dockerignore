@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+.impeccable
+.postman
+postman
+docs
+scripts
+**/target
+**/*.iml
+**/application-local.properties
+.env
+.env.*
+compose.yaml
+Dockerfile
