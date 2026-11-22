@@ -12,6 +12,7 @@ import ar.edu.utn.frba.dds.webclient.dto.autenticacion.TokensDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.RecursoNoEncontradoException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.SesionVencidaException;
+import io.micrometer.common.KeyValue;
 import jakarta.servlet.http.HttpSession;
 import java.net.URI;
 import java.util.Arrays;
@@ -37,6 +38,8 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.reactive.function.BodyInserters;
+import org.springframework.web.reactive.function.client.ClientRequestObservationContext;
+import org.springframework.web.reactive.function.client.DefaultClientRequestObservationConvention;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
@@ -60,8 +63,20 @@ public class WebApiCallerService {
   private final String autenticacionServiceUrl;
 
   public WebApiCallerService(
-      @Value("${autenticacion.service.url}") String autenticacionServiceUrl) {
-    this.webClient = WebClient.builder().build();
+      @Value("${autenticacion.service.url}") String autenticacionServiceUrl,
+      WebClient.Builder webClientBuilder) {
+    this.webClient = webClientBuilder
+        .observationConvention(new DefaultClientRequestObservationConvention() {
+          @Override
+          protected KeyValue uri(ClientRequestObservationContext context) {
+            if (context.getRequest() == null) {
+              return super.uri(context);
+            }
+            String url = context.getRequest().url().toString();
+            return KeyValue.of("uri", destinoParaLog(url).ruta());
+          }
+        })
+        .build();
     this.autenticacionServiceUrl = autenticacionServiceUrl;
   }
 
