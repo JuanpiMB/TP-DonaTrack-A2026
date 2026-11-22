@@ -1,14 +1,12 @@
 .campo_texto {
     display: flex;
     flex-direction: column;
-    gap: var(--espaciado-xs);
+    gap: 0.375rem;
 }
 
 .campo_texto_etiqueta {
-    font-size: var(--texto-xs);
+    font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-etiqueta);
 }
 
@@ -20,7 +18,7 @@
     font-weight: var(--peso-regular);
     letter-spacing: var(--tracking-normal);
     text-transform: none;
-    color: var(--color-texto-secundario);
+    color: var(--color-texto-terciario);
 }
 
 .campo_texto_envoltorio {
@@ -32,15 +30,20 @@
 .campo_texto_icono {
     position: absolute;
     left: var(--espaciado-md);
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
-    color: var(--color-texto-secundario);
+    color: var(--color-texto-terciario);
     pointer-events: none;
+    transition: color var(--transicion-rapida);
+}
+
+.campo_texto_envoltorio:focus-within .campo_texto_icono {
+    color: var(--color-marca);
 }
 
 .campo_texto_control {
@@ -50,32 +53,48 @@
     border: var(--grosor-borde) solid var(--color-borde-campo);
     border-radius: var(--radio-md);
     background-color: var(--color-campo-fondo);
+    box-shadow: var(--sombra-xs);
     font-family: var(--fuente-texto);
     font-size: var(--texto-base);
     color: var(--color-texto-primario);
+    transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida);
+}
+
+textarea.campo_texto_control {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    line-height: var(--interlineado-normal);
+    resize: vertical;
 }
 
 .campo_texto_control_con_icono {
-    padding-left: calc(var(--espaciado-md) * 2 + 20px);
+    padding-left: calc(var(--espaciado-md) * 2 + 18px);
 }
 
 .campo_texto_control::placeholder {
     color: var(--color-texto-placeholder);
 }
 
+.campo_texto_control:hover:not(:disabled):not(:focus) {
+    border-color: var(--color-borde-campo-hover);
+}
+
 .campo_texto_control:focus {
+    outline: none;
     border-color: var(--color-borde-campo-foco);
+    box-shadow: 0 0 0 4px var(--color-anillo-foco);
 }
 
 .campo_texto_control:disabled {
-    background-color: var(--color-fondo);
+    background-color: var(--color-superficie-hundida);
     color: var(--color-texto-secundario);
+    box-shadow: none;
     cursor: not-allowed;
 }
 
 .campo_texto_control[aria-invalid="true"] {
     border-color: var(--color-error);
-    border-width: 2px;
+    box-shadow: 0 0 0 4px rgba(180, 35, 42, 0.12);
 }
 
 .campo_texto_ayuda {
@@ -96,7 +115,7 @@
 
 @media (min-width: 48em) {
     .campo_texto_control:not(textarea) {
-        min-height: 42px;
+        min-height: 44px;
         font-size: var(--texto-sm);
     }
 }

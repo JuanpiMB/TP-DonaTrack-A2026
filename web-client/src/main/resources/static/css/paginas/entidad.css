@@ -6,16 +6,30 @@
 .entidad_enlace {
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     min-height: var(--area-tactil-minima);
     font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
     color: var(--color-marca);
-    text-decoration: underline;
+    transition: gap var(--transicion-rapida), color var(--transicion-rapida);
+}
+
+.entidad_enlace::after {
+    content: "\2192";
+}
+
+.entidad_enlace:hover {
+    gap: 0.5rem;
+    color: var(--verde-800);
 }
 
 
 .entidad_volver {
     margin-bottom: var(--espaciado-md);
+}
+
+.entidad_volver::after {
+    content: none;
 }
 
 
@@ -235,8 +249,9 @@
     align-items: flex-start;
     gap: var(--espaciado-md);
     padding: var(--espaciado-2xl);
-    border: var(--grosor-borde) solid var(--color-borde-header);
-    border-radius: var(--radio-md);
+    border: 0;
+    box-shadow: var(--sombra-tarjeta);
+    border-radius: var(--radio-lg);
     background-color: var(--color-superficie);
 }
 
@@ -262,8 +277,8 @@
 
 .entidad_necesidad_card {
     padding: var(--espaciado-lg);
-    border: var(--grosor-borde) solid var(--color-borde-header);
-    border-radius: var(--radio-md);
+    border: 0;
+    border-radius: var(--radio-lg);
     background-color: var(--color-superficie);
     box-shadow: var(--sombra-tarjeta);
 }

@@ -12,6 +12,11 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--color-fondo);
+    background-image:
+        radial-gradient(1100px 420px at 100% -8%, rgba(var(--verde-rgb), 0.09), transparent 62%),
+        radial-gradient(900px 380px at 30% -14%, rgba(var(--violeta-oscuro-rgb), 0.06), transparent 60%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .panel [id] {
@@ -40,6 +45,12 @@
 
 .panel_principal {
     padding: var(--espaciado-lg) var(--espaciado-md) 6rem;
+    animation: panel_entrada 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes panel_entrada {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
 }
 
 .panel_mensaje {
@@ -48,12 +59,14 @@
 
 .panel_titulo {
     font-size: var(--texto-2xl);
+    font-weight: var(--peso-bold);
+    letter-spacing: -0.03em;
     color: var(--color-texto-primario);
 }
 
 .panel_bajada {
-    margin-top: var(--espaciado-xs);
-    font-size: var(--texto-sm);
+    margin-top: var(--espaciado-sm);
+    font-size: var(--texto-base);
     color: var(--color-texto-secundario);
 }
 
@@ -77,6 +90,8 @@
 .panel_seccion_titulo {
     margin-bottom: var(--espaciado-md);
     font-size: var(--texto-xl);
+    font-weight: var(--peso-semibold);
+    letter-spacing: -0.02em;
     color: var(--color-texto-primario);
 }
 
@@ -86,7 +101,7 @@
     }
 
     .panel_titulo {
-        font-size: var(--texto-3xl);
+        font-size: 2.5rem;
     }
 }
 
@@ -103,5 +118,48 @@
         max-width: 90rem;
         margin: 0 auto;
         padding: var(--espaciado-2xl) var(--espaciado-xl);
+    }
+}
+
+.panel_encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-lg);
+    margin-bottom: var(--espaciado-xl);
+    padding-bottom: var(--espaciado-lg);
+    border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.panel_encabezado_texto .panel_bajada {
+    margin-top: var(--espaciado-sm);
+    max-width: 62ch;
+}
+
+.panel_encabezado_accion {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.panel_encabezado_icono {
+    flex: 0 0 auto;
+    width: 1.1em;
+    height: 1.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--transicion);
+}
+
+.panel_encabezado_accion .boton:hover .panel_encabezado_icono {
+    transform: rotate(90deg);
+}
+
+@media (min-width: 64em) {
+    .panel_encabezado {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
     }
 }

@@ -3,9 +3,15 @@
     flex-direction: column;
     gap: var(--espaciado-md);
     padding: var(--espaciado-lg);
-    border-radius: var(--radio-md);
+    border-radius: var(--radio-lg);
     background-color: var(--color-superficie);
     box-shadow: var(--sombra-tarjeta);
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.card_donacion:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-tarjeta-hover);
 }
 
 .card_donacion_encabezado {
@@ -16,11 +22,12 @@
 }
 
 .card_donacion_categoria {
-    font-size: var(--texto-xs);
+    display: inline-block;
+    font-size: 0.6875rem;
     font-weight: var(--peso-semibold);
     letter-spacing: var(--tracking-mayusculas);
     text-transform: uppercase;
-    color: var(--color-texto-secundario);
+    color: var(--color-acento);
 }
 
 .card_donacion_titulo {
@@ -41,15 +48,15 @@
 
 .card_donacion_rotulo {
     font-size: var(--texto-xs);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
-    color: var(--color-texto-secundario);
+    font-weight: var(--peso-medio);
+    color: var(--color-texto-terciario);
 }
 
 .card_donacion_valor {
-    margin: 0;
+    margin: 0.125rem 0 0;
     max-width: none;
     font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
     color: var(--color-texto-primario);
     font-feature-settings: var(--numeros-tabulares);
 }
@@ -59,8 +66,11 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--espaciado-sm);
-    padding-top: var(--espaciado-md);
-    border-top: var(--grosor-borde) solid var(--color-borde-header);
+    margin: 0 calc(var(--espaciado-lg) * -1) calc(var(--espaciado-lg) * -1);
+    padding: 0.5rem var(--espaciado-lg);
+    border-top: var(--grosor-borde) solid var(--color-borde-suave);
+    border-radius: 0 0 var(--radio-lg) var(--radio-lg);
+    background-color: var(--color-superficie-suave);
 }
 
 .card_donacion_fecha {
@@ -73,10 +83,20 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--area-tactil-minima);
+    gap: 0.25rem;
     font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
     color: var(--color-marca);
-    text-decoration: underline;
+    transition: color var(--transicion-rapida), gap var(--transicion-rapida);
+}
+
+.card_donacion_enlace::after {
+    content: "\2192";
+}
+
+.card_donacion_enlace:hover {
+    gap: 0.5rem;
+    color: var(--verde-800);
 }
 
 @media (min-width: 48em) {

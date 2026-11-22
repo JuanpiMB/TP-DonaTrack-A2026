@@ -5,14 +5,23 @@
 
 <th:block th:fragment="contenido">
 
-    <h1 class="panel_titulo">Donaciones disponibles</h1>
-    <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final.</p>
+    <header class="panel_encabezado">
+        <div class="panel_encabezado_texto">
+            <h1 class="panel_titulo">Donaciones disponibles</h1>
+            <p class="panel_bajada">Gestioná el estado de las donaciones en depósito y asigná su entidad beneficiaria final. Si cambiaron las necesidades, podés recalcular ahora las propuestas de las que todavía no tienen entidad.</p>
+        </div>
 
-    <!-- Cada minuto se arma el ranking de las donaciones nuevas; esto además rehace los que no se asignaron -->
-    <form class="donacion_matchmaking" method="post" th:action="@{/admin/donaciones/matchmaking}">
-        <button type="submit" class="boton boton_secundario boton_compacto">Generar propuestas ahora</button>
-        <p class="campo_texto_ayuda">Recalcula el ranking de las donaciones en depósito sin entidad asignada, con las necesidades de ahora.</p>
-    </form>
+        <!-- Cada minuto se arma el ranking de las donaciones nuevas; esto además rehace los que no se asignaron -->
+        <form class="panel_encabezado_accion" method="post" th:action="@{/admin/donaciones/matchmaking}">
+            <button type="submit" class="boton boton_secundario">
+                <svg class="panel_encabezado_icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12a8 8 0 1 1-2.34-5.66"/>
+                    <path d="M20 4v5h-5"/>
+                </svg>
+                Generar propuestas ahora
+            </button>
+        </form>
+    </header>
 
     <!-- Las cargaron los donantes desde su cuenta: son donaciones recién cuando se confirma la recepción -->
     <section class="panel_seccion" aria-labelledby="titulo_pendientes"

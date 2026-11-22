@@ -124,9 +124,10 @@
 }
 
 .galeria_publica_filtros .filtros_form {
-    border: var(--grosor-borde) solid var(--color-borde-header);
-    border-radius: var(--radio-md);
+    border: 0;
+    border-radius: var(--radio-lg);
     background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
 }
 
 .publico .galeria_fotos_epigrafe {

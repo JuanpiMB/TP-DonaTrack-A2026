@@ -51,7 +51,7 @@
     max-width: 36rem;
     margin: 0 auto;
     padding: var(--espaciado-lg);
-    border-radius: var(--radio-md);
+    border-radius: var(--radio-xl);
     background-color: var(--color-superficie);
     box-shadow: var(--sombra-tarjeta);
 }

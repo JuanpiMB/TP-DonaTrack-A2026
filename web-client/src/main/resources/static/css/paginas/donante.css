@@ -58,12 +58,22 @@
 .tablero_enlace {
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     min-height: var(--area-tactil-minima);
     font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
     color: var(--color-marca);
-    text-decoration: underline;
     white-space: nowrap;
+    transition: gap var(--transicion-rapida), color var(--transicion-rapida);
+}
+
+.tablero_enlace::after {
+    content: "\2192";
+}
+
+.tablero_enlace:hover {
+    gap: 0.5rem;
+    color: var(--verde-800);
 }
 
 .tablero_donaciones {
@@ -74,7 +84,7 @@
 
 .tablero_bloque {
     padding: var(--espaciado-lg);
-    border-radius: var(--radio-md);
+    border-radius: var(--radio-lg);
     background-color: var(--color-superficie);
     box-shadow: var(--sombra-tarjeta);
 }
@@ -163,37 +173,75 @@
 }
 
 .incentivos_mision {
+    position: relative;
     margin-top: var(--espaciado-lg);
-    padding: var(--espaciado-lg);
-    border: 2px solid var(--color-marca);
-    border-radius: var(--radio-md);
-    background-color: var(--color-superficie);
-    box-shadow: var(--sombra-tarjeta);
+    padding: var(--espaciado-xl);
+    border-radius: var(--radio-xl);
+    background-image:
+        radial-gradient(420px 240px at 100% 0%, rgba(255, 255, 255, 0.16), transparent 70%),
+        linear-gradient(125deg, var(--violeta-700) 0%, var(--violeta-600) 45%, var(--verde-700) 120%);
+    box-shadow: var(--sombra-elevada);
+    color: var(--neutro-0);
+    overflow: hidden;
+}
+
+.incentivos_mision::after {
+    content: "\2605";
+    position: absolute;
+    top: -1.5rem;
+    right: 1.5rem;
+    font-size: 9rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
 }
 
 .incentivos_mision_rotulo {
-    font-size: var(--texto-xs);
+    display: inline-block;
+    padding: 0.1875rem 0.625rem;
+    border-radius: var(--radio-completo);
+    background-color: rgba(255, 255, 255, 0.16);
+    font-size: 0.6875rem;
     font-weight: var(--peso-bold);
     letter-spacing: var(--tracking-mayusculas);
     text-transform: uppercase;
-    color: var(--color-marca);
+    color: var(--neutro-0);
 }
 
 .incentivos_mision_titulo {
-    margin-top: var(--espaciado-xs);
-    font-size: var(--texto-xl);
-    color: var(--color-texto-primario);
+    margin-top: var(--espaciado-sm);
+    font-size: var(--texto-2xl);
+    color: var(--neutro-0);
 }
 
 .incentivos_mision_texto {
-    margin-top: var(--espaciado-sm);
+    margin-top: var(--espaciado-xs);
     max-width: none;
     font-size: var(--texto-sm);
-    color: var(--color-texto-secundario);
+    color: rgba(255, 255, 255, 0.82);
 }
 
 .incentivos_mision_barra {
     margin-top: var(--espaciado-lg);
+}
+
+.incentivos_mision .barra_progreso_rotulo,
+.incentivos_mision .barra_progreso_valor {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.incentivos_mision .barra_progreso_control,
+.incentivos_mision .barra_progreso_control::-webkit-progress-bar {
+    background-color: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+}
+
+.incentivos_mision .barra_progreso_control::-webkit-progress-value {
+    background-image: linear-gradient(90deg, #FFFFFF, var(--verde-100));
+}
+
+.incentivos_mision .barra_progreso_control::-moz-progress-bar {
+    background-image: linear-gradient(90deg, #FFFFFF, var(--verde-100));
 }
 
 .incentivos_mision_falta {
@@ -201,7 +249,7 @@
     max-width: none;
     font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
-    color: var(--color-texto-primario);
+    color: var(--neutro-0);
 }
 
 .incentivos_mision_aviso {
@@ -210,8 +258,9 @@
 
 .incentivos_grupo {
     margin-bottom: var(--espaciado-md);
-    border: var(--grosor-borde) solid var(--color-borde-header);
-    border-radius: var(--radio-md);
+    border: 0;
+    box-shadow: var(--sombra-tarjeta);
+    border-radius: var(--radio-lg);
     background-color: var(--color-superficie);
 }
 
@@ -513,4 +562,8 @@
     font-weight: var(--peso-semibold);
     color: var(--color-marca);
     text-decoration: underline;
+}
+
+.incentivos_nota + .tablero_bloque {
+    margin-top: var(--espaciado-md);
 }

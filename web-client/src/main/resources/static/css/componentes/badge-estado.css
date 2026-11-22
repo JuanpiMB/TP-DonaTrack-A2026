@@ -1,58 +1,68 @@
 .badge_estado {
     display: inline-flex;
     align-items: center;
-    gap: var(--espaciado-xs);
-    padding: var(--espaciado-xs) var(--espaciado-sm);
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
     border: var(--grosor-borde) solid transparent;
     border-radius: var(--radio-completo);
     font-size: var(--texto-xs);
-    font-weight: var(--peso-bold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
+    font-weight: var(--peso-semibold);
+    line-height: 1.4;
     white-space: nowrap;
 }
 
 .badge_estado::before {
     content: "";
-    width: 0.5em;
-    height: 0.5em;
+    width: 0.45rem;
+    height: 0.45rem;
     border-radius: var(--radio-completo);
     background-color: currentColor;
 }
 
 .badge_estado_deposito {
-    background-color: var(--color-superficie-hundida);
-    color: var(--color-texto-secundario);
+    background-color: var(--neutro-100);
+    border-color: var(--neutro-200);
+    color: var(--neutro-700);
 }
 
 .badge_estado_asignada {
-    border-color: var(--color-marca);
-    color: var(--color-marca);
+    background-color: var(--violeta-50);
+    border-color: var(--violeta-100);
+    color: var(--violeta-700);
 }
 
 .badge_estado_lista {
-    background-color: var(--color-info-fondo);
-    color: var(--color-info);
+    background-color: var(--azul-50);
+    border-color: #D3E6F4;
+    color: var(--azul-600);
 }
 
 .badge_estado_traslado {
     background-color: var(--color-accion-primaria);
     color: var(--color-accion-primaria-texto);
+    box-shadow: 0 0 0 3px rgba(var(--verde-rgb), 0.15);
+}
+
+.badge_estado_traslado::before {
+    animation: badge_latido 1.6s ease-in-out infinite;
 }
 
 .badge_estado_entregada {
-    background-color: var(--color-exito-fondo);
-    color: var(--color-exito);
+    background-color: var(--verde-50);
+    border-color: var(--verde-100);
+    color: var(--verde-700);
 }
 
 .badge_estado_fallida {
     background-color: var(--color-error-fondo);
+    border-color: #F6D2D4;
     color: var(--color-error);
 }
 
 .badge_estado_vencida {
-    border-color: var(--color-error);
-    color: var(--color-error);
+    background-color: var(--color-advertencia-fondo);
+    border-color: #F3DEB5;
+    color: var(--color-advertencia);
 }
 
 .badge_estado_entregada::before,
@@ -62,10 +72,16 @@
     height: auto;
     border-radius: 0;
     background-color: transparent;
-    font-size: 1em;
+    font-size: 0.95em;
+    font-weight: var(--peso-bold);
     line-height: 1;
 }
 
 .badge_estado_entregada::before { content: "\2713"; }
 .badge_estado_fallida::before   { content: "\2715"; }
 .badge_estado_vencida::before   { content: "\0021"; }
+
+@keyframes badge_latido {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}

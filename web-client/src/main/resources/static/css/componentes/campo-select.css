@@ -1,37 +1,49 @@
 .campo_select {
     display: flex;
     flex-direction: column;
-    gap: var(--espaciado-xs);
+    gap: 0.375rem;
 }
 
 .campo_select_etiqueta {
-    font-size: var(--texto-xs);
+    font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-etiqueta);
 }
 
 .campo_select_control {
     width: 100%;
     min-height: var(--area-tactil-minima);
-    padding: 0 var(--espaciado-md);
+    padding: 0 calc(var(--espaciado-md) * 2 + 12px) 0 var(--espaciado-md);
     border: var(--grosor-borde) solid var(--color-borde-campo);
     border-radius: var(--radio-md);
     background-color: var(--color-campo-fondo);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A6258' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--espaciado-md) center;
+    background-size: 16px;
+    box-shadow: var(--sombra-xs);
     font-family: var(--fuente-texto);
     font-size: var(--texto-base);
     color: var(--color-texto-primario);
     cursor: pointer;
+    appearance: none;
+    transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida);
+}
+
+.campo_select_control:hover:not(:disabled):not(:focus) {
+    border-color: var(--color-borde-campo-hover);
 }
 
 .campo_select_control:focus {
+    outline: none;
     border-color: var(--color-borde-campo-foco);
+    box-shadow: 0 0 0 4px var(--color-anillo-foco);
 }
 
 .campo_select_control:disabled {
-    background-color: var(--color-fondo);
+    background-color: var(--color-superficie-hundida);
     color: var(--color-texto-secundario);
+    box-shadow: none;
     cursor: not-allowed;
 }
 
@@ -43,6 +55,7 @@
 
 .campo_select_control[aria-invalid="true"] {
     border-color: var(--color-error);
+    box-shadow: 0 0 0 4px rgba(180, 35, 42, 0.12);
 }
 
 @supports selector(:user-invalid) {
@@ -53,7 +66,7 @@
 
 @media (min-width: 48em) {
     .campo_select_control {
-        min-height: 42px;
+        min-height: 44px;
         font-size: var(--texto-sm);
     }
 }

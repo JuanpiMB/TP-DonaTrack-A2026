@@ -8,23 +8,47 @@
     border: var(--grosor-borde) solid transparent;
     border-radius: var(--radio-completo);
     font-family: var(--fuente-texto);
-    font-size: var(--texto-sm);
-    font-weight: var(--peso-bold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
+    font-size: 0.9375rem;
+    font-weight: var(--peso-semibold);
+    letter-spacing: -0.005em;
     text-align: center;
+    white-space: nowrap;
     cursor: pointer;
+    transition:
+        background-color var(--transicion-rapida),
+        border-color var(--transicion-rapida),
+        color var(--transicion-rapida),
+        box-shadow var(--transicion),
+        transform var(--transicion-rapida);
+}
+
+.boton:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
 }
 
 .boton_primario {
     background-color: var(--color-accion-primaria);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0));
     color: var(--color-accion-primaria-texto);
+    box-shadow: var(--sombra-boton);
+}
+
+.boton_primario:hover:not(:disabled) {
+    background-color: var(--color-accion-primaria-hover);
+    box-shadow: 0 2px 4px rgba(var(--verde-rgb), 0.25), 0 10px 24px -4px rgba(var(--verde-rgb), 0.45);
+    transform: translateY(-1px);
 }
 
 .boton_secundario {
-    background-color: transparent;
-    border-color: var(--color-marca);
+    background-color: var(--color-superficie);
+    border-color: var(--color-borde-fuerte);
     color: var(--color-marca);
+    box-shadow: var(--sombra-xs);
+}
+
+.boton_secundario:hover:not(:disabled) {
+    background-color: var(--color-marca-suave);
+    border-color: var(--verde-300);
 }
 
 .boton_ancho_completo {
@@ -33,29 +57,36 @@
 
 .boton_compacto {
     position: relative;
-    min-height: 40px;
+    min-height: 38px;
     padding: 0 var(--espaciado-md);
-    font-size: var(--texto-xs);
+    font-size: var(--texto-sm);
 }
 
 .boton_compacto::after {
     content: "";
     position: absolute;
-    inset: calc((var(--area-tactil-minima) - 40px) / -2) 0;
+    inset: calc((var(--area-tactil-minima) - 38px) / -2) 0;
 }
 
 .boton_icono {
     flex: 0 0 auto;
-    width: 1.25em;
-    height: 1.25em;
+    width: 1.15em;
+    height: 1.15em;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.5;
+    stroke-width: 2.25;
     stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--transicion);
+}
+
+.boton:hover .boton_icono {
+    transform: translateX(2px);
 }
 
 .boton:disabled {
     opacity: 0.5;
+    box-shadow: none;
     cursor: not-allowed;
 }
 
