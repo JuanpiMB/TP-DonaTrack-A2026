@@ -50,6 +50,25 @@
                         <span th:case="'EN_TRASLADO'">En camino</span>
                         <span th:case="*">Pendiente</span>
                     </p>
+
+                    <details class="recorrido_parada_problema"
+                             th:if="${ruta.estado == 'EN_CURSO' and parada.estado == 'EN_TRASLADO' and parada.idEntrega != null}">
+                        <summary class="recorrido_parada_problema_resumen">No se pudo entregar</summary>
+
+                        <form class="recorrido_parada_formulario" method="post"
+                              th:action="@{/chofer/entregas/{id}/no-entregada(id=${parada.idEntrega})}">
+                            <div class="campo_texto">
+                                <label class="campo_texto_etiqueta"
+                                       th:for="|motivo_${parada.idEntrega}|">¿Qué pasó?</label>
+                                <textarea class="campo_texto_control" rows="2" name="motivo" required
+                                          th:id="|motivo_${parada.idEntrega}|"
+                                          placeholder="Ej.: Se tocó timbre reiteradas veces y no hubo respuesta"></textarea>
+                            </div>
+                            <div class="camion_acciones">
+                                <button class="boton boton_secundario boton_compacto" type="submit">Registrar entrega fallida</button>
+                            </div>
+                        </form>
+                    </details>
                 </li>
             </ol>
 

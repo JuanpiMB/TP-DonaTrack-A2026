@@ -196,7 +196,8 @@ public class RutaService {
 							? List.of()
 							: donacionesAsignadas.buscarPorIds(entrega.getIdsDonacionesResultantes());
 					DonacionAsignadaLogistica destino = donaciones.isEmpty() ? null : donaciones.get(0);
-					return new RutaChoferResponse.Parada(entrega.getOrden(), entrega.getDireccionEntrega(),
+					return new RutaChoferResponse.Parada(entrega.getIdEntrega(), entrega.getOrden(),
+							entrega.getDireccionEntrega(),
 							destino != null ? destino.getEntidadRazonSocial() : null,
 							entrega.getEstadoEntrega().name(),
 							destino != null ? destino.getLatitudEntidad() : null,

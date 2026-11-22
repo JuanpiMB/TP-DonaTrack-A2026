@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.autenticacion.config;
 
 import ar.edu.utn.frba.dds.common.seguridad.JwtAuthenticationFilter;
+import ar.edu.utn.frba.dds.common.seguridad.NoAutenticadoEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,6 +32,7 @@ public class SecurityConfig {
                 "/auth/google/registro", "/auth/clave/recuperacion",
                 "/auth/clave/restablecimiento", "/error").permitAll()
             .anyRequest().authenticated())
+        .exceptionHandling(errores -> errores.authenticationEntryPoint(new NoAutenticadoEntryPoint()))
         .addFilterBefore(new JwtAuthenticationFilter(secreto),
             UsernamePasswordAuthenticationFilter.class);
     return http.build();

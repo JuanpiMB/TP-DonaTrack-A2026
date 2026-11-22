@@ -17,6 +17,7 @@ public record RutaChoferResponse(
   }
 
   public record Parada(
+      UUID idEntrega,
       Integer orden,
       String direccion,
       String entidad,

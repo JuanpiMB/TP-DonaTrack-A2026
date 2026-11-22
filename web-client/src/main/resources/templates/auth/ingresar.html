@@ -82,6 +82,16 @@
       </div>
     </div>
 
+    <div class="banner banner_advertencia" id="aviso-acceso-restringido" role="status" th:if="${param.restringido}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo">Esa página requiere iniciar sesión</p>
+        <p class="banner_texto">Ingresá con tu cuenta y te llevamos a donde querías ir.</p>
+      </div>
+    </div>
+
     <div class="banner banner_exito" id="aviso-salida" role="status" th:if="${param.logout}">
       <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>

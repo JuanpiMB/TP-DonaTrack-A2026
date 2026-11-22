@@ -17,8 +17,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import ar.edu.utn.frba.dds.webclient.dto.incentivos.MetricaDonanteDTO;
-import ar.edu.utn.frba.dds.webclient.dto.incentivos.MetricaPorPeriodoDTO;
 
 @Controller
 @RequestMapping("/donante/perfil")
@@ -49,10 +47,8 @@ public class PerfilController {
 		if ("HUMANO".equals(sesion.getAttribute("tipoDonante"))) {
 			try {
 				model.addAttribute("metricas", incentivoService.metricas(donanteId).orElse(null));
-				model.addAttribute("topeDonaciones", topeDonacionesDe(incentivoService.metricas(donanteId).orElse(null)));
 			} catch (ServicioException e) {
 				model.addAttribute("metricas", null);
-				model.addAttribute("topeDonaciones", 1);
 			}
 		}
 		return "donante/perfil";
@@ -85,16 +81,5 @@ public class PerfilController {
 			return "EMAIL";
 		}
 		return donante.getPerfilDeContacto().getContactoPredeterminado().getTipo();
-	}
-
-	private static int topeDonacionesDe(MetricaDonanteDTO metricas) {
-		if (metricas == null || metricas.getHistoricoPorPeriodo() == null) {
-			return 1;
-		}
-		int maximo = metricas.getHistoricoPorPeriodo().stream()
-				.mapToInt(MetricaPorPeriodoDTO::getTotalDonaciones)
-				.max()
-				.orElse(1);
-		return Math.max(1, maximo);
 	}
 }

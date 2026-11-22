@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.notificaciones.config;
 
 import ar.edu.utn.frba.dds.common.seguridad.JwtAuthenticationFilter;
+import ar.edu.utn.frba.dds.common.seguridad.NoAutenticadoEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,6 +28,7 @@ public class SecurityConfig {
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers("/error").permitAll()
             .anyRequest().authenticated())
+        .exceptionHandling(errores -> errores.authenticationEntryPoint(new NoAutenticadoEntryPoint()))
         .addFilterBefore(new JwtAuthenticationFilter(secreto),
             UsernamePasswordAuthenticationFilter.class);
     return http.build();

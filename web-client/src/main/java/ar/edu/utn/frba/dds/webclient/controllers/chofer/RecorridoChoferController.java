@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -59,6 +60,35 @@ public class RecorridoChoferController {
       redirect.addFlashAttribute("detalleMensaje", switch (estadoHttp(e)) {
         case 400 -> "Este recorrido ya estaba iniciado. Recargá la página.";
         case 403 -> "Este recorrido no es de tu camión.";
+        default -> LOGISTICA_NO_RESPONDE;
+      });
+      redirect.addFlashAttribute("tipoMensaje", "error");
+    }
+    return "redirect:/chofer";
+  }
+
+  @PostMapping("/entregas/{idEntrega}/no-entregada")
+  public String noEntregada(@PathVariable UUID idEntrega,
+                            @RequestParam(required = false) String motivo,
+                            RedirectAttributes redirect) {
+    if (motivo == null || motivo.isBlank()) {
+      redirect.addFlashAttribute("mensaje", "Falta el motivo");
+      redirect.addFlashAttribute("detalleMensaje",
+          "Contanos por qué no se pudo entregar para avisarles a la entidad y al donante.");
+      redirect.addFlashAttribute("tipoMensaje", "error");
+      return "redirect:/chofer";
+    }
+    try {
+      recorridoChoferService.marcarNoEntregada(idEntrega, motivo.trim());
+      redirect.addFlashAttribute("mensaje", "Registramos que la entrega no se pudo hacer");
+      redirect.addFlashAttribute("detalleMensaje",
+          "Les avisamos a la entidad, a los donantes y a la administración. La donación vuelve a planificarse.");
+      redirect.addFlashAttribute("tipoMensaje", "exito");
+    } catch (ServicioException e) {
+      redirect.addFlashAttribute("mensaje", "No pudimos registrar la entrega fallida");
+      redirect.addFlashAttribute("detalleMensaje", switch (estadoHttp(e)) {
+        case 403 -> "Esta entrega no es de tu camión.";
+        case 409 -> "La entrega ya no está en camino. Recargá la página.";
         default -> LOGISTICA_NO_RESPONDE;
       });
       redirect.addFlashAttribute("tipoMensaje", "error");
