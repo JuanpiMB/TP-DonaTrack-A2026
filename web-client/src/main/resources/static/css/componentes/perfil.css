@@ -47,10 +47,11 @@
     color: var(--color-texto-secundario);
 }
 
-.perfil_medio {
+.perfil_medio,
+.campo_opcion_grupo.perfil_medio {
     margin-top: var(--espaciado-lg);
     padding-top: var(--espaciado-lg);
-    border-top: var(--grosor-borde) solid var(--color-borde-header);
+    border-top: var(--grosor-borde) solid var(--color-borde-suave);
 }
 
 .perfil_nota {

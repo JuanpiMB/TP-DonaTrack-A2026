@@ -44,6 +44,12 @@ public class PublicoController {
     return "publico/galeria";
   }
 
+  @GetMapping("/ayuda")
+  public String ayuda(@RequestParam(required = false) String rol, Model model) {
+    model.addAttribute("rolAyuda", rol);
+    return "publico/ayuda";
+  }
+
   @GetMapping("/legal/terminos")
   public String terminos() {
     return "legal/terminos";

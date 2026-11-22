@@ -12,6 +12,7 @@ public class EntregaRecibidaDTO {
   private Entidad entidad;
   private List<Bien> bienes;
   private List<String> fotos;
+  private List<UUID> idsDonaciones;
 
   @Data
   public static class Entidad {

@@ -24,9 +24,14 @@
     max-width: 28rem;
     margin: auto;
     padding: var(--espaciado-lg);
-    border-radius: var(--radio-md);
+    border-radius: var(--radio-xl);
     background-color: var(--color-superficie);
-    box-shadow: var(--sombra-tarjeta);
+    box-shadow: var(--sombra-elevada);
+    animation: dialogo_entrada 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modal:focus {
+    outline: none;
 }
 
 .modal_formulario {

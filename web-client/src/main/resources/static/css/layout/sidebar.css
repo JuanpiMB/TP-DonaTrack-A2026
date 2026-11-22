@@ -4,9 +4,12 @@
     bottom: 0;
     left: 0;
     z-index: var(--z-header);
-    padding: var(--espaciado-xs) 0;
-    background-color: var(--color-superficie);
+    padding: var(--espaciado-xs) var(--espaciado-xs) calc(var(--espaciado-xs) + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(255, 255, 255, 0.92);
     border-top: var(--grosor-borde) solid var(--color-borde-header);
+    box-shadow: 0 -8px 24px -12px rgba(var(--tinta-rgb), 0.12);
+    backdrop-filter: saturate(1.6) blur(12px);
+    -webkit-backdrop-filter: saturate(1.6) blur(12px);
 }
 
 .sidebar_lista {
@@ -29,31 +32,39 @@
     gap: var(--espaciado-xs);
     min-height: var(--area-tactil-minima);
     padding: var(--espaciado-xs) 0;
-    border-radius: var(--radio-sm);
+    border-radius: var(--radio-md);
     font-size: var(--texto-xs);
     font-weight: var(--peso-medio);
     text-align: center;
     color: var(--color-texto-secundario);
+    transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
 }
 
 .sidebar_icono {
     flex: 0 0 auto;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
+    transition: transform var(--transicion);
 }
 
 .sidebar_enlace:hover {
-    color: var(--color-marca);
+    background-color: var(--color-superficie-hundida);
+    color: var(--color-texto-primario);
 }
 
-.sidebar_enlace_activo {
-    background-color: var(--color-superficie-hundida);
-    font-weight: var(--peso-bold);
+.sidebar_enlace:hover .sidebar_icono {
+    transform: scale(1.08);
+}
+
+.sidebar_enlace_activo,
+.sidebar_enlace_activo:hover {
+    background-color: var(--verde-50);
+    font-weight: var(--peso-semibold);
     color: var(--color-marca);
 }
 
@@ -61,15 +72,15 @@
     content: "";
     position: absolute;
     top: 0;
-    right: 0;
-    left: 0;
+    right: 25%;
+    left: 25%;
     height: 3px;
-    border-radius: var(--radio-completo);
-    background-color: var(--color-marca);
+    border-radius: 0 0 var(--radio-completo) var(--radio-completo);
+    background-image: var(--degradado-destacado);
 }
 
 .sidebar_enlace_activo .sidebar_icono {
-    stroke-width: 2.5;
+    stroke-width: 2.25;
 }
 
 .sidebar_pie {
@@ -92,6 +103,7 @@
 }
 
 .sidebar_salir:hover {
+    background-color: var(--color-error-fondo);
     color: var(--color-error);
 }
 
@@ -104,18 +116,21 @@
         right: auto;
         bottom: auto;
         left: auto;
-        flex: 0 0 16rem;
+        flex: 0 0 17.5rem;
         height: calc(100vh - 4rem - var(--grosor-borde));
-        padding: var(--espaciado-md) var(--espaciado-sm);
+        padding: var(--espaciado-lg) var(--espaciado-md);
         border-top: 0;
         border-right: var(--grosor-borde) solid var(--color-borde-header);
+        background-color: var(--color-superficie);
+        background-image: linear-gradient(180deg, var(--color-superficie) 60%, var(--verde-50) 140%);
+        box-shadow: none;
         overflow-y: auto;
     }
 
     .sidebar_lista {
         flex: 0 0 auto;
         flex-direction: column;
-        gap: var(--espaciado-xs);
+        gap: 0.25rem;
     }
 
     .sidebar_lista > li {
@@ -129,23 +144,31 @@
         border-top: var(--grosor-borde) solid var(--color-borde-header);
     }
 
-
     .sidebar_enlace_activo::before {
-        top: var(--espaciado-xs);
+        top: 22%;
         right: auto;
-        bottom: var(--espaciado-xs);
+        bottom: 22%;
         left: 0;
         width: 3px;
         height: auto;
+        border-radius: 0 var(--radio-completo) var(--radio-completo) 0;
     }
 
     .sidebar_enlace {
         flex-direction: row;
         justify-content: flex-start;
-        gap: var(--espaciado-sm);
-        padding: var(--espaciado-sm) var(--espaciado-md);
+        gap: 0.75rem;
+        padding: 0.625rem var(--espaciado-md);
         border-radius: var(--radio-md);
         font-size: var(--texto-sm);
         text-align: left;
+    }
+
+    .sidebar_enlace:hover:not(.sidebar_enlace_activo) {
+        background-color: var(--neutro-50);
+    }
+
+    .sidebar_enlace_activo {
+        box-shadow: inset 0 0 0 1px var(--verde-100);
     }
 }

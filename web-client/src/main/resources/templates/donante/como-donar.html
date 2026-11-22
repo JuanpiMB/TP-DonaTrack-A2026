@@ -5,6 +5,14 @@
 
 <th:block th:fragment="contenido">
 
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/donante}">Inicio</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Cómo donar</span></li>
+    </ol>
+  </nav>
+
   <h1 class="panel_titulo">Cómo donar</h1>
   <p class="panel_bajada">
     Cargá desde tu cuenta lo que querés donar y acercá los bienes al depósito. Cuando una
@@ -120,6 +128,22 @@
 
     <div class="tablero_lateral">
 
+      <div class="invitacion invitacion_columna">
+        <span class="invitacion_marca" aria-hidden="true">
+          <svg class="invitacion_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+            <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+          </svg>
+        </span>
+        <div class="invitacion_cuerpo">
+          <p class="invitacion_titulo">¿Ya tenés todo listo?</p>
+          <p class="invitacion_texto">
+            Cargá los bienes desde tu cuenta y después acercalos al depósito en el horario de atención.
+          </p>
+        </div>
+        <a class="boton boton_primario invitacion_accion" th:href="@{/donante/donaciones/nueva}">Cargar mi donación</a>
+      </div>
+
       <section class="tablero_bloque" aria-labelledby="titulo_si">
         <h2 class="tablero_bloque_titulo" id="titulo_si">Qué se recibe</h2>
         <ul class="legal_lista">
@@ -148,10 +172,6 @@
       </section>
 
     </div>
-  </div>
-
-  <div class="modal_acciones">
-    <a class="boton boton_primario" th:href="@{/donante/donaciones/nueva}">Entiendo y quiero donar</a>
   </div>
 
 </th:block>

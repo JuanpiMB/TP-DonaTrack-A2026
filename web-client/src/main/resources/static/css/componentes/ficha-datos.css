@@ -7,8 +7,6 @@
 
 .ficha_datos_rotulo {
     font-size: var(--texto-xs);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
 }
 

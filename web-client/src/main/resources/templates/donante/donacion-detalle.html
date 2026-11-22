@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/panel :: layout(titulo='Detalle de la donación · DonaTrack', rol='donante', activo='donaciones', contenido=~{::contenido})}">
+      th:replace="~{layout/panel :: layout(titulo='Detalle de la donación · DonaTrack', rol='donante', activo='donaciones', contenido=~{::contenido}, scripts=~{::scripts})}">
 <body>
 
 <th:block th:fragment="contenido">
@@ -40,7 +40,58 @@
     </p>
 
     <div class="detalle">
-      <div class="detalle_principal">
+      <div class="detalle_principal" th:if="${detalle.recorrido != null}" th:with="r=${detalle.recorrido}">
+
+        <section class="detalle_bloque recorrido_donacion" aria-labelledby="titulo_recorrido">
+          <p class="recorrido_donacion_etiqueta">Llegó a destino</p>
+          <h2 class="recorrido_donacion_titulo" id="titulo_recorrido">
+            Tu donación está en <span th:text="${r.entidad}">Comedor Las Palmas</span>
+          </h2>
+          <p class="recorrido_donacion_bajada">
+            <th:block th:if="${r.fecha != null}">La recibieron el
+              <time th:datetime="${r.fechaIso}" th:text="${r.fecha}">19/11/2026</time><th:block th:if="${r.demora != null}" th:text="|, ${r.demora}|">, 3 días después de que la dejaste</th:block>.
+            </th:block>
+            <th:block th:if="${r.direccion != null}">Queda en <span th:text="${r.direccion}">Av. Vergara 2150</span>.</th:block>
+          </p>
+
+          <figure class="recorrido_donacion_mapa">
+            <div class="mapa_lienzo" id="recorrido_mapa" role="img"
+                 th:aria-label="|Mapa del recorrido de tu donación desde el depósito de Av. Medrano 951 hasta ${r.entidad}|"
+                 th:data-entidad="${r.entidad}"
+                 th:data-direccion="${r.direccion}"
+                 th:data-latitud="${r.latitud}"
+                 th:data-longitud="${r.longitud}"
+                 th:data-deposito-latitud="${r.depositoLatitud}"
+                 th:data-deposito-longitud="${r.depositoLongitud}"
+                 th:data-iconos="@{/icons}"></div>
+            <figcaption class="recorrido_donacion_leyenda">
+              <span class="recorrido_donacion_referencia">
+                <span class="recorrido_donacion_punto recorrido_donacion_punto_deposito" aria-hidden="true"></span>
+                Depósito de Av. Medrano 951
+              </span>
+              <span class="recorrido_donacion_referencia">
+                <span class="recorrido_donacion_punto recorrido_donacion_punto_entidad" aria-hidden="true"></span>
+                <span th:text="${r.entidad}">Comedor Las Palmas</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div class="recorrido_donacion_fotos_bloque" th:unless="${#lists.isEmpty(r.fotos)}">
+            <h3 class="recorrido_donacion_subtitulo">Así la recibieron</h3>
+            <ul class="recorrido_donacion_fotos">
+              <li th:each="foto : ${r.fotos}">
+                <a class="recorrido_donacion_foto" th:href="${foto.url}" target="_blank" rel="noopener"
+                   th:aria-label="|${foto.alt} (se abre en otra pestaña)|">
+                  <img th:src="${foto.url}" th:alt="${foto.alt}" loading="lazy">
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <div th:class="${detalle.recorrido != null} ? 'detalle_lateral' : 'detalle_principal'">
 
         <section class="detalle_bloque" aria-labelledby="titulo_bienes">
           <h2 class="detalle_bloque_titulo" id="titulo_bienes">Bienes de la donación</h2>
@@ -70,10 +121,31 @@
         </section>
 
       </div>
+
+      <div class="detalle_lateral" th:if="${detalle.recorrido == null and (detalle.entregada or detalle.enCamino)}">
+        <div class="estado_vacio estado_vacio_compacto recorrido_donacion_espera">
+          <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <p class="estado_vacio_titulo" th:text="${detalle.entregada} ? 'No pudimos cargar el mapa de la entrega' : 'Todavía no llegó a destino'">Todavía no llegó a destino</p>
+          <p class="estado_vacio_texto" th:text="${detalle.entregada} ? 'Probá de nuevo en unos minutos.' : 'Cuando la entidad confirme que la recibió, vas a ver acá en el mapa dónde llegó y las fotos de la entrega.'">
+            Cuando la entidad confirme que la recibió, vas a ver acá en el mapa dónde llegó y las fotos de la entrega.
+          </p>
+        </div>
+      </div>
     </div>
 
   </th:block>
 
+</th:block>
+
+<th:block th:fragment="scripts">
+  <th:block th:if="${detalle != null and detalle.recorrido != null}">
+    <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+    <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+    <script th:src="@{/js/recorrido-donacion.js}"></script>
+  </th:block>
 </th:block>
 
 </body>

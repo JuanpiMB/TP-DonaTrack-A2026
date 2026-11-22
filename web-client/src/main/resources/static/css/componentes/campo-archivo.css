@@ -6,44 +6,56 @@
 
 
 .campo_archivo_etiqueta {
-    font-size: var(--texto-xs);
+    font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-etiqueta);
 }
 
 
-.campo_archivo_control {
+.campo_archivo_control,
+.campo_texto_control[type="file"] {
     width: 100%;
     min-height: var(--area-tactil-minima);
-    border: var(--grosor-borde) solid var(--color-borde-campo);
+    padding: 5px;
+    border: 1.5px dashed rgba(var(--verde-rgb), 0.3);
     border-radius: var(--radio-md);
-    background-color: var(--color-campo-fondo);
+    background-color: var(--neutro-50);
     font-family: var(--fuente-texto);
     font-size: var(--texto-sm);
-    color: var(--color-texto-primario);
+    color: var(--color-texto-secundario);
     cursor: pointer;
+    transition: border-color var(--transicion-rapida), background-color var(--transicion-rapida);
 }
 
 
-.campo_archivo_control::file-selector-button {
-    min-height: var(--area-tactil-minima);
+.campo_archivo_control:hover,
+.campo_texto_control[type="file"]:hover {
+    border-color: var(--color-marca);
+    background-color: var(--verde-50);
+}
+
+
+.campo_archivo_control::file-selector-button,
+.campo_texto_control[type="file"]::file-selector-button {
+    min-height: 36px;
     margin-right: var(--espaciado-md);
-    padding: var(--espaciado-sm) var(--espaciado-md);
+    padding: 0 var(--espaciado-md);
     border: 0;
-    border-right: var(--grosor-borde) solid var(--color-borde-campo);
-    background-color: var(--color-superficie-hundida);
+    border-radius: var(--radio-sm);
+    background-color: var(--color-superficie);
+    box-shadow: 0 0 0 1px var(--color-borde-suave), var(--sombra-xs);
     font-family: var(--fuente-texto);
     font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
     color: var(--color-marca);
     cursor: pointer;
+    transition: background-color var(--transicion-rapida);
 }
 
 
-.campo_archivo_control:hover::file-selector-button {
-    background-color: var(--color-exito-fondo);
+.campo_archivo_control:hover::file-selector-button,
+.campo_texto_control[type="file"]:hover::file-selector-button {
+    background-color: var(--neutro-0);
 }
 
 

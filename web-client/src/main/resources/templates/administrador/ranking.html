@@ -5,12 +5,22 @@
 
 <th:block th:fragment="contenido">
 
-    <h1 class="panel_titulo">Ranking mensual de donantes</h1>
+    <header class="panel_encabezado">
+        <div class="panel_encabezado_texto">
+            <h1 class="panel_titulo">Ranking mensual de donantes</h1>
+            <p class="panel_bajada">Se arma solo el 1.º de cada mes con el mes que terminó. Si lo necesitás antes, podés calcularlo ahora con las misiones cumplidas en lo que va del mes.</p>
+        </div>
 
-    <form class="donacion_matchmaking" method="post" th:action="@{/admin/ranking/generar}">
-        <button type="submit" class="boton boton_secundario boton_compacto">Generar ranking del mes en curso</button>
-        <p class="campo_texto_ayuda">El ranking se arma solo el 1.º de cada mes con el mes que terminó. Esto lo calcula ahora con las misiones cumplidas en lo que va del mes.</p>
-    </form>
+        <form class="panel_encabezado_accion" method="post" th:action="@{/admin/ranking/generar}">
+            <button type="submit" class="boton boton_secundario">
+                <svg class="panel_encabezado_icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12a8 8 0 1 1-2.34-5.66"/>
+                    <path d="M20 4v5h-5"/>
+                </svg>
+                Generar ranking del mes en curso
+            </button>
+        </form>
+    </header>
 
     <div class="ranking_layout" th:if="${ranking != null and !ranking.periodos.isEmpty()}">
 

@@ -20,4 +20,8 @@ public class DetalleDonacionVista {
 	private String subcategoria;
 	private String cantidad;
 	private String estadoBienes;
+
+	private boolean entregada;
+	private boolean enCamino;
+	private RecorridoDonacionVista recorrido;
 }

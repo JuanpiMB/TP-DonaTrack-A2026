@@ -5,6 +5,15 @@
 
 <th:block th:fragment="contenido">
 
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/donante}">Inicio</a></li>
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/donante/donaciones}">Donaciones</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Cargar una donación</span></li>
+      </ol>
+    </nav>
+
     <h1 class="panel_titulo">Cargar una donación</h1>
     <p class="panel_bajada">Cargá todos los bienes que vas a llevar al depósito. La donación queda pendiente hasta que una persona administradora confirme que los recibió.</p>
 
