@@ -59,6 +59,10 @@ public class RankingAdminService {
                 entradas.stream().limit(CANTIDAD_BARRAS).toList());
     }
 
+    public RankingMensualDTO generar(int anio, int mes){
+        return incentivosApiService.generarRanking(anio, mes);
+    }
+
     public Map<UUID, String> nombresPorDonante(Collection<UUID> ids) {
         return donacionesApiService.obtenerDonantesPorIds(ids).stream()
                 .collect(Collectors.toMap(DonanteResumenDTO::getId, this::nombreDonante, (uno, otro) -> uno));

@@ -241,6 +241,11 @@ public class EntregaService {
 		publicarNotificacionEntregaFallidaParaEntidad(entrega, motivo, replanificable);
 		publicarNotificacionesEntregaFallidaParaDonantes(entrega, motivo, replanificable);
 		publicarNotificacionEntregaFallidaParaAdmin(entrega, motivo, replanificable);
+
+		if(Boolean.TRUE.equals((replanificable))){
+			replanificarDonaciones(entrega);
+		}
+
 		cerrarRutaSiTermino(entrega);
 		return entrega;
 	}
@@ -710,6 +715,14 @@ public class EntregaService {
 					HttpStatus.BAD_REQUEST,
 					"El id de la entrega es obligatorio"
 			);
+		}
+	}
+// TODO chequear que marcarEntregaNoSatisfactoria no genere problemas pasando el replanificable como null
+	public void replanificarDonaciones(Entrega entrega){
+		for (UUID idDonacionResultante : entrega.getIdsDonacionesResultantes()){
+			DonacionAsignadaLogistica donacion = datosDe(idDonacionResultante);
+			donacion.replanificar();
+			donacionesAsignadas.guardar(donacion);
 		}
 	}
 }
