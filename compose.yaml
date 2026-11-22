@@ -112,6 +112,8 @@ services:
     image: donatrack/donaciones-service
     environment:
       <<: *entorno-java
+      MANAGEMENT_SERVER_PORT: "8089"
+      MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
       SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PUERTO_DB:-3306}/donatrack_donaciones?serverTimezone=America/Argentina/Buenos_Aires
       AUTENTICACION_SERVICE_URL: http://autenticacion-service:8085
       CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-sin-configurar}
@@ -120,7 +122,11 @@ services:
     ports:
       - "127.0.0.1:8081:8081"
     healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081"]
+      test:
+        - CMD-SHELL
+        - >-
+          test "$$(curl --silent --show-error --max-time 4 --output /dev/null
+          --write-out '%{http_code}' http://127.0.0.1:8089/actuator/health/readiness)" = 200
       interval: 15s
       timeout: 5s
       retries: 5
@@ -211,6 +217,8 @@ services:
     image: donatrack/web-client
     environment:
       TZ: America/Argentina/Buenos_Aires
+      MANAGEMENT_SERVER_PORT: "8089"
+      MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
       JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-sin-configurar}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-sin-configurar}
@@ -233,11 +241,44 @@ services:
     ports:
       - "${WEB_PUERTO:-8086}:8086"
     healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8086"]
+      test:
+        - CMD-SHELL
+        - >-
+          test "$$(curl --silent --show-error --max-time 4 --output /dev/null
+          --write-out '%{http_code}' http://127.0.0.1:8089/actuator/health/readiness)" = 200
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 120s
+
+  prometheus:
+    image: prom/prometheus:v3.13.5
+    profiles: ["observabilidad"]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=3d
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PUERTO:-9090}:9090"
+    volumes:
+      - ./deploy/observability/prometheus:/etc/prometheus:ro
+      - prometheus-datos:/prometheus
+
+  grafana:
+    image: grafana/grafana:13.3.1
+    profiles: ["observabilidad"]
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    ports:
+      - "127.0.0.1:${GRAFANA_PUERTO:-3000}:3000"
+    volumes:
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-datos:/var/lib/grafana
 
   n8n:
     image: n8nio/n8n:${N8N_VERSION:-1.123.4}
@@ -255,6 +296,8 @@ services:
       - "127.0.0.1:5678:5678"
 
 volumes:
+  prometheus-datos:
+  grafana-datos:
   mysql-datos:
   mongo-datos:
   rabbitmq-datos:
