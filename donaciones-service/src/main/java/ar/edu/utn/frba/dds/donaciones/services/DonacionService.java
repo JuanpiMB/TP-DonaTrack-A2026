@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.categoriaDonacion.Subcategoria;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.Donacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.DonacionResultante;
+import ar.edu.utn.frba.dds.donaciones.domain.donaciones.SeparadorDonaciones;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionInvalidaException;
 import ar.edu.utn.frba.dds.donaciones.domain.donaciones.TransicionadorEstados;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.PropuestaAsignacion;
@@ -45,6 +46,7 @@ public class DonacionService {
 	private final TransicionadorEstados transicionador;
 	private final PropuestaRepository propuestaRepository;
 	private final FotoService fotoService;
+	private final SeparadorDonaciones separadorDonaciones;
 
 	public DonacionService(
 			DonacionRepository donacionRepository,
@@ -55,8 +57,10 @@ public class DonacionService {
 			TransicionadorEstados transicionador,
 			PropuestaRepository propuestaRepository,
 			ValidadorSolicitudes validadorSolicitudes,
-			FotoService fotoService) {
+			FotoService fotoService,
+			SeparadorDonaciones separadorDonaciones) {
 		this.fotoService = fotoService;
+		this.separadorDonaciones = separadorDonaciones;
 		this.donacionRepository = donacionRepository;
 		this.donanteRepository = donanteRepository;
 		this.subcategoriaService = subcategoriaService;
@@ -102,6 +106,7 @@ public class DonacionService {
 		}
 		fotoService.guardarFotosDeBienes(fotosPorBien, donacion.getBienesDonados().size()).forEach((indice, url) ->
 				donacion.getBienesDonados().get(indice).getBien().setFoto(url));
+		donacion.setBienesDonados(separadorDonaciones.agruparBienes(donacion.getBienesDonados()));
 		Donacion donacionGuardada = donacionRepository.save(donacion);
 		eventPublisher.publishEvent(new DonacionRegistradaEvent(donacion));
 		return donacionGuardada;
