@@ -75,8 +75,8 @@ public class RabbitMQConfig {
                 System.out.println("[RABBITMQ] Exchanges, colas y bindings declarados correctamente.");
             } catch (Exception e) {
                 System.out.println("[RABBITMQ] No se pudo conectar al broker. "
-                        + "La app sigue arrancando, pero sin colas/exchanges declarados: "
-                        + e.getMessage());
+                        + "La app sigue arrancando, pero sin colas/exchanges declarados. tipo="
+                        + e.getClass().getSimpleName());
             }
         };
     }

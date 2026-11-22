@@ -265,7 +265,7 @@ public class WebApiCallerService {
       log.warn("La API respondió {} en {}; se cierra la sesión", e.getStatusCode(), url);
       throw new SesionVencidaException("No se pudo renovar el token", e);
     } catch (Exception e) {
-      log.warn("No se pudo completar la llamada a {}; se cierra la sesión", url, e);
+      log.warn("No se pudo renovar la sesión. tipo={}", e.getClass().getSimpleName());
       throw new SesionVencidaException("No se pudo renovar el token", e);
     }
   }
@@ -278,13 +278,13 @@ public class WebApiCallerService {
 
   private static ServicioException fallo(String url, Exception e) {
     if (e instanceof WebClientResponseException respuesta) {
-      log.error("La API respondió {} en {}", respuesta.getStatusCode(), url);
+      log.error("Una llamada interna respondió HTTP {}", respuesta.getStatusCode());
       if (respuesta.getStatusCode().value() == 404) {
         return new RecursoNoEncontradoException("No encontrado: " + url, e);
       }
       return new ServicioException("Error en llamada al API: " + respuesta.getStatusCode(), e);
     }
-    log.error("No se pudo completar la llamada a {}", url, e);
+    log.error("No se pudo completar la llamada interna. tipo={}", e.getClass().getSimpleName());
     return new ServicioException("Error de conexión con el servicio: " + e.getMessage(), e);
   }
 }

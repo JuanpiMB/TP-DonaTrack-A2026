@@ -54,17 +54,18 @@ public class DonantesInactivosJob {
                     // Se marca después de publicar: si la publicación falla, se reintenta en la próxima corrida
                     donanteService.marcarInactividadNotificada(donante);
 
-                    System.out.println("✉️ Evento de inactividad publicado para el donante: " + donante.getNombre());
+                    System.out.println("Evento de inactividad de donante publicado.");
                 } catch (Exception e) {
-                    System.err.println("❌ [CRON JOB] No se pudo notificar la inactividad del donante "
-                            + donante.getId() + ": " + e.getMessage());
+                    System.err.println("[CRON JOB] No se pudo notificar la inactividad. tipo="
+                            + e.getClass().getSimpleName());
                 }
             }
 
             System.out.println("🏁 [CRON JOB] Tarea finalizada con éxito.");
 
         } catch (Exception e) {
-            System.err.println("❌ [CRON JOB] Error al procesar donantes inactivos: " + e.getMessage());
+            System.err.println("[CRON JOB] Error al procesar donantes inactivos. tipo="
+                    + e.getClass().getSimpleName());
         }
     }
 

@@ -71,8 +71,8 @@ public class NotificacionService {
             System.err.println(
                     "Error enviando notificación por "
                             + medioAUsar
-                            + ": "
-                            + e.getMessage()
+                            + ". tipo="
+                            + e.getClass().getSimpleName()
             );
 
             notificacion.marcarComoFallida(e.getMessage());

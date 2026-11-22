@@ -55,7 +55,8 @@ public class RecuperacionClaveListener {
       rabbitTemplate.convertAndSend(exchange, PREFIJO_AUTENTICACION + aviso.getClaveEvento(),
           aviso);
     } catch (AmqpException e) {
-      log.error("No se pudo encolar el aviso {}: {}", aviso.getClaveEvento(), e.getMessage());
+      log.error("No se pudo encolar el aviso de recuperación de clave. tipo={}",
+          e.getClass().getSimpleName());
     }
   }
 

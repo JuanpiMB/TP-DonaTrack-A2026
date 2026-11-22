@@ -103,7 +103,7 @@ public class MatchmakingService {
             } catch (RuntimeException e) {
                 // Un error en una resultante no debe cortar la generación del resto
                 System.out.println("❌ [MATCHMAKING] Error generando propuesta para la resultante "
-                        + resultante.getId_donacion_resultante() + ": " + e.getMessage());
+                        + resultante.getId_donacion_resultante() + ", tipo=" + e.getClass().getSimpleName());
             }
         }
         return generadas;

@@ -46,6 +46,6 @@ public class AdminInicialInitializer implements CommandLineRunner {
     admin.setRol(Rol.ADMIN);
     usuarioRepository.save(admin);
 
-    log.info("Se creó el admin inicial {}", correo);
+    log.info("Se creó el admin inicial");
   }
 }

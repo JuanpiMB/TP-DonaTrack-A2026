@@ -58,8 +58,8 @@ public class NotificacionRabbitConsumer {
 
         } catch (Exception e) {
             System.err.println(
-                    "[RABBITMQ] Error procesando evento de notificación: "
-                            + e.getMessage()
+                    "[RABBITMQ] Error procesando evento de notificación. tipo="
+                            + e.getClass().getSimpleName()
             );
 
             /*
@@ -67,8 +67,7 @@ public class NotificacionRabbitConsumer {
              * a la misma cola. RabbitMQ lo deriva a la Dead Letter Queue configurada.
              */
             throw new AmqpRejectAndDontRequeueException(
-                    "No se pudo procesar el evento de notificación",
-                    e
+                    "No se pudo procesar el evento de notificación. tipo=" + e.getClass().getSimpleName()
             );
         }
     }

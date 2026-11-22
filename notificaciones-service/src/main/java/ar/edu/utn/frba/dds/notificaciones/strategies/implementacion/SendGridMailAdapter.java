@@ -61,8 +61,6 @@ public class SendGridMailAdapter implements MedioDeNotificacion {
                 throw new RuntimeException(
                         "Error enviando mail con SendGrid. Status: "
                                 + response.getStatusCode()
-                                + ". Body: "
-                                + response.getBody()
                 );
             }
 

@@ -10,6 +10,8 @@ import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 
 import jakarta.validation.Valid;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +30,8 @@ import java.util.UUID;
 @PreAuthorize("hasRole('ADMIN')")
 public class DonacionController {
 
+	private static final Logger log = LoggerFactory.getLogger(DonacionController.class);
+
 	private final DonacionService donacionService;
 
 	public DonacionController(DonacionService donacionService) {
@@ -42,6 +46,7 @@ public class DonacionController {
 		List<Donacion> donaciones =
 				donacionService.obtenerDonaciones();
 
+		log.info("evento=donaciones_listadas resultado=ok cantidad={}", donaciones.size());
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
 				"data", donaciones

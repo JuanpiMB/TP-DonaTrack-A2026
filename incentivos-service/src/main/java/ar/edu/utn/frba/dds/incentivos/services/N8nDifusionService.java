@@ -81,7 +81,7 @@ public class N8nDifusionService {
 
             System.err.println(
                     "[N8n] Error al llamar al webhook: "
-                            + e.getMessage()
+                            + e.getClass().getSimpleName()
             );
 
             return false;

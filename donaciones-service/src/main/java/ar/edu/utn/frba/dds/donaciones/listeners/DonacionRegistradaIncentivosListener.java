@@ -30,7 +30,7 @@ public class DonacionRegistradaIncentivosListener {
         } catch (Exception e) {
             // La donación ya está commiteada: no se revierte, solo se registra que Incentivos no se enteró.
             System.out.println("[RABBITMQ] No se pudo publicar la donación registrada a Incentivos. idDonacion="
-                    + donacion.getIdDonacion() + ", error=" + e.getMessage());
+                    + donacion.getIdDonacion() + ", tipo=" + e.getClass().getSimpleName());
         }
     }
 

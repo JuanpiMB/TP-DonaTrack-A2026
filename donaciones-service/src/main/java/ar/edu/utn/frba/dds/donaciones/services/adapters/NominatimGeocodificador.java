@@ -57,23 +57,23 @@ public class NominatimGeocodificador implements Geocodificador {
               .build(),
           HttpResponse.BodyHandlers.ofString());
       if (respuesta.statusCode() != 200) {
-        log.warn("Nominatim respondió {} al geocodificar '{}'", respuesta.statusCode(), direccion);
+        log.warn("Nominatim respondió HTTP {} al geocodificar una dirección", respuesta.statusCode());
         return Optional.empty();
       }
       JsonNode resultados = objectMapper.readTree(respuesta.body());
       JsonNode primero = resultados.isArray() && !resultados.isEmpty() ? resultados.get(0) : null;
       if (primero == null || !primero.hasNonNull("lat") || !primero.hasNonNull("lon")) {
-        log.warn("Nominatim no encontró la dirección '{}'", direccion);
+        log.warn("Nominatim no encontró la dirección");
         return Optional.empty();
       }
       return Optional.of(new Coordenadas(primero.get("lat").asDouble(),
           primero.get("lon").asDouble()));
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      log.warn("Se interrumpió la geocodificación de '{}'", direccion);
+      log.warn("Se interrumpió la geocodificación");
       return Optional.empty();
     } catch (Exception e) {
-      log.warn("No se pudo geocodificar '{}': {}", direccion, e.toString());
+      log.warn("No se pudo geocodificar. tipo={}", e.getClass().getSimpleName());
       return Optional.empty();
     }
   }

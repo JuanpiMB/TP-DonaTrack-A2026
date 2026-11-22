@@ -40,7 +40,7 @@ public class EntregasPublicasApiService {
       log.error("La API respondió {} en {}", e.getStatusCode(), url);
       throw new ServicioException("Error en llamada al API: " + e.getStatusCode(), e);
     } catch (Exception e) {
-      log.error("No se pudo completar la llamada a {}", url, e);
+      log.error("No se pudo consultar las entregas públicas. tipo={}", e.getClass().getSimpleName());
       throw new ServicioException("Error de conexión con el servicio: " + e.getMessage(), e);
     }
   }

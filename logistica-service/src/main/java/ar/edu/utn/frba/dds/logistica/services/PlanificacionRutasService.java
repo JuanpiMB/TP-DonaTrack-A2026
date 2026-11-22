@@ -99,7 +99,7 @@ public class PlanificacionRutasService {
         // Un lote rechazado no frena al resto; sus donaciones siguen PENDIENTE
         lotesFallidos++;
         System.out.println("[PLANIFICACION RUTAS] No se pudo enviar un lote de " + lote.size()
-            + " donaciones: " + e.getMessage());
+            + " donaciones. tipo=" + e.getClass().getSimpleName());
       }
     }
 
@@ -159,7 +159,7 @@ public class PlanificacionRutasService {
       } catch (RuntimeException e) {
         conError++;
         System.out.println("[PLANIFICACION RUTAS] No se pudo traer el resultado de "
-            + solicitud.getRequestId() + ": " + e.getMessage());
+            + solicitud.getRequestId() + ". tipo=" + e.getClass().getSimpleName());
       }
     }
     return new ResultadosPlanificacionResponse(aplicadas, enCurso, conError);
@@ -238,7 +238,7 @@ public class PlanificacionRutasService {
       motivosPorDonacion.put(noAsignada.deliveryCode(), noAsignada.reason());
 
       System.out.println("[PLANIFICACION RUTAS] Donación sin asignar: "
-          + noAsignada.deliveryCode() + " (" + noAsignada.reason() + "). "
+          + noAsignada.deliveryCode() + ". "
           + "Vuelve a pendiente, se replanifica en la próxima corrida.");
     }
 

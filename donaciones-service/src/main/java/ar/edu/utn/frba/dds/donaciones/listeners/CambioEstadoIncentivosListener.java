@@ -33,7 +33,7 @@ public class CambioEstadoIncentivosListener {
         } catch (Exception e) {
             // El cambio de estado ya está commiteado: no se revierte, solo se registra que Incentivos no se enteró.
             System.out.println("[RABBITMQ] No se pudo publicar el cambio de estado a Incentivos. idDonacionResultante="
-                    + resultante.getId_donacion_resultante() + ", error=" + e.getMessage());
+                    + resultante.getId_donacion_resultante() + ", tipo=" + e.getClass().getSimpleName());
         }
     }
 

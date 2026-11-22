@@ -77,7 +77,7 @@ public class ProcesadorImportacionDonantes {
 
       importacion.setEstado(EstadoImportacion.FINALIZADA);
     } catch (Exception e) {
-      log.error("Falló la importación {}", idImportacion, e);
+      log.error("Falló la importación {}. tipo={}", idImportacion, e.getClass().getSimpleName());
       importacion.setEstado(EstadoImportacion.FALLIDA);
       agregarError(importacion, "La importación se interrumpió: " + e.getMessage());
     }

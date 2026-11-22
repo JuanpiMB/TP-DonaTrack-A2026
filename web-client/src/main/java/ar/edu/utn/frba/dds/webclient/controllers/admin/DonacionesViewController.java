@@ -1,16 +1,20 @@
 package ar.edu.utn.frba.dds.webclient.controllers.admin;
 
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.ResultadoMatchmakingDTO;
+import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.TarjetaDonacionVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonanteOpcionVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
 import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionNuevaAdminService;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionesAdminService;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -27,6 +31,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequestMapping("/admin")
 @PreAuthorize("hasRole('ADMIN')")
 public class DonacionesViewController {
+    private static final Logger log = LoggerFactory.getLogger(DonacionesViewController.class);
+
     private final DonacionesAdminService donacionesAdminService;
     private final DonacionNuevaAdminService donacionNuevaAdminService;
 
@@ -39,9 +45,13 @@ public class DonacionesViewController {
     @GetMapping("/donaciones")
     public String donaciones(Model model) {
         try {
-            model.addAttribute("tarjetas", donacionesAdminService.tarjetas());
+            List<TarjetaDonacionVista> tarjetas = donacionesAdminService.tarjetas();
+            model.addAttribute("tarjetas", tarjetas);
             model.addAttribute("pendientes", donacionesAdminService.pendientes());
+            log.info("evento=donaciones_listadas resultado=ok cantidad={}", tarjetas.size());
         } catch (ServicioException e) {
+            log.warn("evento=donaciones_listadas resultado=error tipo={}",
+                    e.getClass().getSimpleName());
             model.addAttribute("mensaje", "No pudimos cargar las donaciones");
             model.addAttribute("detalleMensaje",
                     "El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.");
