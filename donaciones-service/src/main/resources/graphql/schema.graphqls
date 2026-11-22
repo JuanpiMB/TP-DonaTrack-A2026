@@ -3,7 +3,9 @@ enum EstadoDonacion{
     LISTA_PARA_ENTREGAR,
     EN_TRASLADO,
     ENTREGADA,
-    ENTREGA_FALLIDA
+    ENTREGA_FALLIDA,
+    ASIGNACION_REALIZADA,
+    VENCIDA
 }
 
 input FiltroDonacionesInput{
