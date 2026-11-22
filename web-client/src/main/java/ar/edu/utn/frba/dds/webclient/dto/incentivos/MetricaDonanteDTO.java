@@ -13,4 +13,14 @@ public class MetricaDonanteDTO {
 	private int organizacionesAyudadas;
 	private int posicionRanking;
 	private List<MetricaPorPeriodoDTO> historicoPorPeriodo;
+
+	public int getTopeDonaciones() {
+		if (historicoPorPeriodo == null) {
+			return 1;
+		}
+		return Math.max(1, historicoPorPeriodo.stream()
+				.mapToInt(MetricaPorPeriodoDTO::getTotalDonaciones)
+				.max()
+				.orElse(1));
+	}
 }

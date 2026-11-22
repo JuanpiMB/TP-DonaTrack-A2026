@@ -79,7 +79,7 @@
               th:text="|${periodo.mes}/${periodo.anio}|">00/0000</span>
         <progress class="grafico_barras_barra"
                   th:value="${periodo.totalDonaciones}"
-                  th:max="${topeDonaciones}"
+                  th:max="${metricas.topeDonaciones}"
                   th:aria-label="|${periodo.mes}/${periodo.anio}: ${periodo.totalDonaciones} donaciones|"></progress>
         <span class="grafico_barras_valor" th:text="${periodo.totalDonaciones}">0</span>
       </li>

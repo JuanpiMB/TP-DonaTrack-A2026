@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.donaciones.config;
 
 import ar.edu.utn.frba.dds.common.seguridad.JwtAuthenticationFilter;
+import ar.edu.utn.frba.dds.common.seguridad.NoAutenticadoEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
@@ -29,6 +30,7 @@ public class SecurityConfig {
             .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
             .requestMatchers("/error").permitAll()
             .anyRequest().authenticated())
+        .exceptionHandling(errores -> errores.authenticationEntryPoint(new NoAutenticadoEntryPoint()))
         .addFilterBefore(new JwtAuthenticationFilter(secreto),
             UsernamePasswordAuthenticationFilter.class);
     return http.build();

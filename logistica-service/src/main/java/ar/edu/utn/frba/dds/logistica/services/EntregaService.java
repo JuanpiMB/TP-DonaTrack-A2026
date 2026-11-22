@@ -266,6 +266,11 @@ public class EntregaService {
 		return marcarEntregaNoSatisfactoria(idEntrega, motivo, replanificable);
 	}
 
+	public Entrega marcarNoSatisfactoriaDelCamion(UUID idEntrega, UUID idCamion, String motivo) {
+		validarQueSeaDelCamion(idEntrega, idCamion);
+		return marcarEntregaNoSatisfactoria(idEntrega, motivo, true);
+	}
+
 	private void cerrarRutaSiTermino(Entrega entrega) {
 		if (entrega.getIdRuta() == null || !rutaRepository.existeRutaConId(entrega.getIdRuta())) {
 			return;
@@ -284,6 +289,16 @@ public class EntregaService {
 				&& idEntidad.equals(entregaRepository.buscarEntregaPorId(idEntrega).getIdEntidadBeneficiaria());
 		if (!esDeLaEntidad) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La entrega no es de tu entidad");
+		}
+	}
+
+	private void validarQueSeaDelCamion(UUID idEntrega, UUID idCamion) {
+		boolean esDelCamion = idCamion != null
+				&& idEntrega != null
+				&& entregaRepository.existeEntregaConId(idEntrega)
+				&& idCamion.equals(entregaRepository.buscarEntregaPorId(idEntrega).getIdCamion());
+		if (!esDelCamion) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "La entrega no es de tu camión");
 		}
 	}
 

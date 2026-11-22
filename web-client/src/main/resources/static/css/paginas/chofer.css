@@ -24,3 +24,22 @@
     font-weight: var(--peso-medio);
     color: var(--color-etiqueta);
 }
+
+.recorrido_parada_problema {
+    margin-top: var(--espaciado-xs);
+}
+
+.recorrido_parada_problema_resumen {
+    display: inline-block;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.recorrido_parada_formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+    margin: var(--espaciado-sm) 0 0;
+}

@@ -7,6 +7,11 @@
 
     <h1 class="panel_titulo">Ranking mensual de donantes</h1>
 
+    <form class="donacion_matchmaking" method="post" th:action="@{/admin/ranking/generar}">
+        <button type="submit" class="boton boton_secundario boton_compacto">Generar ranking del mes en curso</button>
+        <p class="campo_texto_ayuda">El ranking se arma solo el 1.º de cada mes con el mes que terminó. Esto lo calcula ahora con las misiones cumplidas en lo que va del mes.</p>
+    </form>
+
     <div class="ranking_layout" th:if="${ranking != null and !ranking.periodos.isEmpty()}">
 
         <aside class="ranking_historial" aria-labelledby="titulo_historial">

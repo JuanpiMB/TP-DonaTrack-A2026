@@ -27,6 +27,11 @@ public class RecorridoChoferService {
     logisticaApiService.iniciarRuta(idRuta);
   }
 
+  // Logística ignora el replanificable cuando lo pide un chofer: siempre vuelve a planificarse
+  public void marcarNoEntregada(UUID idEntrega, String motivo) {
+    logisticaApiService.marcarNoSatisfactoria(idEntrega, motivo, true);
+  }
+
   public void enviarPosicion(UUID idRuta, PosicionChoferForm posicion) {
     if (posicion.getLatitud() == null || posicion.getLongitud() == null) {
       throw new IllegalArgumentException("Faltan las coordenadas");

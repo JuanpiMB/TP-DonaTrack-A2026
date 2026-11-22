@@ -23,6 +23,7 @@ public class RutaChoferDTO {
 
   @Data
   public static class Parada {
+    private UUID idEntrega;
     private Integer orden;
     private String direccion;
     private String entidad;

@@ -100,7 +100,7 @@ public class EntregaController {
 			Authentication autenticacion
 	) {
 		Entrega entregaConfirmada = entregaService.confirmarRecepcionDeLaEntidad(
-				idEntrega, entidadDelToken(autenticacion), fotosSubidas(fotos));
+				idEntrega, idDominioDelToken(autenticacion), fotosSubidas(fotos));
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
@@ -110,18 +110,17 @@ public class EntregaController {
 	}
 
 	@PostMapping("/{idEntrega}/no-satisfactoria")
-	@PreAuthorize("hasRole('ENTIDAD')")
+	@PreAuthorize("hasAnyRole('ENTIDAD', 'CHOFER')")
 	public ResponseEntity<?> marcarNoSatisfactoria(
 			@PathVariable UUID idEntrega,
 			@Valid @RequestBody EntregaNoSatisfactoriaRequest request,
 			Authentication autenticacion
 	) {
-		Entrega entregaNoSatisfactoria = entregaService.marcarNoSatisfactoriaDeLaEntidad(
-				idEntrega,
-				entidadDelToken(autenticacion),
-				request.motivo(),
-				request.replanificable()
-		);
+		Entrega entregaNoSatisfactoria = esChofer(autenticacion)
+				? entregaService.marcarNoSatisfactoriaDelCamion(
+						idEntrega, idDominioDelToken(autenticacion), request.motivo())
+				: entregaService.marcarNoSatisfactoriaDeLaEntidad(
+						idEntrega, idDominioDelToken(autenticacion), request.motivo(), request.replanificable());
 
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
@@ -176,6 +175,11 @@ public class EntregaController {
 				.anyMatch(autoridad -> "ROLE_DONANTE".equals(autoridad.getAuthority()));
 	}
 
+	private boolean esChofer(Authentication autenticacion) {
+		return autenticacion.getAuthorities().stream()
+				.anyMatch(autoridad -> "ROLE_CHOFER".equals(autoridad.getAuthority()));
+	}
+
 	private static List<FotoSubida> fotosSubidas(List<MultipartFile> archivos) {
 		if (archivos == null) {
 			return List.of();
@@ -196,7 +200,7 @@ public class EntregaController {
 		}
 	}
 
-	private UUID entidadDelToken(Authentication autenticacion) {
+	private UUID idDominioDelToken(Authentication autenticacion) {
 		return autenticacion.getDetails() instanceof String idDominio ? UUID.fromString(idDominio) : null;
 	}
 }

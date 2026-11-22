@@ -10,6 +10,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 
 @Configuration
 @EnableWebSecurity
@@ -37,6 +38,8 @@ public class SecurityConfig {
             .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**", "/js/**",
                 "/webjars/**").permitAll()
             .anyRequest().authenticated())
+        .exceptionHandling(errores -> errores
+            .authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login?restringido")))
         .formLogin(ingreso -> ingreso
             .loginPage("/login")
             .usernameParameter("correo")
