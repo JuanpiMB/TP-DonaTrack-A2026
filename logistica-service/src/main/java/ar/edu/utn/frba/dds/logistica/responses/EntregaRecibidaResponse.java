@@ -9,7 +9,8 @@ public record EntregaRecibidaResponse(
     LocalDateTime fechaRecepcion,
     Entidad entidad,
     List<Bien> bienes,
-    List<String> fotos) {
+    List<String> fotos,
+    List<UUID> idsDonaciones) {
 
   public record Entidad(
       UUID idEntidad,

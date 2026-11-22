@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Políticas de privacidad · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 <body class="legal">
+
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
 
 <header class="legal_barra">
   <a class="legal_marca" th:href="@{/}">
@@ -15,8 +18,15 @@
   </a>
 </header>
 
-<main class="legal_contenido">
+<main class="legal_contenido" id="contenido">
   <article class="legal_documento">
+    <nav class="jerarquia legal_jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Política de privacidad</span></li>
+      </ol>
+    </nav>
+
 
     <h1 class="legal_titulo">Política de privacidad</h1>
     <p class="legal_fecha">

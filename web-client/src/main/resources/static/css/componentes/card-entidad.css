@@ -27,8 +27,6 @@
 .card_entidad_tipo {
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
 }
 
@@ -80,8 +78,6 @@
     margin-bottom: var(--espaciado-sm);
     font-size: var(--texto-xs);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-texto-secundario);
 }
 

@@ -9,3 +9,75 @@
     width: 100%;
     max-width: 32rem;
 }
+
+.error_tarjeta {
+    padding-top: var(--espaciado-xl);
+    border-style: solid;
+    border-color: transparent;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.error_tarjeta .estado_vacio_titulo {
+    font-size: var(--texto-2xl);
+}
+
+.error_tarjeta .estado_vacio_texto {
+    font-size: var(--texto-base);
+}
+
+.error_tarjeta .estado_vacio_accion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaciado-sm);
+}
+
+.ilustracion {
+    width: min(15rem, 80%);
+    height: auto;
+    margin-bottom: var(--espaciado-sm);
+    overflow: visible;
+}
+
+.ilustracion_fondo { fill: var(--verde-50); }
+.ilustracion_sombra { fill: rgba(var(--tinta-rgb), 0.08); }
+.ilustracion_caja_interior { fill: #C9A57A; }
+.ilustracion_caja_lado { fill: #DDB98C; }
+.ilustracion_caja_frente { fill: #E8C9A0; }
+.ilustracion_caja_solapa { fill: #F1D8B6; }
+
+.ilustracion_trazo,
+.ilustracion_lupa_aro,
+.ilustracion_lupa_mango,
+.ilustracion_acento,
+.ilustracion_trazo_suave,
+.ilustracion_trazo_blanco {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ilustracion_trazo { stroke: rgba(115, 78, 40, 0.45); stroke-width: 2; }
+.ilustracion_trazo_suave { stroke: var(--verde-300); stroke-width: 3; }
+.ilustracion_lupa_vidrio { fill: rgba(255, 255, 255, 0.85); }
+.ilustracion_lupa_aro { stroke: var(--verde-700); stroke-width: 5; }
+.ilustracion_lupa_mango { stroke: var(--verde-800); stroke-width: 8; }
+.ilustracion_acento { stroke: var(--violeta-600); stroke-width: 3; }
+.ilustracion_candado { fill: var(--verde-700); }
+.ilustracion_alerta { fill: var(--ambar-700); }
+.ilustracion_trazo_blanco { stroke: var(--neutro-0); stroke-width: 4; }
+.ilustracion_corazon { fill: var(--violeta-500); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ilustracion_corazon {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ilustracion_latido 2.4s ease-in-out 3;
+    }
+}
+
+@keyframes ilustracion_latido {
+    0%, 100% { transform: scale(1); }
+    12% { transform: scale(1.15); }
+    24% { transform: scale(1); }
+}

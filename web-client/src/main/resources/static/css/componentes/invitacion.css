@@ -1,13 +1,41 @@
 .invitacion {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--espaciado-md);
     padding: var(--espaciado-lg);
-    border: var(--grosor-borde) solid var(--color-borde-header);
-    border-radius: var(--radio-md);
-    background-color: var(--color-superficie);
-    box-shadow: var(--sombra-tarjeta);
+    border-radius: var(--radio-xl);
+    background-image: var(--degradado-destacado);
+    box-shadow: var(--sombra-elevada);
+    color: var(--neutro-0);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.invitacion::before,
+.invitacion::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: var(--radio-completo);
+    pointer-events: none;
+}
+
+.invitacion::before {
+    top: -6rem;
+    right: -4rem;
+    width: 18rem;
+    height: 18rem;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 65%);
+}
+
+.invitacion::after {
+    bottom: -7rem;
+    left: 30%;
+    width: 16rem;
+    height: 16rem;
+    background: radial-gradient(circle, rgba(220, 192, 230, 0.28), transparent 65%);
 }
 
 .invitacion_marca {
@@ -15,16 +43,18 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radio-completo);
-    background-color: var(--color-info-fondo);
-    color: var(--color-marca);
+    width: 56px;
+    height: 56px;
+    border: var(--grosor-borde) solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radio-lg);
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--neutro-0);
+    backdrop-filter: blur(6px);
 }
 
 .invitacion_icono {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
@@ -40,29 +70,44 @@
 .invitacion_titulo {
     margin: 0;
     font-family: var(--fuente-titulos);
-    font-size: var(--texto-lg);
+    font-size: var(--texto-xl);
     font-weight: var(--peso-semibold);
+    letter-spacing: -0.02em;
     line-height: var(--interlineado-ajustado);
-    color: var(--color-texto-primario);
+    color: var(--neutro-0);
 }
 
 .invitacion_texto {
     margin-top: var(--espaciado-xs);
-    max-width: none;
+    max-width: 62ch;
     font-size: var(--texto-sm);
     line-height: var(--interlineado-normal);
-    color: var(--color-texto-secundario);
+    color: rgba(255, 255, 255, 0.84);
 }
 
-.invitacion_accion {
+.invitacion .invitacion_accion {
     flex: 0 0 auto;
+    background-color: var(--neutro-0);
+    background-image: none;
+    color: var(--verde-800);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35);
+}
+
+.invitacion .invitacion_accion:hover:not(:disabled) {
+    background-color: var(--verde-50);
+    color: var(--verde-900);
+    box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.4);
+}
+
+.invitacion_columna .invitacion_accion {
+    align-self: stretch;
 }
 
 @media (min-width: 48em) {
-    .invitacion {
+    .invitacion:not(.invitacion_columna) {
         flex-direction: row;
         align-items: center;
         gap: var(--espaciado-lg);
-        padding: var(--espaciado-lg) var(--espaciado-xl);
+        padding: var(--espaciado-xl) var(--espaciado-xl);
     }
 }

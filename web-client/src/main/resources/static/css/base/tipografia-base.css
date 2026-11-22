@@ -6,6 +6,9 @@ body {
   letter-spacing: var(--tracking-normal);
   color: var(--color-texto-primario);
   background-color: var(--color-fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -14,11 +17,13 @@ h1, h2, h3, h4, h5, h6 {
   line-height: var(--interlineado-titulo);
   letter-spacing: var(--tracking-titulo);
   color: var(--color-texto-primario);
+  text-wrap: balance;
 }
 
 h1 {
   font-size: var(--texto-4xl);
   font-weight: var(--peso-bold);
+  letter-spacing: -0.03em;
 }
 
 h2 { font-size: var(--texto-3xl); }
@@ -29,6 +34,7 @@ h6 { font-size: var(--texto-base); }
 
 p {
   max-width: 70ch;
+  text-wrap: pretty;
 }
 
 small {

@@ -1,20 +1,26 @@
 package ar.edu.utn.frba.dds.webclient.services.donante;
 
 
+import ar.edu.utn.frba.dds.webclient.dto.EntregaRecibidaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.CategoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDonanteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionPendienteDTO;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.admin.registro.DonacionNuevaForm;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.DetalleDonacionVista;
+import ar.edu.utn.frba.dds.webclient.dto.views.donante.RecorridoDonacionVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.ResumenDonacionesVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.donante.TarjetaDonacionDonanteVista;
+import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.services.EntregasPublicasApiService;
 import ar.edu.utn.frba.dds.webclient.services.admin.DonacionNuevaAdminService;
 import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -32,6 +38,13 @@ public class DonacionesDonanteService {
 
 	private final DonacionesApiService donacionesApiService;
 	private final DonacionNuevaAdminService donacionNuevaAdminService;
+	private final EntregasPublicasApiService entregasPublicasApiService;
+
+	@Value("${donatrack.deposito.latitud}")
+	private Double depositoLatitud;
+
+	@Value("${donatrack.deposito.longitud}")
+	private Double depositoLongitud;
 
 	//-------------------------CARGA DE DONACION-----------------------
 	// Mismas validaciones que el alta del admin; el donante siempre es el de la sesión.
@@ -63,7 +76,59 @@ public class DonacionesDonanteService {
 		return donacionesDe(idDonante).stream()
 				.filter(donacion -> idResultante.equals(donacion.getIdResultante()))
 				.findFirst()
-				.map(this::armarDetalle);
+				.map(donacion -> {
+					DetalleDonacionVista detalle = armarDetalle(donacion);
+					if (detalle.isEntregada()) {
+						detalle.setRecorrido(recorrido(donacion).orElse(null));
+					}
+					return detalle;
+				});
+	}
+
+	// Si logística no responde, el detalle se muestra igual, sin el mapa
+	private Optional<RecorridoDonacionVista> recorrido(DonacionDonanteDTO donacion) {
+		try {
+			return entregasPublicasApiService.obtenerEntregasRecibidas().stream()
+					.filter(entrega -> entrega.getIdsDonaciones() != null
+							&& entrega.getIdsDonaciones().contains(donacion.getIdResultante()))
+					.filter(entrega -> entrega.getEntidad() != null
+							&& entrega.getEntidad().getLatitud() != null
+							&& entrega.getEntidad().getLongitud() != null)
+					.findFirst()
+					.map(entrega -> armarRecorrido(donacion, entrega));
+		} catch (ServicioException e) {
+			return Optional.empty();
+		}
+	}
+
+	private RecorridoDonacionVista armarRecorrido(DonacionDonanteDTO donacion, EntregaRecibidaDTO entrega) {
+		EntregaRecibidaDTO.Entidad entidad = entrega.getEntidad();
+		List<String> urls = entrega.getFotos() != null ? entrega.getFotos() : List.of();
+		List<RecorridoDonacionVista.Foto> fotos = new ArrayList<>();
+		for (int i = 0; i < urls.size(); i++) {
+			String alt = urls.size() == 1
+					? "Foto de la entrega en " + entidad.getRazonSocial()
+					: "Foto " + (i + 1) + " de " + urls.size() + " de la entrega en " + entidad.getRazonSocial();
+			fotos.add(new RecorridoDonacionVista.Foto(urls.get(i), alt));
+		}
+
+		String fecha = null;
+		String fechaIso = null;
+		String demora = null;
+		if (entrega.getFechaRecepcion() != null) {
+			fecha = entrega.getFechaRecepcion().format(FORMATO_FECHA);
+			fechaIso = entrega.getFechaRecepcion().toLocalDate().toString();
+			if (donacion.getFechaDonacion() != null) {
+				long dias = ChronoUnit.DAYS.between(donacion.getFechaDonacion(), entrega.getFechaRecepcion().toLocalDate());
+				demora = dias <= 0 ? "el mismo día que la dejaste"
+						: dias == 1 ? "1 día después de que la dejaste"
+						: dias + " días después de que la dejaste";
+			}
+		}
+
+		return new RecorridoDonacionVista(entidad.getRazonSocial(), entidad.getDireccion(),
+				entidad.getLatitud(), entidad.getLongitud(), depositoLatitud, depositoLongitud,
+				fecha, fechaIso, demora, fotos);
 	}
 
 	//-----------------------------FILTROS--------------------------------
@@ -132,6 +197,8 @@ public class DonacionesDonanteService {
 		detalle.setSubcategoria(donacion.getSubcategoria());
 		detalle.setCantidad(cantidad(donacion));
 		detalle.setEstadoBienes(Boolean.TRUE.equals(donacion.getEsUsado()) ? "Usados" : "Nuevos");
+		detalle.setEntregada(estado == EstadoDonacionVista.ENTREGADA);
+		detalle.setEnCamino(estado == EstadoDonacionVista.EN_DEPOSITO || ESTADO_EN_CURSO.contains(donacion.getEstado()));
 
 		if(donacion.getFechaDonacion() != null){
 			detalle.setFecha(donacion.getFechaDonacion().format(FORMATO_FECHA));

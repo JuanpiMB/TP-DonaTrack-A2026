@@ -10,10 +10,8 @@
 .campo_opcion_titulo {
     padding: 0;
     margin-bottom: var(--espaciado-xs);
-    font-size: var(--texto-xs);
+    font-size: var(--texto-sm);
     font-weight: var(--peso-semibold);
-    letter-spacing: var(--tracking-mayusculas);
-    text-transform: uppercase;
     color: var(--color-etiqueta);
 }
 

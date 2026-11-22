@@ -58,6 +58,7 @@
 @import url("componentes/paginacion.css");
 @import url("componentes/invitacion.css");
 @import url("componentes/jerarquia.css");
+@import url("componentes/interaccion.css");
 
 /* Paginas */
 @import url("paginas/landing.css");

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crear cuenta · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 <body class="auth">
 
@@ -207,7 +208,7 @@
                 WhatsApp <span class="campo_texto_opcional">(opcional)</span>
               </label>
               <input class="campo_texto_control campo_texto_documento" type="tel"
-                     id="humana_whatsapp" name="humanaWhatsapp"
+                     id="humana_whatsapp" name="humanaWhatsapp" autocomplete="tel"
                      placeholder="+54 9 11 5555-5555"
                      th:value="${registro.humanaWhatsapp}"
                      th:aria-invalid="${errores['humanaWhatsapp'] != null} ? 'true'"
@@ -285,7 +286,7 @@
                 Teléfono
               </label>
               <input class="campo_texto_control campo_texto_documento" type="tel"
-                     id="juridica_telefono" name="juridicaTelefono" th:value="${registro.juridicaTelefono}"
+                     id="juridica_telefono" name="juridicaTelefono" autocomplete="tel" th:value="${registro.juridicaTelefono}"
                      placeholder="+54 11 4444-4444" required aria-required="true" aria-describedby="juridica_telefono_error"
                      th:aria-invalid="${errores['juridicaTelefono'] != null} ? 'true'">
               <p class="mensaje_error" id="juridica_telefono_error" th:if="${errores['juridicaTelefono'] != null}"
@@ -350,7 +351,7 @@
                   Nombre
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_nombre"
-                       name="entidadRepNombre" th:value="${registro.entidadRepNombre}" placeholder="Ej.: Laura"
+                       name="entidadRepNombre" autocomplete="given-name" th:value="${registro.entidadRepNombre}" placeholder="Ej.: Laura"
                        required aria-required="true" aria-describedby="entidad_rep_nombre_error"
                        th:aria-invalid="${errores['entidadRepNombre'] != null} ? 'true'">
                 <p class="mensaje_error" id="entidad_rep_nombre_error" th:if="${errores['entidadRepNombre'] != null}"
@@ -362,7 +363,7 @@
                   Apellido
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_apellido"
-                       name="entidadRepApellido" th:value="${registro.entidadRepApellido}" placeholder="Ej.: Domínguez"
+                       name="entidadRepApellido" autocomplete="family-name" th:value="${registro.entidadRepApellido}" placeholder="Ej.: Domínguez"
                        required aria-required="true" aria-describedby="entidad_rep_apellido_error"
                        th:aria-invalid="${errores['entidadRepApellido'] != null} ? 'true'">
                 <p class="mensaje_error" id="entidad_rep_apellido_error" th:if="${errores['entidadRepApellido'] != null}"
@@ -400,7 +401,7 @@
                   Dirección de la persona representante
                 </label>
                 <input class="campo_texto_control" type="text" id="entidad_rep_direccion"
-                       name="entidadRepDireccion" th:value="${registro.entidadRepDireccion}"
+                       name="entidadRepDireccion" autocomplete="street-address" th:value="${registro.entidadRepDireccion}"
                        placeholder="Ej.: Belgrano 2450, Escobar, Buenos Aires"
                        required aria-required="true" aria-describedby="entidad_rep_direccion_error"
                        th:aria-invalid="${errores['entidadRepDireccion'] != null} ? 'true'">
@@ -413,7 +414,7 @@
                   Correo de la persona representante
                 </label>
                 <input class="campo_texto_control" type="email" id="entidad_rep_correo"
-                       name="entidadRepCorreo" th:value="${registro.entidadRepCorreo}" placeholder="laura@escobarsonrisas.org"
+                       name="entidadRepCorreo" autocomplete="email" th:value="${registro.entidadRepCorreo}" placeholder="laura@escobarsonrisas.org"
                        required aria-required="true" aria-describedby="entidad_rep_correo_error"
                        th:aria-invalid="${errores['entidadRepCorreo'] != null} ? 'true'">
                 <p class="mensaje_error" id="entidad_rep_correo_error" th:if="${errores['entidadRepCorreo'] != null}"

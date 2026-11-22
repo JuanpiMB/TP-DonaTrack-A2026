@@ -8,8 +8,9 @@
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    border: var(--grosor-borde) solid var(--color-borde-header);
-    border-radius: var(--radio-md);
+    border: 0;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-tarjeta);
     background-color: var(--color-superficie-hundida);
 }
 

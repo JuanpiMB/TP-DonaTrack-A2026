@@ -20,7 +20,7 @@
 .jerarquia_item + .jerarquia_item::before {
     content: "/";
     font-size: var(--texto-sm);
-    color: var(--color-borde-header);
+    color: var(--color-texto-terciario);
 }
 
 .jerarquia_enlace,

@@ -5,7 +5,7 @@
 
 <th:block th:fragment="contenido">
 
-    <h1 class="panel_titulo">Panel General</h1>
+    <h1 class="panel_titulo">Panel general</h1>
 
     <div class="panel_accesos">
         <a class="panel_acceso" th:href="@{/admin/donantes/nuevo}">
@@ -14,7 +14,7 @@
                 <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
                 <path d="M18 8v6M15 11h6"/>
             </svg>
-            <span class="panel_acceso_texto">Registrar Donantes</span>
+            <span class="panel_acceso_texto">Registrar donante</span>
         </a>
 
         <a class="panel_acceso" th:href="@{/admin/donaciones/nueva}">
@@ -22,7 +22,7 @@
                 <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
                 <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
             </svg>
-            <span class="panel_acceso_texto">Registrar Donaciones</span>
+            <span class="panel_acceso_texto">Registrar donación</span>
         </a>
 
         <a class="panel_acceso" th:href="@{/admin/donantes/importar}">
@@ -30,7 +30,7 @@
                 <path d="M12 3v12M7 10l5 5 5-5"/>
                 <path d="M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
             </svg>
-            <span class="panel_acceso_texto">Importar Donantes (CSV)</span>
+            <span class="panel_acceso_texto">Importar donantes (CSV)</span>
         </a>
     </div>
 
@@ -53,7 +53,7 @@
         <div class="tablero_lateral">
             <section class="tablero_bloque" aria-labelledby="titulo_ranking">
                 <div class="tablero_seccion_encabezado">
-                    <h2 class="tablero_bloque_titulo" id="titulo_ranking">Top Donantes del Mes</h2>
+                    <h2 class="tablero_bloque_titulo" id="titulo_ranking">Donantes del mes</h2>
                     <a class="tablero_enlace" th:href="@{/admin/ranking}">Ver historial</a>
                 </div>
 

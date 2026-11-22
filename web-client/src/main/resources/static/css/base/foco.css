@@ -2,3 +2,23 @@
     outline: var(--grosor-foco) solid var(--color-foco);
     outline-offset: 2px;
 }
+
+html {
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: 6rem;
+}
+
+::selection {
+    background-color: var(--verde-100);
+    color: var(--verde-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

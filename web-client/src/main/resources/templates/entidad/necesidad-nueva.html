@@ -8,12 +8,14 @@
 
 <th:block th:fragment="contenido">
 
-  <!-- VOLVER AL LISTADO -->
 
-  <a class="entidad_enlace entidad_volver"
-     th:href="@{/entidad/necesidades}">
-    ← Volver a necesidades
-  </a>
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad}">Inicio</a></li>
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad/necesidades}">Necesidades</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Publicar una necesidad</span></li>
+    </ol>
+  </nav>
 
   <div class="entidad_pagina_presentacion">
 

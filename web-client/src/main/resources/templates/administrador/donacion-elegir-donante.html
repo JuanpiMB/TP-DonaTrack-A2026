@@ -5,6 +5,14 @@
 
 <th:block th:fragment="contenido">
 
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/admin}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Registrar donación</span></li>
+      </ol>
+    </nav>
+
     <h1 class="panel_titulo">Registrar donación recibida</h1>
     <p class="panel_bajada">Paso 1 de 2 · Elegí quién dona.</p>
 

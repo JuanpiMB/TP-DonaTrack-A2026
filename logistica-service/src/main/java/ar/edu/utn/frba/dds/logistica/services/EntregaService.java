@@ -520,7 +520,8 @@ public class EntregaService {
 				fechaRecepcion(entrega),
 				entidad,
 				bienes,
-				entrega.getFotos() != null ? entrega.getFotos() : List.of()
+				entrega.getFotos() != null ? entrega.getFotos() : List.of(),
+				List.copyOf(idsDonacionesDe(entrega))
 		));
 	}
 

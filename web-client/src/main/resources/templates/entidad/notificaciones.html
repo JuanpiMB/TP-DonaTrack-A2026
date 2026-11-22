@@ -5,6 +5,14 @@
 
 <th:block th:fragment="contenido">
 
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad}">Inicio</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Notificaciones</span></li>
+    </ol>
+  </nav>
+
   <div class="entidad_notificaciones_encabezado">
     <div>
       <h1 class="panel_titulo">Notificaciones</h1>
