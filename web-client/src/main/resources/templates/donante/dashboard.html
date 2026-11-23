@@ -4,25 +4,10 @@
       th:replace="~{layout/panel :: layout(titulo='Inicio · DonaTrack', rol='donante', activo='inicio', contenido=~{::contenido})}">
 <body>
 
-<th:block th:fragment="contenido">
-
+<div th:fragment="contenido" class="espacio-donante inicio-donante"
+     th:with="primera=${tipoMensaje != 'error' and #lists.isEmpty(ultimasDonaciones) and (metricas == null or metricas.totalHistorico == 0)}">
   <h1 class="panel_titulo" th:text="|Hola, ${session.nombre}|">Hola</h1>
-
-  <p class="panel_bajada" th:if="${fechaAlta != null or metricas != null}">
-    <span th:if="${fechaAlta != null}">
-      Donás desde
-      <span th:text="${#temporals.format(fechaAlta, 'MMMM ''de'' yyyy')}">marzo de 2026</span>
-    </span>
-    <th:block th:if="${fechaAlta != null and metricas != null}"> · </th:block>
-    <span th:if="${metricas != null}"
-          th:text="|${metricas.organizacionesAyudadas} entidades beneficiarias ayudadas|">0 entidades</span>
-  </p>
-
-  <div class="banner banner_error tablero_aviso" role="alert" th:if="${mensaje != null}">
-    <div class="banner_contenido">
-      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus donaciones</p>
-    </div>
-  </div>
+  <p class="panel_bajada">Desde acá podés preparar una donación y seguir el destino de tus bienes.</p>
 
   <div class="banner banner_info tablero_aviso" role="status" th:if="${enCurso > 0}">
     <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
@@ -43,24 +28,21 @@
     </div>
   </div>
 
-  <div class="invitacion tablero_aviso">
-    <span class="invitacion_marca" aria-hidden="true">
-      <svg class="invitacion_icono" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
-        <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
-      </svg>
-    </span>
-
-    <div class="invitacion_cuerpo">
-      <p class="invitacion_titulo">¿Tenés algo para donar?</p>
-      <p class="invitacion_texto">
-        Cargá desde tu cuenta lo que querés donar y acercá los bienes al depósito de
-        Av. Medrano 951. Cuando confirman que los recibieron, queda registrada a tu nombre.
-      </p>
+  <section class="donar-portada" aria-labelledby="accion-donar">
+    <div>
+      <h2 id="accion-donar" th:text="${primera ? 'Prepará tu primera donación' : 'Prepará una donación'}">Prepará una donación</h2>
+      <p>Cargá los bienes que querés donar y acercalos al depósito de Av. Medrano 951.</p>
+      <div class="donar-acciones">
+        <a class="boton boton_primario" th:href="@{/donante/donaciones/nueva}">Cargar mi donación <span aria-hidden="true">→</span></a>
+        <a class="guia-donar" th:href="@{/donante/como-donar}">Cómo donar</a>
+      </div>
     </div>
-
-    <a class="boton boton_primario invitacion_accion" th:href="@{/donante/como-donar}">Quiero donar</a>
-  </div>
+    <svg class="dibujo-paquete" viewBox="0 0 180 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path fill="#205d49" d="m22 50 66-32 68 30-66 35z"/><path fill="#174c3c" d="m22 50 68 33v59l-68-34z"/>
+      <path fill="#123e33" d="m90 83 66-35v59l-66 35z"/><path fill="#a9c9a6" d="m46 38 18-9 67 32-18 10z"/>
+      <path fill="#87ac89" d="M113 71l18-10v19l-18 9z"/><path d="m35 91 17 8m-17-3 11 5"/>
+    </svg>
+  </section>
 
   <section class="panel_seccion" aria-labelledby="titulo_impacto" th:if="${metricas != null}">
     <h2 class="panel_seccion_titulo" id="titulo_impacto">Tu impacto</h2>
@@ -92,8 +74,8 @@
 
       <section aria-labelledby="titulo_ultimas">
         <div class="tablero_seccion_encabezado">
-          <h2 class="tablero_seccion_titulo" id="titulo_ultimas">Tus últimas donaciones</h2>
-          <a class="tablero_enlace" th:href="@{/donante/donaciones}">Ver todas</a>
+          <h2 class="tablero_seccion_titulo" id="titulo_ultimas" th:text="${primera ? 'Qué pasa después de donar' : 'Tus últimas donaciones'}">Tus últimas donaciones</h2>
+          <a class="tablero_enlace" th:unless="${#lists.isEmpty(ultimasDonaciones)}" th:href="@{/donante/donaciones}">Ver todas</a>
         </div>
 
         <div class="tablero_donaciones">
@@ -135,68 +117,28 @@
             </div>
           </article>
 
-          <p class="estado_vacio" th:if="${#lists.isEmpty(ultimasDonaciones)}">
-            Todavía no registraste ninguna donación.
-          </p>
-
+          <ol class="pasos-deposito" th:if="${primera}">
+            <li><strong>Recepción en depósito</strong><p>Cuando el equipo recibe los bienes, la donación queda registrada a tu nombre.</p></li>
+            <li><strong>Seguimiento de la entrega</strong><p>Desde el detalle podés consultar el estado y la entidad asignada cuando esté disponible.</p></li>
+          </ol>
+          <p class="texto-panel" th:if="${!primera and tipoMensaje != 'error' and #lists.isEmpty(ultimasDonaciones)}">No hay donaciones recientes para mostrar.</p>
         </div>
       </section>
 
 
     </div>
 
-    <div class="tablero_lateral">
-
-      <section class="tablero_bloque" aria-labelledby="titulo_progreso"
-               sec:authorize="hasAuthority('DONANTE_HUMANO')">
-        <h2 class="tablero_bloque_titulo" id="titulo_progreso">Tu progreso</h2>
-
-        <div class="tablero_progreso">
-          <div class="barra_progreso" th:if="${misionActiva != null}">
-            <div class="barra_progreso_encabezado">
-              <span class="barra_progreso_rotulo" th:text="${misionActiva.titulo}">Misión</span>
-              <span class="barra_progreso_valor"
-                    th:text="|${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|">0 de 0</span>
-            </div>
-            <progress class="barra_progreso_control"
-                      th:value="${misionActiva.objetivosActuales}"
-                      th:max="${misionActiva.objetivoMision}"
-                      th:aria-label="|${misionActiva.titulo}: ${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|"></progress>
-            <p class="tablero_progreso_nota" th:text="${misionActiva.descripcion}">Descripción</p>
-          </div>
-
-          <p class="tablero_progreso_nota" th:if="${misionActiva == null}">
-            No tenés ninguna misión en curso.
-          </p>
-
-          <a class="tablero_enlace" th:href="@{/donante/incentivos}">Ver todas las misiones</a>
-        </div>
-      </section>
-
-      <section class="tablero_bloque" aria-labelledby="titulo_insignias"
-               sec:authorize="hasAuthority('DONANTE_HUMANO')">
-        <h2 class="tablero_bloque_titulo" id="titulo_insignias">Tus insignias</h2>
-
-        <ul class="insignia_lista">
-          <!--/*@thymesVar id="insignia" type="ar.edu.utn.frba.dds.webclient.dto.incentivos.InsigniaDTO"*/-->
-          <li class="insignia" th:each="insignia : ${insignias}">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre" th:text="${insignia.nombre}"
-                  th:title="${insignia.descripcion}">Insignia</span>
-            <span class="insignia_fecha"
-                  th:text="${#temporals.format(insignia.fechaObtencion, 'MM/yyyy')}">00/0000</span>
-          </li>
-        </ul>
-
-        <p class="estado_vacio" th:if="${#lists.isEmpty(insignias)}">
-          Todavía no ganaste insignias.
-        </p>
-      </section>
-
-    </div>
+    <aside class="tablero_lateral panel-logros" sec:authorize="hasAuthority('DONANTE_HUMANO')" aria-labelledby="titulo_progreso">
+      <div class="logros-cabecera"><svg th:replace="~{fragments/progreso-donante :: medalla}"></svg>
+        <h2 id="titulo_progreso">Misiones e insignias</h2></div>
+      <div th:if="${misionActiva != null}"><div th:replace="~{fragments/progreso-donante :: mision(${misionActiva})}"></div></div>
+      <p class="texto-panel" th:if="${misionActiva == null}">Consultá tu categoría y el progreso de tus misiones cuando estén disponibles.</p>
+      <p class="logro-cuenta" th:unless="${#lists.isEmpty(insignias)}" th:text="|Insignias obtenidas: ${#lists.size(insignias)}|"></p>
+      <a class="tablero_enlace" th:href="@{/donante/incentivos}">Ver mi progreso</a>
+    </aside>
   </div>
 
-</th:block>
+</div>
 
 </body>
 </html>
