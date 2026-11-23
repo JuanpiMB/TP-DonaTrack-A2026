@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<svg th:fragment="medalla" class="simbolo-logro" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+  <path d="m15 29-3 14 8-4 5 5 2-13m6-3 4 15-8-4"/>
+  <path d="m24 3 5 2 5 1 2 5 3 4-1 5v5l-4 3-3 4-5 1-5 1-4-3-5-2-1-5-2-5 2-4 2-5 5-2z"/>
+  <circle cx="24" cy="18.5" r="8"/><path d="m20.5 18.5 2.4 2.5 4.7-5"/>
+</svg>
+<div th:fragment="mision(m)" class="avance-mision">
+  <p class="avance-titulo" th:text="${m.titulo}">Misión</p>
+  <p class="texto-panel" th:text="${m.descripcion}"></p>
+  <div th:if="${m.objetivoMision > 0}">
+    <p class="avance-cantidad"><span>Progreso</span><strong th:text="|${m.objetivosActuales} de ${m.objetivoMision}|"></strong></p>
+    <div class="avance-pista"><progress class="barra_progreso_control" th:value="${m.objetivosActuales}" th:max="${m.objetivoMision}" th:aria-label="|Progreso de ${m.titulo}|"></progress></div>
+  </div>
+  <p class="avance-restante" th:if="${m.completada}">Misión completada</p>
+  <p class="avance-restante" th:if="${!m.completada and m.objetivoMision > 0}" th:text="${m.restante == 1 ? 'Falta 1 para completar el objetivo.' : 'Faltan ' + m.restante + ' para completar el objetivo.'}"></p>
+</div>
+</body>
+</html>
