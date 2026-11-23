@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout/panel :: layout(titulo='Inicio · DonaTrack', rol='donante', activo='inicio', contenido=~{::contenido})}">
+      th:replace="~{layout/panel :: layout(titulo='Inicio · DonaTrack', rol='donante', activo='inicio', contenido=~{::contenido}, modales=~{::modales}, scripts=~{::scripts})}">
 <body>
 
 <div th:fragment="contenido" class="espacio-donante inicio-donante"
@@ -139,6 +139,96 @@
   </div>
 
 </div>
+
+
+<th:block th:fragment="modales">
+  <div class="modal_fondo"
+       id="modal-incentivo"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-incentivo-titulo"
+       aria-describedby="modal-incentivo-texto"
+       sec:authorize="hasAuthority('DONANTE_HUMANO')"
+       th:with="primera=${tipoMensaje != 'error' and #lists.isEmpty(ultimasDonaciones) and (metricas == null or metricas.totalHistorico == 0)}">
+    <div class="modal modal_incentivo">
+
+      <!-- Contenido principal por encima del fondo -->
+      <div class="modal_incentivo_contenido">
+        <div class="modal_encabezado">
+          <div class="modal_incentivo_cabecera">
+            <span class="modal_incentivo_etiqueta"
+                  th:text="${primera
+                    ? 'Primer paso solidario'
+                    : (categoriaDonante != null ? 'Categoría ' + categoriaDonante : 'Programa de incentivos')}">
+              Programa de incentivos
+            </span>
+            <h2 class="modal_titulo modal_incentivo_titulo" id="modal-incentivo-titulo"
+                th:text="${primera
+                  ? '¡Te damos la bienvenida a DonaTrack!'
+                  : (misionActiva != null
+                      ? 'Tenés una misión en curso'
+                      : 'Seguí sumando impacto con tus donaciones')}">
+              Seguí sumando impacto con tus donaciones
+            </h2>
+          </div>
+        </div>
+
+        <p class="modal_texto modal_incentivo_texto" id="modal-incentivo-texto"
+           th:text="${primera
+             ? 'Cargá tu primera donación para ayudar a entidades beneficiarias, subir de categoría y desbloquear insignias.'
+             : (misionActiva != null
+                 ? 'Cada entrega confirmada te acerca a completar tu desafío actual y ganar una nueva insignia.'
+                 : 'Cada donación entregada suma para subir de categoría y desbloquear nuevas insignias de reconocimiento.')}">
+          Cada donación entregada suma para subir de categoría.
+        </p>
+
+        <!-- Tarjeta con el avance de la misión activa (solo si existe) -->
+        <div class="modal_mision"
+             th:if="${!primera and misionActiva != null}"
+             th:with="porcentaje=${misionActiva.objetivoMision > 0 ? (misionActiva.objetivosActuales * 100 / misionActiva.objetivoMision) : 0}">
+          <div class="modal_mision_superior">
+            <strong class="modal_mision_titulo" th:text="${misionActiva.titulo}">Título de la misión</strong>
+            <span class="modal_mision_contador"
+                  th:text="|${misionActiva.objetivosActuales} / ${misionActiva.objetivoMision}|">0 / 3</span>
+          </div>
+
+          <p class="modal_mision_descripcion" th:text="${misionActiva.descripcion}">
+            Descripción de la misión activa.
+          </p>
+
+          <div class="modal_mision_barra"
+               role="progressbar"
+               th:aria-valuenow="${misionActiva.objetivosActuales}"
+               aria-valuemin="0"
+               th:aria-valuemax="${misionActiva.objetivoMision}">
+            <div class="modal_mision_barra_relleno" th:style="|width: ${porcentaje}%;|"></div>
+          </div>
+
+          <p class="modal_mision_restante"
+             th:text="${misionActiva.restante == 1
+               ? '¡Te falta solo 1 objetivo para completarla!'
+               : 'Te faltan ' + misionActiva.restante + ' objetivos para completarla'}">
+            Te faltan 2 objetivos para completarla
+          </p>
+        </div>
+
+        <div class="modal_acciones">
+          <a class="boton modal_incentivo_boton_secundario" href="#">Ahora no</a>
+          <a class="boton modal_incentivo_boton_primario"
+             th:href="@{${primera ? '/donante/donaciones/nueva' : '/donante/incentivos'}}"
+             th:text="${primera ? 'Cargar mi primera donación' : 'Ver mis misiones e insignias'}">
+            Ver mis misiones e insignias
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+  <script th:src="@{/js/incentivo-popup.js}" defer></script>
+</th:block>
 
 </body>
 </html>
