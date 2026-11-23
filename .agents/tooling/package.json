@@ -1,0 +1,15 @@
+{
+  "name": "donatrack-ux-skill-tooling",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local installers and validators for vendored Codex UX skills; not a DonaTrack runtime dependency.",
+  "scripts": {
+    "validate": "node validate.mjs"
+  },
+  "devDependencies": {
+    "impeccable": "4.10.0",
+    "skills": "1.9.0",
+    "ui-ux-pro-max-cli": "2.15.0",
+    "yaml": "2.9.1"
+  }
+}
