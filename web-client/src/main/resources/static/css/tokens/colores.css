@@ -18,17 +18,19 @@
   --violeta-700: #5C2B6D;
   --violeta-900: #3A1846;
 
-  --neutro-0:   #FFFFFF;
-  --neutro-25:  #FBFCFA;
-  --neutro-50:  #F5F7F3;
-  --neutro-100: #EDF0EA;
-  --neutro-200: #E1E5DE;
-  --neutro-300: #CDD3CA;
-  --neutro-400: #8F968C;
-  --neutro-500: #656D63;
-  --neutro-600: #5A6258;
-  --neutro-700: #3F463E;
-  --neutro-900: #18201A;
+  --neutro-0:   #FFFCF6;
+  --neutro-25:  #FAF6EE;
+  --neutro-50:  #F4EEE3;
+  --neutro-100: #EBE3D4;
+  --neutro-200: #DFD5C3;
+  --neutro-300: #CABFAB;
+  --neutro-400: #8C8475;
+  --neutro-500: #655E52;
+  --neutro-600: #575045;
+  --neutro-700: #3E3930;
+  --neutro-900: #221E18;
+
+  --arena-rgb: 255, 252, 246;
 
   --rojo-600: #B4232A;
   --rojo-50:  #FDEDEE;
@@ -63,7 +65,7 @@
   --verde-agua-oscuro-alto-rgb: 11, 74, 49;
   --verde-oscuro-total-rgb: 7, 50, 34;
   --verde-rgb: 23, 120, 74;
-  --tinta-rgb: 24, 32, 26;
+  --tinta-rgb: 52, 40, 24;
 
   /* Roles */
   --color-fondo: #F6F2E9;

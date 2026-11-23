@@ -1,45 +1,46 @@
-:root {
-    --white: #ffffff;
-}
-
 .header {
-    width: 100%;
-    position: sticky;
+    position: fixed;
     top: 0;
+    right: 0;
+    left: 0;
     z-index: var(--z-header);
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: saturate(1.6) blur(14px);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    border-bottom: 1px solid var(--color-borde-suave);
-    transition: box-shadow 0.3s ease;
+    padding: 16px 16px 0;
+    pointer-events: none;
 }
 
 .header_contenido {
-    max-width: 1220px;
+    max-width: 880px;
+    height: 60px;
     margin: 0 auto;
-    padding-inline: 24px;
-    height: 76px;
+    padding: 0 8px 0 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    border-radius: var(--radio-completo);
+    background: rgba(var(--arena-rgb), 0.86);
+    backdrop-filter: saturate(1.4) blur(16px);
+    -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    box-shadow:
+        0 0 0 1px rgba(var(--tinta-rgb), 0.07),
+        0 10px 30px -12px rgba(var(--tinta-rgb), 0.28);
+    pointer-events: auto;
 }
 
 .header_marca {
     display: flex;
     align-items: center;
-    gap: var(--espaciado-sm);
+    gap: 10px;
 }
 
 .header_marca-texto {
     display: flex;
-    flex-direction: column;
 }
 
 .header_acciones {
     display: flex;
     align-items: center;
-    gap: var(--espaciado-sm);
+    gap: 4px;
 }
 
 .header_salir {
@@ -47,133 +48,200 @@
 }
 
 .header_logo {
-    height: 40px;
+    height: 30px;
     width: auto;
-    border-radius: 8px;
+    border-radius: var(--radio-sm);
 }
 
 .header_titulo {
     font-family: var(--fuente-titulos);
     font-weight: var(--peso-bold);
-    font-size: var(--texto-lg);
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
     color: var(--color-titulo-header);
-    line-height: 1.1;
 }
 
-.header_subtitulo-marca {
-    font-size: var(--texto-xs);
-    letter-spacing: 0.01em;
-    font-weight: 600;
-    color: var(--gris-600);
-}
-
-/* Nav central */
 .header_nav {
     display: flex;
     align-items: center;
-    gap: clamp(16px, 2.5vw, 32px);
+    gap: 2px;
 }
 
 .header_nav-link {
+    padding: 8px 14px;
+    border-radius: var(--radio-completo);
     font-family: var(--fuente-texto);
     font-size: var(--texto-sm);
     font-weight: var(--peso-medio);
-    color: var(--gris-600);
+    color: var(--color-texto-secundario);
     text-decoration: none;
-    padding: 6px 0;
-    position: relative;
-    transition: color 0.2s;
-}
-
-.header_nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--color-titulo-header);
-    border-radius: 999px;
-    transition: width 0.25s ease;
+    transition: color var(--transicion-rapida), background-color var(--transicion-rapida);
 }
 
 .header_nav-link:hover {
-    color: var(--color-titulo-header);
+    color: var(--color-texto-primario);
+    background-color: rgba(var(--tinta-rgb), 0.06);
 }
 
-.header_nav-link:hover::after {
-    width: 100%;
-}
-
-/* Botones */
-.login_button {
-    color: var(--color-titulo-header);
+.login_button,
+.registry_button {
     display: flex;
     align-items: center;
-    height: 40px;
-    padding: 0px 20px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    font-weight: var(--peso-semibold);
-    font-size: var(--texto-sm);
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radio-completo);
     font-family: var(--fuente-texto);
-    background: transparent;
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    text-decoration: none;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.login_button {
+    border: 0;
+    background: transparent;
+    color: var(--color-texto-primario);
+    transition: background-color var(--transicion-rapida);
 }
 
 .login_button:hover {
-    background: var(--verde-50);
-    border-color: var(--verde-100);
+    background-color: rgba(var(--tinta-rgb), 0.06);
 }
 
 .registry_button {
-    background-color: var(--color-accion-primaria);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    height: 40px;
-    padding: 0px 20px;
-    border-radius: 999px;
     border: 0;
-    box-shadow: var(--sombra-boton);
-    font-weight: var(--peso-semibold);
-    font-size: var(--texto-sm);
-    font-family: var(--fuente-texto);
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    background-color: var(--verde-900);
+    color: var(--neutro-0);
+    box-shadow: 0 6px 16px -6px rgba(var(--verde-oscuro-total-rgb), 0.6);
+    transition: background-color var(--transicion-rapida), transform var(--transicion-rapida);
 }
 
 .registry_button:hover {
-    background-color: var(--color-accion-primaria-hover);
+    background-color: var(--verde-800);
     transform: translateY(-1px);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .header_nav {
-        display: none;
-    }
-
-    .header_subtitulo-marca {
-        display: none;
-    }
+.header_menu {
+    display: none;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 10px 0;
+    }
+
     .header_contenido {
-        padding-inline: 16px;
-        gap: 12px;
+        position: relative;
+        height: 56px;
+        padding: 0 6px 0 12px;
+        gap: 6px;
+    }
+
+    .header_marca {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .header_titulo {
+        font-size: 1rem;
+    }
+
+    .header_logo {
+        height: 28px;
+    }
+
+    .header_acciones {
+        gap: 2px;
     }
 
     .login_button,
     .registry_button {
+        height: 44px;
         padding: 0 14px;
+        white-space: nowrap;
+    }
+
+    .header_nav {
+        display: none;
+    }
+
+    .header--con-menu .header_menu:not([hidden]) {
+        display: inline-flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radio-completo);
+        background: rgba(var(--tinta-rgb), 0.07);
+        color: var(--verde-900);
+        cursor: pointer;
+        transition: background-color var(--transicion-rapida);
+    }
+
+    .header_menu-linea {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform var(--transicion), opacity var(--transicion-rapida);
+    }
+
+    .header--abierto .header_menu {
+        background: var(--verde-900);
+        color: var(--neutro-0);
+    }
+
+    .header--abierto .header_menu-linea:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .header--abierto .header_menu-linea:nth-child(2) {
+        opacity: 0;
+    }
+
+    .header--abierto .header_menu-linea:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .header--abierto .header_nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 8px;
+        border-radius: 24px;
+        background: rgba(var(--arena-rgb), 0.97);
+        box-shadow:
+            0 0 0 1px rgba(var(--tinta-rgb), 0.07),
+            0 18px 40px -16px rgba(var(--tinta-rgb), 0.45);
+        animation: menu-entrar 180ms ease-out;
+    }
+
+    .header--abierto .header_nav-link {
+        min-height: 48px;
+        padding: 0 16px;
+        border-radius: 16px;
+        font-size: var(--texto-base);
+        color: var(--color-texto-primario);
     }
 }
 
-@media (max-width: 399px) {
+@keyframes menu-entrar {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (max-width: 420px) {
     .header_marca-texto {
         position: absolute;
         width: 1px;
@@ -182,5 +250,21 @@
         overflow: hidden;
         white-space: nowrap;
         clip-path: inset(50%);
+    }
+}
+
+@media (max-width: 360px) {
+    .login_button,
+    .registry_button {
+        padding: 0 10px;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header_menu-linea,
+    .header--abierto .header_nav {
+        transition: none;
+        animation: none;
     }
 }
