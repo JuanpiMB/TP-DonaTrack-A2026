@@ -227,6 +227,8 @@ services:
       LOGISTICA_SERVICE_URL: http://logistica-service:8080
       INCENTIVOS_SERVICE_URL: http://incentivos-service:8084
       NOTIFICACIONES_SERVICE_URL: http://notificaciones-service:8082
+      RATELIMIT_GENERAL_CAPACIDAD: ${RATELIMIT_GENERAL_CAPACIDAD:-100}
+      RATELIMIT_GENERAL_PORMINUTO: ${RATELIMIT_GENERAL_PORMINUTO:-100}
     depends_on:
       autenticacion-service:
         condition: service_started
