@@ -11,12 +11,25 @@ x-servicio-java: &servicio-java
     RABBITMQ_USERNAME: ${RABBITMQ_USUARIO:-donatrack}
     RABBITMQ_PASSWORD: ${RABBITMQ_CLAVE:?Falta RABBITMQ_CLAVE en .env}
     SPRING_RABBITMQ_HOST: rabbitmq
+    MANAGEMENT_SERVER_PORT: "8089"
+    MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
   depends_on: &dependencias-java
     mysql:
       condition: service_healthy
       required: false
     rabbitmq:
       condition: service_healthy
+
+x-salud-java: &salud-java
+  test:
+    - CMD-SHELL
+    - >-
+      test "$$(curl --silent --show-error --max-time 4 --output /dev/null
+      --write-out '%{http_code}' http://127.0.0.1:8089/actuator/health/readiness)" = 200
+  interval: 15s
+  timeout: 5s
+  retries: 5
+  start_period: 120s
 
 services:
   mysql:
@@ -96,12 +109,7 @@ services:
       RECUPERACION_URLRESTABLECER: ${URL_PUBLICA:-http://localhost:8086}/restablecer-clave
     ports:
       - "127.0.0.1:8085:8085"
-    healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8085"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+    healthcheck: *salud-java
 
   donaciones-service:
     <<: *servicio-java
@@ -112,8 +120,6 @@ services:
     image: donatrack/donaciones-service
     environment:
       <<: *entorno-java
-      MANAGEMENT_SERVER_PORT: "8089"
-      MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
       SPRING_DATASOURCE_URL: jdbc:mysql://${MYSQL_HOST:-mysql}:${MYSQL_PUERTO_DB:-3306}/donatrack_donaciones?serverTimezone=America/Argentina/Buenos_Aires
       AUTENTICACION_SERVICE_URL: http://autenticacion-service:8085
       CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-sin-configurar}
@@ -121,16 +127,7 @@ services:
       CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-sin-configurar}
     ports:
       - "127.0.0.1:8081:8081"
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - >-
-          test "$$(curl --silent --show-error --max-time 4 --output /dev/null
-          --write-out '%{http_code}' http://127.0.0.1:8089/actuator/health/readiness)" = 200
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+    healthcheck: *salud-java
 
   logistica-service:
     <<: *servicio-java
@@ -156,12 +153,7 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:8080:8080"
-    healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+    healthcheck: *salud-java
 
   incentivos-service:
     <<: *servicio-java
@@ -176,12 +168,7 @@ services:
       N8N_WEBHOOK_INSIGNIA_OBTENIDA: ${N8N_WEBHOOK_INSIGNIA_OBTENIDA:-http://n8n:5678/webhook/insignia-obtenida}
     ports:
       - "127.0.0.1:8084:8084"
-    healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8084"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+    healthcheck: *salud-java
 
   notificaciones-service:
     <<: *servicio-java
@@ -201,12 +188,7 @@ services:
       SENDGRID_EMAIL_FROM: ${SENDGRID_EMAIL_FROM:-sin-configurar@donatrack.test}
     ports:
       - "127.0.0.1:8082:8082"
-    healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8082"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+    healthcheck: *salud-java
 
   web-client:
     <<: *servicio-java
@@ -240,16 +222,7 @@ services:
         condition: service_started
     ports:
       - "${WEB_PUERTO:-8086}:8086"
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - >-
-          test "$$(curl --silent --show-error --max-time 4 --output /dev/null
-          --write-out '%{http_code}' http://127.0.0.1:8089/actuator/health/readiness)" = 200
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 120s
+    healthcheck: *salud-java
 
   prometheus:
     image: prom/prometheus:v3.13.5

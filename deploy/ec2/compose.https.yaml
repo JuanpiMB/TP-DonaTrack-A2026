@@ -1,0 +1,23 @@
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      DONATRACK_HOST: ${DONATRACK_HOST:-donatrack-grupo04.duckdns.org}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/ec2/caddy:/etc/caddy:ro
+      - caddy-datos:/data
+      - caddy-config:/config
+
+  web-client:
+    ports: !reset []
+    environment:
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
+
+volumes:
+  caddy-datos:
+  caddy-config:

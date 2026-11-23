@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.logistica.config;
 import ar.edu.utn.frba.dds.common.seguridad.JwtAuthenticationFilter;
 import ar.edu.utn.frba.dds.common.seguridad.NoAutenticadoEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -27,6 +28,7 @@ public class SecurityConfig {
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(pedidos -> pedidos
+            .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
             .requestMatchers("/error").permitAll()
             .requestMatchers(HttpMethod.GET, "/entregas/recibidas").permitAll()
             .requestMatchers(HttpMethod.POST, "/logistica/rutas/callback").permitAll()

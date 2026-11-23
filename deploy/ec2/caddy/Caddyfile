@@ -1,0 +1,7 @@
+{$DONATRACK_HOST} {
+	reverse_proxy web-client:8086
+}
+
+http:// {
+	redir https://{$DONATRACK_HOST}{uri} 308
+}
