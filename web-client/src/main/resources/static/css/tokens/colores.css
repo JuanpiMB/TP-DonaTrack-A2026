@@ -66,7 +66,7 @@
   --tinta-rgb: 24, 32, 26;
 
   /* Roles */
-  --color-fondo: var(--neutro-50);
+  --color-fondo: #F6F2E9;
   --color-superficie: var(--neutro-0);
   --color-superficie-suave: var(--neutro-25);
   --color-superficie-hundida: var(--neutro-100);
