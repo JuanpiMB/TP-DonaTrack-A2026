@@ -1,0 +1,54 @@
+{
+  "name": "Error handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f05650c7-bb36-47e0-9ae9-b3c742aa6408",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const error = $input.first().json;\n\n  const workflowName = error.workflow?.name ?? 'Desconocido';\n  const nodeName = error.execution?.lastNodeExecuted ?? 'Desconocido';\n  const errorMessage = error.execution?.error?.message ?? 'Sin mensaje';\n  const executionId = error.execution?.id ?? '-';\n\n  console.log(`[DonaTrack ERROR] Workflow: ${workflowName} | Nodo: ${nodeName} | Error: ${errorMessage} | Ejecución:\n  ${executionId}`);\n\n  return [{\n    json: {\n      workflowName,\n      nodeName,\n      errorMessage,\n      executionId,\n      timestamp: new Date().toISOString()\n    }\n  }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "78f94d39-7124-4be6-ade6-8dab4fc2fa1f",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "56efa3d0-de14-400c-8204-758032efa617",
+  "meta": {
+    "instanceId": "1af0bd98d7d7830a1fdffb71445b58dd5a94750b6ed3357abb0959ab17c505d0"
+  },
+  "id": "6utecZowxydHkMEb",
+  "tags": []
+}

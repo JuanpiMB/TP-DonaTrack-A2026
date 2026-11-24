@@ -1,0 +1,228 @@
+{
+  "name": "Flujo 1 - Insignias",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "insignia-obtenida",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a7f68d3c-615f-4895-87dc-e51513278bc4",
+      "name": "Webhook",
+      "webhookId": "2de0f7f4-58db-4cd9-92a5-d05a41ba5e49"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json.body;\n\n  const postText = `🏅 @${data.handleBluesky} acaba de obtener la insignia \"${data.insignia.nombre}\" en #DonaTrack!\n  ${data.insignia.descripcion}`;\n\n  const imagePrompt = data.insignia.nombre.replace(/ /g, '+');\n\n  const pollinationsUrl =\n  `https://image.pollinations.ai/prompt/badge+award+medal+${imagePrompt}+DonaTrack+red+modern+minimalist`;\n\n  return [{\n    json: {\n      donanteId: data.donanteId,\n      nombreDonante: data.nombreDonante,\n      handleBluesky: data.handleBluesky,\n      insigniaNombre: data.insignia.nombre,\n      postText: postText,\n      pollinationsUrl: pollinationsUrl\n    }\n  }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f152f5b4-d4f5-46dc-b84a-cfc029a5f7f2",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Code in JavaScript').first().json.pollinationsUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        608,
+        0
+      ],
+      "id": "5553ac38-aa37-4a3c-ac6b-aed364ccd3b1",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bsky.social/xrpc/com.atproto.server.createSession",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"identifier\": \"donatrack.bsky.social\",\n  \"password\": \"{{ $env.BLUESKY_APP_PASSWORD }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        400,
+        0
+      ],
+      "id": "b0d969fc-3d84-4d55-94e6-7c535c6e1037",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bsky.social/xrpc/com.atproto.repo.uploadBlob",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('HTTP Request1').first().json.accessJwt }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "image/jpeg"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        816,
+        0
+      ],
+      "id": "6fc56233-0918-459c-b4e3-33c2346a1ae3",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bsky.social/xrpc/com.atproto.repo.createRecord",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.accessJwt }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.bodyString }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "06cee8aa-4f89-4710-b866-e4ad4ae1a933",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const accessJwt = $('HTTP Request1').first().json.accessJwt;\n  const did = $('HTTP Request1').first().json.did;\n  const postText = $('Code in JavaScript').first().json.postText;\n  const blob = $('HTTP Request2').first().json.blob;\n\n\n  const body = {\n    repo: did,\n    collection: \"app.bsky.feed.post\",\n    record: {\n      \"$type\": \"app.bsky.feed.post\",\n      text: postText,\n      embed: {\n        \"$type\": \"app.bsky.embed.images\",\n        images: [{ image: blob, alt: \"Insignia DonaTrack\" }]\n      },\n      createdAt: new Date().toISOString()\n    }\n  };\n\n  return [{ json: {\n    accessJwt: accessJwt,\n    bodyString: JSON.stringify(body)\n  }}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "b85dec30-609f-4bd4-a98b-dfde59478501",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "6utecZowxydHkMEb",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "729fb6c8-f28b-41a0-ae1e-006ce25a2eca",
+  "meta": {
+    "instanceId": "1af0bd98d7d7830a1fdffb71445b58dd5a94750b6ed3357abb0959ab17c505d0"
+  },
+  "id": "4Ma1lNsllNtzWQY6",
+  "tags": []
+}
