@@ -8,6 +8,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ItemDonadoDTO {
-    private Integer cantidad;
-    private String categoriaNombre;
+  private Integer cantidad;
+  private String categoriaNombre;
 }

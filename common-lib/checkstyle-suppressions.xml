@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<suppressions>
+  <!-- Los nombres de estos DTO se conservan por compatibilidad con los eventos compartidos. -->
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]CambioEstadoDonacionEventoDTO\.java$"/>
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]DestinatarioNotificacionDTO\.java$"/>
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]DonacionAsignadaEventoDTO\.java$"/>
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]DonacionParaLogisticaEventoDTO\.java$"/>
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]DonacionRegistradaEventoDTO\.java$"/>
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]EventoNotificacionDTO\.java$"/>
+  <suppress checks="AbbreviationAsWordInName" files="[/\\]eventos[/\\]ItemDonadoDTO\.java$"/>
+</suppressions>

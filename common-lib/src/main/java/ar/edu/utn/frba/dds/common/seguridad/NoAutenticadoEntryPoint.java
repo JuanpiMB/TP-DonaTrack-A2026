@@ -8,10 +8,10 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 
 public class NoAutenticadoEntryPoint implements AuthenticationEntryPoint {
 
-    @Override
-    public void commence(HttpServletRequest request, HttpServletResponse response,
-                         AuthenticationException authException) throws IOException {
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED,
-                "Se necesita autenticación para acceder a este recurso");
-    }
+  @Override
+  public void commence(HttpServletRequest request, HttpServletResponse response,
+      AuthenticationException authException) throws IOException {
+    response.sendError(HttpServletResponse.SC_UNAUTHORIZED,
+        "Se necesita autenticación para acceder a este recurso");
+  }
 }
