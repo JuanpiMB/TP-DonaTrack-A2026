@@ -108,10 +108,6 @@
   <p class="sidebar_destacado_texto" th:text="${texto}">Texto</p>
   <a class="sidebar_destacado_boton" th:href="${ruta}">
     <span th:text="${accion}">Acción</span>
-    <svg class="sidebar_destacado_icono" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12h14"/>
-      <path d="m13 6 6 6-6 6"/>
-    </svg>
   </a>
 </div>
 
@@ -145,6 +141,22 @@
           </svg>
         </span>
         <span class="sidebar_texto">Donaciones<span class="sidebar_detalle">Stock y asignación</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin/categorias}"
+         th:classappend="${activo == 'categorias'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'categorias'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Categorías<span class="sidebar_detalle">Catálogo de bienes</span></span>
       </a>
     </li>
 

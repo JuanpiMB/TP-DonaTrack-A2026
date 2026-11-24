@@ -31,6 +31,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+}
+
+a.header_marca {
+    min-height: var(--area-tactil-minima);
+    border-radius: var(--radio-completo);
 }
 
 .header_marca-texto {
@@ -81,6 +87,12 @@
 .header_nav-link:hover {
     color: var(--color-texto-primario);
     background-color: rgba(var(--tinta-rgb), 0.06);
+}
+
+.header_nav-link[aria-current="page"] {
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+    background-color: var(--color-marca-suave);
 }
 
 .login_button,

@@ -1,14 +1,63 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:fragment="head(titulo)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title th:text="${titulo}">DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
   <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 
 <body>
+
+<th:block th:fragment="iconos">
+  <link rel="icon" th:href="@{/favicon.ico}" sizes="any">
+  <link rel="icon" type="image/png" th:href="@{/icons/favicon-32.png}" sizes="32x32">
+  <link rel="icon" type="image/png" th:href="@{/icons/icono-192.png}" sizes="192x192">
+  <link rel="apple-touch-icon" th:href="@{/icons/apple-touch-icon.png}">
+  <meta name="theme-color" content="#0B4A31">
+</th:block>
+
+<header th:fragment="barra_publica(activo)" class="header header--subpagina" id="header">
+  <div class="header_contenido">
+    <a class="header_marca" th:href="@{/}" aria-label="DonaTrack, ir al inicio">
+      <img class="header_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
+      <span class="header_marca-texto">
+        <span class="header_titulo">DonaTrack</span>
+      </span>
+    </a>
+
+    <nav class="header_nav" id="nav-principal" aria-label="Secciones del sitio">
+      <a th:href="|@{/}#como-funciona|" class="header_nav-link">Cómo funciona</a>
+      <a th:href="|@{/}#impacto|" class="header_nav-link">Impacto</a>
+      <a th:href="@{/galeria}" class="header_nav-link"
+         th:attr="aria-current=${activo == 'galeria'} ? 'page'">Entregas</a>
+      <a th:href="@{/catalogo}" class="header_nav-link"
+         th:attr="aria-current=${activo == 'catalogo'} ? 'page'">Qué donar</a>
+    </nav>
+
+    <nav class="header_acciones" aria-label="Acceso">
+      <th:block sec:authorize="isAnonymous()">
+        <a class="login_button" th:href="@{/login}">Ingresar</a>
+        <a class="registry_button" th:href="@{/registro}">Registrarse</a>
+      </th:block>
+      <th:block sec:authorize="isAuthenticated()">
+        <a class="registry_button" th:href="@{/panel}">Ir a mi panel</a>
+      </th:block>
+    </nav>
+
+    <button class="header_menu" type="button" aria-expanded="false" aria-controls="nav-principal"
+            aria-label="Abrir el menú de secciones" hidden>
+      <span class="header_menu-linea"></span>
+      <span class="header_menu-linea"></span>
+      <span class="header_menu-linea"></span>
+    </button>
+  </div>
+  <script th:src="@{/js/menu-header.js}" defer></script>
+</header>
+
 </body>
 </html>

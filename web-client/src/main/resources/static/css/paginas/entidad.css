@@ -1335,6 +1335,14 @@
     margin: 0;
 }
 
+.entidad_entrega_formulario .perfil_acciones {
+    margin-top: 0;
+}
+
+.entidad_entrega_formulario .campo_archivo_previsualizaciones:empty {
+    display: none;
+}
+
 .entidad_entrega_problema {
     padding-top: var(--espaciado-md);
     border-top: var(--grosor-borde) solid var(--color-borde-header);

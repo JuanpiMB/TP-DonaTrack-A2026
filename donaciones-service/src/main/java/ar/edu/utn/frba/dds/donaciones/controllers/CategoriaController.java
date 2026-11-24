@@ -29,7 +29,7 @@ public class CategoriaController {
     // ==========================================
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<?> obtenerCategorias() {
         List<Categoria> categorias = categoriaService.obtenerTodas();
         return ResponseEntity.ok(Map.of(

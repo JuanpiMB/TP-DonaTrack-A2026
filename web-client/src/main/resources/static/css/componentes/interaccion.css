@@ -63,23 +63,22 @@
 }
 
 .campo_texto_control_con_revelar {
-    padding-right: 5.5rem;
+    padding-right: 3.5rem;
 }
 
 .campo_texto_revelar {
     position: absolute;
     top: 50%;
-    right: 0.375rem;
-    min-width: 4.5rem;
-    min-height: 36px;
-    padding: 0 var(--espaciado-sm);
+    right: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
     border: 0;
-    border-radius: var(--radio-sm);
+    border-radius: var(--radio-completo);
     background: transparent;
-    font: inherit;
-    font-size: var(--texto-sm);
-    font-weight: var(--peso-semibold);
-    color: var(--color-marca);
+    color: var(--color-texto-secundario);
     transform: translateY(-50%);
     cursor: pointer;
     transition: background-color var(--transicion-rapida);
@@ -87,6 +86,27 @@
 
 .campo_texto_revelar:hover {
     background-color: var(--color-marca-suave);
+    color: var(--color-marca);
+}
+
+.campo_texto_revelar[aria-pressed="true"] {
+    color: var(--color-marca);
+}
+
+.campo_texto_revelar_ojo {
+    grid-area: 1 / 1;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.campo_texto_revelar[aria-pressed="false"] .campo_texto_revelar_cerrado,
+.campo_texto_revelar[aria-pressed="true"] .campo_texto_revelar_abierto {
+    display: none;
 }
 
 .campo_texto_contador {

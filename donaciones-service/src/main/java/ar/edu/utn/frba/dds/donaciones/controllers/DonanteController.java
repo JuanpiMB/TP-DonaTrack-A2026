@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.donaciones.controllers;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
 import ar.edu.utn.frba.dds.donaciones.dto.DonanteResumenDTO;
 import ar.edu.utn.frba.dds.donaciones.dto.PaginaDTO;
+import ar.edu.utn.frba.dds.donaciones.requests.DonantePerfilRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteRequest;
 import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 import ar.edu.utn.frba.dds.donaciones.services.DonanteService;
@@ -58,14 +59,14 @@ public class DonanteController {
     ));
   }
 
-  /*@PatchMapping
-  public ResponseEntity<?> modificarDonacion(@Valid @RequestBody DonanteRequest request, @PathVariable UUID id){
-    Donante donanteModificado = donanteService.modificarDonante(request, id);
-    return ResponseEntity.status(HttpStatus.OK).body(Map.of(
-            "status", "success",
-            "data", donanteModificado
-    ));
-  }*/
+  @PatchMapping("/{id}")
+  @PreAuthorize("hasRole('ADMIN') "
+      + "or (hasRole('DONANTE') and #id.toString() == authentication.details)")
+  public ResponseEntity<?> actualizarPerfil(@PathVariable UUID id,
+                                            @RequestBody DonantePerfilRequest request) {
+    Donante donante = donanteService.actualizarPerfil(id, request);
+    return ResponseEntity.ok(Map.of("status", "success", "data", donante));
+  }
 
   @DeleteMapping("/{id}")
   public ResponseEntity<?> eliminarDonante(@PathVariable UUID id){

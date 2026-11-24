@@ -32,6 +32,10 @@
     flex: 1 1 0;
 }
 
+.sidebar_lista:has(> li:nth-child(6)) > li {
+    flex: 1 1 auto;
+}
+
 .sidebar_enlace {
     position: relative;
     display: flex;
@@ -357,21 +361,6 @@
     .sidebar_destacado_boton:hover {
         background-color: var(--verde-800);
         transform: translateY(-1px);
-    }
-
-    .sidebar_destacado_icono {
-        width: 16px;
-        height: 16px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2.25;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        transition: transform var(--transicion-rapida);
-    }
-
-    .sidebar_destacado_boton:hover .sidebar_destacado_icono {
-        transform: translateX(3px);
     }
 
     .sidebar_pie {

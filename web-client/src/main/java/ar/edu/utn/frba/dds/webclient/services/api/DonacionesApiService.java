@@ -68,6 +68,17 @@ public class DonacionesApiService {
             CategoriaDTO.class);
   }
 
+  public CategoriaDTO crearCategoria(String nombre) {
+    return webApiCallerService.post(
+            donacionesServiceUrl + "/categorias", Map.of("nombre", nombre), CategoriaDTO.class);
+  }
+
+  public SubcategoriaDTO crearSubcategoria(UUID idCategoria, String nombre) {
+    return webApiCallerService.post(
+            donacionesServiceUrl + "/categorias/" + idCategoria + "/subcategorias",
+            Map.of("nombre", nombre), SubcategoriaDTO.class);
+  }
+
   public List<DonacionDTO> obtenerDonaciones() {
     return webApiCallerService.getList(
             donacionesServiceUrl + "/donaciones",
@@ -110,6 +121,17 @@ public class DonacionesApiService {
     return webApiCallerService.get(
         donacionesServiceUrl + "/entidades/" + idEntidad,
         EntidadDTO.class);
+  }
+
+  public void actualizarDonante(UUID idDonante, DonantePerfilCambioDTO cambios) {
+    webApiCallerService.patch(
+        donacionesServiceUrl + "/donantes/" + idDonante, cambios, DonantePerfilDTO.class);
+  }
+
+  public void actualizarEntidad(UUID idEntidad, String razonSocial, String direccion) {
+    webApiCallerService.patch(
+        donacionesServiceUrl + "/entidades/" + idEntidad,
+        Map.of("razonSocial", razonSocial, "direccion", direccion), EntidadDTO.class);
   }
 
   public List<RepresentanteDTO> obtenerRepresentantes(UUID idEntidad) {

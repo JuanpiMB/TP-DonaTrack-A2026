@@ -54,10 +54,10 @@ public class WebApiCallerService {
       "dominio", "donaciones", "donantes", "entidades", "entregas", "estado",
       "fin-de-periodo", "google", "importaciones", "importar", "incentivos", "iniciar",
       "insignias", "matchmaking", "metricas", "mias", "mis-asignadas", "mision-activa",
-      "misiones-completadas", "necesidades", "no-satisfactoria", "notificaciones", "pendientes",
+      "misiones-completadas", "necesidades", "no-satisfactoria", "nombre", "notificaciones", "pendientes",
       "planificacion", "posicion", "propuestas", "rankings", "recuperacion", "refresh",
       "registro", "representantes", "restablecimiento", "resultados", "resultantes",
-      "rutas", "ultimo", "usuario");
+      "rutas", "subcategorias", "ultimo", "usuario");
 
   private final WebClient webClient;
   private final String autenticacionServiceUrl;

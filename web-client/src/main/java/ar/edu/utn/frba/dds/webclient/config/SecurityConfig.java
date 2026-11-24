@@ -32,11 +32,11 @@ public class SecurityConfig {
     http
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
-            .requestMatchers("/", "/galeria", "/ayuda", "/legal/**",
+            .requestMatchers("/", "/galeria", "/catalogo", "/ayuda", "/legal/**",
                 "/login", "/registro", "/recuperar-clave", "/restablecer-clave",
                 "/error").permitAll()
             .requestMatchers("/css/**", "/fonts/**", "/icons/**", "/img/**", "/js/**",
-                "/webjars/**").permitAll()
+                "/webjars/**", "/favicon.ico").permitAll()
             .anyRequest().authenticated())
         .exceptionHandling(errores -> errores
             .authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login?restringido")))

@@ -6,18 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ayuda · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
   <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 <body class="publico">
 
 <a class="publico_salto" href="#contenido">Ir al contenido</a>
 
-<header class="publico_barra">
-  <a class="publico_marca" th:href="@{/}">
-    <img class="publico_marca_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
-    <span class="publico_marca_nombre">DonaTrack</span>
-  </a>
-</header>
+<header th:replace="~{fragments/comun :: barra_publica('ayuda')}"></header>
 
 <main class="publico_contenido ayuda" id="contenido"
       th:with="rol=${rolAyuda != null ? rolAyuda : ''}">
@@ -66,7 +62,7 @@
         <details class="ayuda_pregunta">
           <summary class="ayuda_pregunta_resumen">¿Qué se puede donar y qué no?</summary>
           <div class="ayuda_respuesta">
-            <p>Se reciben alimentos no perecederos sin abrir y con vencimiento legible, vestimenta en condiciones de uso, mobiliario completo y medicinas cerradas y sin vencer.</p>
+            <p>Se reciben alimentos no perecederos sin abrir y con vencimiento legible, vestimenta en condiciones de uso, mobiliario completo y medicinas cerradas y sin vencer. Mirá el detalle en el <a class="ayuda_enlace" th:href="@{/catalogo}">catálogo de categorías</a>.</p>
             <p>No se reciben bienes vencidos o en mal estado, alimentos abiertos o que necesiten frío, medicamentos sin envase original ni bienes peligrosos.</p>
           </div>
         </details>

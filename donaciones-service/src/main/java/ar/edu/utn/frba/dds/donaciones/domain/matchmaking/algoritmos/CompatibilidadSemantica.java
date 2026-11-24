@@ -6,7 +6,7 @@ import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.domain.matchmaking.NecesidadPuntuada;
 import ar.edu.utn.frba.dds.donaciones.domain.necesidades.Necesidad;
 import lombok.Data;
-import lombok.NonNull;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -18,9 +18,19 @@ import java.util.UUID;
 @Data
 public class CompatibilidadSemantica implements Algoritmo {
 
-    @NonNull private final double pesoTextual = 0.40;
-    @NonNull private final double pesoVolumen = 0.40;
-    @NonNull private final double pesoTipo = 0.20;
+    private final double pesoTextual;
+    private final double pesoVolumen;
+    private final double pesoTipo;
+
+    public CompatibilidadSemantica(
+            @Value("${matchmaking.compatibilidad-semantica.peso-textual}") double pesoTextual,
+            @Value("${matchmaking.compatibilidad-semantica.peso-volumen}") double pesoVolumen,
+            @Value("${matchmaking.compatibilidad-semantica.peso-tipo}") double pesoTipo
+    ) {
+        this.pesoTextual = pesoTextual;
+        this.pesoVolumen = pesoVolumen;
+        this.pesoTipo = pesoTipo;
+    }
 
     @Override
     public String getNombre() {
@@ -83,7 +93,7 @@ public class CompatibilidadSemantica implements Algoritmo {
         double v2 = calcularCoberturaVolumen(cantidadTotalDonada, bienCompatible.getCantidadSolicitada());
         double v3 = necesidad.isEsExtraordinaria() ? 1.0 : 0.5;
 
-        return pesoTextual * v1 + pesoVolumen * v2 + pesoTipo * v3;
+        return pesoTextual * Math.pow(v1, 2) + pesoVolumen * v2 + pesoTipo * v3;
     }
 
     private double calcularSimilitudTextual(String nombre, String desc) {

@@ -8,9 +8,11 @@ import ar.edu.utn.frba.dds.webclient.dto.views.admin.donaciones.EstadoDonacionVi
 import ar.edu.utn.frba.dds.webclient.dto.views.entidad.DetalleDonacionEntidadVista;
 import ar.edu.utn.frba.dds.webclient.dto.views.entidad.FiltroEstadoVista;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.DetalleDonacionEntidadService;
 import ar.edu.utn.frba.dds.webclient.services.NecesidadService;
 import ar.edu.utn.frba.dds.webclient.services.NotificacionesEntidadService;
+import ar.edu.utn.frba.dds.webclient.services.PerfilService;
 import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 
 import jakarta.servlet.http.HttpSession;
@@ -25,8 +27,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/entidad")
@@ -38,6 +42,7 @@ public class EntidadViewController {
   private final DonacionesApiService donacionesApiService;
   private final DetalleDonacionEntidadService detalleDonacionEntidadService;
   private final NotificacionesEntidadService notificacionesEntidadService;
+  private final PerfilService perfilService;
 
   // DASHBOARD
 
@@ -401,7 +406,38 @@ public class EntidadViewController {
       model.addAttribute("totalDonacionesRecibidas", null);
     }
 
+    if (!model.containsAttribute("erroresPerfil")) {
+      model.addAttribute("erroresPerfil", Map.of());
+    }
     return "entidad/perfil";
+  }
+
+  @PostMapping("/perfil")
+  public String guardarPerfil(@RequestParam(required = false) String razonSocial,
+                              @RequestParam(required = false) String direccion,
+                              HttpSession sesion, RedirectAttributes redirect) {
+    UUID idEntidad = obtenerIdEntidad(sesion);
+    if (idEntidad == null) {
+      return "redirect:/login";
+    }
+    try {
+      sesion.setAttribute("nombre", perfilService.actualizarEntidad(idEntidad, razonSocial, direccion));
+      redirect.addFlashAttribute("mensaje", "Guardamos los datos de tu organización");
+      redirect.addFlashAttribute("tipoMensaje", "exito");
+    } catch (ValidacionException e) {
+      redirect.addFlashAttribute("perfilEnviado", Map.of(
+          "razonSocial", Objects.toString(razonSocial, ""),
+          "direccion", Objects.toString(direccion, "")));
+      redirect.addFlashAttribute("erroresPerfil", e.getErrores());
+      redirect.addFlashAttribute("mensaje", "Revisá los datos marcados");
+      redirect.addFlashAttribute("tipoMensaje", "error");
+    } catch (ServicioException e) {
+      redirect.addFlashAttribute("mensaje", "No pudimos guardar los datos");
+      redirect.addFlashAttribute("detalleMensaje",
+          "El servicio no está respondiendo. Probá de nuevo en unos minutos.");
+      redirect.addFlashAttribute("tipoMensaje", "error");
+    }
+    return "redirect:/entidad/perfil";
   }
 
   private boolean esEstadoValido(String estado) {

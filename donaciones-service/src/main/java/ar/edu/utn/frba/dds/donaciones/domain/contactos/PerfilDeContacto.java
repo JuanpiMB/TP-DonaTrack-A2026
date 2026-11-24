@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.contactos;
 
+import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -37,6 +38,22 @@ public class PerfilDeContacto {
 
   public void agregarContacto(Contacto medioDeContacto) {
     contactos.add(medioDeContacto);
+  }
+
+  public void reemplazarContacto(TipoContacto tipo, String valor) {
+    contactos.removeIf(contacto -> contacto.getTipo() == tipo);
+    if (valor != null && !valor.isBlank()) {
+      contactos.add(new Contacto(valor.trim(), tipo));
+    }
+  }
+
+  public void elegirPredeterminado(TipoContacto tipo) {
+    this.contactoPredeterminado = contactos.stream()
+        .filter(contacto -> contacto.getTipo() == tipo)
+        .findFirst()
+        .map(contacto -> new Contacto(contacto.getContacto(), contacto.getTipo()))
+        .orElseThrow(() -> new IllegalArgumentException(
+            "El medio predeterminado tiene que estar entre los contactos cargados"));
   }
 
   public void eliminarMedioDeContacto(Contacto medioDeContacto) {

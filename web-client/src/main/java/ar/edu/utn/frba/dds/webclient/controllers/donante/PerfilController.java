@@ -1,22 +1,24 @@
 package ar.edu.utn.frba.dds.webclient.controllers.donante;
 
-import ar.edu.utn.frba.dds.webclient.dto.donaciones.ContactoDTO;
 import ar.edu.utn.frba.dds.webclient.dto.donaciones.DonantePerfilDTO;
+import ar.edu.utn.frba.dds.webclient.dto.views.donante.DonantePerfilForm;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
-import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
+import ar.edu.utn.frba.dds.webclient.exceptions.ValidacionException;
 import ar.edu.utn.frba.dds.webclient.services.IncentivoService;
+import ar.edu.utn.frba.dds.webclient.services.PerfilService;
+import ar.edu.utn.frba.dds.webclient.services.api.DonacionesApiService;
 import jakarta.servlet.http.HttpSession;
-import java.time.LocalDate;
-import java.time.Period;
-import java.time.ZoneId;
-import java.util.Date;
+import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/donante/perfil")
@@ -26,6 +28,7 @@ public class PerfilController {
 
 	private final DonacionesApiService donacionesApiService;
 	private final IncentivoService incentivoService;
+	private final PerfilService perfilService;
 
 	@GetMapping
 	public String perfil(Model model, HttpSession sesion){
@@ -34,14 +37,15 @@ public class PerfilController {
 		try{
 			DonantePerfilDTO donante = donacionesApiService.obtenerDonante(donanteId);
 			model.addAttribute("donante", donante);
-			model.addAttribute("edad", edadDe(donante.getFechaDeNacimiento()));
-			model.addAttribute("correo", contacto(donante, "EMAIL"));
-			model.addAttribute("telefono", contacto(donante, "SMS"));
-			model.addAttribute("whatsapp", contacto(donante, "WHATSAPP"));
-			model.addAttribute("medioPredeterminado", medioPredeterminado(donante));
+			if (!model.containsAttribute("perfil")) {
+				model.addAttribute("perfil", perfilService.formularioDe(donante));
+			}
 		} catch (ServicioException e) {
 			model.addAttribute("mensaje", "No pudimos cargar tus datos");
 			model.addAttribute("tipoMensaje", "error");
+		}
+		if (!model.containsAttribute("erroresPerfil")) {
+			model.addAttribute("erroresPerfil", Map.of());
 		}
 
 		if ("HUMANO".equals(sesion.getAttribute("tipoDonante"))) {
@@ -54,32 +58,28 @@ public class PerfilController {
 		return "donante/perfil";
 	}
 
-	private static Integer edadDe(Date fechaNacimiento) {
-		if (fechaNacimiento == null) {
-			return null;
+	@PostMapping
+	public String guardar(@ModelAttribute("perfil") DonantePerfilForm form, HttpSession sesion,
+	                      RedirectAttributes redirect) {
+		UUID donanteId = UUID.fromString((String) sesion.getAttribute("idDominio"));
+		boolean humano = "HUMANO".equals(sesion.getAttribute("tipoDonante"));
+		try {
+			String nombre = perfilService.actualizarDonante(donanteId, humano, form);
+			sesion.setAttribute("nombre", nombre);
+			redirect.addFlashAttribute("mensaje", "Guardamos tus datos");
+			redirect.addFlashAttribute("tipoMensaje", "exito");
+		} catch (ValidacionException e) {
+			redirect.addFlashAttribute("perfil", form);
+			redirect.addFlashAttribute("erroresPerfil", e.getErrores());
+			redirect.addFlashAttribute("mensaje", "Revisá los datos marcados");
+			redirect.addFlashAttribute("tipoMensaje", "error");
+		} catch (ServicioException e) {
+			redirect.addFlashAttribute("perfil", form);
+			redirect.addFlashAttribute("mensaje", "No pudimos guardar tus datos");
+			redirect.addFlashAttribute("detalleMensaje",
+					"El servicio no está respondiendo. Probá de nuevo en unos minutos.");
+			redirect.addFlashAttribute("tipoMensaje", "error");
 		}
-		LocalDate nacimiento = fechaNacimiento.toInstant()
-				.atZone(ZoneId.systemDefault()).toLocalDate();
-		return Period.between(nacimiento, LocalDate.now()).getYears();
-	}
-
-	private static String contacto(DonantePerfilDTO donante, String tipo) {
-		if (donante.getPerfilDeContacto() == null
-				|| donante.getPerfilDeContacto().getContactos() == null) {
-			return null;
-		}
-		return donante.getPerfilDeContacto().getContactos().stream()
-				.filter(c -> tipo.equals(c.getTipo()))
-				.map(ContactoDTO::getContacto)
-				.findFirst()
-				.orElse(null);
-	}
-
-	private static String medioPredeterminado(DonantePerfilDTO donante) {
-		if (donante.getPerfilDeContacto() == null
-				|| donante.getPerfilDeContacto().getContactoPredeterminado() == null) {
-			return "EMAIL";
-		}
-		return donante.getPerfilDeContacto().getContactoPredeterminado().getTipo();
+		return "redirect:/donante/perfil";
 	}
 }

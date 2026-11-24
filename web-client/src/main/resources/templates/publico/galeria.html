@@ -5,18 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galería de donaciones entregadas · DonaTrack</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
   <script th:src="@{/js/interfaz.js}" defer></script>
 </head>
 <body class="publico">
 
 <a class="publico_salto" href="#contenido">Ir al contenido</a>
 
-<header class="publico_barra">
-  <a class="publico_marca" th:href="@{/}">
-    <img class="publico_marca_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
-    <span class="publico_marca_nombre">DonaTrack</span>
-  </a>
-</header>
+<header th:replace="~{fragments/comun :: barra_publica('galeria')}"></header>
 
 <main class="publico_contenido" id="contenido">
 
