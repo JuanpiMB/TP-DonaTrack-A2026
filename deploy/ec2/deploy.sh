@@ -139,6 +139,7 @@ for servicio in "${servicios[@]}"; do
   dc up -d --no-build --no-deps --wait --wait-timeout 180 "$servicio"
 done
 
+dc up -d --no-deps --wait --wait-timeout 180 nginx
 dc up -d --no-deps --wait --wait-timeout 180 caddy
 dc exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile </dev/null
 dc kill -s SIGHUP prometheus

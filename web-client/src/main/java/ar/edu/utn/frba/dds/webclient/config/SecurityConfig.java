@@ -1,6 +1,8 @@
 package ar.edu.utn.frba.dds.webclient.config;
 
 import ar.edu.utn.frba.dds.webclient.providers.CustomAuthProvider;
+import ar.edu.utn.frba.dds.webclient.ratelimit.RateLimitFilter;
+import ar.edu.utn.frba.dds.webclient.ratelimit.RateLimitProperties;
 import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,6 +11,7 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 
@@ -27,9 +30,12 @@ public class SecurityConfig {
 
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                                 IngresoGoogleHandler ingresoGoogle)
+                                                 IngresoGoogleHandler ingresoGoogle,
+                                                 RateLimitProperties limites)
       throws Exception {
     http
+        .addFilterBefore(new RateLimitFilter(limites),
+            OAuth2AuthorizationRequestRedirectFilter.class)
         .authorizeHttpRequests(pedidos -> pedidos
             .requestMatchers(EndpointRequest.to("health", "prometheus")).permitAll()
             .requestMatchers("/", "/galeria", "/catalogo", "/ayuda", "/legal/**",
