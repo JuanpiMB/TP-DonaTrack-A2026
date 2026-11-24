@@ -46,7 +46,7 @@ public class RutaController {
 	}
 
 	@GetMapping("/{idRuta}")
-	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
+	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<?> obtenerRuta(@PathVariable UUID idRuta) {
 		Ruta ruta = rutaService.obtenerRuta(idRuta);
 

@@ -72,7 +72,7 @@ public class EntregaController {
 	}
 
 	@GetMapping("/{idEntrega}")
-	@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE', 'ENTIDAD')")
+	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<?> obtenerEntrega(@PathVariable UUID idEntrega) {
 		Entrega entrega = entregaService.obtenerEntrega(idEntrega);
 

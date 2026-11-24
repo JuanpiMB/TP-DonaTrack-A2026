@@ -39,7 +39,7 @@ public class IncentivosController {
   private final MetricasService metricasService;
 
   @GetMapping("/donantes/{donanteId}/insignias")
-  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
+  @PreAuthorize("hasRole('ADMIN') or (hasAuthority('DONANTE_HUMANO') and #donanteId.toString() == authentication.details)")
   public ResponseEntity<?> obtenerInsignias(@PathVariable UUID donanteId) {
     List<InsigniaObtenida> insignias =
             insigniasService.getInsigniasByDonanteId(donanteId);
@@ -54,7 +54,7 @@ public class IncentivosController {
   }
 
   @PatchMapping("/donantes/{donanteId}/insignias/{insigniaId}")
-  @PreAuthorize("hasAuthority('DONANTE_HUMANO')")
+  @PreAuthorize("hasAuthority('DONANTE_HUMANO') and #donanteId.toString() == authentication.details")
   public ResponseEntity<?> configurarVisibilidadDeInsignia(
           @PathVariable UUID donanteId,
           @PathVariable String insigniaId,
@@ -75,7 +75,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/misiones-completadas")
-  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
+  @PreAuthorize("hasRole('ADMIN') or (hasAuthority('DONANTE_HUMANO') and #donanteId.toString() == authentication.details)")
   public ResponseEntity<?> obtenerMisionesCompletadas(
           @PathVariable UUID donanteId
   ) {
@@ -92,7 +92,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/mision-activa")
-  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
+  @PreAuthorize("hasRole('ADMIN') or (hasAuthority('DONANTE_HUMANO') and #donanteId.toString() == authentication.details)")
   public ResponseEntity<?> obtenerMisionActiva(
           @PathVariable UUID donanteId
   ) {
@@ -109,7 +109,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/categoria")
-  @PreAuthorize("hasRole('ADMIN') or hasAuthority('DONANTE_HUMANO')")
+  @PreAuthorize("hasRole('ADMIN') or (hasAuthority('DONANTE_HUMANO') and #donanteId.toString() == authentication.details)")
   public ResponseEntity<?> obtenerCategoria(
           @PathVariable UUID donanteId
   ) {
@@ -122,7 +122,7 @@ public class IncentivosController {
   }
 
   @GetMapping("/donantes/{donanteId}/metricas")
-  @PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
+  @PreAuthorize("hasRole('ADMIN') or (hasRole('DONANTE') and #donanteId.toString() == authentication.details)")
   public ResponseEntity<?> obtenerMetricas(
           @PathVariable UUID donanteId
   ) {
