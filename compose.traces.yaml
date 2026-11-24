@@ -1,0 +1,34 @@
+# Usar junto con compose.yaml, compose.logs.yaml y el perfil observabilidad.
+x-trazas-http: &trazas-http
+  MANAGEMENT_TRACING_ENABLED: "true"
+  MANAGEMENT_TRACING_PROPAGATION_TYPE: W3C
+  MANAGEMENT_TRACING_BAGGAGE_ENABLED: "false"
+  MANAGEMENT_TRACING_SAMPLING_PROBABILITY: ${TRACING_SAMPLE_PROBABILITY:-0.1}
+  MANAGEMENT_OTLP_TRACING_ENDPOINT: http://tempo:4318/v1/traces
+  LOGGING_PATTERN_CORRELATION: "[traceId=%X{traceId:-} spanId=%X{spanId:-}] "
+
+services:
+  web-client:
+    environment: *trazas-http
+
+  donaciones-service:
+    environment: *trazas-http
+
+  tempo:
+    image: grafana/tempo:3.1.0
+    profiles: ["observabilidad"]
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      GOMEMLIMIT: 512MiB
+    command: ["-config.file=/etc/tempo/tempo.yaml", "-target=all"]
+    volumes:
+      - ./deploy/observability/tempo/tempo.yaml:/etc/tempo/tempo.yaml:ro
+      - tempo-datos:/var/tempo
+
+  grafana:
+    volumes:
+      - ./deploy/observability/grafana/provisioning/datasources/tempo.yaml:/etc/grafana/provisioning/datasources/tempo.yaml:ro
+
+volumes:
+  tempo-datos:

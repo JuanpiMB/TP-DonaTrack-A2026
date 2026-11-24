@@ -725,3 +725,153 @@
         aspect-ratio: 4 / 3;
     }
 }
+
+/* Panel de inicio y colección privada de la persona donante. */
+.espacio-donante {
+    --borde-panel: #d6dfd7;
+    --tinta-logro: #583c69;
+    max-width: 76rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+}
+
+.espacio-donante h2 { letter-spacing: -.025em; }
+.espacio-donante .panel_bajada { max-width: 64ch; }
+.espacio-donante .texto-panel { color: var(--color-texto-secundario); line-height: 1.6; }
+.espacio-donante :is(a, button, summary):focus-visible { outline: 3px solid #764c90; outline-offset: 3px; }
+
+.donar-portada, .categoria-panel, .panel-logros, .coleccion-panel {
+    border-radius: var(--radio-lg);
+    padding: clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.donar-portada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 1.6rem;
+    color: white;
+    background: linear-gradient(108deg, #123f32, #195c44);
+}
+.donar-portada h2 { color: white; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.18; }
+.donar-portada p { color: #e1efe6; max-width: 52ch; margin-top: .6rem; }
+.dibujo-paquete { width: clamp(6rem, 13vw, 10rem); flex: none; color: #a4c5af; }
+.donar-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.3rem; margin-top: 1.3rem; }
+.donar-acciones .boton { background: #f2f8ed; color: #174633; border-color: transparent; box-shadow: none; }
+.donar-acciones .boton:hover { background: white; color: #123f32; }
+.donar-acciones .guia-donar { display: inline-flex; align-items: center; min-height: 44px; color: white; text-decoration: underline; text-underline-offset: .25em; }
+.donar-portada a:focus-visible { outline-color: #f6da84; }
+
+.espacio-donante .tablero { gap: clamp(1rem, 2.5vw, 2.4rem); }
+.espacio-donante .tablero_principal { flex-grow: 1.65; }
+.espacio-donante .tablero_seccion_encabezado { flex-wrap: wrap; }
+.pasos-deposito { list-style: none; padding: 0; margin: 0; counter-reset: paso; }
+.pasos-deposito li {
+    position: relative;
+    padding: .85rem 0 .95rem 3.1rem;
+    border-top: 1px solid var(--borde-panel);
+    counter-increment: paso;
+}
+.pasos-deposito li::before {
+    content: counter(paso, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    color: #2e634b;
+    font: 600 1rem/1.4 var(--fuente-titulos);
+    font-variant-numeric: tabular-nums;
+}
+.pasos-deposito li p { color: var(--color-texto-secundario); font-size: var(--texto-sm); margin-top: .25rem; }
+.panel-logros { background: #f1edf4; border: 1px solid #e2d9e7; }
+.espacio-donante .panel-logros { gap: .8rem; }
+.panel-logros .tablero_enlace { align-self: flex-start; color: var(--tinta-logro); }
+.logros-cabecera, .categoria-encabezado { display: flex; align-items: center; gap: .85rem; }
+.logros-cabecera h2, .coleccion-panel h2 { font-size: var(--texto-xl); }
+.simbolo-logro { width: 2.6rem; height: 2.6rem; min-width: 2.6rem; color: var(--tinta-logro); }
+.logro-cuenta, .avance-restante { font-size: var(--texto-sm); font-weight: 600; color: var(--tinta-logro); }
+
+.espacio-donante .metrica_lista { gap: 1px; background: var(--borde-panel); border: 1px solid var(--borde-panel); border-radius: var(--radio-lg); overflow: hidden; }
+.espacio-donante .metrica { border-radius: 0; box-shadow: none; transform: none; }
+.espacio-donante .metrica::before { display: none; }
+.espacio-donante .metrica_valor { color: #185c42; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.espacio-donante .card_donacion:hover { transform: none; box-shadow: var(--sombra-tarjeta); }
+.categoria-panel, .mision-destacada, .coleccion-panel { margin-top: 1.5rem; }
+.categoria-panel {
+    background: linear-gradient(115deg, #ede8f2, #f7f5f8);
+    border: 1px solid #ddd4e4;
+}
+.categoria-encabezado .simbolo-logro { width: 3.65rem; height: 3.65rem; }
+.categoria-encabezado h2 { color: #382642; font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
+.categoria-encabezado p { margin-top: .2rem; color: #56495c; }
+.niveles-donante {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.35rem 0 0;
+}
+.niveles-donante li { display: flex; gap: .6rem; align-items: center; border-top: 2px solid #cec4d4; padding: .65rem .2rem 0; font-weight: 600; color: #655b69; }
+.niveles-donante .nivel-actual { border-color: var(--tinta-logro); color: #472c55; }
+.nivel-marca { font-size: .9rem; }
+.coleccion-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; border: 1px solid var(--borde-panel); background: var(--color-superficie); }
+.coleccion-panel section + section { border-left: 1px solid var(--borde-panel); padding-left: 2rem; }
+.coleccion-panel h2 { margin-bottom: .6rem; }
+.mision-destacada { background: #eff5ef; border-color: var(--borde-panel); }
+.rotulo-mision { color: #286044; font-size: var(--texto-sm); }
+.avance-mision { display: grid; gap: .7rem; }
+.avance-titulo { font: 650 1.25rem/1.25 var(--fuente-titulos); }
+.mision-destacada .avance-titulo { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-top: .5rem; }
+.avance-cantidad { display: flex; max-width: none; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; font-size: var(--texto-sm); font-variant-numeric: tabular-nums; }
+.avance-pista {
+    position: relative;
+    background: var(--neutro-100);
+    border-radius: 1rem;
+}
+.avance-pista::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #78867c;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.ficha-insignia { margin-top: .75rem; border: 1px solid #dfd5e5; border-radius: .8rem; background: #fcfafd; }
+.ficha-insignia summary { display: flex; align-items: center; gap: .65rem; padding: .9rem; cursor: pointer; border-radius: inherit; transition: background-color 160ms ease; }
+.ficha-insignia summary::-webkit-details-marker { display: none; }
+.ficha-insignia summary::after { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); flex: none; margin-left: auto; }
+.ficha-insignia[open] summary::after { transform: rotate(225deg); }
+.ficha-insignia[open] summary, .ficha-insignia summary:hover { background: #efe8f3; }
+.ficha-insignia small { display: block; color: var(--tinta-logro); }
+.insignia-detalle { padding: .9rem; display: grid; gap: .7rem; }
+.insignia-detalle p { font-size: var(--texto-sm); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .avance-pista progress { transform-origin: left; animation: progreso-donante 480ms cubic-bezier(.2,.7,.3,1) both; }
+    .espacio-donante > :is(.tablero, .coleccion-panel) { animation: entrada-donante 280ms 75ms ease-out both; }
+    @keyframes progreso-donante { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes entrada-donante { from { opacity: .75; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 47.99em) {
+    .coleccion-panel { grid-template-columns: 1fr; gap: 1rem; }
+    .coleccion-panel section + section { border-left: 0; padding-left: 0; border-top: 1px solid var(--borde-panel); padding-top: 1rem; }
+    .dibujo-paquete { display: none; }
+    .niveles-donante { grid-template-columns: 1fr; gap: 0; }
+    .niveles-donante li { border-top-width: 1px; padding: .45rem 0; }
+}
+
+@media (max-width: 24.5em) {
+    .panel:has(.espacio-donante) .sidebar_lista {
+        flex-wrap: wrap;
+    }
+    .panel:has(.espacio-donante) .sidebar_lista > li {
+        flex: 1 0 auto;
+    }
+    .panel:has(.espacio-donante) .sidebar_enlace {
+        min-width: 44px;
+        padding-inline: 1px;
+        font-size: .6875rem;
+    }
+}

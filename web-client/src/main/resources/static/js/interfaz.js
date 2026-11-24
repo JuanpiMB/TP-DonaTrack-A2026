@@ -157,16 +157,25 @@
       const boton = document.createElement('button');
       boton.type = 'button';
       boton.className = 'campo_texto_revelar';
-      boton.textContent = 'Mostrar';
-      boton.setAttribute('aria-label', 'Mostrar contraseña');
-      boton.setAttribute('aria-pressed', 'false');
+      boton.innerHTML = `
+        <svg class="campo_texto_revelar_ojo campo_texto_revelar_abierto" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg class="campo_texto_revelar_ojo campo_texto_revelar_cerrado" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 10s3.6 5 10 5 10-5 10-5"/><path d="M4.6 12.9 3 15M9.2 14.6 8.6 17M14.8 14.6l.6 2.4M19.4 12.9 21 15"/>
+        </svg>`;
+      const actualizar = (visible) => {
+        const texto = visible ? 'Ocultar contraseña' : 'Mostrar contraseña';
+        boton.setAttribute('aria-label', texto);
+        boton.title = texto;
+        boton.setAttribute('aria-pressed', String(visible));
+      };
+      actualizar(false);
       if (campo.id) boton.setAttribute('aria-controls', campo.id);
       boton.addEventListener('click', () => {
-        const oculta = campo.type === 'password';
-        campo.type = oculta ? 'text' : 'password';
-        boton.textContent = oculta ? 'Ocultar' : 'Mostrar';
-        boton.setAttribute('aria-label', oculta ? 'Ocultar contraseña' : 'Mostrar contraseña');
-        boton.setAttribute('aria-pressed', String(oculta));
+        const visible = campo.type === 'password';
+        campo.type = visible ? 'text' : 'password';
+        actualizar(visible);
       });
       campo.classList.add('campo_texto_control_con_revelar');
       envoltorio.append(boton);

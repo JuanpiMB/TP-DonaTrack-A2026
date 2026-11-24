@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.autenticacion.controllers;
 
 import ar.edu.utn.frba.dds.autenticacion.requests.CambioClaveRequest;
+import ar.edu.utn.frba.dds.autenticacion.requests.CambioNombreRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.CuentaDonanteRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.IngresoGoogleRequest;
 import ar.edu.utn.frba.dds.autenticacion.requests.LoginRequest;
@@ -14,6 +15,7 @@ import ar.edu.utn.frba.dds.autenticacion.responses.CuentaCreadaResponse;
 import ar.edu.utn.frba.dds.autenticacion.responses.TokensResponse;
 import ar.edu.utn.frba.dds.autenticacion.services.ClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.LoginService;
+import ar.edu.utn.frba.dds.autenticacion.services.PerfilUsuarioService;
 import ar.edu.utn.frba.dds.autenticacion.services.RecuperacionClaveService;
 import ar.edu.utn.frba.dds.autenticacion.services.RegistroService;
 import ar.edu.utn.frba.dds.autenticacion.utils.VerificadorGoogle;
@@ -39,6 +41,7 @@ public class AuthController {
   private final LoginService loginService;
   private final RegistroService registroService;
   private final ClaveService claveService;
+  private final PerfilUsuarioService perfilUsuarioService;
   private final RecuperacionClaveService recuperacionClaveService;
   private final VerificadorGoogle verificadorGoogle;
 
@@ -99,6 +102,14 @@ public class AuthController {
                                            @Valid @RequestBody CambioClaveRequest request) {
     claveService.cambiar(autenticacion.getName(), request.getClaveActual(),
         request.getClaveNueva());
+    return ResponseEntity.noContent().build();
+  }
+
+  @PatchMapping("/usuario/nombre")
+  @PreAuthorize("hasAnyRole('DONANTE', 'ENTIDAD', 'ADMIN')")
+  public ResponseEntity<Void> cambiarNombre(Authentication autenticacion,
+                                            @Valid @RequestBody CambioNombreRequest request) {
+    perfilUsuarioService.cambiarNombre(autenticacion.getName(), request.getNombre());
     return ResponseEntity.noContent().build();
   }
 

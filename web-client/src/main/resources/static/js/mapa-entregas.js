@@ -15,21 +15,8 @@
 
   const lista = document.querySelector('.donaciones__lista');
   const botones = Array.from(document.querySelectorAll('.entidad__boton'));
-  const marcadores = new Map();
   const ladoALado = window.matchMedia('(min-width: 64em)');
   const sinAnimacion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  const elegir = (idElegido) => {
-    botones.forEach((boton) => {
-      const id = boton.getAttribute('aria-controls');
-      const abierta = id === idElegido;
-      boton.setAttribute('aria-expanded', String(abierta));
-      document.getElementById(id).hidden = !abierta;
-      const marcador = marcadores.get(id);
-      marcador.getElement().classList.toggle('mapa-marcador-area--activo', abierta);
-      marcador.setZIndexOffset(abierta ? 1000 : 0);
-    });
-  };
 
   const mostrar = (boton) => {
     const entidad = boton.closest('.entidad');
@@ -42,7 +29,6 @@
   };
 
   botones.forEach((boton) => {
-    const id = boton.getAttribute('aria-controls');
     const nombre = boton.querySelector('.entidad__nombre').textContent.trim();
     const posicion = [parseFloat(boton.dataset.latitud), parseFloat(boton.dataset.longitud)];
     const marcador = L.marker(posicion, {
@@ -54,11 +40,11 @@
     }).addTo(mapa);
     marcador.getElement().setAttribute('aria-label', nombre);
     marcador.bindTooltip(nombre, {direction: 'top', offset: [0, -14]});
-    marcadores.set(id, marcador);
+    const detalle = boton.closest('details');
 
     const abrirDesdeElMapa = () => {
-      elegir(id);
-      mostrar(boton);
+      if (detalle.open) mostrar(boton);
+      else detalle.open = true;
     };
     marcador.on('click', abrirDesdeElMapa);
     marcador.on('keydown', (evento) => {
@@ -69,13 +55,10 @@
       }
     });
 
-    boton.addEventListener('click', () => {
-      if (boton.getAttribute('aria-expanded') === 'true') {
-        elegir(null);
-        return;
-      }
-      elegir(id);
-      mostrar(boton);
+    detalle.addEventListener('toggle', () => {
+      marcador.getElement().classList.toggle('mapa-marcador-area--activo', detalle.open);
+      marcador.setZIndexOffset(detalle.open ? 1000 : 0);
+      if (detalle.open) mostrar(boton);
     });
   });
 })();

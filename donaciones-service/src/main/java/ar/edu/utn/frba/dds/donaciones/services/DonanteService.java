@@ -8,9 +8,17 @@ import ar.edu.utn.frba.dds.donaciones.events.DonanteRegistradoEvent;
 import ar.edu.utn.frba.dds.donaciones.repositories.DonanteRepository;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
+
+import ar.edu.utn.frba.dds.donaciones.domain.enums.TipoDonante;
+import ar.edu.utn.frba.dds.donaciones.exceptions.SolicitudInvalidaException;
+import ar.edu.utn.frba.dds.donaciones.requests.DonantePerfilRequest;
 
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteHumanoRequest;
 import ar.edu.utn.frba.dds.donaciones.requests.DonanteJuridicoRequest;
@@ -102,13 +110,64 @@ public class DonanteService {
     return donante;
   }
 
-  /*public Donante modificarDonante(DonanteRequest request, UUID id){
-    this.validarDonanteBody(request);
-    this.validarId(id);
+  @Transactional
+  public Donante actualizarPerfil(UUID id, DonantePerfilRequest request) {
     Donante donante = obtenerDonantePorId(id);
-    Donante donanteNuevo = request.toEntity();
-    return donanteRepository.(donante, donanteNuevo);
-  }*/
+    Map<String, String> errores = new LinkedHashMap<>();
+
+    if (donante.getTipo() == TipoDonante.HUMANO) {
+      obligatorio(errores, "nombre", request.nombre(), "Ingresá tu nombre completo.");
+      if (request.fechaDeNacimiento() != null
+          && request.fechaDeNacimiento().isAfter(LocalDate.now().minusYears(18))) {
+        errores.put("fechaDeNacimiento", "Tenés que ser mayor de 18 años.");
+      }
+    } else {
+      obligatorio(errores, "razonSocial", request.razonSocial(), "Ingresá la razón social.");
+      if (request.tipoOrganizacion() == null) {
+        errores.put("tipoOrganizacion", "Elegí el tipo de organización.");
+      }
+      obligatorio(errores, "rubro", request.rubro(), "Ingresá el rubro.");
+    }
+
+    TipoContacto medio = request.medioPredeterminado() != null
+        ? request.medioPredeterminado() : TipoContacto.EMAIL;
+    if (medio == TipoContacto.SMS && vacio(request.telefono())) {
+      errores.put("telefono", "Cargá un teléfono para recibir avisos por SMS.");
+    }
+    if (medio == TipoContacto.WHATSAPP && vacio(request.whatsapp())) {
+      errores.put("whatsapp", "Cargá un WhatsApp para recibir avisos por ese medio.");
+    }
+    if (!errores.isEmpty()) {
+      throw new SolicitudInvalidaException(errores);
+    }
+
+    if (donante.getTipo() == TipoDonante.HUMANO) {
+      Date nacimiento = request.fechaDeNacimiento() == null ? null
+          : Date.from(request.fechaDeNacimiento().atStartOfDay(ZoneId.systemDefault()).toInstant());
+      donante.actualizarDatosPersonales(request.nombre().trim(), limpio(request.genero()),
+          nacimiento, limpio(request.direccion()));
+    } else {
+      donante.actualizarDatosDeOrganizacion(request.razonSocial().trim(),
+          request.tipoOrganizacion(), request.rubro().trim());
+    }
+    donante.actualizarContactos(request.telefono(), request.whatsapp(), medio);
+    return donanteRepository.save(donante);
+  }
+
+  private static void obligatorio(Map<String, String> errores, String campo, String valor,
+                                  String mensaje) {
+    if (vacio(valor)) {
+      errores.put(campo, mensaje);
+    }
+  }
+
+  private static boolean vacio(String valor) {
+    return valor == null || valor.isBlank();
+  }
+
+  private static String limpio(String valor) {
+    return vacio(valor) ? null : valor.trim();
+  }
 
   public Donante obtenerDonantePorId(UUID id) {
     validarId(id);

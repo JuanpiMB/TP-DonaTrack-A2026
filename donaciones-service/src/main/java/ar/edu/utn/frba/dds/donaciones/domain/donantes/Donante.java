@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.domain.donantes;
 
+import ar.edu.utn.frba.dds.common.enums.TipoContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.Contacto;
 import ar.edu.utn.frba.dds.donaciones.domain.contactos.PerfilDeContacto;
 import ar.edu.utn.frba.dds.donaciones.domain.enums.Organizacion;
@@ -135,6 +136,30 @@ public class Donante {
 
     public void marcarInactividadNotificada(LocalDate hoy) {
         this.inactividadNotificadaEl = hoy;
+    }
+
+    public void actualizarDatosPersonales(String nombre, String genero, Date fechaDeNacimiento,
+                                          String direccion) {
+        this.nombre = nombre;
+        this.genero = genero;
+        this.fechaDeNacimiento = fechaDeNacimiento;
+        this.direccion = direccion;
+    }
+
+    public void actualizarDatosDeOrganizacion(String razonSocial, Organizacion tipoOrganizacion,
+                                              String rubro) {
+        this.razonSocial = razonSocial;
+        this.tipoOrganizacion = tipoOrganizacion;
+        this.rubro = rubro;
+    }
+
+    public void actualizarContactos(String telefono, String whatsapp, TipoContacto predeterminado) {
+        if (perfilDeContacto == null) {
+            perfilDeContacto = new PerfilDeContacto();
+        }
+        perfilDeContacto.reemplazarContacto(TipoContacto.SMS, telefono);
+        perfilDeContacto.reemplazarContacto(TipoContacto.WHATSAPP, whatsapp);
+        perfilDeContacto.elegirPredeterminado(predeterminado);
     }
 
     public void agregarContacto(Contacto contacto){

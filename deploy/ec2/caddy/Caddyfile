@@ -1,0 +1,16 @@
+{$DONATRACK_HOST} {
+	@callback_planificador {
+		method POST
+		path /logistica/rutas/callback
+	}
+	handle @callback_planificador {
+		reverse_proxy logistica-service:8080
+	}
+	handle {
+		reverse_proxy web-client:8086
+	}
+}
+
+http:// {
+	redir https://{$DONATRACK_HOST}{uri} 308
+}

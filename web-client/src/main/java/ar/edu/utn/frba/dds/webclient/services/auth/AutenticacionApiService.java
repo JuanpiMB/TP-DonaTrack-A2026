@@ -85,6 +85,11 @@ public class AutenticacionApiService {
         Map.of("idCamion", idCamion, "nombre", nombre, "correo", correo), CuentaCreadaDTO.class);
   }
 
+  public void cambiarNombre(String nombre) {
+    webApiCallerService.patch(autenticacionServiceUrl + "/auth/usuario/nombre",
+        Map.of("nombre", nombre), Void.class);
+  }
+
   public void cambiarClave(String claveActual, String claveNueva) {
     webApiCallerService.patch(autenticacionServiceUrl + "/auth/usuario/clave",
         Map.of("claveActual", claveActual, "claveNueva", claveNueva), Void.class);

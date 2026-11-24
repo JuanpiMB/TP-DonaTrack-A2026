@@ -5,12 +5,7 @@
 
 <a class="publico_salto" href="#contenido">Ir al contenido</a>
 
-<header class="publico_barra">
-  <a class="publico_marca" th:href="@{/}">
-    <img class="publico_marca_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
-    <span class="publico_marca_nombre">DonaTrack</span>
-  </a>
-</header>
+<header th:replace="~{fragments/comun :: barra_publica('error')}"></header>
 
 <main class="publico_contenido error_contenido" id="contenido">
   <th:block th:replace="${contenido}"></th:block>

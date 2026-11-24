@@ -12,62 +12,115 @@
 
     <div class="perfil_principal">
 
-      <div class="banner banner_error" role="alert" th:if="${mensaje != null}">
-        <div class="banner_contenido">
-          <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus datos</p>
-        </div>
-      </div>
+      <form class="perfil_form" method="post" th:action="@{/donante/perfil}" novalidate
+            th:if="${perfil != null}" th:object="${perfil}"
+            th:with="e=${erroresPerfil}, humano=${session.tipoDonante == 'HUMANO'}">
 
-      <div class="perfil_form">
         <section class="perfil_bloque" aria-labelledby="titulo_datos">
-          <h2 class="perfil_bloque_titulo" id="titulo_datos">Datos personales</h2>
+          <h2 class="perfil_bloque_titulo" id="titulo_datos"
+              th:text="${humano} ? 'Datos personales' : 'Datos de la organización'">Datos personales</h2>
 
-          <div class="perfil_grilla" th:if="${session.tipoDonante == 'JURIDICO'}">
+          <div class="perfil_grilla" th:if="${!humano}">
 
             <div class="campo_texto perfil_grilla_completa">
-              <label class="campo_texto_etiqueta" for="perfil_razon">Razón social</label>
-              <input class="campo_texto_control" type="text" id="perfil_razon"
-                     th:value="${donante?.razonSocial} ?: ${session.nombre}" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_razon">
+                Razón social <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_razon" th:field="*{razonSocial}"
+                     maxlength="150" required aria-required="true" autocomplete="organization"
+                     th:aria-invalid="${e['razonSocial'] != null} ? 'true'"
+                     th:aria-describedby="${e['razonSocial'] != null} ? 'perfil_razon_error'">
+              <p class="mensaje_error" id="perfil_razon_error" th:if="${e['razonSocial'] != null}"
+                 th:text="${e['razonSocial']}">Ingresá la razón social.</p>
+            </div>
+
+            <div class="campo_select">
+              <label class="campo_select_etiqueta" for="perfil_organizacion">
+                Tipo de organización <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <select class="campo_select_control" id="perfil_organizacion" th:field="*{tipoOrganizacion}"
+                      required aria-required="true"
+                      th:aria-invalid="${e['tipoOrganizacion'] != null} ? 'true'"
+                      th:aria-describedby="${e['tipoOrganizacion'] != null} ? 'perfil_organizacion_error'">
+                <option value="">Elegí una opción</option>
+                <option value="GUBERNAMENTAL">Gubernamental</option>
+                <option value="ONG">ONG</option>
+                <option value="EMPRESA">Empresa</option>
+                <option value="INSTITUCION">Institución</option>
+              </select>
+              <p class="mensaje_error" id="perfil_organizacion_error" th:if="${e['tipoOrganizacion'] != null}"
+                 th:text="${e['tipoOrganizacion']}">Elegí el tipo de organización.</p>
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_organizacion">Tipo de organización</label>
-              <input class="campo_texto_control" type="text" id="perfil_organizacion"
-                     th:value="${donante?.tipoOrganizacion} ?: '—'" readonly>
-            </div>
-
-            <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_rubro">Rubro</label>
-              <input class="campo_texto_control" type="text" id="perfil_rubro"
-                     th:value="${donante?.rubro} ?: '—'" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_rubro">
+                Rubro <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_rubro" th:field="*{rubro}"
+                     maxlength="150" required aria-required="true"
+                     th:aria-invalid="${e['rubro'] != null} ? 'true'"
+                     th:aria-describedby="${e['rubro'] != null} ? 'perfil_rubro_error'">
+              <p class="mensaje_error" id="perfil_rubro_error" th:if="${e['rubro'] != null}"
+                 th:text="${e['rubro']}">Ingresá el rubro.</p>
             </div>
 
           </div>
 
-          <div class="perfil_grilla" th:if="${session.tipoDonante == 'HUMANO'}">
+          <div class="perfil_grilla" th:if="${humano}">
 
             <div class="campo_texto perfil_grilla_completa">
-              <label class="campo_texto_etiqueta" for="perfil_nombre">Nombre completo</label>
-              <input class="campo_texto_control" type="text" id="perfil_nombre"
-                     th:value="${donante?.nombre} ?: ${session.nombre}" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_nombre">
+                Nombre completo <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_nombre" th:field="*{nombre}"
+                     maxlength="150" required aria-required="true" autocomplete="name"
+                     th:aria-invalid="${e['nombre'] != null} ? 'true'"
+                     th:aria-describedby="${e['nombre'] != null} ? 'perfil_nombre_error'">
+              <p class="mensaje_error" id="perfil_nombre_error" th:if="${e['nombre'] != null}"
+                 th:text="${e['nombre']}">Ingresá tu nombre completo.</p>
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_edad">Edad</label>
-              <input class="campo_texto_control campo_texto_documento" type="text"
-                     id="perfil_edad" th:value="${edad} ?: '—'" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_nacimiento">
+                Fecha de nacimiento <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="date" id="perfil_nacimiento"
+                     th:field="*{fechaDeNacimiento}" autocomplete="bday"
+                     th:attr="max=${#temporals.format(#temporals.createToday().minusYears(18), 'yyyy-MM-dd')}"
+                     th:aria-invalid="${e['fechaDeNacimiento'] != null} ? 'true'"
+                     th:aria-describedby="${e['fechaDeNacimiento'] != null} ? 'perfil_nacimiento_error'">
+              <p class="mensaje_error" id="perfil_nacimiento_error" th:if="${e['fechaDeNacimiento'] != null}"
+                 th:text="${e['fechaDeNacimiento']}">Tenés que ser mayor de 18 años.</p>
             </div>
 
-            <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_genero">Género</label>
-              <input class="campo_texto_control" type="text" id="perfil_genero"
-                     th:value="${donante?.genero} ?: '—'" readonly>
+            <div class="campo_select">
+              <label class="campo_select_etiqueta" for="perfil_genero">
+                Género <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <select class="campo_select_control" id="perfil_genero" th:field="*{genero}"
+                      th:aria-invalid="${e['genero'] != null} ? 'true'"
+                      th:aria-describedby="${e['genero'] != null} ? 'perfil_genero_error'">
+                <option value="">Elegí una opción</option>
+                <option value="femenino">Femenino</option>
+                <option value="masculino">Masculino</option>
+                <option value="no-binario">No binario</option>
+                <option value="otro">Otro</option>
+                <option value="sin-especificar">Prefiero no especificar</option>
+              </select>
+              <p class="mensaje_error" id="perfil_genero_error" th:if="${e['genero'] != null}"
+                 th:text="${e['genero']}">Elegí una opción de la lista.</p>
             </div>
 
             <div class="campo_texto perfil_grilla_completa">
-              <label class="campo_texto_etiqueta" for="perfil_direccion">Dirección</label>
-              <input class="campo_texto_control" type="text" id="perfil_direccion"
-                     th:value="${donante?.direccion} ?: '—'" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_direccion">
+                Dirección <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <input class="campo_texto_control" type="text" id="perfil_direccion" th:field="*{direccion}"
+                     maxlength="150" autocomplete="street-address"
+                     th:aria-invalid="${e['direccion'] != null} ? 'true'"
+                     th:aria-describedby="${e['direccion'] != null} ? 'perfil_direccion_error'">
+              <p class="mensaje_error" id="perfil_direccion_error" th:if="${e['direccion'] != null}"
+                 th:text="${e['direccion']}">Revisá la dirección.</p>
             </div>
 
           </div>
@@ -80,23 +133,34 @@
             <div class="campo_texto perfil_grilla_completa">
               <label class="campo_texto_etiqueta" for="perfil_correo">Correo electrónico</label>
               <input class="campo_texto_control" type="email" id="perfil_correo"
-                     th:value="${correo} ?: ${session.correo}" readonly
-                     aria-describedby="ayuda_correo">
+                     th:value="${session.correo}" readonly aria-describedby="ayuda_correo">
               <p class="campo_texto_ayuda" id="ayuda_correo">
-                Es el correo con el que entrás a DonaTrack.
+                Es el correo con el que entrás a DonaTrack, por eso no se puede cambiar desde acá.
               </p>
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_telefono">Teléfono</label>
-              <input class="campo_texto_control campo_texto_documento" type="tel"
-                     id="perfil_telefono" th:value="${telefono} ?: 'No cargado'" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_telefono">
+                Teléfono <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="tel" id="perfil_telefono"
+                     th:field="*{telefono}" autocomplete="tel" placeholder="+54 11 5555-5555"
+                     th:aria-invalid="${e['telefono'] != null} ? 'true'"
+                     th:aria-describedby="${e['telefono'] != null} ? 'perfil_telefono_error'">
+              <p class="mensaje_error" id="perfil_telefono_error" th:if="${e['telefono'] != null}"
+                 th:text="${e['telefono']}">Revisá el teléfono.</p>
             </div>
 
             <div class="campo_texto">
-              <label class="campo_texto_etiqueta" for="perfil_whatsapp">WhatsApp</label>
-              <input class="campo_texto_control campo_texto_documento" type="tel"
-                     id="perfil_whatsapp" th:value="${whatsapp} ?: 'No cargado'" readonly>
+              <label class="campo_texto_etiqueta" for="perfil_whatsapp">
+                WhatsApp <span class="campo_texto_opcional">(opcional)</span>
+              </label>
+              <input class="campo_texto_control campo_texto_documento" type="tel" id="perfil_whatsapp"
+                     th:field="*{whatsapp}" placeholder="+54 9 11 5555-5555"
+                     th:aria-invalid="${e['whatsapp'] != null} ? 'true'"
+                     th:aria-describedby="${e['whatsapp'] != null} ? 'perfil_whatsapp_error'">
+              <p class="mensaje_error" id="perfil_whatsapp_error" th:if="${e['whatsapp'] != null}"
+                 th:text="${e['whatsapp']}">Revisá el WhatsApp.</p>
             </div>
           </div>
 
@@ -104,31 +168,31 @@
             <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
             <label class="campo_opcion" for="perfil_medio_correo">
               <input class="campo_opcion_control" type="radio" id="perfil_medio_correo"
-                     name="perfil_medio" value="EMAIL" disabled
-                     th:checked="${medioPredeterminado == 'EMAIL'}">
+                     th:field="*{medioPredeterminado}" value="EMAIL">
               <span class="campo_opcion_texto">Correo electrónico</span>
             </label>
             <label class="campo_opcion" for="perfil_medio_sms">
               <input class="campo_opcion_control" type="radio" id="perfil_medio_sms"
-                     name="perfil_medio" value="SMS" disabled
-                     th:checked="${medioPredeterminado == 'SMS'}">
+                     th:field="*{medioPredeterminado}" value="SMS">
               <span class="campo_opcion_texto">SMS</span>
             </label>
             <label class="campo_opcion" for="perfil_medio_whatsapp">
               <input class="campo_opcion_control" type="radio" id="perfil_medio_whatsapp"
-                     name="perfil_medio" value="WHATSAPP" disabled
-                     th:checked="${medioPredeterminado == 'WHATSAPP'}">
+                     th:field="*{medioPredeterminado}" value="WHATSAPP">
               <span class="campo_opcion_texto">WhatsApp</span>
             </label>
           </fieldset>
 
           <p class="perfil_nota">
-            Por este medio te llegan los avisos de cada donación.
+            Por este medio te llegan los avisos de cada donación. Para SMS o WhatsApp, cargá el número arriba.
           </p>
 
+          <div class="perfil_acciones">
+            <button class="boton boton_primario" type="submit">Guardar cambios</button>
+          </div>
         </section>
 
-      </div>
+      </form>
 
       <div class="perfil_form" th:if="${session.proveedor == 'GOOGLE'}">
         <section class="perfil_bloque" aria-labelledby="titulo_clave_google">

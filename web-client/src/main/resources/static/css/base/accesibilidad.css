@@ -13,7 +13,7 @@
 }
 
 :target {
-    scroll-margin-top: calc(4rem + var(--espaciado-lg));
+    scroll-margin-top: calc(6rem + var(--espaciado-lg));
 }
 
 [aria-busy="true"] {

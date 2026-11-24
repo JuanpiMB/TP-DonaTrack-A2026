@@ -44,69 +44,59 @@
             </div>
 
 
-            <div class="entidad_perfil_form">
+            <form class="entidad_perfil_form" method="post" th:action="@{/entidad/perfil}" novalidate
+                  th:if="${entidad != null}"
+                  th:with="e=${erroresPerfil},
+                           razon=${perfilEnviado != null ? perfilEnviado['razonSocial'] : entidad.razonSocial},
+                           direccion=${perfilEnviado != null ? perfilEnviado['direccion'] : entidad.direccion}">
 
+                <section class="entidad_perfil_bloque" aria-labelledby="titulo_organizacion">
 
-                <section
-                        class="entidad_perfil_bloque"
-                        aria-labelledby="titulo_organizacion"
-                >
-
-                    <h2
-                            class="entidad_perfil_bloque_titulo"
-                            id="titulo_organizacion"
-                    >
+                    <h2 class="entidad_perfil_bloque_titulo" id="titulo_organizacion">
                         Datos de la organización
                     </h2>
 
-
                     <div class="entidad_perfil_grilla">
 
-
                         <div class="campo_texto entidad_perfil_grilla_completa">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_razon_social"
-                            >
-                                Razón social
+                            <label class="campo_texto_etiqueta" for="perfil_razon_social">
+                                Razón social <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                             </label>
-
-                            <input
-                                    class="campo_texto_control"
-                                    type="text"
-                                    id="perfil_razon_social"
-                                    th:value="${entidad?.razonSocial} ?: '—'"
-                                    readonly
-                            >
-
+                            <input class="campo_texto_control" type="text" id="perfil_razon_social"
+                                   name="razonSocial" th:value="${razon}" maxlength="150"
+                                   required aria-required="true" autocomplete="organization"
+                                   th:aria-invalid="${e['razonSocial'] != null} ? 'true'"
+                                   th:aria-describedby="${e['razonSocial'] != null} ? 'perfil_razon_social_error'">
+                            <p class="mensaje_error" id="perfil_razon_social_error"
+                               th:if="${e['razonSocial'] != null}" th:text="${e['razonSocial']}">Ingresá la razón social.</p>
                         </div>
 
-
                         <div class="campo_texto entidad_perfil_grilla_completa">
-
-                            <label
-                                    class="campo_texto_etiqueta"
-                                    for="perfil_direccion"
-                            >
-                                Dirección completa
+                            <label class="campo_texto_etiqueta" for="perfil_direccion">
+                                Dirección completa <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                             </label>
-
-                            <input
-                                    class="campo_texto_control"
-                                    type="text"
-                                    id="perfil_direccion"
-                                    th:value="${entidad?.direccion} ?: '—'"
-                                    readonly
-                            >
-
+                            <input class="campo_texto_control" type="text" id="perfil_direccion"
+                                   name="direccion" th:value="${direccion}" maxlength="150"
+                                   required aria-required="true" autocomplete="street-address"
+                                   aria-describedby="ayuda_direccion"
+                                   th:aria-invalid="${e['direccion'] != null} ? 'true'"
+                                   th:attrappend="aria-describedby=${e['direccion'] != null} ? ' perfil_direccion_error'">
+                            <p class="campo_texto_ayuda" id="ayuda_direccion">
+                                Calle, número y localidad. La usamos para ubicarte en el mapa y planificar las entregas.
+                            </p>
+                            <p class="mensaje_error" id="perfil_direccion_error"
+                               th:if="${e['direccion'] != null}" th:text="${e['direccion']}">Ingresá la dirección.</p>
                         </div>
 
                     </div>
 
+                    <div class="entidad_perfil_acciones">
+                        <button class="boton boton_primario" type="submit">Guardar cambios</button>
+                    </div>
+
                 </section>
 
-            </div>
+            </form>
 
 
             <div

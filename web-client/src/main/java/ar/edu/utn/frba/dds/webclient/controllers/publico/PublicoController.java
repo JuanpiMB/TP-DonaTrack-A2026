@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.webclient.controllers.publico;
 
 import ar.edu.utn.frba.dds.webclient.dto.EntregaRecibidaDTO;
 import ar.edu.utn.frba.dds.webclient.exceptions.ServicioException;
+import ar.edu.utn.frba.dds.webclient.services.CatalogoService;
 import ar.edu.utn.frba.dds.webclient.services.EntregasPublicasApiService;
 import ar.edu.utn.frba.dds.webclient.services.GaleriaService;
 import ar.edu.utn.frba.dds.webclient.services.ImpactoService;
@@ -21,6 +22,7 @@ public class PublicoController {
   private final MapaEntregasService mapaEntregasService;
   private final ImpactoService impactoService;
   private final GaleriaService galeriaService;
+  private final CatalogoService catalogoService;
 
   @GetMapping("/")
   public String landing(Model model) {
@@ -42,6 +44,12 @@ public class PublicoController {
                         @RequestParam(required = false) String entidad, Model model) {
     model.addAttribute("galeria", galeriaService.armar(periodo, entidad));
     return "publico/galeria";
+  }
+
+  @GetMapping("/catalogo")
+  public String catalogo(Model model) {
+    model.addAttribute("catalogo", catalogoService.armar());
+    return "publico/catalogo";
   }
 
   @GetMapping("/ayuda")

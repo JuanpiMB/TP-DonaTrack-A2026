@@ -11,97 +11,39 @@
 
         <div class="perfil_principal">
 
-            <div class="banner banner_exito revelable" id="datos-guardados" role="status">
-                <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="m8 12.5 2.5 2.5 5-5"/>
-                </svg>
-                <div class="banner_contenido">
-                    <p class="banner_titulo">Datos guardados</p>
-                    <p class="banner_texto">
-                        Tus cambios ya están activos. El correo es el que usás para entrar,
-                        así que revisá que esté bien antes de cerrar la sesión.
-                    </p>
-                </div>
-            </div>
-
-            <form class="perfil_form" method="get" action="#datos-guardados">
+            <form class="perfil_form" method="post" th:action="@{/admin/perfil}" novalidate
+                  th:with="e=${erroresPerfil}, nombre=${nombreEnviado != null ? nombreEnviado : session.nombre}">
 
                 <section class="perfil_bloque" aria-labelledby="titulo_datos">
-                    <h2 class="perfil_bloque_titulo" id="titulo_datos">Datos personales</h2>
+                    <h2 class="perfil_bloque_titulo" id="titulo_datos">Tus datos</h2>
 
                     <div class="perfil_grilla">
-                        <div class="campo_texto">
+                        <div class="campo_texto perfil_grilla_completa">
                             <label class="campo_texto_etiqueta" for="perfil_nombre">
                                 Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
                             </label>
                             <input class="campo_texto_control" type="text" id="perfil_nombre"
-                                   name="perfil_nombre" autocomplete="given-name" value="Fernando"
-                                   required aria-required="true">
+                                   name="nombre" th:value="${nombre}" maxlength="150" autocomplete="name"
+                                   required aria-required="true" aria-describedby="ayuda_nombre"
+                                   th:aria-invalid="${e['nombre'] != null} ? 'true'"
+                                   th:attrappend="aria-describedby=${e['nombre'] != null} ? ' perfil_nombre_error'">
+                            <p class="campo_texto_ayuda" id="ayuda_nombre">Es el nombre que se ve arriba, en la barra.</p>
+                            <p class="mensaje_error" id="perfil_nombre_error" th:if="${e['nombre'] != null}"
+                               th:text="${e['nombre']}">Ingresá tu nombre.</p>
                         </div>
 
-                        <div class="campo_texto">
-                            <label class="campo_texto_etiqueta" for="perfil_apellido">
-                                Apellido <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                            </label>
-                            <input class="campo_texto_control" type="text" id="perfil_apellido"
-                                   name="perfil_apellido" autocomplete="family-name" value="Ledesma"
-                                   required aria-required="true">
-                        </div>
-
-                        <div class="campo_texto">
-                            <label class="campo_texto_etiqueta" for="perfil_documento">
-                                Número de documento
-                            </label>
-                            <input class="campo_texto_control campo_texto_documento" type="text"
-                                   id="perfil_documento" name="perfil_documento" value="30154877"
-                                   readonly>
-                        </div>
-
-                        <div class="campo_texto">
-                            <label class="campo_texto_etiqueta" for="perfil_legajo">
-                                Legajo interno
-                            </label>
-                            <input class="campo_texto_control campo_texto_documento" type="text"
-                                   id="perfil_legajo" name="perfil_legajo" value="ADM-0042"
-                                   readonly>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="perfil_bloque" aria-labelledby="titulo_contacto">
-                    <h2 class="perfil_bloque_titulo" id="titulo_contacto">Medios de contacto</h2>
-
-                    <div class="perfil_grilla">
                         <div class="campo_texto perfil_grilla_completa">
-                            <label class="campo_texto_etiqueta" for="perfil_correo">
-                                Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                            </label>
+                            <label class="campo_texto_etiqueta" for="perfil_correo">Correo electrónico</label>
                             <input class="campo_texto_control" type="email" id="perfil_correo"
-                                   name="perfil_correo" autocomplete="email"
-                                   value="fernando.ledesma@donatrack.org" required aria-required="true">
-                        </div>
-
-                        <div class="campo_texto">
-                            <label class="campo_texto_etiqueta" for="perfil_telefono">
-                                Teléfono <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
-                            </label>
-                            <input class="campo_texto_control campo_texto_documento" type="tel"
-                                   id="perfil_telefono" name="perfil_telefono" autocomplete="tel"
-                                   value="+54 11 4788-3390" required aria-required="true">
-                        </div>
-
-                        <div class="campo_texto">
-                            <label class="campo_texto_etiqueta" for="perfil_interno">
-                                Interno del depósito <span class="campo_texto_opcional">(opcional)</span>
-                            </label>
-                            <input class="campo_texto_control campo_texto_documento" type="text"
-                                   id="perfil_interno" name="perfil_interno" value="214">
+                                   th:value="${session.correo}" readonly aria-describedby="ayuda_correo">
+                            <p class="campo_texto_ayuda" id="ayuda_correo">
+                                Es el correo con el que entrás, por eso no se puede cambiar desde acá.
+                            </p>
                         </div>
                     </div>
 
                     <div class="perfil_acciones">
-                        <a class="boton boton_primario" href="perfil.html#datos-guardados">Guardar cambios</a>
+                        <button class="boton boton_primario" type="submit">Guardar cambios</button>
                     </div>
                 </section>
 
@@ -175,38 +117,11 @@
                         <dd class="ficha_datos_valor">Persona administradora</dd>
                     </div>
                     <div>
-                        <dt class="ficha_datos_rotulo">Depósito asignado</dt>
-                        <dd class="ficha_datos_valor">Depósito Central, Avellaneda</dd>
-                    </div>
-                    <div>
-                        <dt class="ficha_datos_rotulo">En la plataforma desde</dt>
-                        <dd class="ficha_datos_valor"><time datetime="2025-11">Noviembre de 2025</time></dd>
-                    </div>
-                    <div>
-                        <dt class="ficha_datos_rotulo">Último ingreso</dt>
-                        <dd class="ficha_datos_valor"><time datetime="2026-08-31">31/08/2026</time></dd>
+                        <dt class="ficha_datos_rotulo">Correo</dt>
+                        <dd class="ficha_datos_valor" th:text="${session.correo}">admin@donatrack.com</dd>
                     </div>
                 </dl>
 
-            </section>
-
-            <section class="perfil_bloque" aria-labelledby="titulo_actividad">
-                <h2 class="perfil_bloque_titulo" id="titulo_actividad">Tu actividad del mes</h2>
-
-                <dl class="ficha_datos">
-                    <div>
-                        <dt class="ficha_datos_rotulo">Donaciones registradas</dt>
-                        <dd class="ficha_datos_valor">24</dd>
-                    </div>
-                    <div>
-                        <dt class="ficha_datos_rotulo">Donantes dados de alta</dt>
-                        <dd class="ficha_datos_valor">9</dd>
-                    </div>
-                    <div>
-                        <dt class="ficha_datos_rotulo">Asignaciones resueltas</dt>
-                        <dd class="ficha_datos_valor">17</dd>
-                    </div>
-                </dl>
             </section>
 
         </div>

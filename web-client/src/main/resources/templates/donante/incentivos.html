@@ -3,45 +3,30 @@
       th:replace="~{layout/panel :: layout(titulo='Misiones e insignias · DonaTrack', rol='donante', activo='incentivos', contenido=~{::contenido})}">
 <body>
 
-<th:block th:fragment="contenido">
-
+<div th:fragment="contenido" class="espacio-donante incentivos-donante">
   <h1 class="panel_titulo">Misiones e insignias</h1>
+  <p class="panel_bajada">Consultá tus objetivos, tus logros y qué insignias se muestran en tu perfil.</p>
 
-  <div class="banner" role="alert" th:if="${mensaje != null}"
-       th:classappend="${tipoMensaje == 'error'} ? 'banner_error' : 'banner_exito'">
-    <div class="banner_contenido">
-      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar tus incentivos</p>
-    </div>
-  </div>
-
-  <!-- ===== MISIÓN EN CURSO ===== -->
-  <section class="incentivos_mision" aria-labelledby="titulo_mision" th:if="${misionActiva != null}">
-    <p class="incentivos_mision_rotulo">Misión en curso</p>
-    <h2 class="incentivos_mision_titulo" id="titulo_mision"
-        th:text="${misionActiva.titulo}">Misión</h2>
-    <p class="incentivos_mision_texto" th:text="${misionActiva.descripcion}">Descripción</p>
-
-    <div class="barra_progreso incentivos_mision_barra">
-      <div class="barra_progreso_encabezado">
-        <span class="barra_progreso_rotulo">Progreso</span>
-        <span class="barra_progreso_valor"
-              th:text="|${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|">0 de 0</span>
-      </div>
-      <progress class="barra_progreso_control"
-                th:value="${misionActiva.objetivosActuales}"
-                th:max="${misionActiva.objetivoMision}"
-                th:aria-label="|${misionActiva.titulo}: ${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|"></progress>
-    </div>
-
-    <p class="incentivos_mision_falta" th:unless="${misionActiva.completada}"
-       th:text="|Te faltan ${misionActiva.restante} para completarla.|">Te faltan…</p>
-    <p class="incentivos_mision_falta" th:if="${misionActiva.completada}">
-      ¡Ya la completaste!
-    </p>
+  <section class="panel-logros mision-destacada" aria-labelledby="titulo_mision" th:if="${misionActiva != null}">
+    <h2 class="rotulo-mision" id="titulo_mision" th:text="${misionActiva.completada ? 'Misión completada' : 'Misión en curso'}"></h2>
+    <div th:replace="~{fragments/progreso-donante :: mision(${misionActiva})}"></div>
   </section>
 
-  <section class="incentivos_mision" th:if="${misionActiva == null and mensaje == null}">
-    <p class="incentivos_mision_texto">No tenés ninguna misión en curso.</p>
+  <section class="categoria-panel" aria-labelledby="titulo_categoria">
+    <div class="categoria-encabezado">
+      <svg th:replace="~{fragments/progreso-donante :: medalla}"></svg>
+      <div><h2 id="titulo_categoria">Categorías de donante</h2>
+        <p th:if="${categoriaDonante != null}">Tu categoría actual es <strong th:text="${categoriaDonante}"></strong>.</p>
+      </div>
+    </div>
+    <ol class="niveles-donante">
+      <li th:each="nombre : ${#strings.arraySplit('Colaborador,Sostenedor,Transformador', ',')}"
+          th:classappend="${nombre == categoriaDonante} ? 'nivel-actual'"
+          th:attr="aria-current=${nombre == categoriaDonante ? 'step' : null}">
+        <span class="nivel-marca" aria-hidden="true" th:text="${nombre == categoriaDonante ? '●' : '○'}"></span>
+        <span th:text="${nombre}"></span>
+      </li>
+    </ol>
   </section>
 
   <!-- ===== TU RESUMEN ===== -->
@@ -62,7 +47,7 @@
         <p class="metrica_rotulo">Entidades ayudadas</p>
       </li>
       <li class="metrica">
-        <p class="metrica_valor" th:text="|${metricas.posicionRanking}.º|">0.º</p>
+        <p class="metrica_valor" th:text="${metricas.posicionRanking != null and metricas.posicionRanking > 0 ? metricas.posicionRanking + '.º' : 'Sin puesto'}">0.º</p>
         <p class="metrica_rotulo">Puesto en el ranking</p>
       </li>
     </ul>
@@ -86,109 +71,41 @@
     </ul>
   </section>
 
-  <div class="tablero">
-    <div class="tablero_principal">
-
-      <!-- ===== CAMINO DE MISIONES ===== -->
-      <section aria-labelledby="titulo_camino">
-        <div class="tablero_seccion_encabezado">
-          <h2 class="tablero_seccion_titulo" id="titulo_camino">Camino de misiones</h2>
-        </div>
-
-        <ol class="linea_tiempo">
-          <li class="linea_tiempo_item linea_tiempo_item_cumplido"
-              th:each="mision : ${misionesCompletadas}">
-            <span class="linea_tiempo_marca">
-              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m6 12.5 4 4 8-8"/>
-              </svg>
-            </span>
-            <div class="linea_tiempo_cuerpo">
-              <h3 class="linea_tiempo_titulo" th:text="${mision.titulo}">Misión</h3>
-              <p class="linea_tiempo_texto" th:text="${mision.descripcion}">Descripción</p>
-              <p class="linea_tiempo_meta">
-                Cumplida el
-                <time th:datetime="${#temporals.format(mision.fechaCumplimiento, 'yyyy-MM-dd')}"
-                      th:text="${#temporals.format(mision.fechaCumplimiento, 'dd/MM/yyyy')}">00/00/0000</time>
-                · Insignia obtenida
-              </p>
-            </div>
-          </li>
-
-          <li class="linea_tiempo_item linea_tiempo_item_actual" th:if="${misionActiva != null}">
-            <span class="linea_tiempo_marca">
-              <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-              </svg>
-            </span>
-            <div class="linea_tiempo_cuerpo">
-              <h3 class="linea_tiempo_titulo" th:text="${misionActiva.titulo}">Misión</h3>
-              <p class="linea_tiempo_texto" th:text="${misionActiva.descripcion}">Descripción</p>
-
-              <div class="barra_progreso linea_tiempo_progreso">
-                <div class="barra_progreso_encabezado">
-                  <span class="barra_progreso_rotulo">En curso</span>
-                  <span class="barra_progreso_valor"
-                        th:text="|${misionActiva.objetivosActuales} de ${misionActiva.objetivoMision}|">0 de 0</span>
-                </div>
-                <progress class="barra_progreso_control"
-                          th:value="${misionActiva.objetivosActuales}"
-                          th:max="${misionActiva.objetivoMision}"></progress>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <p class="estado_vacio"
-           th:if="${#lists.isEmpty(misionesCompletadas) and misionActiva == null}">
-          Todavía no completaste ninguna misión.
-        </p>
-      </section>
-
-    </div>
-
-    <div class="tablero_lateral">
-
-      <!-- ===== INSIGNIAS ===== -->
-      <section class="tablero_bloque" aria-labelledby="titulo_insignias">
-        <h2 class="tablero_bloque_titulo" id="titulo_insignias">Tus insignias</h2>
-
-        <ul class="insignia_lista">
-          <li class="insignia" th:each="insignia : ${insignias}"
-              th:classappend="${insignia.esVisible} ? '' : 'insignia_bloqueada'">
-            <span class="insignia_medalla"></span>
-            <span class="insignia_nombre" th:text="${insignia.nombre}"
-                  th:title="${insignia.descripcion}">Insignia</span>
-            <span class="insignia_fecha"
-                  th:text="${#temporals.format(insignia.fechaObtencion, 'MM/yyyy')}">00/0000</span>
-          </li>
-        </ul>
-
-        <p class="estado_vacio" th:if="${#lists.isEmpty(insignias)}">
-          Todavía no ganaste insignias.
-        </p>
-
-        <!-- Visibilidad: una por insignia, como lo espera el backend -->
-        <div class="incentivos_visibilidad" th:unless="${#lists.isEmpty(insignias)}">
-          <p class="incentivos_visibilidad_titulo">Qué se muestra en tu perfil público</p>
-
-          <form th:each="insignia : ${insignias}" method="post"
-                th:action="@{/donante/incentivos/insignias/{id}/visibilidad(id=${insignia.insigniaId})}">
+  <div class="coleccion-panel" th:if="${tipoMensaje != 'error' or !#lists.isEmpty(insignias) or !#lists.isEmpty(misionesCompletadas)}">
+    <section aria-labelledby="titulo_camino">
+      <h2 id="titulo_camino">Tus misiones</h2>
+      <p class="texto-panel" th:if="${misionActiva == null and #lists.isEmpty(misionesCompletadas)}">Todavía no tenés misiones asignadas. Cuando recibas una, vas a ver su objetivo y cuánto te falta para completarla.</p>
+      <p class="texto-panel" th:if="${misionActiva != null and #lists.isEmpty(misionesCompletadas)}">Tu objetivo actual aparece arriba. Acá vas a encontrar las misiones que completes.</p>
+      <ol class="linea_tiempo" th:unless="${#lists.isEmpty(misionesCompletadas)}">
+        <li class="linea_tiempo_item linea_tiempo_item_cumplido" th:each="mision : ${misionesCompletadas}">
+          <span class="linea_tiempo_marca" aria-hidden="true">✓</span>
+          <div class="linea_tiempo_cuerpo">
+            <h3 class="linea_tiempo_titulo" th:text="${mision.titulo}"></h3>
+            <p class="texto-panel" th:text="${mision.descripcion}"></p>
+            <p class="linea_tiempo_meta">Completada <time th:if="${mision.fechaCumplimiento != null}" th:datetime="${mision.fechaCumplimiento}" th:text="|el ${#temporals.format(mision.fechaCumplimiento, 'dd/MM/yyyy')}|"></time></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="titulo_insignias">
+      <h2 id="titulo_insignias">Insignias obtenidas</h2>
+      <p class="texto-panel" th:if="${#lists.isEmpty(insignias)}">Al obtener tu primera insignia, vas a poder ver su detalle y elegir si querés mostrarla en tu perfil público.</p>
+      <details class="ficha-insignia" th:each="insignia : ${insignias}">
+        <summary>
+          <svg th:replace="~{fragments/progreso-donante :: medalla}"></svg>
+          <span><strong th:text="${insignia.nombre}"></strong>
+            <small th:text="${insignia.esVisible ? 'Visible en tu perfil' : 'Privada'}"></small></span>
+        </summary>
+        <div class="insignia-detalle">
+          <p class="texto-panel" th:text="${insignia.descripcion}"></p>
+          <p th:if="${insignia.fechaObtencion != null}">Obtenida el <time th:datetime="${insignia.fechaObtencion}" th:text="${#temporals.format(insignia.fechaObtencion, 'dd/MM/yyyy')}"></time></p>
+          <form method="post" th:action="@{/donante/incentivos/insignias/{id}/visibilidad(id=${insignia.insigniaId})}">
             <input type="hidden" name="esVisible" th:value="${!insignia.esVisible}">
-            <button class="boton boton_secundario" type="submit"
-                    th:text="${insignia.esVisible
-                              ? 'Ocultar ' + insignia.nombre
-                              : 'Mostrar ' + insignia.nombre}">Ocultar</button>
+            <button class="boton boton_secundario" type="submit" th:text="${insignia.esVisible ? 'Ocultar del perfil' : 'Mostrar en mi perfil'}" th:aria-label="${(insignia.esVisible ? 'Ocultar del perfil: ' : 'Mostrar en mi perfil: ') + insignia.nombre}"></button>
           </form>
-
-          <p class="incentivos_nota">
-            Las insignias visibles se muestran junto a tu nombre en el ranking mensual
-            y en la galería de donaciones entregadas.
-          </p>
         </div>
-      </section>
-
-    </div>
+      </details>
+    </section>
   </div>
 
   <!-- ===== RANKING ===== -->
@@ -199,7 +116,8 @@
       Se calcula por la cantidad de misiones cumplidas durante el mes.
     </p>
 
-    <div class="ranking" th:with="propio=${session.idDominio}">
+    <p class="texto-panel" th:if="${#lists.isEmpty(ranking.entradas)}">Todavía no hay posiciones para este mes.</p>
+    <div class="ranking" th:unless="${#lists.isEmpty(ranking.entradas)}" th:with="propio=${session.idDominio}">
       <ol class="ranking_podio">
         <li class="ranking_puesto"
             th:each="entrada : ${ranking.entradas}"
@@ -239,12 +157,12 @@
     </div>
   </section>
 
-  <section class="panel_seccion" th:if="${ranking == null and mensaje == null}">
+  <section class="panel_seccion" th:if="${ranking == null and tipoMensaje != 'error'}">
     <h2 class="panel_seccion_titulo">Ranking mensual</h2>
-    <p class="estado_vacio">Todavía no se generó ningún ranking.</p>
+    <p class="texto-panel">El ranking se publica por mes, según la cantidad de misiones cumplidas. Todavía no hay una clasificación publicada.</p>
   </section>
 
-</th:block>
+</div>
 
 </body>
 </html>

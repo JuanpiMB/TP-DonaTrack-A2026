@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.donaciones.controllers;
 
 import ar.edu.utn.frba.dds.donaciones.domain.entidades.EntidadBeneficiaria;
 import ar.edu.utn.frba.dds.donaciones.requests.EntidadBeneficiariaRequest;
+import ar.edu.utn.frba.dds.donaciones.requests.EntidadPerfilRequest;
 import ar.edu.utn.frba.dds.donaciones.services.EntidadBeneficiariaService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -46,11 +47,12 @@ public class EntidadController {
         return ResponseEntity.status(201).body(Map.of("status", "success", "data", entidadCreada));
     }
 
-    /*@PutMapping("/{id}")
-    public ResponseEntity<?> actualizarEntidad(@PathVariable UUID id, @Valid @RequestBody EntidadBeneficiariaRequest entidad){
-        entidadBeneficiariaService.modificarEntidad(id, entidad);
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('ENTIDAD') and #id.toString() == authentication.details)")
+    public ResponseEntity<?> actualizarPerfil(@PathVariable UUID id, @RequestBody EntidadPerfilRequest request){
+        EntidadBeneficiaria entidad = entidadBeneficiariaService.actualizarPerfil(id, request);
         return ResponseEntity.ok(Map.of("status", "success", "data", entidad));
-    }*/
+    }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarEntidad(@PathVariable UUID id){

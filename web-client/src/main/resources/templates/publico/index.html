@@ -7,26 +7,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad beneficiaria confirma que lo recibió. Transparencia radical para un impacto real.">
   <title>DonaTrack · Transparencia radical para un impacto real</title>
-  <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+  <link rel="stylesheet" th:unless="${#lists.isEmpty(entidadesEnMapa)}" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
   <script th:src="@{/js/interfaz.js}" defer></script>
+  <script th:src="@{/js/inicio.js}" defer></script>
+  <script th:src="@{/js/menu-header.js}" defer></script>
 </head>
 
 <body class="landing">
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
 <header class="header" id="header">
   <div class="header_contenido">
     <div class="header_marca">
       <img class="header_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
       <div class="header_marca-texto">
         <span class="header_titulo">DonaTrack</span>
-        <span class="header_subtitulo-marca">RASTREO CONFIABLE</span>
       </div>
     </div>
 
     <nav class="header_nav" id="nav-principal" aria-label="Secciones de la página">
-      <a href="#impacto" class="header_nav-link">Impacto</a>
-      <a href="#donaciones" class="header_nav-link">Donaciones entregadas</a>
       <a href="#como-funciona" class="header_nav-link">Cómo funciona</a>
+      <a href="#impacto" class="header_nav-link">Impacto</a>
+      <a href="#donaciones" class="header_nav-link">Entregas</a>
+      <a th:href="@{/catalogo}" class="header_nav-link">Qué donar</a>
     </nav>
 
     <nav class="header_acciones" aria-label="Acceso">
@@ -42,128 +46,157 @@
       </th:block>
     </nav>
 
+    <button class="header_menu" type="button" aria-expanded="false" aria-controls="nav-principal"
+            aria-label="Abrir el menú de secciones" hidden>
+      <span class="header_menu-linea"></span>
+      <span class="header_menu-linea"></span>
+      <span class="header_menu-linea"></span>
+    </button>
+
   </div>
 </header>
 
-<section class="heroe" id="hero">
+<main id="contenido" tabindex="-1">
+<section class="heroe" id="hero" aria-labelledby="titulo-home">
+  <img class="heroe_fondo"
+       th:src="@{/img/heroe-campo.webp}"
+       th:srcset="|@{/img/heroe-campo-1200.webp} 1200w, @{/img/heroe-campo.webp} 2400w|"
+       sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high">
   <div class="heroe_texto">
     <p class="heroe_etiqueta">Trazabilidad de punta a punta</p>
-    <h1 class="heroe_titulo">Transformá realidades</h1>
-    <p class="heroe_bajada">
-      DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad
-      beneficiaria confirma que lo recibió. Sin intermediarios, sin promesas: evidencia.
-    </p>
+    <h1 class="heroe_titulo" id="titulo-home"><span><b>Transformá</b></span> <span><b>realidades</b></span></h1>
+    <p class="heroe_bajada">DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad beneficiaria confirma que lo recibió.</p>
   </div>
-
-  <div class="heroe_escena">
-    <img class="heroe_mano" th:src="@{/img/manos-izq.png}" width="1256" height="456" alt="">
-    <a class="heroe_accion"
-       th:href="${#authorization.expression('isAuthenticated()')} ? @{/panel} : @{/registro}">
-      Doná ahora
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14"></path>
-        <path d="m13 6 6 6-6 6"></path>
-      </svg>
+  <div class="heroe_acciones">
+    <a class="heroe_accion" th:href="${#authorization.expression('isAuthenticated()')} ? @{/panel} : @{/registro}">
+      <span sec:authorize="isAnonymous()">Doná ahora</span>
+      <span sec:authorize="isAuthenticated()">Ir a mi panel</span>
     </a>
-    <img class="heroe_mano" th:src="@{/img/manos-der.png}" width="1260" height="456" alt="">
+    <a class="heroe_secundaria" href="#como-funciona">Ver cómo funciona</a>
   </div>
-
-  <a class="heroe_bajar" href="#impacto" aria-label="Ver el impacto del último mes">
-    <svg class="heroe_bajar_icono" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m6 9 6 6 6-6"></path>
-    </svg>
+  <a class="heroe_bajar" href="#como-funciona">
+    Recorrido
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </a>
 </section>
 
-<section class="impacto">
-  <div class="impacto-titulo">
-    <div>
-      <h2 class="impacto-h2" id="impacto">El impacto del último mes</h2>
+<section class="viaje" id="como-funciona" aria-labelledby="viaje-titulo">
+  <div class="viaje-interior">
+    <div class="viaje-intro">
+      <h2 id="viaje-titulo">El recorrido de <em>una donación.</em></h2>
+      <p>Cinco etapas conectan el depósito con la entidad que recibe la ayuda. Seguí la caja para conocer cada paso.</p>
     </div>
-    <a th:href="@{/galeria}" class="impacto-galeria">Ver galería completa
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true">
-        <path d="M5 12h14"></path>
-        <path d="m13 6 6 6-6 6"></path>
-      </svg>
-    </a>
+    <div class="viaje-historia">
+      <figure class="viaje-escena">
+        <svg th:replace="~{publico/escena-recorrido :: escena}"></svg>
+        <figcaption><span>Recorrido ilustrativo</span><span class="viaje-lectura" hidden aria-hidden="true"></span></figcaption>
+      </figure>
+      <ol class="viaje-etapas">
+        <li><span class="viaje-numero" aria-hidden="true">01</span><div><h3>Recepción en depósito</h3><p>Se registra qué bien llegó al depósito y en qué cantidad. Ahí empieza su historia.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">02</span><div><h3>Asignación a una entidad</h3><p>La ONG define qué entidad beneficiaria va a recibir el bien.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">03</span><div><h3>Planificación del traslado</h3><p>El bien se incorpora a un lote de carga para organizar el viaje hasta su destino.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">04</span><div><h3>Transporte</h3><p>El bien sale del depósito y viaja hacia la entidad asignada.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">05</span><div><h3>Entrega confirmada</h3><p>La entidad confirma la recepción. La constancia permite consultar cómo terminó el recorrido.</p></div></li>
+      </ol>
+    </div>
   </div>
-
-  <dl class="estadisticas">
-    <div class="estadisticas-card">
-      <dt class="estadisticas-titulo">BIENES ENTREGADOS</dt>
-      <dd class="estadisticas-valor"
-          th:text="${#numbers.formatInteger(impacto.bienesEntregados, 1, 'POINT')}">1.284</dd>
-    </div>
-    <div class="estadisticas-card">
-      <dt class="estadisticas-titulo">ENTIDADES ALCANZADAS</dt>
-      <dd class="estadisticas-valor"
-          th:text="${#numbers.formatInteger(impacto.entidadesAlcanzadas, 1, 'POINT')}">37</dd>
-    </div>
-    <div class="estadistica-destacada">
-      <dt class="estadisticas-titulo">CON CONSTANCIA FOTOGRÁFICA</dt>
-      <dd class="estadisticas-valor"
-          th:text="${impacto.porcentajeConFoto != null} ? |${impacto.porcentajeConFoto}%| : '—'">93%</dd>
-    </div>
-  </dl>
-
-  <p class="impacto-aviso" role="status" th:if="${impacto.conError}">
-    No pudimos cargar las entregas. Probá de nuevo en unos minutos.
-  </p>
-  <p class="impacto-aviso"
-     role="status"
-     th:if="${!impacto.conError and impacto.cantidadEntregas == 0}">
-    En los últimos 30 días no hubo entregas confirmadas.
-  </p>
-
-  <div class="galeria-entregas"
-       th:if="${not #lists.isEmpty(impacto.destacadas)}"
-       th:classappend="${#lists.size(impacto.destacadas) == 1} ? 'galeria-entregas--una'"
-       th:with="destacadas=${impacto.destacadas}">
-    <th:block th:switch="${#lists.size(destacadas)}">
-      <th:block th:case="3">
-        <div th:replace="~{this :: destacada(${destacadas[0]}, true)}"></div>
-        <div class="galeria-stack">
-          <div th:replace="~{this :: destacada(${destacadas[1]}, false)}"></div>
-          <div th:replace="~{this :: destacada(${destacadas[2]}, false)}"></div>
-        </div>
-      </th:block>
-      <th:block th:case="2">
-        <div th:replace="~{this :: destacada(${destacadas[0]}, false)}"></div>
-        <div th:replace="~{this :: destacada(${destacadas[1]}, false)}"></div>
-      </th:block>
-      <th:block th:case="*">
-        <div th:replace="~{this :: destacada(${destacadas[0]}, true)}"></div>
-      </th:block>
-    </th:block>
-  </div>
-
-  <th:block th:if="${false}">
-    <div th:fragment="destacada(destacada, grande)"
-         class="galeria-card"
-         th:classappend="${grande} ? 'galeria-card--grande' : 'galeria-card--chica'">
-      <img class="galeria-card__foto"
-           th:src="@{${destacada.foto}}"
-           width="1200" height="800" loading="lazy"
-           th:alt="|Foto de la entrega a ${destacada.entidad}|">
-    </div>
-  </th:block>
 </section>
 
-<section id="donaciones">
+<section class="impacto" aria-labelledby="impacto">
+  <img class="impacto-fondo" th:src="@{/img/impacto-bosque.webp}" width="1600" height="1067"
+       alt="" loading="lazy">
+
+  <div class="impacto-interior">
+    <div class="impacto-titulo">
+      <h2 class="impacto-h2" id="impacto">El impacto del último mes</h2>
+      <div class="impacto-texto">
+        <p class="impacto-bajada">
+          Cada número sale de entregas que las entidades confirmaron en los últimos 30 días.
+          Nada se cuenta hasta que la ayuda llega.
+        </p>
+        <a th:href="@{/galeria}" class="impacto-galeria">Ver galería de entregas</a>
+      </div>
+    </div>
+
+      <dl class="impacto-cifras" th:unless="${impacto.conError}">
+        <div class="impacto-cifra">
+          <dt>entregas confirmadas</dt>
+          <dd th:text="${#numbers.formatInteger(impacto.cantidadEntregas, 1, 'POINT')}">—</dd>
+        </div>
+        <div class="impacto-cifra">
+          <dt>bienes entregados</dt>
+          <dd th:text="${#numbers.formatInteger(impacto.bienesEntregados, 1, 'POINT')}">—</dd>
+        </div>
+        <div class="impacto-cifra">
+          <dt>entidades alcanzadas</dt>
+          <dd th:text="${#numbers.formatInteger(impacto.entidadesAlcanzadas, 1, 'POINT')}">—</dd>
+        </div>
+      </dl>
+
+      <p class="impacto-aviso" role="status" th:if="${impacto.conError}">
+        No pudimos cargar las entregas. Probá de nuevo en unos minutos.
+      </p>
+  </div>
+</section>
+
+<section class="entregas" id="donaciones" aria-labelledby="donaciones-titulo">
+  <img class="entregas__hoja entregas__hoja--izquierda" th:src="@{/img/planta-hojas.webp}"
+       width="600" height="600" alt="" loading="lazy">
+  <img class="entregas__hoja entregas__hoja--derecha" th:src="@{/img/planta-hojas.webp}"
+       width="600" height="600" alt="" loading="lazy">
   <div class="donaciones">
-  <div class="donaciones__encabezado">
-    <p class="donaciones__etiqueta">ÁREA METROPOLITANA DE BUENOS AIRES</p>
-    <h2 class="donaciones__titulo">Donaciones entregadas</h2>
-    <p class="donaciones__descripcion">
-      Cada punto en el mapa es una entidad que recibió donaciones verificadas. Tocá uno para
-      ver el detalle.
-    </p>
+  <div class="entregas__intro">
+    <figure class="entregas__foto">
+      <img th:src="@{/img/voluntarios-cajas.webp}" width="1400" height="933" loading="lazy"
+           alt="Voluntarias cargando cajas con donaciones en un camión">
+      <figcaption class="entregas__sello">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        Entregas verificadas
+      </figcaption>
+    </figure>
+
+    <div class="donaciones__encabezado">
+      <p class="donaciones__etiqueta">Área Metropolitana de Buenos Aires</p>
+      <h2 class="donaciones__titulo" id="donaciones-titulo">Donaciones que <em>llegaron a destino</em></h2>
+      <p class="donaciones__descripcion">
+        Cada entrega confirmada queda registrada con su fecha, los bienes que llevó y la constancia
+        de recepción.<th:block th:unless="${#lists.isEmpty(entidadesEnMapa)}"> Tocá una entidad en el
+        mapa para ver el detalle.</th:block>
+      </p>
+      <ul class="entregas__garantias">
+        <li>
+          <span class="entregas__garantia-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </span>
+          <span><strong>Destino real</strong>Cada punto es una entidad que recibió ayuda.</span>
+        </li>
+        <li>
+          <span class="entregas__garantia-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+          <span><strong>Constancia con foto</strong>La recepción queda documentada.</span>
+        </li>
+        <li>
+          <span class="entregas__garantia-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
+          </span>
+          <span><strong>Confirmada por la entidad</strong>Nadie más puede cerrar la entrega.</span>
+        </li>
+      </ul>
+    </div>
   </div>
 
-  <div class="donaciones__explorador">
+    <div class="entregas__vacio" role="status" th:if="${mapaConError}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+      <p>No pudimos cargar las entregas. Probá de nuevo en unos minutos.</p>
+    </div>
+    <div class="entregas__vacio" role="status"
+         th:if="${mapaConError == null and #lists.isEmpty(entidadesEnMapa)}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+      <p>Todavía no hay entregas confirmadas para mostrar en el mapa. Cuando una entidad confirme la primera, va a aparecer acá.</p>
+    </div>
+
+  <div class="donaciones__explorador" th:unless="${#lists.isEmpty(entidadesEnMapa)}">
   <div class="donaciones__mapa">
     <div class="donaciones__lienzo"
          id="mapa"
@@ -177,25 +210,17 @@
   </div>
 
   <div class="donaciones__lista">
-    <p class="donaciones__aviso" role="status" th:if="${mapaConError}">
-      No pudimos cargar las entregas. Probá de nuevo en unos minutos.
-    </p>
-    <p class="donaciones__aviso"
-       role="status"
-       th:if="${mapaConError == null and #lists.isEmpty(entidadesEnMapa)}">
-      Todavía no hay entregas confirmadas.
-    </p>
-
     <ul class="entidades"
         aria-label="Entidades que recibieron donaciones"
         th:unless="${#lists.isEmpty(entidadesEnMapa)}">
       <li class="entidad" th:each="item : ${entidadesEnMapa}">
-        <button type="button"
-                class="entidad__boton"
-                aria-expanded="false"
+        <details name="entidades-del-mapa">
+        <summary class="entidad__boton"
                 th:aria-controls="|entregas-${item.entidad.idEntidad}|"
                 th:data-latitud="${item.entidad.latitud}"
                 th:data-longitud="${item.entidad.longitud}">
+          <span class="entidad__inicial" aria-hidden="true"
+                th:text="${#strings.isEmpty(item.entidad.razonSocial)} ? '·' : ${#strings.toUpperCase(#strings.substring(item.entidad.razonSocial, 0, 1))}">C</span>
           <span class="entidad__nombre" th:text="${item.entidad.razonSocial}">Comedor Escolar Centro</span>
           <span class="entidad__direccion" th:text="${item.entidad.direccion}">Av. Mitre 1300, Avellaneda</span>
           <span class="entidad__resumen"
@@ -206,9 +231,9 @@
                stroke-linejoin="round" aria-hidden="true">
             <path d="m9 6 6 6-6 6"></path>
           </svg>
-        </button>
+        </summary>
 
-        <ol class="entidad__entregas" th:id="|entregas-${item.entidad.idEntidad}|" hidden>
+        <ol class="entidad__entregas" th:id="|entregas-${item.entidad.idEntidad}|">
           <li class="entrega" th:each="entrega : ${item.entregas}">
             <img class="entrega__miniatura"
                  th:if="${not #lists.isEmpty(entrega.fotos)}"
@@ -241,6 +266,7 @@
             </div>
           </li>
         </ol>
+        </details>
       </li>
     </ul>
   </div>
@@ -248,89 +274,14 @@
   </div>
 </section>
 
-<section class="como-funciona">
-  <div class="como-funciona__encabezado" id="como-funciona">
-    <p class="como-funciona__etiqueta">CÓMO FUNCIONA</p>
-    <h2 class="como-funciona__titulo">Cinco estados, uno <br>por cada paso</h2>
-    <p class="como-funciona__descripcion">
-      Cada transición queda registrada con fecha, hora y responsable. Con eso no es lo mismo
-      que en el depósito.
-    </p>
-  </div>
-
-  <div class="pasos-grid">
-    <div class="paso-card">
-      <span class="paso-card__numero paso-card__numero--verde">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </span>
-      <h3 class="paso-card__titulo">En depósito</h3>
-      <p class="paso-card__texto">Se registra el bien con categoría, cantidad, y foto. Todo queda en el depósito.</p>
-    </div>
-
-    <div class="paso-card">
-      <span class="paso-card__numero paso-card__numero--verde">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-      </span>
-      <h3 class="paso-card__titulo"><strong>Asignación realizada</strong></h3>
-      <p class="paso-card__texto">El sistema propone enviarla a una entidad beneficiaria; la ONG define el destino.</p>
-    </div>
-
-    <div class="paso-card">
-      <span class="paso-card__numero paso-card__numero--verde">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="1" y="3" width="15" height="13"></rect>
-          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-          <circle cx="5.5" cy="18.5" r="2.5"></circle>
-          <circle cx="18.5" cy="18.5" r="2.5"></circle>
-        </svg>
-      </span>
-      <h3 class="paso-card__titulo">Lista para entregar</h3>
-      <p class="paso-card__texto">Queda cargada en el lote de carga del próximo viaje de logística.</p>
-    </div>
-
-    <div class="paso-card">
-      <span class="paso-card__numero paso-card__numero--naranja">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-      </span>
-      <h3 class="paso-card__titulo">En tránsito</h3>
-      <p class="paso-card__texto">Seguimiento en vivo del camión; el la entrega avanzando al destino.</p>
-    </div>
-
-    <div class="paso-card">
-      <span class="paso-card__numero paso-card__numero--verde-oscuro">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </span>
-      <h3 class="paso-card__titulo">Entregada</h3>
-      <p class="paso-card__texto">La entidad confirma; recepción con la evidencia en foto o registro.</p>
-    </div>
-  </div>
-</section>
-
 <section class="cta-final" id="cta" aria-labelledby="titulo_cta">
   <div class="cta-final__contenido">
     <div class="cta-final__texto">
+      <p class="cta-final__etiqueta">Sumate a DonaTrack</p>
       <h2 class="cta-final__titulo" id="titulo_cta">Transparencia radical para un impacto real</h2>
-      <p class="cta-final__descripcion">
+      <p class="cta-final__descripcion" sec:authorize="isAnonymous()">
         Creá tu cuenta como donante o registrá tu entidad
-        beneficiaria. Toma dos minutos.
+        beneficiaria.
       </p>
     </div>
     <div class="cta-final__botones">
@@ -339,13 +290,21 @@
       <a href="#donaciones" class="cta-btn cta-btn--outline">Ver las entregas</a>
     </div>
   </div>
+  <div class="cta-final__escena" aria-hidden="true">
+    <img class="cta-final__mano cta-final__mano--da" th:src="@{/img/manos-izq.webp}"
+         width="1256" height="456" alt="" loading="lazy">
+    <img class="cta-final__mano cta-final__mano--recibe" th:src="@{/img/manos-der.webp}"
+         width="1260" height="456" alt="" loading="lazy">  </div>
 </section>
 
+
+</main>
 
 <footer class="pie" id="footer">
   <div class="pie__contenido">
     <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
     <nav class="pie__links" aria-label="Información legal">
+      <a th:href="@{/catalogo}" class="pie__link">Catálogo</a>
       <a th:href="@{/ayuda}" class="pie__link">Ayuda</a>
       <a th:href="@{/legal/privacidad}" class="pie__link">Política de privacidad</a>
       <a th:href="@{/legal/terminos}" class="pie__link">Términos de uso</a>
@@ -353,7 +312,7 @@
   </div>
 </footer>
 
-<script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
-<script th:src="@{/js/mapa-entregas.js}"></script>
+<script th:unless="${#lists.isEmpty(entidadesEnMapa)}" th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+<script th:unless="${#lists.isEmpty(entidadesEnMapa)}" th:src="@{/js/mapa-entregas.js}"></script>
 </body>
 </html>

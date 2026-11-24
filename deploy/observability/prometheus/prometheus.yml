@@ -18,3 +18,27 @@ scrape_configs:
     static_configs:
       - targets:
           - donaciones-service:8089
+
+  - job_name: autenticacion-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - autenticacion-service:8089
+
+  - job_name: logistica-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - logistica-service:8089
+
+  - job_name: incentivos-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - incentivos-service:8089
+
+  - job_name: notificaciones-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - notificaciones-service:8089
