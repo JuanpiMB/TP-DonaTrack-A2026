@@ -9,8 +9,12 @@ import ar.edu.utn.frba.dds.donaciones.services.DonacionService;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -18,7 +22,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 @Controller
-@PreAuthorize("hasAnyRole('ADMIN', 'ENTIDAD', 'DONANTE')")
+@PreAuthorize("hasAnyRole('ADMIN', 'DONANTE')")
 public class DonacionGraphqlController {
     private final DonacionService donacionService;
 
@@ -36,26 +40,85 @@ public class DonacionGraphqlController {
     ) {}
 
     @QueryMapping
-    public List<Donacion> donaciones(@Argument FiltroDonacionesInput filtro){
+    public List<Donacion> donaciones(@Argument FiltroDonacionesInput filtro, Authentication authentication){
+        UUID donanteEfectivo = resolverDonantePermitido(filtro, authentication);
         List<Donacion> todas = donacionService.obtenerDonaciones();
 
-        if(filtro == null){
-            return todas;
-        }
-
         return todas.stream()
-                .filter(d -> coincideFechaDesde(d, filtro.fechaDesde()))
-                .filter(d -> coincideFechaHasta(d, filtro.fechaHasta()))
-                .filter(d -> coincideEstado(d, filtro.estado()))
-                .filter(d -> coincideSubcategoria(d, filtro.subcategoria()))
-                .filter(d -> coincideDescripcionBien(d, filtro.descripcionBien()))
+                .filter(d -> coincideDonante(d, donanteEfectivo))
+                .filter(d -> filtro == null || coincideFechaDesde(d, filtro.fechaDesde()))
+                .filter(d -> filtro == null || coincideFechaHasta(d, filtro.fechaHasta()))
+                .filter(d -> filtro == null || coincideEstado(d, filtro.estado()))
+                .filter(d -> filtro == null || coincideSubcategoria(d, filtro.subcategoria()))
+                .filter(d -> filtro == null || coincideDescripcionBien(d, filtro.descripcionBien()))
                 .toList();
     }
 
     @QueryMapping
-    public Donacion donacionPorId(@Argument UUID id){
-        return donacionService.buscarDonacionPorId(id);
+    public Donacion donacionPorId(@Argument UUID id, Authentication authentication){
+        Donacion donacion = donacionService.buscarDonacionPorId(id);
+
+        if(!esAdmin(authentication)){
+            UUID idDonanteAutenticado = extraerIdDominio(authentication);
+            UUID idDuenio = donacion.getDonanteAsociado() != null
+                    ? donacion.getDonanteAsociado().getId()
+                    : null;
+
+            if(!idDonanteAutenticado.equals(idDuenio)){
+                throw new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "No puede acceder a donaciones de otro donante"
+                );
+            }
+        }
+        return donacion;
     }
+
+    private UUID resolverDonantePermitido(FiltroDonacionesInput filtro, Authentication authentication){
+
+        if (esAdmin(authentication)){
+            return filtro != null ? filtro.donanteId() : null;
+        }
+
+        UUID idDonanteAutenticado = extraerIdDominio(authentication);
+
+        if (filtro != null && filtro.donanteId() != null && !filtro.donanteId().equals(idDonanteAutenticado)){
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "No puede consultar a donaciones de otro donante"
+            );
+        }
+        return idDonanteAutenticado;
+    }
+
+    private boolean esAdmin(Authentication authentication){
+        return authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+    }
+
+    private UUID extraerIdDominio(Authentication authentication){
+        Object detalle = authentication != null ? authentication.getDetails() : null;
+
+        if(!(detalle instanceof String idDominio) || idDominio.isBlank()){
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "No se pudo identificar al donante autenticado"
+            );
+        }
+        try{
+            return UUID.fromString(idDominio);
+        } catch (IllegalArgumentException e){
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "El identificador del donante no es válido"
+            );
+        }
+    }
+
+    /*@SchemaMapping(typeNme = "IdDonanteAsociado", field = "id")
+    public UUID idDonanteAsociado(Donacion donacion){
+        return donacion.getDonanteAsociado().getId();
+    }*/
 
     @SchemaMapping(typeName = "Donacion", field = "id")
     public UUID idDonacion(Donacion donacion){
