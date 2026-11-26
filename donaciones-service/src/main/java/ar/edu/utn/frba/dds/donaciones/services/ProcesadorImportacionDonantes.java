@@ -13,6 +13,7 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.UUID;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -133,7 +134,7 @@ public class ProcesadorImportacionDonantes {
     TipoDocumento tipoDocumento = parsearTipoDocumento(record.get(1));
     String numeroDocumento = record.get(2).trim();
     String nombreORazonSocial = record.get(3).trim();
-    String email = record.get(4).trim();
+    String email = record.get(4).trim().toLowerCase(Locale.ROOT);
     String telefono = record.get(5).trim();
 
     if (nombreORazonSocial.isBlank()) {

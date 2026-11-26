@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.donaciones.listeners;
 
+import ar.edu.utn.frba.dds.common.eventos.DestinatarioNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.EventoNotificacionDTO;
 import ar.edu.utn.frba.dds.common.eventos.PublicadorEventosDeNotificacion;
 import ar.edu.utn.frba.dds.donaciones.domain.donantes.Donante;
@@ -18,6 +19,11 @@ public class DonanteImportadoListener {
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void notificarCredenciales(DonanteImportadoEvent evento) {
         Donante donante = evento.donante();
+        DestinatarioNotificacionDTO destinatario = DonanteNotificacionMapper.destinatarioDe(donante);
+        String email = destinatario.getEmail();
+        if (email == null || email.endsWith("@demo.donatrack.local")) {
+            return;
+        }
 
         EventoNotificacionDTO notificacion = new EventoNotificacionDTO(
                 "donante.credenciales",
