@@ -279,10 +279,11 @@ services:
     container_name: donatrack-n8n
     profiles: ["redes"]
     restart: unless-stopped
-    mem_limit: 512m
+    mem_limit: 1g
     environment:
       TZ: America/Argentina/Buenos_Aires
       GENERIC_TIMEZONE: America/Argentina/Buenos_Aires
+      NODE_OPTIONS: --max-old-space-size=768
       N8N_SECURE_COOKIE: "false"
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
       BLUESKY_APP_PASSWORD: ${BLUESKY_APP_PASSWORD:-}
