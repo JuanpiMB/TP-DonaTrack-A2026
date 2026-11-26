@@ -284,6 +284,8 @@ services:
       TZ: America/Argentina/Buenos_Aires
       GENERIC_TIMEZONE: America/Argentina/Buenos_Aires
       N8N_SECURE_COOKIE: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      BLUESKY_APP_PASSWORD: ${BLUESKY_APP_PASSWORD:-}
     volumes:
       - n8n-datos:/home/node/.n8n
     ports:

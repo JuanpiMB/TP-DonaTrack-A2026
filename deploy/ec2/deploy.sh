@@ -22,7 +22,7 @@ servicios=(
 
 dc() {
   docker compose -f compose.yaml -f compose.logs.yaml -f compose.traces.yaml \
-    -f deploy/ec2/compose.https.yaml --profile observabilidad "$@"
+    -f deploy/ec2/compose.https.yaml --profile observabilidad --profile redes "$@"
 }
 
 validar_configuracion() {
@@ -133,7 +133,7 @@ printf 'Versión a desplegar: %s\n' "$(git rev-parse --short HEAD)"
 validar_configuracion
 dc images
 dc build "${servicios[@]}"
-dc up -d --no-deps --wait --wait-timeout 180 mongo rabbitmq prometheus loki fluent-bit tempo grafana
+dc up -d --no-deps --wait --wait-timeout 180 mongo rabbitmq prometheus loki fluent-bit tempo grafana n8n
 
 for servicio in "${servicios[@]}"; do
   dc up -d --no-build --no-deps --wait --wait-timeout 180 "$servicio"
