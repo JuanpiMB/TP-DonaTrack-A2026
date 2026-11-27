@@ -75,8 +75,9 @@
                                 th:disabled="${#lists.isEmpty(camionesDisponibles)}">
                             <option value="" disabled selected>Seleccioná un camión disponible…</option>
                             <option th:each="camion : ${camionesDisponibles}"
+                                    th:with="chofer=${choferesPorCamion != null ? choferesPorCamion[camion.idCamion.toString()] : null}"
                                     th:value="${camion.idCamion}"
-                                    th:text="|${camion.patente} (${#numbers.formatInteger(camion.capacidadCargaKG, 1, 'POINT')} kg · ${#numbers.formatDecimal(camion.capacidadVolumenM3, 1, 'POINT', 1, 'COMMA')} m³)|">
+                                    th:text="|${camion.patente}${chofer != null ? ' · Chofer: ' + chofer : ' · Sin chofer'} (${#numbers.formatInteger(camion.capacidadCargaKG, 1, 'POINT')} kg · ${#numbers.formatDecimal(camion.capacidadVolumenM3, 1, 'POINT', 1, 'COMMA')} m³)|">
                                 AA 111 AAA
                             </option>
                         </select>

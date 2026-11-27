@@ -98,7 +98,7 @@ public class LogisticaApiService {
 
   public void asignarCamion(UUID idRuta, UUID idCamion) {
     webApiCallerService.post(
-            logisticaServiceUrl + "/rutas" + idRuta + "/asignar-camion",
+            logisticaServiceUrl + "/rutas/" + idRuta + "/asignar-camion",
             Map.of("idCamion", idCamion),
             Object.class);
   }

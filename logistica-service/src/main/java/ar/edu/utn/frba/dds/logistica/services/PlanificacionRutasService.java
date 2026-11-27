@@ -34,6 +34,8 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import javax.security.auth.callback.Callback;
+
 @Service
 public class PlanificacionRutasService {
 
@@ -212,10 +214,11 @@ public class PlanificacionRutasService {
             .map(DonacionAsignadaLogistica::getDireccionEntidad)
             .toList();
 
-    // se crea la ruta pero sin el camion asignado todavia, por eso se puede nullear
-    Ruta ruta = new Ruta(null, solicitud.getFechaJornada(), EstadoRuta.PLANIFICADA, null, destinos, null);
+    Ruta ruta = rutaRepository.guardarRuta(
+            new Ruta(null, solicitud.getFechaJornada(), EstadoRuta.PLANIFICADA, null, destinos, null)
+    );
 
-    for(CallbackPlanificacionRequest.Stop stop : stopsOrdenados){
+    for (CallbackPlanificacionRequest.Stop stop : stopsOrdenados) {
       registrarEntrega(stop, null, ruta.getIdRuta(), donacionesDelLote);
     }
   }

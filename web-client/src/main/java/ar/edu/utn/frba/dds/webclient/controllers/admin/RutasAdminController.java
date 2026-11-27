@@ -30,6 +30,7 @@ public class RutasAdminController {
     try {
       model.addAttribute("rutas", rutasAdminService.rutas());
       model.addAttribute("camionesDisponibles", rutasAdminService.camionesDisponibles());
+      model.addAttribute("choferesPorCamion", rutasAdminService.choferesPorCamion());
     } catch (ServicioException e) {
       model.addAttribute("rutas", List.of());
       model.addAttribute("camionesDisponibles", List.of());
@@ -98,20 +99,20 @@ public class RutasAdminController {
     return "redirect:/admin/rutas";
   }
 
+  @PostMapping("/{idRuta}/asignar-camion")
   public String asignarCamion(@PathVariable UUID idRuta,
                               @RequestParam(required = false) UUID idCamion,
-                              RedirectAttributes redirect){
-    if (idCamion == null){
-      avisar(redirect, "Seleccione un camion",
-      "Elegi un camion disponible de la lista antes de confirmar.", "error");
-      return "redirect:/admini/rutas";
+                              RedirectAttributes redirect) {
+    if (idCamion == null) {
+      avisar(redirect, "Seleccione un camión",
+              "Elegí un camión disponible de la lista antes de confirmar.", "error");
+      return "redirect:/admin/rutas";
     }
-    try{
+    try {
       rutasAdminService.asignarCamion(idRuta, idCamion);
-      avisar(redirect, "Camion Asignado",
-              "El camion quedo asignado a la otra ruta. Ya podes iniciarla", "exito");
-    }
-    catch (ServicioException e){
+      avisar(redirect, "Camión asignado",
+              "El camión quedó asignado a la ruta. Ya podés iniciarla.", "exito");
+    } catch (ServicioException e) {
       avisar(redirect, "No pudimos asignar el camión", estadoHttp(e) == 400
               ? "Verificá que la ruta siga planificada y que el camión esté activo."
               : LOGISTICA_NO_RESPONDE, "error");

@@ -15,6 +15,9 @@ import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ar.edu.utn.frba.dds.webclient.dto.autenticacion.ChoferDTO;
+import ar.edu.utn.frba.dds.webclient.services.auth.AutenticacionApiService;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -35,11 +38,17 @@ public class RutasAdminService {
       "FINALIZADA", "badge_estado_entregada");
 
   private final LogisticaApiService logisticaApiService;
+  private final AutenticacionApiService autenticacionApiService;
 
   // Primero las que se pueden iniciar; dentro de cada grupo, la más reciente arriba
   public List<RutaVista> rutas() {
+    Map<String, String> choferes = choferesPorCamion();
     Map<UUID, String> patentes = new HashMap<>();
     for (CamionDTO camion : logisticaApiService.obtenerCamiones()) {
+      String chofer = choferes.get(camion.getIdCamion().toString());
+      String etiqueta = chofer != null
+              ? camion.getPatente() + " - Chofer: " + chofer
+              : camion.getPatente();
       patentes.put(camion.getIdCamion(), camion.getPatente());
     }
 
@@ -93,5 +102,20 @@ public class RutasAdminService {
         planificada,
         ruta.getDestinos() != null ? ruta.getDestinos() : List.of(),
         planificada && tieneCamion);
+  }
+
+  public Map<String, String> choferesPorCamion(){
+    try {
+        return autenticacionApiService.obtenerChoferes().stream()
+                .filter(chofer -> chofer.getIdCamion() != null)
+                .collect(Collectors.toMap(
+                        chofer -> chofer.getIdCamion().toString(),
+                        ChoferDTO::getNombre,
+                        (uno, otro) -> uno
+                ));
+    }
+    catch (RuntimeException e){
+      return Map.of();
+    }
   }
 }
