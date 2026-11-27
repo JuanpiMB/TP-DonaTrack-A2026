@@ -45,7 +45,7 @@
         <ul class="camion_lista" th:unless="${#lists.isEmpty(rutas)}">
             <li class="camion_tarjeta" th:each="ruta : ${rutas}">
                 <div class="camion_tarjeta_encabezado">
-                    <p class="camion_patente" th:text="${ruta.camion}">AF 321 HZ</p>
+                    <p class="camion_patente" th:text="${ruta.camion}">Sin camión asignado</p>
                     <span class="badge_estado" th:classappend="${ruta.estadoClase}"
                           th:text="${ruta.estadoTexto}">Planificada</span>
                 </div>
@@ -65,6 +65,34 @@
                     <li th:each="destino : ${ruta.destinos}" th:text="${destino}">Dirección</li>
                 </ol>
 
+                <!-- Paso 1: Si está planificada y todavía no tiene camión, permite elegirlo -->
+                <form class="modal_formulario" method="post"
+                      th:if="${ruta.planificada and !ruta.tieneCamion}"
+                      th:action="@{/admin/rutas/{id}/asignar-camion(id=${ruta.id})}">
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" th:for="|camion_${ruta.id}|">Asignar camión</label>
+                        <select class="campo_texto_control" name="idCamion" th:id="|camion_${ruta.id}|" required
+                                th:disabled="${#lists.isEmpty(camionesDisponibles)}">
+                            <option value="" disabled selected>Seleccioná un camión disponible…</option>
+                            <option th:each="camion : ${camionesDisponibles}"
+                                    th:value="${camion.idCamion}"
+                                    th:text="|${camion.patente} (${#numbers.formatInteger(camion.capacidadCargaKG, 1, 'POINT')} kg · ${#numbers.formatDecimal(camion.capacidadVolumenM3, 1, 'POINT', 1, 'COMMA')} m³)|">
+                                AA 111 AAA
+                            </option>
+                        </select>
+                    </div>
+                    <p class="perfil_nota" th:if="${#lists.isEmpty(camionesDisponibles)}">
+                        No hay camiones activos cargados. Activá o agregá uno en Camiones.
+                    </p>
+                    <div class="camion_acciones">
+                        <button type="submit" class="boton boton_secundario boton_compacto"
+                                th:disabled="${#lists.isEmpty(camionesDisponibles)}">
+                            Asignar camión
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Paso 2: Una vez asignado el camión, habilita Iniciar ruta -->
                 <form class="camion_acciones" method="post" th:if="${ruta.iniciable}"
                       th:action="@{/admin/rutas/{id}/iniciar(id=${ruta.id})}">
                     <button type="submit" class="boton boton_primario boton_compacto">Iniciar ruta</button>

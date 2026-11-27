@@ -63,9 +63,24 @@ public class RutasAdminService {
     logisticaApiService.iniciarRuta(idRuta);
   }
 
+  public List<CamionDTO> camionesDisponibles(){
+    return logisticaApiService.obtenerCamiones().stream()
+            .filter(camion -> Boolean.TRUE.equals(camion.getActivo()))
+            .toList();
+  }
+
+  public void asignarCamion(UUID idRuta, UUID idCamion){
+    logisticaApiService.asignarCamion(idRuta, idCamion);
+  }
+
+
   private static RutaVista vista(RutaDTO ruta, Map<UUID, String> patentes) {
     LocalDate fecha = ruta.getFecha();
     String estado = ruta.getEstadoRuta();
+    boolean planificada = PLANIFICADA.equals(estado);
+    boolean tieneCamion = ruta.getIdCamion() != null;
+    String nombreCamion = tieneCamion ? patentes.getOrDefault(ruta.getIdCamion(), "Camion sin datos") :
+            "Sin camion asignado";
 
     return new RutaVista(
         ruta.getIdRuta(),
@@ -73,8 +88,10 @@ public class RutasAdminService {
         fecha != null ? fecha.toString() : null,
         ESTADOS_TEXTO.getOrDefault(String.valueOf(estado), String.valueOf(estado)),
         ESTADOS_CSS.get(String.valueOf(estado)),
-        patentes.getOrDefault(ruta.getIdCamion(), "Camión sin datos"),
+        nombreCamion,
+        tieneCamion,
+        planificada,
         ruta.getDestinos() != null ? ruta.getDestinos() : List.of(),
-        PLANIFICADA.equals(estado));
+        planificada && tieneCamion);
   }
 }

@@ -202,25 +202,21 @@ public class PlanificacionRutasService {
   private void registrarRuta(SolicitudPlanificacion solicitud,
                              CallbackPlanificacionRequest.Route route,
                              Map<UUID, DonacionAsignadaLogistica> donacionesDelLote) {
-    UUID idCamion = UUID.fromString(route.truckId());
-    camionRepository.buscarCamionPorId(idCamion);
-
-    List<CallbackPlanificacionRequest.Stop> stopsOrdenados = route.stops().stream()
-        .sorted(Comparator.comparing(CallbackPlanificacionRequest.Stop::stopNumber))
-        .toList();
+    List<CallbackPlanificacionRequest.Stop> stopsOrdenados = route.stops()
+            .stream().sorted(Comparator.comparing(CallbackPlanificacionRequest.Stop :: stopNumber))
+            .toList();
 
     List<String> destinos = stopsOrdenados.stream()
-        .map(stop -> donacionesDelLote.get(UUID.fromString(stop.deliveryCode())))
-        .filter(donacion -> donacion != null)
-        .map(DonacionAsignadaLogistica::getDireccionEntidad)
-        .toList();
+            .map(stop -> donacionesDelLote.get(UUID.fromString(stop.deliveryCode())))
+            .filter(donacion -> donacion != null)
+            .map(DonacionAsignadaLogistica::getDireccionEntidad)
+            .toList();
 
-    Ruta ruta = new Ruta(null, solicitud.getFechaJornada(), EstadoRuta.PLANIFICADA,
-        null, destinos, idCamion);
-    rutaRepository.guardarRuta(ruta);
+    // se crea la ruta pero sin el camion asignado todavia, por eso se puede nullear
+    Ruta ruta = new Ruta(null, solicitud.getFechaJornada(), EstadoRuta.PLANIFICADA, null, destinos, null);
 
-    for (CallbackPlanificacionRequest.Stop stop : stopsOrdenados) {
-      registrarEntrega(stop, idCamion, ruta.getIdRuta(), donacionesDelLote);
+    for(CallbackPlanificacionRequest.Stop stop : stopsOrdenados){
+      registrarEntrega(stop, null, ruta.getIdRuta(), donacionesDelLote);
     }
   }
 

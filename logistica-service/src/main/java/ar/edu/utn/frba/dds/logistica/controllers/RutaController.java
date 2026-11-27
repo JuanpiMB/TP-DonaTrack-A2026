@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.logistica.controllers;
 
 import ar.edu.utn.frba.dds.logistica.domain.ruta.Ruta;
+import ar.edu.utn.frba.dds.logistica.requests.AsignarCamionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.CambioEstadoRutaRequest;
 import ar.edu.utn.frba.dds.logistica.requests.PosicionRequest;
 import ar.edu.utn.frba.dds.logistica.requests.RutaRequest;
@@ -130,6 +131,20 @@ public class RutaController {
 		return ResponseEntity.ok(Map.of(
 				"status", "success",
 				"data", ruta
+		));
+	}
+
+	@PostMapping("/{idRuta}/asignar-camion")
+	public ResponseEntity<?> asignarCamion(
+			@PathVariable UUID idRuta,
+			@Valid @RequestBody AsignarCamionRequest request
+			){
+		Ruta rutaActualizada = rutaService.asignarCamion(idRuta, request.idCamion());
+
+		return ResponseEntity.ok(Map.of(
+				"status", "succes",
+				"message", "camion asignado correctamente.",
+				"data", rutaActualizada
 		));
 	}
 

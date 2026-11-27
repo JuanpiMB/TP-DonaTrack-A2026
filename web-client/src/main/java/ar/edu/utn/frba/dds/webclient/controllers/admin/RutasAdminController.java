@@ -10,10 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -32,8 +29,10 @@ public class RutasAdminController {
   public String rutas(Model model) {
     try {
       model.addAttribute("rutas", rutasAdminService.rutas());
+      model.addAttribute("camionesDisponibles", rutasAdminService.camionesDisponibles());
     } catch (ServicioException e) {
       model.addAttribute("rutas", List.of());
+      model.addAttribute("camionesDisponibles", List.of());
       model.addAttribute("mensaje", "No pudimos cargar las rutas");
       model.addAttribute("detalleMensaje", LOGISTICA_NO_RESPONDE);
       model.addAttribute("tipoMensaje", "error");
@@ -95,6 +94,27 @@ public class RutasAdminController {
       avisar(redirect, "No pudimos iniciar la ruta", estadoHttp(e) == 400
           ? "Esa ruta ya había sido iniciada. Recargá la página."
           : LOGISTICA_NO_RESPONDE, "error");
+    }
+    return "redirect:/admin/rutas";
+  }
+
+  public String asignarCamion(@PathVariable UUID idRuta,
+                              @RequestParam(required = false) UUID idCamion,
+                              RedirectAttributes redirect){
+    if (idCamion == null){
+      avisar(redirect, "Seleccione un camion",
+      "Elegi un camion disponible de la lista antes de confirmar.", "error");
+      return "redirect:/admini/rutas";
+    }
+    try{
+      rutasAdminService.asignarCamion(idRuta, idCamion);
+      avisar(redirect, "Camion Asignado",
+              "El camion quedo asignado a la otra ruta. Ya podes iniciarla", "exito");
+    }
+    catch (ServicioException e){
+      avisar(redirect, "No pudimos asignar el camión", estadoHttp(e) == 400
+              ? "Verificá que la ruta siga planificada y que el camión esté activo."
+              : LOGISTICA_NO_RESPONDE, "error");
     }
     return "redirect:/admin/rutas";
   }

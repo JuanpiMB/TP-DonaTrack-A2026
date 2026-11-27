@@ -134,6 +134,12 @@ public class RutaService {
 					"La ruta ya fue iniciada o finalizada"
 			);
 		}
+
+		if(ruta.getIdCamion() == null){
+			throw new ResponseStatusException(
+					HttpStatus.BAD_REQUEST, "Debes asignarle un camion a la ruta antes de iniciarla."
+			);
+		}
 		ruta.iniciar();
 		rutaRepository.modificarRuta(ruta);
 
@@ -349,4 +355,33 @@ public class RutaService {
 	public void validarRequestCreacion (RutaRequest request){
 		validarRequestModificacion(request);
 	}
+
+	public Ruta asignarCamion(UUID idRuta, UUID idCamion){
+		validarId(idRuta);
+		if(idCamion == null){
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del camion es obligatorio");
+		}
+
+		Ruta ruta = rutaRepository.buscarRutaPorId(idRuta);
+		if(ruta.getEstadoRuta() != EstadoRuta.PLANIFICADA){
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Solo se puede asignar un camion a una ruta PLANIFICADA");
+		}
+
+		Camion camion = camionRepository.buscarCamionPorId(idCamion);
+		if(!camion.estaDisponible()){
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El camion seleccionado no esta disponible");
+		}
+
+		ruta.setIdCamion(idCamion);
+		rutaRepository.modificarRuta(ruta);
+
+		for(Entrega entrega : entregaRepository.buscarPorIdRuta(idRuta)){
+			entrega.setIdCamion(idCamion);
+			entregaRepository.modificarEntrega(entrega);
+		}
+
+		return ruta;
+	}
+
 }
+

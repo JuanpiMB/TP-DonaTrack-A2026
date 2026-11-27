@@ -95,4 +95,11 @@ public class LogisticaApiService {
         new EntregaNoSatisfactoriaDTO(motivo, replanificable),
         Object.class);
   }
+
+  public void asignarCamion(UUID idRuta, UUID idCamion) {
+    webApiCallerService.post(
+            logisticaServiceUrl + "/rutas" + idRuta + "/asignar-camion",
+            Map.of("idCamion", idCamion),
+            Object.class);
+  }
 }

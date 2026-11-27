@@ -10,6 +10,8 @@ public record RutaVista(
         String estadoTexto,
         String estadoClase,
         String camion,
+        boolean tieneCamion,
+        boolean planificada,
         List<String> destinos,
         boolean iniciable
 ) {
