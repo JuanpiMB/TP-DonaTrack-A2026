@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.webclient.services.admin;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.DonacionSinRutaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.PlanificacionEnviadaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.ResultadosPlanificacionDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaDTO;
@@ -66,6 +67,15 @@ public class RutasAdminService {
 
   public ResultadosPlanificacionDTO traerResultados() {
     return logisticaApiService.traerResultadosDePlanificacion();
+  }
+
+  // Si logística no responde, la página de rutas igual se muestra, sin el aviso
+  public List<DonacionSinRutaDTO> donacionesSinRuta() {
+    try {
+      return logisticaApiService.obtenerDonacionesSinRuta();
+    } catch (RuntimeException e) {
+      return List.of();
+    }
   }
 
   public void iniciar(UUID idRuta) {

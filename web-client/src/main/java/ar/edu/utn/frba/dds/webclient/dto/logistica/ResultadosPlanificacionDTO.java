@@ -7,4 +7,5 @@ public class ResultadosPlanificacionDTO {
   private int aplicadas;
   private int enCurso;
   private int conError;
+  private int sinRuta;
 }

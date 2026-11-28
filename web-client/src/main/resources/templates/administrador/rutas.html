@@ -35,6 +35,36 @@
         </div>
     </section>
 
+    <!-- Donaciones asignadas que el planificador no pudo poner en una ruta, con el motivo -->
+    <section class="panel_seccion" aria-labelledby="titulo_sin_ruta"
+             th:if="${sinRuta != null and !#lists.isEmpty(sinRuta)}">
+        <h2 class="panel_seccion_titulo" id="titulo_sin_ruta">Donaciones sin ruta</h2>
+
+        <div class="banner banner_advertencia" role="status">
+            <div class="banner_contenido">
+                <p class="banner_titulo"
+                   th:text="|${#lists.size(sinRuta)} donación(es) asignada(s) todavía sin ruta|">
+                    1 donación asignada todavía sin ruta
+                </p>
+                <p class="banner_texto">
+                    Siguen pendientes y se vuelven a enviar en la próxima planificación.
+                </p>
+            </div>
+        </div>
+
+        <ul class="camion_lista">
+            <li class="camion_tarjeta" th:each="donacion : ${sinRuta}">
+                <p class="camion_patente"
+                   th:text="|${donacion.descripcion} · ${donacion.cantidad}|">Sillas · 100</p>
+                <p class="perfil_nota"
+                   th:text="|${donacion.entidad != null ? donacion.entidad : 'Entidad'} · ${donacion.direccion}|">
+                    Entidad · Dirección
+                </p>
+                <p class="perfil_nota" th:text="${donacion.motivo}">Motivo</p>
+            </li>
+        </ul>
+    </section>
+
     <section class="panel_seccion" aria-labelledby="titulo_rutas">
         <h2 class="panel_seccion_titulo" id="titulo_rutas">Rutas</h2>
 
