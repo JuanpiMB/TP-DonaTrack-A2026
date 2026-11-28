@@ -31,6 +31,7 @@ public class RutasAdminController {
       model.addAttribute("rutas", rutasAdminService.rutas());
       model.addAttribute("camionesDisponibles", rutasAdminService.camionesDisponibles());
       model.addAttribute("choferesPorCamion", rutasAdminService.choferesPorCamion());
+      model.addAttribute("sinRuta", rutasAdminService.donacionesSinRuta());
     } catch (ServicioException e) {
       model.addAttribute("rutas", List.of());
       model.addAttribute("camionesDisponibles", List.of());
@@ -68,6 +69,10 @@ public class RutasAdminController {
         avisar(redirect, "No pudimos traer todos los resultados",
             resultados.getConError() + " pedido(s) no se pudieron consultar. Aplicados: "
                 + resultados.getAplicadas() + ".", "error");
+      } else if (resultados.getAplicadas() > 0 && resultados.getSinRuta() > 0) {
+        avisar(redirect, "Algunas donaciones quedaron sin ruta",
+            resultados.getSinRuta() + " donación(es) no entraron en ninguna ruta y vuelven a "
+                + "pendiente. Mirá el motivo en «Donaciones sin ruta».", "advertencia");
       } else if (resultados.getAplicadas() > 0) {
         avisar(redirect, "Resultados aplicados",
             resultados.getAplicadas() + " pedido(s) resuelto(s). Las rutas nuevas ya se pueden iniciar.",

@@ -17,6 +17,7 @@ import ar.edu.utn.frba.dds.logistica.repositories.EntregaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.RutaRepository;
 import ar.edu.utn.frba.dds.logistica.repositories.SolicitudPlanificacionRepository;
 import ar.edu.utn.frba.dds.logistica.requests.CallbackPlanificacionRequest;
+import ar.edu.utn.frba.dds.logistica.responses.DonacionSinRutaResponse;
 import ar.edu.utn.frba.dds.logistica.responses.ResultadosPlanificacionResponse;
 import ar.edu.utn.frba.dds.logistica.services.ports.IntegracionDonaciones;
 import ar.edu.utn.frba.dds.logistica.services.ports.PlanificacionNoEnviadaException;
@@ -140,7 +141,7 @@ public class PlanificacionRutasService {
           + callback.requestId());
       return false;
     }
-    return aplicarResultado(solicitud, callback);
+    return aplicarResultado(solicitud, callback) >= 0;
   }
 
   // Alternativa al callback: le pregunta al planificador por los pedidos que siguen sin respuesta
@@ -148,13 +149,16 @@ public class PlanificacionRutasService {
     int aplicadas = 0;
     int enCurso = 0;
     int conError = 0;
+    int sinRuta = 0;
 
     for (SolicitudPlanificacion solicitud : solicitudRepository.buscarEnviadas()) {
       try {
         Optional<CallbackPlanificacionRequest> resultado =
             planificadorPort.consultarResultado(solicitud.getRequestId());
-        if (resultado.isPresent() && aplicarResultado(solicitud, resultado.get())) {
+        int devueltas = resultado.isPresent() ? aplicarResultado(solicitud, resultado.get()) : -1;
+        if (devueltas >= 0) {
           aplicadas++;
+          sinRuta += devueltas;
         } else {
           enCurso++;
         }
@@ -164,13 +168,92 @@ public class PlanificacionRutasService {
             + solicitud.getRequestId() + ". tipo=" + e.getClass().getSimpleName());
       }
     }
-    return new ResultadosPlanificacionResponse(aplicadas, enCurso, conError);
+    return new ResultadosPlanificacionResponse(aplicadas, enCurso, conError, sinRuta);
   }
 
-  private boolean aplicarResultado(SolicitudPlanificacion solicitud,
-                                   CallbackPlanificacionRequest callback) {
+  // Las donaciones asignadas que siguen pendientes, con el motivo por el que todavía no tienen ruta
+  public List<DonacionSinRutaResponse> donacionesSinRuta() {
+    List<DonacionAsignadaLogistica> pendientes = donacionAsignadaRepository.buscarPendientes();
+    if (pendientes.isEmpty()) {
+      return List.of();
+    }
+
+    List<Camion> camionesActivos = camionRepository.obtenerCamiones().stream()
+        .filter(Camion::estaDisponible)
+        .toList();
+    double maximoVolumen = camionesActivos.stream()
+        .map(Camion::getCapacidadVolumenM3)
+        .filter(valor -> valor != null)
+        .mapToDouble(Double::doubleValue)
+        .max().orElse(0);
+    double maximoPeso = camionesActivos.stream()
+        .map(Camion::getCapacidadCargaKG)
+        .filter(valor -> valor != null)
+        .mapToDouble(Double::doubleValue)
+        .max().orElse(0);
+
+    // De cada donación interesa el último pedido ya resuelto en el que viajó
+    Map<UUID, SolicitudPlanificacion> ultimaResueltaPorDonacion = new HashMap<>();
+    solicitudRepository.obtenerTodas().stream()
+        .filter(solicitud -> solicitud.getEstado() != EstadoSolicitud.ENVIADA)
+        .filter(solicitud -> solicitud.getIdsDonaciones() != null)
+        .sorted(Comparator.comparing(SolicitudPlanificacion::getEnviadaEn,
+            Comparator.nullsFirst(Comparator.naturalOrder())))
+        .forEach(solicitud -> solicitud.getIdsDonaciones()
+            .forEach(id -> ultimaResueltaPorDonacion.put(id, solicitud)));
+
+    List<DonacionSinRutaResponse> sinRuta = new ArrayList<>();
+    for (DonacionAsignadaLogistica donacion : pendientes) {
+      String motivo = motivoSinRuta(donacion,
+          ultimaResueltaPorDonacion.get(donacion.getIdDonacionResultante()),
+          camionesActivos.isEmpty(), maximoVolumen, maximoPeso);
+      if (motivo != null) {
+        sinRuta.add(new DonacionSinRutaResponse(donacion.getIdDonacionResultante(),
+            donacion.getDescripcionBien(), donacion.getCantidad(),
+            donacion.getEntidadRazonSocial(), donacion.getDireccionEntidad(), motivo));
+      }
+    }
+    return sinRuta;
+  }
+
+  // null = todavía no se intentó planificar y no hay nada que la frene: solo espera su turno
+  private String motivoSinRuta(DonacionAsignadaLogistica donacion,
+                               SolicitudPlanificacion ultimaResuelta,
+                               boolean sinCamiones, double maximoVolumen, double maximoPeso) {
+    if (!donacion.tieneDatosParaRutear()) {
+      return "Le falta la ubicación de la entidad, el peso o el volumen, así que no se envía al "
+          + "planificador.";
+    }
+    if (sinCamiones) {
+      return "No hay camiones activos para planificar.";
+    }
+    if (donacion.getVolumenTotalM3() > maximoVolumen) {
+      return String.format("Ocupa %.1f m³ y el camión activo más grande carga %.1f m³: no entra "
+          + "en ningún camión.", donacion.getVolumenTotalM3(), maximoVolumen);
+    }
+    if (donacion.getPesoTotalKg() > maximoPeso) {
+      return String.format("Pesa %.0f kg y el camión activo más grande carga %.0f kg: no entra "
+          + "en ningún camión.", donacion.getPesoTotalKg(), maximoPeso);
+    }
+    if (ultimaResuelta == null) {
+      return null;
+    }
+    String id = donacion.getIdDonacionResultante().toString();
+    if (ultimaResuelta.getNoAsignadas() != null && ultimaResuelta.getNoAsignadas().containsKey(id)) {
+      return "El planificador no la asignó a ningún camión: " + ultimaResuelta.getNoAsignadas().get(id);
+    }
+    if (ultimaResuelta.getEstado() == EstadoSolicitud.FALLIDA) {
+      return "El planificador rechazó el pedido"
+          + (ultimaResuelta.getMotivoFallo() != null ? ": " + ultimaResuelta.getMotivoFallo() : ".");
+    }
+    return "El planificador no la incluyó en ninguna ruta.";
+  }
+
+  // Devuelve cuántas donaciones del pedido quedaron sin ruta, o -1 si el pedido ya estaba resuelto
+  private int aplicarResultado(SolicitudPlanificacion solicitud,
+                               CallbackPlanificacionRequest callback) {
     if (solicitud.getEstado() != EstadoSolicitud.ENVIADA) {
-      return false;
+      return -1;
     }
 
     Map<UUID, DonacionAsignadaLogistica> donacionesDelLote = new HashMap<>();
@@ -180,10 +263,16 @@ public class PlanificacionRutasService {
     }
 
     if (callback.esFallo()) {
-      devolverAPendienteLasNoRuteadas(donacionesDelLote.values());
+      String motivo = callback.error() != null
+          ? callback.error().code() + " - " + callback.error().message()
+          : null;
+      System.out.println("[PLANIFICACION RUTAS] El planificador rechazó el pedido "
+          + solicitud.getRequestId() + ". Motivo: " + motivo);
+      solicitud.setMotivoFallo(motivo);
       solicitud.setEstado(EstadoSolicitud.FALLIDA);
+      int devueltas = devolverAPendienteLasNoRuteadas(donacionesDelLote.values());
       solicitudRepository.guardar(solicitud);
-      return true;
+      return devueltas;
     }
 
     if (callback.data() != null) {
@@ -194,11 +283,11 @@ public class PlanificacionRutasService {
     }
 
     // Cubre las unassignedDeliveries y cualquier donación que el planificador haya omitido
-    devolverAPendienteLasNoRuteadas(donacionesDelLote.values());
+    int devueltas = devolverAPendienteLasNoRuteadas(donacionesDelLote.values());
 
     solicitud.setEstado(callback.tieneNoAsignadas() ? EstadoSolicitud.PARCIAL : EstadoSolicitud.COMPLETADA);
     solicitudRepository.guardar(solicitud);
-    return true;
+    return devueltas;
   }
 
   private void registrarRuta(SolicitudPlanificacion solicitud,
@@ -274,13 +363,16 @@ public class PlanificacionRutasService {
     integracionDonaciones.marcarListaParaEntregar(idDonacion);
   }
 
-  private void devolverAPendienteLasNoRuteadas(Collection<DonacionAsignadaLogistica> donaciones) {
+  private int devolverAPendienteLasNoRuteadas(Collection<DonacionAsignadaLogistica> donaciones) {
+    int devueltas = 0;
     for (DonacionAsignadaLogistica donacion : donaciones) {
       if (donacion.estaEnPlanificacion()) {
         donacion.volverAPendiente();
         donacionAsignadaRepository.guardar(donacion);
+        devueltas++;
       }
     }
+    return devueltas;
   }
 
   static <T> List<List<T>> particionarEnLotes(List<T> elementos, int tamanioMaximo) {

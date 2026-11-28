@@ -2,6 +2,7 @@ package ar.edu.utn.frba.dds.webclient.services.api;
 
 import ar.edu.utn.frba.dds.webclient.dto.logistica.RutaChoferDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.CamionDTO;
+import ar.edu.utn.frba.dds.webclient.dto.logistica.DonacionSinRutaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaActivaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.EntregaNoSatisfactoriaDTO;
 import ar.edu.utn.frba.dds.webclient.dto.logistica.PlanificacionEnviadaDTO;
@@ -74,6 +75,11 @@ public class LogisticaApiService {
   public ResultadosPlanificacionDTO traerResultadosDePlanificacion() {
     return webApiCallerService.post(logisticaServiceUrl + "/rutas/planificacion/resultados",
         Map.of(), ResultadosPlanificacionDTO.class);
+  }
+
+  public List<DonacionSinRutaDTO> obtenerDonacionesSinRuta() {
+    return webApiCallerService.getList(
+        logisticaServiceUrl + "/rutas/planificacion/sin-ruta", DonacionSinRutaDTO.class);
   }
 
   public List<EntregaActivaDTO> obtenerEntregasActivas() {

@@ -29,6 +29,8 @@ public class SolicitudPlanificacion {
   private EstadoSolicitud estado;
   private LocalDateTime enviadaEn;
   private Map<String, String> noAsignadas;
+  // Lo que informó el planificador cuando rechazó el pedido completo
+  private String motivoFallo;
 
   public SolicitudPlanificacion(LocalDate fechaJornada, List<UUID> idsDonaciones) {
     this.fechaJornada = fechaJornada;
