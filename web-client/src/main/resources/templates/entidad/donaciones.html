@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Donaciones · DonaTrack', rol='entidad', activo='donaciones', contenido=~{::contenido})}">
+
+<body>
+
+<th:block th:fragment="contenido">
+
+    <!-- ENCABEZADO -->
+
+    <h1 class="panel_titulo">
+        Donaciones asignadas
+    </h1>
+
+    <!-- FILTROS -->
+
+    <section class="filtros entidad_donaciones_filtros"
+             aria-label="Filtros"
+             th:if="${totalDonacionesAsignadas != null and totalDonacionesAsignadas > 0}">
+
+        <ul class="filtros_rapidos">
+            <li th:each="filtro : ${filtrosEstado}">
+                <a class="filtros_rapido"
+                   th:classappend="${filtro.activo} ? 'filtros_rapido_activo'"
+                   th:aria-current="${filtro.activo} ? 'true'"
+                   th:href="@{/entidad/donaciones(estado=${filtro.estado}, subcategoria=${filtroSubcategoria}, q=${filtroTexto})}"
+                   th:text="|${filtro.texto} (${filtro.cantidad})|">
+                    Todas (0)
+                </a>
+            </li>
+        </ul>
+
+        <form class="filtros_form" method="get" th:action="@{/entidad/donaciones}">
+
+            <input type="hidden" name="estado" th:if="${filtroEstado != null}" th:value="${filtroEstado}">
+
+            <div class="filtros_campos">
+
+                <div class="campo_select filtros_campo">
+                    <label class="campo_select_etiqueta" for="filtro_subcategoria">Subcategoría</label>
+                    <select class="campo_select_control" id="filtro_subcategoria" name="subcategoria">
+                        <option value="">Todas las subcategorías</option>
+                        <option th:each="sub : ${subcategoriasDisponibles}"
+                                th:value="${sub}" th:text="${sub}"
+                                th:selected="${sub == filtroSubcategoria}">Subcategoría</option>
+                    </select>
+                </div>
+
+                <div class="campo_texto filtros_campo">
+                    <label class="campo_texto_etiqueta" for="filtro_texto">Buscar</label>
+                    <input class="campo_texto_control" type="search" id="filtro_texto" name="q"
+                           th:value="${filtroTexto}" placeholder="Ej.: fideos">
+                </div>
+
+            </div>
+
+            <div class="filtros_acciones">
+                <button class="boton boton_primario filtros_accion" type="submit">Filtrar</button>
+                <a class="boton boton_secundario filtros_accion" th:href="@{/entidad/donaciones}">Limpiar</a>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- RESULTADOS -->
+
+    <section class="entidad_donaciones_resultados"
+             aria-labelledby="titulo_resultados">
+
+        <h2 class="entidad_donaciones_titulo"
+            id="titulo_resultados">
+            Todas las donaciones
+        </h2>
+
+
+        <!-- CANTIDAD REAL DE ASIGNACIONES -->
+
+        <p class="entidad_donaciones_conteo"
+           th:if="${totalDonacionesAsignadas != null and totalDonacionesAsignadas > 0}"
+           th:text="|${totalDonacionesAsignadas} donaciones asignadas|">
+            0 donaciones asignadas
+        </p>
+
+
+        <!-- ERROR DE COMUNICACIÓN CON DONACIONES -->
+
+        <div class="banner banner_error"
+             th:if="${mensajeDonacionesError != null}"
+             role="alert">
+
+            <div class="banner_contenido">
+
+                <p class="banner_titulo">
+                    No pudimos cargar las donaciones
+                </p>
+
+                <p class="banner_texto"
+                   th:text="${mensajeDonacionesError}">
+                    No fue posible consultar el servicio.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIN DONACIONES ASIGNADAS -->
+
+        <div class="estado_vacio" role="status"
+             th:if="${hayFiltros and #lists.isEmpty(donacionesAsignadas)}">
+            <h3 class="estado_vacio_titulo">Ninguna donación coincide con los filtros</h3>
+            <p class="estado_vacio_texto">Probá con otro estado o limpiá la búsqueda.</p>
+            <a class="boton boton_secundario estado_vacio_accion" th:href="@{/entidad/donaciones}">Limpiar filtros</a>
+        </div>
+
+        <div class="estado_vacio"
+             th:if="${mensajeDonacionesError == null
+                      and !hayFiltros
+                      and (donacionesAsignadas == null
+                      or #lists.isEmpty(donacionesAsignadas))}"
+             role="status">
+
+            <svg class="estado_vacio_icono"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+
+            </svg>
+
+            <h3 class="estado_vacio_titulo">
+                Todavía no tenés donaciones asignadas
+            </h3>
+
+            <p class="estado_vacio_texto">
+                Cuando se confirme una asignación
+                para tu organización, aparecerá acá.
+            </p>
+
+        </div>
+
+
+        <!-- LISTADO DE DONACIONES REALES -->
+
+        <ul class="entidad_donaciones_lista"
+            th:if="${donacionesAsignadas != null
+                     and !#lists.isEmpty(donacionesAsignadas)}">
+
+            <li th:each="donacion : ${donacionesAsignadas}">
+
+                <article class="card_donacion">
+
+                    <!-- DESCRIPCIÓN DEL BIEN -->
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Donación asignada
+                            </p>
+
+                            <h3 class="card_donacion_titulo"
+                                th:text="${donacion.descripcionBien != null
+                                          ? donacion.descripcionBien
+                                          : 'Bien sin descripción'}">
+                                Bien donado
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado"
+                           th:if="${donacion.estadoVista() != null}"
+                           th:classappend="${donacion.estadoVista().claseCss}"
+                           th:text="${donacion.estadoVista().texto}">
+                            Estado
+                        </p>
+
+                    </div>
+
+
+                    <!-- DATOS DE LA DONACIÓN -->
+
+                    <dl class="card_donacion_datos">
+
+                        <!-- CANTIDAD -->
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor"
+                                th:text="${donacion.cantidad != null
+                                          ? donacion.cantidad
+                                          : 'No informada'}">
+                                0
+                            </dd>
+
+                        </div>
+
+
+                        <!-- PESO TOTAL -->
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Peso total
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+
+                                <th:block th:if="${donacion.pesoTotalKg != null}">
+
+                                    <span th:text="${@medidas.numero(donacion.pesoTotalKg)}">
+                                        0
+                                    </span>
+                                    kg
+
+                                </th:block>
+
+                                <th:block th:if="${donacion.pesoTotalKg == null}">
+                                    No informado
+                                </th:block>
+
+                            </dd>
+
+                        </div>
+
+
+                        <!-- VOLUMEN TOTAL -->
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Volumen total
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+
+                                <th:block th:if="${donacion.volumenTotalM3 != null}">
+
+                                    <span th:text="${@medidas.numero(donacion.volumenTotalM3)}">
+                                        0
+                                    </span>
+                                    m³
+
+                                </th:block>
+
+                                <th:block th:if="${donacion.volumenTotalM3 == null}">
+                                    No informado
+                                </th:block>
+
+                            </dd>
+
+                        </div>
+
+
+                        <!-- DESTINO -->
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Dirección de destino
+                            </dt>
+
+                            <dd class="card_donacion_valor"
+                                th:text="${donacion.direccionEntidad != null
+                                          and !donacion.direccionEntidad.isBlank()
+                                          ? donacion.direccionEntidad
+                                          : 'No informada'}">
+                                Dirección
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                    <div class="card_donacion_pie">
+                        <a class="card_donacion_enlace"
+                           th:href="@{/entidad/donaciones/{id}(id=${donacion.idDonacion})}">
+                            Ver detalle
+                        </a>
+                    </div>
+
+                </article>
+
+            </li>
+
+        </ul>
+
+    </section>
+
+</th:block>
+
+</body>
+</html>

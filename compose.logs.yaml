@@ -1,0 +1,104 @@
+# Activar con -f compose.yaml -f compose.logs.yaml --profile observabilidad.
+x-log-options: &log-options
+  fluentd-address: "127.0.0.1:24224"
+  fluentd-async: "true"
+  fluentd-buffer-limit: "4096"
+  mode: non-blocking
+  max-buffer-size: "4m"
+
+# Estos servicios validan JWT y usan sus propias reglas de seguridad.
+x-jwt-spring-environment: &jwt-spring-environment
+  SPRING_AUTOCONFIGURE_EXCLUDE: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+
+services:
+  autenticacion-service:
+    environment:
+      <<: *jwt-spring-environment
+      SPRING_JPA_SHOW_SQL: "false"
+    logging:
+      driver: fluentd
+      options:
+        <<: *log-options
+        tag: donatrack.autenticacion-service
+
+  donaciones-service:
+    environment:
+      <<: *jwt-spring-environment
+      SPRING_JPA_SHOW_SQL: "false"
+    logging:
+      driver: fluentd
+      options:
+        <<: *log-options
+        tag: donatrack.donaciones-service
+
+  logistica-service:
+    environment:
+      <<: *jwt-spring-environment
+    logging:
+      driver: fluentd
+      options:
+        <<: *log-options
+        tag: donatrack.logistica-service
+
+  incentivos-service:
+    environment:
+      <<: *jwt-spring-environment
+      SPRING_JPA_SHOW_SQL: "false"
+    logging:
+      driver: fluentd
+      options:
+        <<: *log-options
+        tag: donatrack.incentivos-service
+
+  notificaciones-service:
+    environment:
+      <<: *jwt-spring-environment
+      SPRING_JPA_SHOW_SQL: "false"
+    logging:
+      driver: fluentd
+      options:
+        <<: *log-options
+        tag: donatrack.notificaciones-service
+
+  web-client:
+    logging:
+      driver: fluentd
+      options:
+        <<: *log-options
+        tag: donatrack.web-client
+
+  loki:
+    image: grafana/loki:3.7.10
+    profiles: ["observabilidad"]
+    restart: unless-stopped
+    command: ["-config.file=/etc/loki/loki.yaml"]
+    volumes:
+      - ./deploy/observability/loki/loki.yaml:/etc/loki/loki.yaml:ro
+      - loki-datos:/loki
+
+  fluent-bit:
+    image: cr.fluentbit.io/fluent/fluent-bit:5.2.0
+    profiles: ["observabilidad"]
+    restart: unless-stopped
+    depends_on:
+      - loki
+    command: ["--config=/fluent-bit/etc/fluent-bit.yaml"]
+    ports:
+      - "127.0.0.1:24224:24224"
+    volumes:
+      - ./deploy/observability/fluent-bit/fluent-bit.yaml:/fluent-bit/etc/fluent-bit.yaml:ro
+      - ./deploy/observability/fluent-bit/parsers.yaml:/fluent-bit/etc/parsers.yaml:ro
+      - fluent-bit-buffer:/buffers
+
+  grafana:
+    depends_on:
+      - loki
+    environment:
+      GF_DATABASE_WAL: "true"
+      GF_DATABASE_QUERY_RETRIES: "5"
+    volumes:
+      - ./deploy/observability/grafana/provisioning/datasources/loki.yaml:/etc/grafana/provisioning/datasources/loki.yaml:ro
+
+volumes:
+  loki-datos:
+  fluent-bit-buffer:

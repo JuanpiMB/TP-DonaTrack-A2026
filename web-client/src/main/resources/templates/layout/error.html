@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html th:fragment="layout" lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/comun :: head(${titulo})}"></head>
+<body class="publico">
+
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
+
+<header th:replace="~{fragments/comun :: barra_publica('error')}"></header>
+
+<main class="publico_contenido error_contenido" id="contenido">
+  <th:block th:replace="${contenido}"></th:block>
+</main>
+
+</body>
+</html>

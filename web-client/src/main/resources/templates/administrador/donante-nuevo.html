@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Registrar donante · DonaTrack', rol='admin', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/admin}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Registrar persona donante</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="panel_titulo">Registrar persona donante</h1>
+    <p class="panel_bajada">Cargá los datos de la persona que se acercó al depósito. Se le enviará un correo de bienvenida para que acceda por primera vez.</p>
+
+    <div class="banner banner_info" role="status">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 7.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_texto">
+                Si el correo ya está registrado, no hace falta crear un usuario nuevo — solo cargá la donación desde "Registrar Donaciones".
+            </p>
+        </div>
+    </div>
+
+    <form class="registro_form" th:action="@{/admin/donantes/nuevo}" method="post" novalidate>
+
+        <fieldset class="registro_bloque">
+            <legend class="registro_bloque_titulo">Contacto</legend>
+
+            <div class="registro_grilla">
+                <div class="campo_texto registro_grilla_completa">
+                    <label class="campo_texto_etiqueta" for="correo">
+                        Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                    </label>
+                    <input class="campo_texto_control" type="email" id="correo" name="correo"
+                           th:value="${form.correo}" autocomplete="off" placeholder="correo@ejemplo.com"
+                           required aria-required="true" aria-describedby="correo_ayuda correo_error"
+                           th:aria-invalid="${errores['correo'] != null} ? 'true'">
+                    <p class="campo_texto_ayuda" id="correo_ayuda">Ahí le llega el correo de bienvenida.</p>
+                    <p class="mensaje_error" id="correo_error" th:if="${errores['correo'] != null}"
+                       th:text="${errores['correo']}">Ingresá un correo válido, con arroba y dominio.</p>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="registro_bloque">
+            <legend class="registro_bloque_titulo">Tipo de persona</legend>
+
+            <input class="registro_radio" type="radio" id="tipo_humana" name="tipoPersona" value="humana"
+                   th:checked="${form.tipoPersona != 'juridica'}">
+            <input class="registro_radio" type="radio" id="tipo_juridica" name="tipoPersona" value="juridica"
+                   th:checked="${form.tipoPersona == 'juridica'}">
+
+            <div class="selector_tipo">
+                <label class="selector_tipo_opcion" for="tipo_humana">
+                    <svg class="selector_tipo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                    </svg>
+                    <span>Persona humana</span>
+                </label>
+
+                <label class="selector_tipo_opcion" for="tipo_juridica">
+                    <svg class="selector_tipo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 21h18"/>
+                        <path d="M6 21V4a1 1 0 011-1h7a1 1 0 011 1v17"/>
+                        <path d="M15 10h3a1 1 0 011 1v10"/>
+                        <path d="M9 7h3M9 11h3M9 15h3"/>
+                    </svg>
+                    <span>Persona jurídica</span>
+                </label>
+            </div>
+
+            <div class="registro_seccion registro_seccion_humana">
+                <div class="registro_grilla">
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_nombre">
+                            Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control" type="text" id="humana_nombre" name="humanaNombre"
+                               th:value="${form.humanaNombre}" placeholder="Ej.: María Elena"
+                               required aria-required="true" aria-describedby="humana_nombre_error"
+                               th:aria-invalid="${errores['humanaNombre'] != null} ? 'true'">
+                        <p class="mensaje_error" id="humana_nombre_error" th:if="${errores['humanaNombre'] != null}"
+                           th:text="${errores['humanaNombre']}">Este campo es obligatorio.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_apellido">
+                            Apellido <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control" type="text" id="humana_apellido" name="humanaApellido"
+                               th:value="${form.humanaApellido}" placeholder="Ej.: García"
+                               required aria-required="true" aria-describedby="humana_apellido_error"
+                               th:aria-invalid="${errores['humanaApellido'] != null} ? 'true'">
+                        <p class="mensaje_error" id="humana_apellido_error" th:if="${errores['humanaApellido'] != null}"
+                           th:text="${errores['humanaApellido']}">Este campo es obligatorio.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_fecha_nacimiento">
+                            Fecha de nacimiento <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control campo_texto_documento" type="date" id="humana_fecha_nacimiento"
+                               name="humanaFechaNacimiento" th:value="${form.humanaFechaNacimiento}"
+                               required aria-required="true" aria-describedby="humana_fecha_nacimiento_error"
+                               th:aria-invalid="${errores['humanaFechaNacimiento'] != null} ? 'true'">
+                        <p class="mensaje_error" id="humana_fecha_nacimiento_error" th:if="${errores['humanaFechaNacimiento'] != null}"
+                           th:text="${errores['humanaFechaNacimiento']}">Ingresá la fecha de nacimiento. Tiene que ser mayor de 18 años.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_documento">
+                            Número de DNI <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control campo_texto_documento" type="text" id="humana_documento" name="humanaDocumento"
+                               th:value="${form.humanaDocumento}" inputmode="numeric" placeholder="30123456"
+                               required aria-required="true" aria-describedby="humana_documento_error"
+                               th:aria-invalid="${errores['humanaDocumento'] != null} ? 'true'">
+                        <p class="mensaje_error" id="humana_documento_error" th:if="${errores['humanaDocumento'] != null}"
+                           th:text="${errores['humanaDocumento']}">Ingresá el número sin puntos ni espacios.</p>
+                    </div>
+
+                    <div class="campo_select">
+                        <label class="campo_select_etiqueta" for="humana_genero">
+                            Género <span class="campo_texto_opcional">(opcional)</span>
+                        </label>
+                        <select class="campo_select_control" id="humana_genero" name="humanaGenero">
+                            <option value="">Elegí una opción</option>
+                            <option value="femenino" th:selected="${form.humanaGenero == 'femenino'}">Femenino</option>
+                            <option value="masculino" th:selected="${form.humanaGenero == 'masculino'}">Masculino</option>
+                            <option value="no-binario" th:selected="${form.humanaGenero == 'no-binario'}">No binario</option>
+                            <option value="otro" th:selected="${form.humanaGenero == 'otro'}">Otro</option>
+                            <option value="sin-especificar" th:selected="${form.humanaGenero == 'sin-especificar'}">Prefiero no especificar</option>
+                        </select>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_direccion">
+                            Dirección <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control" type="text" id="humana_direccion" name="humanaDireccion"
+                               th:value="${form.humanaDireccion}" placeholder="Av. Medrano 951, CABA"
+                               required aria-required="true" aria-describedby="humana_direccion_error"
+                               th:aria-invalid="${errores['humanaDireccion'] != null} ? 'true'">
+                        <p class="mensaje_error" id="humana_direccion_error" th:if="${errores['humanaDireccion'] != null}"
+                           th:text="${errores['humanaDireccion']}">Ingresá la dirección completa, con calle y número.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_telefono">
+                            Teléfono <span class="campo_texto_opcional">(opcional)</span>
+                        </label>
+                        <input class="campo_texto_control campo_texto_documento" type="tel" id="humana_telefono" name="humanaTelefono"
+                               th:value="${form.humanaTelefono}" placeholder="+54 11 5555-5555"
+                               th:aria-invalid="${errores['humanaTelefono'] != null} ? 'true'"
+                               th:aria-describedby="${errores['humanaTelefono'] != null} ? 'humana_telefono_error'">
+                        <p class="mensaje_error" id="humana_telefono_error" th:if="${errores['humanaTelefono'] != null}"
+                           th:text="${errores['humanaTelefono']}">Cargá un teléfono para recibir avisos por SMS.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="humana_whatsapp">
+                            WhatsApp <span class="campo_texto_opcional">(opcional)</span>
+                        </label>
+                        <input class="campo_texto_control campo_texto_documento" type="tel" id="humana_whatsapp" name="humanaWhatsapp"
+                               th:value="${form.humanaWhatsapp}" placeholder="+54 9 11 5555-5555"
+                               th:aria-invalid="${errores['humanaWhatsapp'] != null} ? 'true'"
+                               th:aria-describedby="${errores['humanaWhatsapp'] != null} ? 'humana_whatsapp_error'">
+                        <p class="mensaje_error" id="humana_whatsapp_error" th:if="${errores['humanaWhatsapp'] != null}"
+                           th:text="${errores['humanaWhatsapp']}">Cargá un WhatsApp para recibir avisos por ese medio.</p>
+                    </div>
+                </div>
+
+                <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal">
+                    <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
+                    <label class="campo_opcion" for="humana_medio_correo">
+                        <input class="campo_opcion_control" type="radio" id="humana_medio_correo" name="humanaMedio" value="EMAIL"
+                               th:checked="${form.humanaMedio == 'EMAIL'}">
+                        <span class="campo_opcion_texto">Correo electrónico</span>
+                    </label>
+                    <label class="campo_opcion" for="humana_medio_sms">
+                        <input class="campo_opcion_control" type="radio" id="humana_medio_sms" name="humanaMedio" value="SMS"
+                               th:checked="${form.humanaMedio == 'SMS'}">
+                        <span class="campo_opcion_texto">SMS</span>
+                    </label>
+                    <label class="campo_opcion" for="humana_medio_whatsapp">
+                        <input class="campo_opcion_control" type="radio" id="humana_medio_whatsapp" name="humanaMedio" value="WHATSAPP"
+                               th:checked="${form.humanaMedio == 'WHATSAPP'}">
+                        <span class="campo_opcion_texto">WhatsApp</span>
+                    </label>
+                </fieldset>
+            </div>
+
+            <div class="registro_seccion registro_seccion_juridica">
+                <div class="registro_grilla">
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="juridica_razon">
+                            Razón social <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control" type="text" id="juridica_razon" name="juridicaRazon"
+                               th:value="${form.juridicaRazon}" placeholder="Ej.: Arcos Plateados S.A."
+                               required aria-required="true" aria-describedby="juridica_razon_error"
+                               th:aria-invalid="${errores['juridicaRazon'] != null} ? 'true'">
+                        <p class="mensaje_error" id="juridica_razon_error" th:if="${errores['juridicaRazon'] != null}"
+                           th:text="${errores['juridicaRazon']}">Ingresá la razón social tal como figura en el CUIT.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="juridica_cuit">
+                            CUIT <span class="campo_texto_opcional">(opcional)</span>
+                        </label>
+                        <input class="campo_texto_control campo_texto_documento" type="text" id="juridica_cuit" name="juridicaCuit"
+                               th:value="${form.juridicaCuit}" placeholder="30-12345678-9" aria-describedby="ayuda_cuit juridica_cuit_error"
+                               th:aria-invalid="${errores['juridicaCuit'] != null} ? 'true'">
+                        <p class="campo_texto_ayuda" id="ayuda_cuit">Con guiones.</p>
+                        <p class="mensaje_error" id="juridica_cuit_error" th:if="${errores['juridicaCuit'] != null}"
+                           th:text="${errores['juridicaCuit']}">Ingresá el CUIT con guiones.</p>
+                    </div>
+
+                    <div class="campo_select">
+                        <label class="campo_select_etiqueta" for="juridica_tipo">
+                            Tipo de organización <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <select class="campo_select_control" id="juridica_tipo" name="juridicaTipo"
+                                required aria-required="true" aria-describedby="juridica_tipo_error"
+                                th:aria-invalid="${errores['juridicaTipo'] != null} ? 'true'">
+                            <option value="">Elegí una opción</option>
+                            <option value="GUBERNAMENTAL" th:selected="${form.juridicaTipo == 'GUBERNAMENTAL'}">Gubernamental</option>
+                            <option value="ONG" th:selected="${form.juridicaTipo == 'ONG'}">ONG</option>
+                            <option value="EMPRESA" th:selected="${form.juridicaTipo == 'EMPRESA'}">Empresa</option>
+                            <option value="INSTITUCION" th:selected="${form.juridicaTipo == 'INSTITUCION'}">Institución</option>
+                        </select>
+                        <p class="mensaje_error" id="juridica_tipo_error" th:if="${errores['juridicaTipo'] != null}"
+                           th:text="${errores['juridicaTipo']}">Elegí una opción de la lista.</p>
+                    </div>
+
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" for="juridica_rubro">
+                            Rubro <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control" type="text" id="juridica_rubro" name="juridicaRubro"
+                               th:value="${form.juridicaRubro}" placeholder="Ej.: Gastronomía"
+                               required aria-required="true" aria-describedby="juridica_rubro_error"
+                               th:aria-invalid="${errores['juridicaRubro'] != null} ? 'true'">
+                        <p class="mensaje_error" id="juridica_rubro_error" th:if="${errores['juridicaRubro'] != null}"
+                           th:text="${errores['juridicaRubro']}">Este campo es obligatorio.</p>
+                    </div>
+
+                    <div class="campo_texto registro_grilla_completa">
+                        <label class="campo_texto_etiqueta" for="juridica_telefono">
+                            Teléfono <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input class="campo_texto_control campo_texto_documento" type="tel" id="juridica_telefono" name="juridicaTelefono"
+                               th:value="${form.juridicaTelefono}" placeholder="+54 11 4444-4444"
+                               required aria-required="true" aria-describedby="juridica_telefono_error"
+                               th:aria-invalid="${errores['juridicaTelefono'] != null} ? 'true'">
+                        <p class="mensaje_error" id="juridica_telefono_error" th:if="${errores['juridicaTelefono'] != null}"
+                           th:text="${errores['juridicaTelefono']}">Ingresá un teléfono con código de área.</p>
+                    </div>
+                </div>
+
+                <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal">
+                    <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
+                    <label class="campo_opcion" for="juridica_medio_correo">
+                        <input class="campo_opcion_control" type="radio" id="juridica_medio_correo" name="juridicaMedio" value="EMAIL"
+                               th:checked="${form.juridicaMedio == 'EMAIL'}">
+                        <span class="campo_opcion_texto">Correo electrónico</span>
+                    </label>
+                    <label class="campo_opcion" for="juridica_medio_sms">
+                        <input class="campo_opcion_control" type="radio" id="juridica_medio_sms" name="juridicaMedio" value="SMS"
+                               th:checked="${form.juridicaMedio == 'SMS'}">
+                        <span class="campo_opcion_texto">SMS</span>
+                    </label>
+                    <label class="campo_opcion" for="juridica_medio_whatsapp">
+                        <input class="campo_opcion_control" type="radio" id="juridica_medio_whatsapp" name="juridicaMedio" value="WHATSAPP"
+                               th:checked="${form.juridicaMedio == 'WHATSAPP'}">
+                        <span class="campo_opcion_texto">WhatsApp</span>
+                    </label>
+                </fieldset>
+            </div>
+        </fieldset>
+
+        <div class="registro_acciones">
+            <a th:href="@{/admin}" class="boton boton_secundario">Cancelar</a>
+            <button class="boton boton_primario" type="submit">Registrar donante</button>
+        </div>
+
+    </form>
+
+</th:block>
+
+</body>
+</html>

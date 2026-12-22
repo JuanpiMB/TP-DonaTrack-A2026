@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qué se puede donar · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
+  <script th:src="@{/js/interfaz.js}" defer></script>
+</head>
+<body class="publico">
+
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
+
+<header th:replace="~{fragments/comun :: barra_publica('catalogo')}"></header>
+
+<main class="publico_contenido catalogo" id="contenido">
+
+  <div class="publico_cabecera">
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Catálogo</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="publico_titulo">¿Qué se puede donar?</h1>
+    <p class="catalogo_bajada">
+      Estas son las categorías de bienes que recibimos en el depósito. Las entidades publican sus necesidades con estas mismas categorías, así tu donación llega a quien la necesita.
+    </p>
+    <p class="catalogo_resumen" th:unless="${catalogo.conError or #lists.isEmpty(catalogo.categorias)}"
+       th:text="|${catalogo.categorias.size()} ${catalogo.categorias.size() == 1 ? 'categoría' : 'categorías'} · ${catalogo.totalSubcategorias} ${catalogo.totalSubcategorias == 1 ? 'tipo de bien' : 'tipos de bienes'}|">
+      4 categorías · 16 tipos de bienes
+    </p>
+  </div>
+
+  <div class="banner banner_error" role="alert" th:if="${catalogo.conError}">
+    <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+    </svg>
+    <div class="banner_contenido">
+      <p class="banner_texto">No pudimos cargar el catálogo. Probá de nuevo en unos minutos.</p>
+    </div>
+  </div>
+
+  <div class="estado_vacio" th:if="${!catalogo.conError and #lists.isEmpty(catalogo.categorias)}">
+    <p class="estado_vacio_titulo">Todavía no hay categorías cargadas</p>
+    <p class="estado_vacio_texto">Cuando el equipo de DonaTrack las cargue, las vas a ver acá.</p>
+  </div>
+
+  <ul class="catalogo_grilla" th:unless="${#lists.isEmpty(catalogo.categorias)}">
+    <li class="catalogo_item" th:each="categoria : ${catalogo.categorias}"
+        th:with="tituloId=|categoria_${categoriaStat.index}|">
+      <article class="catalogo_tarjeta" th:attr="aria-labelledby=${tituloId}">
+        <span class="catalogo_icono" aria-hidden="true"><th:block th:replace="~{fragments/iconos-categoria :: icono(${categoria.icono})}"></th:block></span>
+
+        <h2 class="catalogo_nombre" th:id="${tituloId}" th:text="${categoria.nombre}">Alimentos</h2>
+        <p class="catalogo_cantidad"
+           th:text="${categoria.subcategorias.size() == 1} ? '1 tipo de bien' : |${categoria.subcategorias.size()} tipos de bienes|">5 tipos de bienes</p>
+
+        <ul class="catalogo_subcategorias" th:unless="${#lists.isEmpty(categoria.subcategorias)}">
+          <li class="catalogo_subcategoria" th:each="subcategoria : ${categoria.subcategorias}"
+              th:text="${subcategoria}">Arroz</li>
+        </ul>
+        <p class="catalogo_sin_subcategorias" th:if="${#lists.isEmpty(categoria.subcategorias)}">
+          Todavía no tiene tipos de bienes cargados.
+        </p>
+      </article>
+    </li>
+  </ul>
+
+  <aside class="catalogo_cierre" aria-labelledby="titulo_cierre">
+    <div class="catalogo_cierre_texto">
+      <h2 class="catalogo_cierre_titulo" id="titulo_cierre">¿Tenés algo para donar?</h2>
+      <p>Cargalo desde tu cuenta y acercalo al depósito. Antes, revisá <a class="ayuda_enlace" th:href="@{/ayuda#donar}">qué no se recibe</a>.</p>
+    </div>
+    <a class="boton boton_primario" th:href="@{/registro}" sec:authorize="isAnonymous()">Crear mi cuenta</a>
+    <a class="boton boton_primario" th:href="@{/panel}" sec:authorize="isAuthenticated()">Ir a mi panel</a>
+  </aside>
+
+</main>
+
+<footer class="pie">
+  <div class="pie__contenido">
+    <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
+    <nav class="pie__links" aria-label="Información legal">
+      <a th:href="@{/catalogo}" class="pie__link" aria-current="page">Catálogo</a>
+      <a th:href="@{/ayuda}" class="pie__link">Ayuda</a>
+      <a th:href="@{/legal/privacidad}" class="pie__link">Política de privacidad</a>
+      <a th:href="@{/legal/terminos}" class="pie__link">Términos de uso</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

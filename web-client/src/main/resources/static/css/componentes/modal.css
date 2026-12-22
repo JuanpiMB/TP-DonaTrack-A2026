@@ -1,0 +1,326 @@
+.modal_fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal-fondo);
+    padding: var(--espaciado-md);
+    background-color: rgba(var(--verde-oscuro-total-rgb), 0.55);
+    overflow-y: auto;
+}
+
+.modal_fondo:target {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    position: relative;
+    z-index: var(--z-modal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    width: 100%;
+    max-width: 28rem;
+    margin: auto;
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-xl);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-elevada);
+    animation: dialogo_entrada 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modal:focus {
+    outline: none;
+}
+
+.modal_formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    margin: 0;
+}
+
+.modal_encabezado {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaciado-md);
+}
+
+.modal_titulo {
+    flex: 1 1 auto;
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.modal_cerrar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--area-tactil-minima);
+    height: var(--area-tactil-minima);
+    margin: calc(var(--espaciado-sm) * -1) calc(var(--espaciado-sm) * -1) 0 0;
+    border: 0;
+    border-radius: var(--radio-sm);
+    background: transparent;
+    color: var(--color-texto-secundario);
+    font-size: var(--texto-lg);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal_texto {
+    margin: 0;
+    max-width: none;
+    font-size: var(--texto-sm);
+    line-height: var(--interlineado-normal);
+    color: var(--color-texto-secundario);
+}
+
+.modal_acciones {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--espaciado-sm);
+    margin-top: var(--espaciado-sm);
+}
+
+@media (min-width: 48em) {
+    .modal_acciones {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+}
+
+
+/*POP UPS*/
+
+/* =========================================================
+   Bloqueo de scroll de fondo y animación de entrada
+   ========================================================= */
+html:has(.modal_fondo:target),
+body:has(.modal_fondo:target) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.modal_fondo {
+    overscroll-behavior: contain;
+}
+
+.modal_fondo:target {
+    animation: aparecerFondoModal 0.24s ease-out both;
+}
+
+.modal_fondo:target .modal {
+    animation: entrarCartelModal 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aparecerFondoModal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes entrarCartelModal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes llenarBarraMision {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* =========================================================
+   Variante violeta compacta con foto de fondo teñida
+   ========================================================= */
+.modal_incentivo {
+    position: relative;
+    width: min(90vw, 26.5rem);
+    max-width: 26.5rem;
+    padding: var(--espaciado-lg);
+    overflow: hidden;
+    border: 1.5px solid rgba(238, 223, 243, 0.28);
+    background-color: var(--violeta-900, #3b1749);
+    background-image:
+            linear-gradient(
+                    165deg,
+                    rgba(var(--violeta-oscuro-rgb, 59, 23, 73), 0.88) 0%,
+                    rgba(var(--violeta-oscuro-rgb, 59, 23, 73), 0.78) 50%,
+                    rgba(var(--violeta-oscuro-rgb, 59, 23, 73), 0.91) 100%
+            ),
+            url("../../img/donacion.jpeg");
+    background-size: cover;
+    background-position: center;
+    color: var(--neutro-0, #fffcf6);
+    box-shadow: 0 20px 44px rgba(var(--violeta-oscuro-rgb, 59, 23, 73), 0.42);
+}
+
+.modal_incentivo_contenido {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+}
+
+.modal_incentivo_cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+/* Etiqueta superior en verde suave */
+.modal_incentivo_etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid rgba(217, 239, 225, 0.35);
+    border-radius: 999px;
+    background-color: rgba(35, 147, 92, 0.36);
+    color: var(--verde-100, #d9efe1);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.modal_incentivo_titulo {
+    color: var(--neutro-0, #fffcf6);
+    font-size: 1.2rem;
+    line-height: 1.25;
+}
+
+.modal_incentivo_texto {
+    color: var(--violeta-100, #eedff3);
+    font-size: 0.92rem;
+    line-height: 1.48;
+}
+
+/* Bloque interno de misión activa */
+.modal_mision {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 4px solid var(--verde-400, #46b07a);
+    border-radius: var(--radio-md);
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+}
+
+.modal_mision_superior {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+}
+
+.modal_mision_titulo {
+    color: var(--neutro-0, #fffcf6);
+    font-size: 0.94rem;
+}
+
+.modal_mision_contador {
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background-color: rgba(35, 147, 92, 0.4);
+    color: var(--verde-100, #d9efe1);
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.modal_mision_descripcion {
+    margin: 0;
+    color: var(--violeta-100, #eedff3);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.modal_mision_barra {
+    width: 100%;
+    height: 0.52rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.modal_mision_barra_relleno {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--verde-400, #46b07a) 0%, var(--verde-500, #23935c) 100%);
+    transform-origin: left center;
+    animation: llenarBarraMision 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    transition: width 0.35s ease;
+}
+
+.modal_mision_restante {
+    margin: 0;
+    color: var(--verde-100, #d9efe1);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Botones compactos */
+.modal_incentivo .modal_acciones {
+    margin-top: 0.2rem;
+}
+
+.modal_incentivo .boton {
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+}
+
+.modal_incentivo_boton_primario {
+    background-color: var(--neutro-0, #fffcf6);
+    border-color: var(--neutro-0, #fffcf6);
+    color: var(--violeta-900, #3b1749);
+    font-weight: 700;
+}
+
+.modal_incentivo_boton_primario:hover {
+    background-color: var(--violeta-100, #eedff3);
+    border-color: var(--violeta-100, #eedff3);
+    color: var(--violeta-900, #3b1749);
+}
+
+.modal_incentivo_boton_secundario {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: var(--neutro-0, #fffcf6);
+}
+
+.modal_incentivo_boton_secundario:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.36);
+    color: var(--neutro-0, #fffcf6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal_fondo:target,
+    .modal_fondo:target .modal,
+    .modal_mision_barra_relleno {
+        animation: none;
+    }
+}

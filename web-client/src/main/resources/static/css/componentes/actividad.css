@@ -1,0 +1,61 @@
+.actividad {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.actividad_item {
+    display: flex;
+    gap: var(--espaciado-md);
+    padding: var(--espaciado-md) 0;
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+}
+
+.actividad_item:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.actividad_marca {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radio-completo);
+    background-color: var(--color-info-fondo);
+    color: var(--color-marca);
+}
+
+.actividad_icono {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.actividad_cuerpo {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.actividad_texto {
+    max-width: none;
+    font-size: var(--texto-sm);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.actividad_fecha {
+    display: block;
+    margin-top: var(--espaciado-xs);
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}

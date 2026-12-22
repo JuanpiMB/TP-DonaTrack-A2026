@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Perfil de la organización · DonaTrack', rol='entidad', activo='perfil', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">
+        Perfil de la organización
+    </h1>
+
+    <p
+            class="panel_bajada"
+            th:text="${entidad != null and entidad.razonSocial != null
+                      ? 'Datos de ' + entidad.razonSocial + ' registrados en DonaTrack.'
+                      : 'Datos de tu organización registrados en DonaTrack.'}"
+    >
+        Datos de tu organización registrados en DonaTrack.
+    </p>
+
+
+    <div class="entidad_perfil">
+
+        <div class="entidad_perfil_principal">
+
+
+            <div
+                    class="banner banner_error"
+                    role="alert"
+                    th:if="${mensajePerfilError != null}"
+            >
+
+                <div class="banner_contenido">
+
+                    <p
+                            class="banner_titulo"
+                            th:text="${mensajePerfilError}"
+                    >
+                        No pudimos cargar los datos de tu organización
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form class="entidad_perfil_form" method="post" th:action="@{/entidad/perfil}" novalidate
+                  th:if="${entidad != null}"
+                  th:with="e=${erroresPerfil},
+                           razon=${perfilEnviado != null ? perfilEnviado['razonSocial'] : entidad.razonSocial},
+                           direccion=${perfilEnviado != null ? perfilEnviado['direccion'] : entidad.direccion}">
+
+                <section class="entidad_perfil_bloque" aria-labelledby="titulo_organizacion">
+
+                    <h2 class="entidad_perfil_bloque_titulo" id="titulo_organizacion">
+                        Datos de la organización
+                    </h2>
+
+                    <div class="entidad_perfil_grilla">
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+                            <label class="campo_texto_etiqueta" for="perfil_razon_social">
+                                Razón social <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input class="campo_texto_control" type="text" id="perfil_razon_social"
+                                   name="razonSocial" th:value="${razon}" maxlength="150"
+                                   required aria-required="true" autocomplete="organization"
+                                   th:aria-invalid="${e['razonSocial'] != null} ? 'true'"
+                                   th:aria-describedby="${e['razonSocial'] != null} ? 'perfil_razon_social_error'">
+                            <p class="mensaje_error" id="perfil_razon_social_error"
+                               th:if="${e['razonSocial'] != null}" th:text="${e['razonSocial']}">Ingresá la razón social.</p>
+                        </div>
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+                            <label class="campo_texto_etiqueta" for="perfil_direccion">
+                                Dirección completa <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input class="campo_texto_control" type="text" id="perfil_direccion"
+                                   name="direccion" th:value="${direccion}" maxlength="150"
+                                   required aria-required="true" autocomplete="street-address"
+                                   aria-describedby="ayuda_direccion"
+                                   th:aria-invalid="${e['direccion'] != null} ? 'true'"
+                                   th:attrappend="aria-describedby=${e['direccion'] != null} ? ' perfil_direccion_error'">
+                            <p class="campo_texto_ayuda" id="ayuda_direccion">
+                                Calle, número y localidad. La usamos para ubicarte en el mapa y planificar las entregas.
+                            </p>
+                            <p class="mensaje_error" id="perfil_direccion_error"
+                               th:if="${e['direccion'] != null}" th:text="${e['direccion']}">Ingresá la dirección.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="entidad_perfil_acciones">
+                        <button class="boton boton_primario" type="submit">Guardar cambios</button>
+                    </div>
+
+                </section>
+
+            </form>
+
+
+            <div
+                    class="entidad_perfil_form"
+                    th:if="${session.proveedor == 'GOOGLE'}"
+            >
+
+                <section
+                        class="entidad_perfil_bloque"
+                        aria-labelledby="titulo_clave_google"
+                >
+
+                    <h2
+                            class="entidad_perfil_bloque_titulo"
+                            id="titulo_clave_google"
+                    >
+                        Contraseña
+                    </h2>
+
+                    <p class="entidad_perfil_nota">
+                        Ingresás con Google, así que en DonaTrack no tenés contraseña. La
+                        manejás desde tu cuenta de Google.
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <form
+                    class="entidad_perfil_form"
+                    method="post"
+                    th:action="@{/cuenta/clave}"
+                    novalidate
+                    th:unless="${session.proveedor == 'GOOGLE'}"
+                    th:with="conErrores=${errores != null}"
+            >
+
+                <section
+                        class="entidad_perfil_bloque"
+                        aria-labelledby="titulo_clave"
+                >
+
+                    <h2
+                            class="entidad_perfil_bloque_titulo"
+                            id="titulo_clave"
+                    >
+                        Contraseña
+                    </h2>
+
+
+                    <div class="entidad_perfil_grilla">
+
+
+                        <div class="campo_texto entidad_perfil_grilla_completa">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_clave_actual"
+                            >
+                                Contraseña actual
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="password"
+                                    id="perfil_clave_actual"
+                                    name="claveActual"
+                                    autocomplete="current-password"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="perfil_clave_actual_error"
+                                    th:aria-invalid="${conErrores and errores['claveActual'] != null} ? 'true'"
+                            >
+
+                            <p
+                                    class="mensaje_error"
+                                    id="perfil_clave_actual_error"
+                                    th:if="${conErrores and errores['claveActual'] != null}"
+                                    th:text="${errores['claveActual']}"
+                            >
+                                Ingresá tu contraseña actual.
+                            </p>
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_clave_nueva"
+                            >
+                                Contraseña nueva
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="password"
+                                    id="perfil_clave_nueva"
+                                    name="claveNueva"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="ayuda_clave_nueva perfil_clave_nueva_error"
+                                    th:aria-invalid="${conErrores and errores['claveNueva'] != null} ? 'true'"
+                            >
+
+                            <p
+                                    class="campo_texto_ayuda"
+                                    id="ayuda_clave_nueva"
+                            >
+                                Debe tener al menos 8 caracteres.
+                            </p>
+
+                            <p
+                                    class="mensaje_error"
+                                    id="perfil_clave_nueva_error"
+                                    th:if="${conErrores and errores['claveNueva'] != null}"
+                                    th:text="${errores['claveNueva']}"
+                            >
+                                Ingresá una contraseña de al menos 8 caracteres.
+                            </p>
+
+                        </div>
+
+
+                        <div class="campo_texto">
+
+                            <label
+                                    class="campo_texto_etiqueta"
+                                    for="perfil_clave_repetida"
+                            >
+                                Repetir contraseña nueva
+                                <span
+                                        class="campo_texto_obligatorio"
+                                        aria-hidden="true"
+                                >*</span>
+                            </label>
+
+                            <input
+                                    class="campo_texto_control"
+                                    type="password"
+                                    id="perfil_clave_repetida"
+                                    name="claveRepetida"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="perfil_clave_repetida_error"
+                                    th:aria-invalid="${conErrores and errores['claveRepetida'] != null} ? 'true'"
+                            >
+
+                            <p
+                                    class="mensaje_error"
+                                    id="perfil_clave_repetida_error"
+                                    th:if="${conErrores and errores['claveRepetida'] != null}"
+                                    th:text="${errores['claveRepetida']}"
+                            >
+                                Repetí exactamente la misma contraseña.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="entidad_perfil_acciones">
+
+                        <button
+                                class="boton boton_secundario boton_compacto"
+                                type="submit"
+                        >
+                            Cambiar contraseña
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+        </div>
+
+
+        <aside class="entidad_perfil_lateral">
+
+
+            <section
+                    class="entidad_perfil_bloque"
+                    aria-labelledby="titulo_cuenta"
+            >
+
+                <h2
+                        class="entidad_perfil_bloque_titulo"
+                        id="titulo_cuenta"
+                >
+                    Tu cuenta
+                </h2>
+
+
+                <dl class="ficha_datos">
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Tipo de cuenta
+                        </dt>
+
+                        <dd class="ficha_datos_valor">
+                            Entidad beneficiaria
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Organización
+                        </dt>
+
+                        <dd
+                                class="ficha_datos_valor"
+                                th:text="${entidad?.razonSocial} ?: '—'"
+                        >
+                            Tu organización
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Necesidades activas
+                        </dt>
+
+                        <dd
+                                class="ficha_datos_valor"
+                                th:text="${totalNecesidadesActivas} ?: '—'"
+                        >
+                            0
+                        </dd>
+
+                    </div>
+
+
+                    <div>
+
+                        <dt class="ficha_datos_rotulo">
+                            Donaciones recibidas
+                        </dt>
+
+                        <dd
+                                class="ficha_datos_valor"
+                                th:text="${totalDonacionesRecibidas} ?: '—'"
+                        >
+                            0
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</th:block>
+
+</body>
+</html>

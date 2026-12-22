@@ -1,0 +1,385 @@
+.sidebar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-header);
+    padding: var(--espaciado-xs) var(--espaciado-xs) calc(var(--espaciado-xs) + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(var(--arena-rgb), 0.92);
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+    box-shadow: 0 -8px 24px -12px rgba(var(--tinta-rgb), 0.12);
+    backdrop-filter: saturate(1.6) blur(12px);
+    -webkit-backdrop-filter: saturate(1.6) blur(12px);
+}
+
+.sidebar_marca,
+.sidebar_grupo,
+.sidebar_detalle,
+.sidebar_categoria,
+.sidebar_destacado,
+.sidebar_pie {
+    display: none;
+}
+
+.sidebar_lista {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar_lista > li {
+    flex: 1 1 0;
+}
+
+.sidebar_lista:has(> li:nth-child(6)) > li {
+    flex: 1 1 auto;
+}
+
+.sidebar_enlace {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaciado-xs);
+    min-height: var(--area-tactil-minima);
+    padding: var(--espaciado-xs) 0;
+    border-radius: var(--radio-md);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-medio);
+    text-align: center;
+    color: var(--color-texto-secundario);
+    transition: background-color var(--transicion-rapida), color var(--transicion-rapida), box-shadow var(--transicion-rapida);
+}
+
+.sidebar_icono_caja {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar_icono {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--transicion);
+}
+
+.sidebar_enlace:hover {
+    background-color: var(--color-superficie-hundida);
+    color: var(--color-texto-primario);
+}
+
+.sidebar_enlace:hover .sidebar_icono {
+    transform: scale(1.08);
+}
+
+.sidebar_enlace_activo,
+.sidebar_enlace_activo:hover {
+    background-color: var(--verde-50);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+}
+
+.sidebar_enlace_activo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 25%;
+    left: 25%;
+    height: 3px;
+    border-radius: 0 0 var(--radio-completo) var(--radio-completo);
+    background-image: var(--degradado-destacado);
+}
+
+.sidebar_enlace_activo .sidebar_icono {
+    stroke-width: 2.25;
+}
+
+.sidebar_salir_formulario {
+    display: contents;
+}
+
+.sidebar_salir {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+@media (min-width: 64em) {
+    .sidebar {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: var(--margen-barra);
+        right: auto;
+        bottom: auto;
+        left: auto;
+        height: calc(100vh - 2 * var(--margen-barra));
+        margin: var(--margen-barra) 0 var(--margen-barra) var(--margen-barra);
+        padding: 20px 14px 14px;
+        border-top: 0;
+        border-radius: var(--radio-xl);
+        background-color: var(--verde-900);
+        background-image:
+            linear-gradient(180deg,
+                rgba(var(--verde-oscuro-total-rgb), 0.90) 0%,
+                rgba(var(--verde-oscuro-total-rgb), 0.80) 45%,
+                rgba(var(--verde-oscuro-total-rgb), 0.93) 100%),
+            url("../../img/voluntarios-cajas.webp");
+        background-size: cover;
+        background-position: 38% center;
+        box-shadow: 0 24px 48px -24px rgba(var(--tinta-rgb), 0.55);
+        color: var(--neutro-0);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        overflow-y: auto;
+        scrollbar-color: rgba(var(--arena-rgb), 0.3) transparent;
+    }
+
+    .sidebar_marca {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 6px 18px;
+        border-bottom: var(--grosor-borde) solid rgba(var(--arena-rgb), 0.14);
+        text-decoration: none;
+    }
+
+    .sidebar_logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px rgba(var(--arena-rgb), 0.2), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+    }
+
+    .sidebar_marca_texto {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar_marca_nombre {
+        font-family: var(--fuente-titulos);
+        font-size: 1.125rem;
+        font-weight: var(--peso-bold);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--neutro-0);
+    }
+
+    .sidebar_marca_rol {
+        font-size: 0.8125rem;
+        color: rgba(var(--arena-rgb), 0.75);
+    }
+
+    .sidebar_grupo {
+        display: block;
+        margin: 18px 10px 8px;
+        font-size: 0.8125rem;
+        font-weight: var(--peso-semibold);
+        color: rgba(var(--arena-rgb), 0.7);
+    }
+
+    .sidebar_lista {
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .sidebar_lista > li {
+        flex: 0 0 auto;
+    }
+
+    .sidebar_enlace {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 16px;
+        font-size: var(--texto-sm);
+        font-weight: var(--peso-semibold);
+        text-align: left;
+        color: var(--neutro-0);
+    }
+
+    .sidebar_icono_caja {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background-color: rgba(var(--arena-rgb), 0.1);
+        box-shadow: inset 0 0 0 1px rgba(var(--arena-rgb), 0.16);
+        color: var(--neutro-0);
+        transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
+    }
+
+    .sidebar_texto {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+    }
+
+    .sidebar_detalle {
+        display: block;
+        margin-top: 2px;
+        font-size: 0.8125rem;
+        font-weight: var(--peso-regular);
+        color: rgba(var(--arena-rgb), 0.72);
+    }
+
+    .sidebar_enlace:hover:not(.sidebar_enlace_activo) {
+        background-color: rgba(var(--arena-rgb), 0.1);
+        color: var(--neutro-0);
+    }
+
+    .sidebar_enlace_activo,
+    .sidebar_enlace_activo:hover {
+        background-color: rgba(var(--arena-rgb), 0.94);
+        box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+        color: var(--verde-900);
+    }
+
+    .sidebar_enlace_activo .sidebar_detalle {
+        color: var(--color-texto-secundario);
+    }
+
+    .sidebar_enlace_activo::before {
+        content: none;
+    }
+
+    .sidebar_enlace_activo .sidebar_icono_caja {
+        background-color: var(--verde-600);
+        box-shadow: 0 4px 10px -4px rgba(var(--verde-rgb), 0.7);
+        color: var(--neutro-0);
+    }
+
+    .sidebar_categoria {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 18px;
+        background-color: rgba(var(--arena-rgb), 0.1);
+        box-shadow: inset 0 0 0 1px rgba(var(--arena-rgb), 0.16);
+        text-decoration: none;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: background-color var(--transicion-rapida);
+    }
+
+    .sidebar_categoria:hover {
+        background-color: rgba(var(--arena-rgb), 0.16);
+    }
+
+    .sidebar_categoria_medalla {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radio-completo);
+        background-image: var(--degradado-acento);
+        color: var(--neutro-0);
+    }
+
+    .sidebar_categoria_texto {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+    }
+
+    .sidebar_categoria_rotulo {
+        font-size: 0.8125rem;
+        color: rgba(var(--arena-rgb), 0.72);
+    }
+
+    .sidebar_categoria_valor {
+        font-family: var(--fuente-titulos);
+        font-size: 1rem;
+        font-weight: var(--peso-bold);
+        color: var(--neutro-0);
+    }
+
+    .sidebar_destacado {
+        position: relative;
+        display: block;
+        margin-top: 16px;
+        padding: 16px;
+        border-radius: 20px;
+        background-color: rgba(var(--arena-rgb), 0.94);
+        box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.7);
+        color: var(--verde-900);
+    }
+
+    .sidebar_destacado_titulo {
+        font-family: var(--fuente-titulos);
+        font-size: 0.9375rem;
+        font-weight: var(--peso-bold);
+        line-height: 1.25;
+    }
+
+    .sidebar_destacado_texto {
+        margin-top: 4px;
+        font-size: 0.8125rem;
+        line-height: 1.45;
+        color: var(--color-texto-secundario);
+    }
+
+    .sidebar_destacado_boton {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 40px;
+        margin-top: 12px;
+        padding: 0 16px;
+        border-radius: var(--radio-completo);
+        background-color: var(--verde-900);
+        font-size: var(--texto-sm);
+        font-weight: var(--peso-semibold);
+        color: var(--neutro-0);
+        text-decoration: none;
+        transition: transform var(--transicion-rapida), background-color var(--transicion-rapida);
+    }
+
+    .sidebar_destacado_boton:hover {
+        background-color: var(--verde-800);
+        transform: translateY(-1px);
+    }
+
+    .sidebar_pie {
+        display: block;
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: var(--grosor-borde) solid rgba(var(--arena-rgb), 0.14);
+    }
+
+    .sidebar_salir {
+        color: rgba(var(--arena-rgb), 0.85);
+    }
+
+    .sidebar_salir:hover:not(.sidebar_enlace_activo) {
+        background-color: rgba(220, 70, 70, 0.22);
+        color: var(--neutro-0);
+    }
+
+    .sidebar :focus-visible {
+        outline-color: var(--neutro-0);
+    }
+}

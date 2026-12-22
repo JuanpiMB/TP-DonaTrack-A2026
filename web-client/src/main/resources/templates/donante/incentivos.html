@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Misiones e insignias · DonaTrack', rol='donante', activo='incentivos', contenido=~{::contenido})}">
+<body>
+
+<div th:fragment="contenido" class="espacio-donante incentivos-donante">
+  <h1 class="panel_titulo">Misiones e insignias</h1>
+  <p class="panel_bajada">Consultá tus objetivos, tus logros y qué insignias se muestran en tu perfil.</p>
+
+  <section class="panel-logros mision-destacada" aria-labelledby="titulo_mision" th:if="${misionActiva != null}">
+    <h2 class="rotulo-mision" id="titulo_mision" th:text="${misionActiva.completada ? 'Misión completada' : 'Misión en curso'}"></h2>
+    <div th:replace="~{fragments/progreso-donante :: mision(${misionActiva})}"></div>
+  </section>
+
+  <section class="categoria-panel" aria-labelledby="titulo_categoria">
+    <div class="categoria-encabezado">
+      <svg th:replace="~{fragments/progreso-donante :: medalla}"></svg>
+      <div><h2 id="titulo_categoria">Categorías de donante</h2>
+        <p th:if="${categoriaDonante != null}">Tu categoría actual es <strong th:text="${categoriaDonante}"></strong>.</p>
+      </div>
+    </div>
+    <ol class="niveles-donante">
+      <li th:each="nombre : ${#strings.arraySplit('Colaborador,Sostenedor,Transformador', ',')}"
+          th:classappend="${nombre == categoriaDonante} ? 'nivel-actual'"
+          th:attr="aria-current=${nombre == categoriaDonante ? 'step' : null}">
+        <span class="nivel-marca" aria-hidden="true" th:text="${nombre == categoriaDonante ? '●' : '○'}"></span>
+        <span th:text="${nombre}"></span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== TU RESUMEN ===== -->
+  <section class="panel_seccion" aria-labelledby="titulo_resumen" th:if="${metricas != null}">
+    <h2 class="panel_seccion_titulo" id="titulo_resumen">Tu resumen</h2>
+
+    <ul class="metrica_lista">
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.totalHistorico}">0</p>
+        <p class="metrica_rotulo">Donaciones registradas</p>
+      </li>
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.totalPeriodoActual}">0</p>
+        <p class="metrica_rotulo">Donaciones este período</p>
+      </li>
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.organizacionesAyudadas}">0</p>
+        <p class="metrica_rotulo">Entidades ayudadas</p>
+      </li>
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.posicionRanking != null and metricas.posicionRanking > 0 ? metricas.posicionRanking + '.º' : 'Sin puesto'}">0.º</p>
+        <p class="metrica_rotulo">Puesto en el ranking</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== DONACIONES POR PERÍODO ===== -->
+  <section class="panel_seccion" aria-labelledby="titulo_historico"
+           th:if="${metricas != null and not #lists.isEmpty(metricas.historicoPorPeriodo)}">
+    <h2 class="panel_seccion_titulo" id="titulo_historico">Donaciones por mes</h2>
+
+    <ul class="grafico_barras">
+      <li class="grafico_barras_fila" th:each="periodo : ${metricas.historicoPorPeriodo}">
+        <span class="grafico_barras_periodo"
+              th:text="|${periodo.mes}/${periodo.anio}|">00/0000</span>
+        <progress class="grafico_barras_barra"
+                  th:value="${periodo.totalDonaciones}"
+                  th:max="${metricas.topeDonaciones}"
+                  th:aria-label="|${periodo.mes}/${periodo.anio}: ${periodo.totalDonaciones} donaciones|"></progress>
+        <span class="grafico_barras_valor" th:text="${periodo.totalDonaciones}">0</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="coleccion-panel" th:if="${tipoMensaje != 'error' or !#lists.isEmpty(insignias) or !#lists.isEmpty(misionesCompletadas)}">
+    <section aria-labelledby="titulo_camino">
+      <h2 id="titulo_camino">Tus misiones</h2>
+      <p class="texto-panel" th:if="${misionActiva == null and #lists.isEmpty(misionesCompletadas)}">Todavía no tenés misiones asignadas. Cuando recibas una, vas a ver su objetivo y cuánto te falta para completarla.</p>
+      <p class="texto-panel" th:if="${misionActiva != null and #lists.isEmpty(misionesCompletadas)}">Tu objetivo actual aparece arriba. Acá vas a encontrar las misiones que completes.</p>
+      <ol class="linea_tiempo" th:unless="${#lists.isEmpty(misionesCompletadas)}">
+        <li class="linea_tiempo_item linea_tiempo_item_cumplido" th:each="mision : ${misionesCompletadas}">
+          <span class="linea_tiempo_marca" aria-hidden="true">✓</span>
+          <div class="linea_tiempo_cuerpo">
+            <h3 class="linea_tiempo_titulo" th:text="${mision.titulo}"></h3>
+            <p class="texto-panel" th:text="${mision.descripcion}"></p>
+            <p class="linea_tiempo_meta">Completada <time th:if="${mision.fechaCumplimiento != null}" th:datetime="${mision.fechaCumplimiento}" th:text="|el ${#temporals.format(mision.fechaCumplimiento, 'dd/MM/yyyy')}|"></time></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="titulo_insignias">
+      <h2 id="titulo_insignias">Insignias obtenidas</h2>
+      <p class="texto-panel" th:if="${#lists.isEmpty(insignias)}">Al obtener tu primera insignia, vas a poder ver su detalle y elegir si querés mostrarla en tu perfil público.</p>
+      <details class="ficha-insignia" th:each="insignia : ${insignias}">
+        <summary>
+          <svg th:replace="~{fragments/progreso-donante :: medalla}"></svg>
+          <span><strong th:text="${insignia.nombre}"></strong>
+            <small th:text="${insignia.esVisible ? 'Visible en tu perfil' : 'Privada'}"></small></span>
+        </summary>
+        <div class="insignia-detalle">
+          <p class="texto-panel" th:text="${insignia.descripcion}"></p>
+          <p th:if="${insignia.fechaObtencion != null}">Obtenida el <time th:datetime="${insignia.fechaObtencion}" th:text="${#temporals.format(insignia.fechaObtencion, 'dd/MM/yyyy')}"></time></p>
+          <form method="post" th:action="@{/donante/incentivos/insignias/{id}/visibilidad(id=${insignia.insigniaId})}">
+            <input type="hidden" name="esVisible" th:value="${!insignia.esVisible}">
+            <button class="boton boton_secundario" type="submit" th:text="${insignia.esVisible ? 'Ocultar del perfil' : 'Mostrar en mi perfil'}" th:aria-label="${(insignia.esVisible ? 'Ocultar del perfil: ' : 'Mostrar en mi perfil: ') + insignia.nombre}"></button>
+          </form>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <!-- ===== RANKING ===== -->
+  <section class="panel_seccion" aria-labelledby="titulo_ranking" th:if="${ranking != null}">
+    <h2 class="panel_seccion_titulo" id="titulo_ranking"
+        th:text="|Ranking de ${ranking.mes}/${ranking.anio}|">Ranking</h2>
+    <p class="incentivos_nota">
+      Se calcula por la cantidad de misiones cumplidas durante el mes.
+    </p>
+
+    <p class="texto-panel" th:if="${#lists.isEmpty(ranking.entradas)}">Todavía no hay posiciones para este mes.</p>
+    <div class="ranking" th:unless="${#lists.isEmpty(ranking.entradas)}" th:with="propio=${session.idDominio}">
+      <ol class="ranking_podio">
+        <li class="ranking_puesto"
+            th:each="entrada : ${ranking.entradas}"
+            th:if="${entrada.posicion <= 3}"
+            th:classappend="${entrada.posicion == 1} ? 'ranking_puesto_primero' : ''">
+          <span class="ranking_medalla" aria-hidden="true" th:text="${entrada.posicion}">0</span>
+          <span class="ranking_persona">
+            <span class="ranking_nombre"
+                  th:text="${entrada.donanteId.toString() == propio} ? 'Vos' : 'Persona donante'">Persona donante</span>
+            <span class="ranking_misiones"
+                  th:text="|${entrada.cantidadMisionesCumplidas} misiones cumplidas|">0 misiones</span>
+          </span>
+        </li>
+      </ol>
+
+      <div class="ranking_tabla_contenedor"
+           th:if="${#lists.size(ranking.entradas) > 3}">
+        <table class="ranking_tabla">
+          <caption>Resto de las posiciones</caption>
+          <thead>
+          <tr>
+            <th class="ranking_tabla_puesto" scope="col">Puesto</th>
+            <th scope="col">Persona donante</th>
+            <th class="ranking_tabla_numero" scope="col">Misiones</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="entrada : ${ranking.entradas}" th:if="${entrada.posicion > 3}"
+              th:classappend="${entrada.donanteId.toString() == propio} ? 'ranking_fila_propia' : ''">
+            <td class="ranking_tabla_puesto" th:text="${entrada.posicion}">0</td>
+            <td th:text="${entrada.donanteId.toString() == propio} ? 'Vos' : 'Persona donante'">Persona donante</td>
+            <td class="ranking_tabla_numero" th:text="${entrada.cantidadMisionesCumplidas}">0</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel_seccion" th:if="${ranking == null and tipoMensaje != 'error'}">
+    <h2 class="panel_seccion_titulo">Ranking mensual</h2>
+    <p class="texto-panel">El ranking se publica por mes, según la cantidad de misiones cumplidas. Todavía no hay una clasificación publicada.</p>
+  </section>
+
+</div>
+
+</body>
+</html>

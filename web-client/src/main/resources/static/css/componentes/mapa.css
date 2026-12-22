@@ -1,0 +1,22 @@
+.mapa {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.mapa_lienzo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 0;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-tarjeta);
+    background-color: var(--color-superficie-hundida);
+}
+
+@media (min-width: 48em) {
+    .mapa_lienzo {
+        aspect-ratio: 16 / 9;
+        max-height: 22rem;
+    }
+}

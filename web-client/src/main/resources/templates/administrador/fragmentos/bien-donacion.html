@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<fieldset class="registro_bloque" data-bien th:fragment="bien(bien, i, conFoto)"
+          th:with="p=|bienes[${i}].|">
+    <legend class="registro_bloque_titulo" th:text="${bien != null} ? |Bien ${i + 1}| : 'Bien'">Bien 1</legend>
+
+    <div class="registro_grilla">
+        <div class="campo_texto registro_grilla_completa">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_descripcion|">
+                Descripción del bien <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control" type="text" th:id="|bien_${i}_descripcion|" th:name="|${p}descripcion|"
+                   th:value="${bien?.descripcion}" placeholder="Ej.: Sillas de oficina"
+                   required aria-required="true" th:aria-describedby="|bien_${i}_descripcion_error|"
+                   th:aria-invalid="${errores[p + 'descripcion'] != null} ? 'true'">
+            <p class="mensaje_error" th:id="|bien_${i}_descripcion_error|" th:if="${errores[p + 'descripcion'] != null}"
+               th:text="${errores[p + 'descripcion']}">Escribí una descripción, aunque sea breve.</p>
+        </div>
+
+        <div class="campo_select">
+            <label class="campo_select_etiqueta" th:for="|bien_${i}_categoria|">
+                Categoría <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <select class="campo_select_control" th:id="|bien_${i}_categoria|" th:name="|${p}categoria|" data-categoria-select
+                    required aria-required="true" th:aria-describedby="|bien_${i}_categoria_error|"
+                    th:aria-invalid="${errores[p + 'categoria'] != null} ? 'true'">
+                <option value="">Elegí una opción</option>
+                <option th:each="categoria : ${categorias}"
+                        th:value="${categoria.idCategoria}"
+                        th:selected="${bien != null and bien.categoria == categoria.idCategoria.toString()}"
+                        th:text="${categoria.nombre}">Mobiliario</option>
+            </select>
+            <p class="mensaje_error" th:id="|bien_${i}_categoria_error|" th:if="${errores[p + 'categoria'] != null}"
+               th:text="${errores[p + 'categoria']}">Elegí una opción de la lista.</p>
+        </div>
+
+        <div class="campo_select">
+            <label class="campo_select_etiqueta" th:for="|bien_${i}_subcategoria|">
+                Subcategoría <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <select class="campo_select_control" th:id="|bien_${i}_subcategoria|" th:name="|${p}subcategoria|" data-subcategoria-select
+                    required aria-required="true" th:aria-describedby="|bien_${i}_subcategoria_error|"
+                    th:aria-invalid="${errores[p + 'subcategoria'] != null} ? 'true'">
+                <option value="">Elegí una opción</option>
+                <optgroup th:each="categoria : ${categorias}" th:label="${categoria.nombre}">
+                    <option th:each="subcategoria : ${categoria.subcategorias}"
+                            th:value="${subcategoria.idSubcategoria}"
+                            th:attr="data-categoria=${categoria.idCategoria}"
+                            th:selected="${bien != null and bien.subcategoria == subcategoria.idSubcategoria.toString()}"
+                            th:text="${subcategoria.nombre}">Sillas</option>
+                </optgroup>
+            </select>
+            <p class="mensaje_error" th:id="|bien_${i}_subcategoria_error|" th:if="${errores[p + 'subcategoria'] != null}"
+               th:text="${errores[p + 'subcategoria']}">Elegí una opción de la lista.</p>
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_cantidad|">
+                Cantidad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" min="1" placeholder="6"
+                   th:id="|bien_${i}_cantidad|" th:name="|${p}cantidad|" th:value="${bien?.cantidad}"
+                   required aria-required="true" th:aria-describedby="|bien_${i}_cantidad_error|"
+                   th:aria-invalid="${errores[p + 'cantidad'] != null} ? 'true'">
+            <p class="mensaje_error" th:id="|bien_${i}_cantidad_error|" th:if="${errores[p + 'cantidad'] != null}"
+               th:text="${errores[p + 'cantidad']}">Ingresá una cantidad mayor a cero.</p>
+        </div>
+
+        <div class="campo_select">
+            <label class="campo_select_etiqueta" th:for="|bien_${i}_unidad|">
+                Unidad <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <select class="campo_select_control" th:id="|bien_${i}_unidad|" th:name="|${p}unidad|"
+                    required aria-required="true" th:aria-describedby="|bien_${i}_unidad_error|"
+                    th:aria-invalid="${errores[p + 'unidad'] != null} ? 'true'">
+                <option value="unidades" th:selected="${bien?.unidad == 'unidades'}">Unidades</option>
+                <option value="kilogramos" th:selected="${bien?.unidad == 'kilogramos'}">Kilogramos</option>
+                <option value="paquetes" th:selected="${bien?.unidad == 'paquetes'}">Paquetes</option>
+                <option value="litros" th:selected="${bien?.unidad == 'litros'}">Litros</option>
+            </select>
+            <p class="mensaje_error" th:id="|bien_${i}_unidad_error|" th:if="${errores[p + 'unidad'] != null}"
+               th:text="${errores[p + 'unidad']}">Elegí una opción de la lista.</p>
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_peso|">
+                Peso por unidad (kg) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" min="0" step="0.01" placeholder="4.5"
+                   th:id="|bien_${i}_peso|" th:name="|${p}pesoKg|" th:value="${bien?.pesoKg}"
+                   required aria-required="true" th:aria-describedby="|bien_${i}_peso_ayuda bien_${i}_peso_error|"
+                   th:aria-invalid="${errores[p + 'pesoKg'] != null} ? 'true'">
+            <p class="campo_texto_ayuda" th:id="|bien_${i}_peso_ayuda|">Lo usa logística para armar la carga de los camiones.</p>
+            <p class="mensaje_error" th:id="|bien_${i}_peso_error|" th:if="${errores[p + 'pesoKg'] != null}"
+               th:text="${errores[p + 'pesoKg']}">Ingresá el peso de cada unidad, mayor a cero.</p>
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_volumen|">
+                Volumen por unidad (m³) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="number" min="0" step="0.001" placeholder="0.25"
+                   th:id="|bien_${i}_volumen|" th:name="|${p}volumenM3|" th:value="${bien?.volumenM3}"
+                   required aria-required="true" th:aria-describedby="|bien_${i}_volumen_error|"
+                   th:aria-invalid="${errores[p + 'volumenM3'] != null} ? 'true'">
+            <p class="mensaje_error" th:id="|bien_${i}_volumen_error|" th:if="${errores[p + 'volumenM3'] != null}"
+               th:text="${errores[p + 'volumenM3']}">Ingresá el volumen de cada unidad, mayor a cero.</p>
+        </div>
+
+        <div class="campo_select">
+            <label class="campo_select_etiqueta" th:for="|bien_${i}_estado|">
+                Estado del bien <span class="campo_texto_opcional">(según categoría)</span>
+            </label>
+            <select class="campo_select_control" th:id="|bien_${i}_estado|" th:name="|${p}estado|">
+                <option value="">No aplica</option>
+                <option value="nuevo" th:selected="${bien?.estado == 'nuevo'}">Nuevo</option>
+                <option value="usado" th:selected="${bien?.estado == 'usado'}">Usado</option>
+            </select>
+        </div>
+
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_vencimiento|">
+                Fecha de vencimiento <span class="campo_texto_opcional">(si es perecedero)</span>
+            </label>
+            <input class="campo_texto_control campo_texto_documento" type="date"
+                   th:id="|bien_${i}_vencimiento|" th:name="|${p}vencimiento|" th:value="${bien?.vencimiento}"
+                   th:aria-invalid="${errores[p + 'vencimiento'] != null} ? 'true'"
+                   th:aria-describedby="${errores[p + 'vencimiento'] != null} ? |bien_${i}_vencimiento_error|">
+            <p class="mensaje_error" th:id="|bien_${i}_vencimiento_error|" th:if="${errores[p + 'vencimiento'] != null}"
+               th:text="${errores[p + 'vencimiento']}">La fecha de vencimiento ya pasó.</p>
+        </div>
+
+        <div class="campo_texto registro_grilla_completa" th:if="${conFoto}">
+            <label class="campo_texto_etiqueta" th:for="|bien_${i}_foto|">
+                Foto del bien <span class="campo_texto_opcional">(opcional)</span>
+            </label>
+            <input class="campo_texto_control" type="file" accept="image/jpeg,image/png,image/webp"
+                   th:id="|bien_${i}_foto|" th:name="|${p}foto|"
+                   th:aria-describedby="|bien_${i}_foto_ayuda bien_${i}_foto_error|"
+                   th:aria-invalid="${errores[p + 'foto'] != null} ? 'true'">
+            <p class="campo_texto_ayuda" th:id="|bien_${i}_foto_ayuda|">JPG, PNG o WEBP de hasta 5 MB. Si el formulario vuelve con errores, adjuntala de nuevo.</p>
+            <p class="mensaje_error" th:id="|bien_${i}_foto_error|" th:if="${errores[p + 'foto'] != null}"
+               th:text="${errores[p + 'foto']}">Subí una imagen JPG, PNG o WEBP.</p>
+        </div>
+    </div>
+
+    <div class="modal_acciones">
+        <button type="button" class="boton boton_secundario admin_boton_peligro" data-quitar-bien hidden>Quitar este bien</button>
+    </div>
+</fieldset>
+
+</body>
+</html>

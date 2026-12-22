@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Inicio · DonaTrack', rol='entidad', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <!-- BIENVENIDA -->
+
+  <h1 class="panel_titulo">
+    Hola,
+    <span th:text="${nombreEntidad}">tu organización</span>
+  </h1>
+
+  <p class="panel_bajada">
+    Gestioná las necesidades y donaciones de tu organización.
+  </p>
+
+
+  <!-- ERROR AL CONSULTAR DONACIONES -->
+
+  <div class="banner banner_error entidad_tablero_aviso"
+       th:if="${mensajeDashboardError != null}"
+       role="alert">
+
+    <div class="banner_contenido">
+
+      <p class="banner_titulo">
+        No pudimos actualizar el resumen
+      </p>
+
+      <p class="banner_texto"
+         th:text="${mensajeDashboardError}">
+        Error al cargar las necesidades.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- INVITACIÓN A PUBLICAR -->
+
+  <div class="invitacion entidad_tablero_aviso">
+
+        <span class="invitacion_marca" aria-hidden="true">
+            <svg class="invitacion_icono"
+                 viewBox="0 0 24 24">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+            </svg>
+        </span>
+
+    <div class="invitacion_cuerpo">
+
+      <p class="invitacion_titulo">
+        Publicá una necesidad
+      </p>
+
+      <p class="invitacion_texto">
+        Registrá los bienes que necesita tu organización
+        para que puedan ser considerados al asignar
+        nuevas donaciones.
+      </p>
+
+    </div>
+
+    <a class="boton boton_primario boton_compacto invitacion_accion"
+       th:href="@{/entidad/necesidades/nueva}">
+      Publicar necesidad
+    </a>
+
+  </div>
+
+
+  <!-- MÉTRICAS -->
+
+  <section class="panel_seccion"
+           aria-labelledby="titulo_resumen">
+
+    <h2 class="panel_seccion_titulo"
+        id="titulo_resumen">
+      Resumen
+    </h2>
+
+    <ul class="metrica_lista">
+
+      <!-- NECESIDADES ACTIVAS -->
+
+      <li class="metrica">
+
+        <p class="metrica_valor"
+           th:text="${totalNecesidadesActivas != null ? totalNecesidadesActivas : '—'}">
+          —
+        </p>
+
+        <p class="metrica_rotulo">
+          Necesidades activas
+        </p>
+
+        <p class="metrica_comparacion"
+           th:if="${totalRecurrentes != null and totalExtraordinarias != null}"
+           th:text="|${totalRecurrentes} recurrentes y ${totalExtraordinarias} extraordinarias|">
+          0 recurrentes y 0 extraordinarias
+        </p>
+
+        <p class="metrica_comparacion"
+           th:if="${totalRecurrentes == null}">
+          Datos no disponibles
+        </p>
+
+      </li>
+
+
+
+        <!-- DONACIONES ASIGNADAS -->
+
+        <li class="metrica">
+
+            <p class="metrica_valor"
+               th:text="${totalDonacionesAsignadas != null ? totalDonacionesAsignadas : '—'}">
+                —
+            </p>
+
+            <p class="metrica_rotulo">
+                Donaciones asignadas
+            </p>
+
+            <p class="metrica_comparacion"
+               th:if="${totalDonacionesAsignadas != null}">
+                Asignaciones confirmadas
+            </p>
+
+            <p class="metrica_comparacion"
+               th:if="${totalDonacionesAsignadas == null}">
+                Datos no disponibles
+            </p>
+
+        </li>
+
+
+
+        <!-- ENTREGAS EN CAMINO -->
+
+        <li class="metrica">
+
+            <p class="metrica_valor"
+               th:text="${totalEntregasEnCamino != null ? totalEntregasEnCamino : '—'}">
+                —
+            </p>
+
+            <p class="metrica_rotulo">
+                Entregas en camino
+            </p>
+
+            <p class="metrica_comparacion"
+               th:if="${totalEntregasEnCamino != null}">
+                En traslado ahora
+            </p>
+
+            <p class="metrica_comparacion"
+               th:if="${totalEntregasEnCamino == null}">
+                Datos no disponibles
+            </p>
+
+        </li>
+
+
+        <!-- DONACIONES RECIBIDAS -->
+
+        <li class="metrica">
+
+            <p class="metrica_valor"
+               th:text="${totalDonacionesRecibidas != null ? totalDonacionesRecibidas : '—'}">
+                —
+            </p>
+
+            <p class="metrica_rotulo">
+                Donaciones recibidas
+            </p>
+
+            <p class="metrica_comparacion"
+               th:if="${totalDonacionesRecibidas != null}">
+                Entregas confirmadas
+            </p>
+
+            <p class="metrica_comparacion"
+               th:if="${totalDonacionesRecibidas == null}">
+                Datos no disponibles
+            </p>
+
+        </li>
+
+    </ul>
+
+  </section>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <div class="entidad_tablero">
+
+    <div class="entidad_tablero_principal">
+
+      <section class="panel_seccion entidad_tablero_seccion"
+               aria-labelledby="titulo_necesidades">
+
+        <div class="entidad_seccion_encabezado">
+
+          <h2 class="panel_seccion_titulo"
+              id="titulo_necesidades">
+            Necesidades activas
+          </h2>
+
+          <a class="entidad_enlace"
+             th:href="@{/entidad/necesidades}">
+            Ver todas
+          </a>
+
+        </div>
+
+
+        <!-- SIN NECESIDADES -->
+
+        <div class="estado_vacio estado_vacio_compacto"
+             th:if="${mensajeDashboardError == null and (necesidadesResumen == null or #lists.isEmpty(necesidadesResumen))}">
+
+          <p class="estado_vacio_titulo">
+            Todavía no tenés necesidades activas
+          </p>
+
+          <p class="estado_vacio_texto">
+            Publicá tu primera necesidad para
+            comenzar a recibir donaciones.
+          </p>
+
+          <a class="boton boton_primario boton_compacto estado_vacio_accion"
+             th:href="@{/entidad/necesidades/nueva}">
+            Publicar necesidad
+          </a>
+
+        </div>
+
+
+        <!-- NECESIDADES REALES -->
+
+        <div class="entidad_necesidades_resumen"
+             th:if="${necesidadesResumen != null and !#lists.isEmpty(necesidadesResumen)}">
+
+          <th:block th:each="necesidad : ${necesidadesResumen}">
+
+            <!-- NECESIDAD CON BIENES -->
+
+            <th:block th:if="${necesidad.bienesPedidos != null and !#lists.isEmpty(necesidad.bienesPedidos)}">
+
+              <article class="entidad_necesidad_resumen"
+                       th:with="bien=${necesidad.bienesPedidos[0]}">
+
+                <div class="necesidad">
+
+                                    <span class="necesidad_cuerpo">
+
+                                        <span class="necesidad_subcategoria"
+                                              th:text="${bien.bienSolicitado != null ? bien.bienSolicitado.descripcion : necesidad.descripcion}">
+                                            Bien solicitado
+                                        </span>
+
+                                        <span class="necesidad_cantidad">
+
+                                            <span th:text="${bien.cantidadSolicitada != null ? bien.cantidadSolicitada : 0}">
+                                                0
+                                            </span>
+
+                                            <span th:text="${bien.bienSolicitado != null and bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'}">
+                                                unidades
+                                            </span>
+
+                                            <th:block th:if="${!necesidad.esExtraordinaria and necesidad.periodo != null}">
+
+                                                <span th:switch="${necesidad.periodo}">
+
+                                                    <span th:case="'DIARIO'">
+                                                        por día
+                                                    </span>
+
+                                                    <span th:case="'SEMANAL'">
+                                                        por semana
+                                                    </span>
+
+                                                    <span th:case="'MENSUAL'">
+                                                        por mes
+                                                    </span>
+
+                                                    <span th:case="'ANUAL'">
+                                                        por año
+                                                    </span>
+
+                                                    <span th:case="*"></span>
+
+                                                </span>
+
+                                            </th:block>
+
+                                        </span>
+
+                                    </span>
+
+
+                  <span class="necesidad_tipo"
+                        th:text="${necesidad.esExtraordinaria ? 'extraordinaria' : 'recurrente'}">
+                                        recurrente
+                                    </span>
+
+                </div>
+
+
+                <!-- PROGRESO -->
+
+                <div class="barra_progreso">
+
+                  <div class="barra_progreso_encabezado">
+
+                                        <span class="barra_progreso_rotulo"
+                                              th:text="${necesidad.esExtraordinaria ? 'Cobertura total' : 'Cobertura del período'}">
+                                            Cobertura
+                                        </span>
+
+                    <span class="barra_progreso_valor">
+
+                                            <span th:text="${bien.cantidadCubierta != null ? bien.cantidadCubierta : 0}">
+                                                0
+                                            </span>
+
+                                            de
+
+                                            <span th:text="${bien.cantidadSolicitada != null ? bien.cantidadSolicitada : 0}">
+                                                0
+                                            </span>
+
+                                        </span>
+
+                  </div>
+
+                  <progress class="barra_progreso_control"
+                            th:value="${bien.cantidadCubierta != null ? bien.cantidadCubierta : 0}"
+                            th:max="${bien.cantidadSolicitada != null and bien.cantidadSolicitada > 0 ? bien.cantidadSolicitada : 1}"
+                            th:attr="aria-label=|Cobertura de ${bien.bienSolicitado != null ? bien.bienSolicitado.descripcion : 'la necesidad'}|">
+                  </progress>
+
+                </div>
+
+              </article>
+
+            </th:block>
+
+
+            <!-- RESPALDO SI NO TIENE BIENES -->
+
+            <article class="entidad_necesidad_resumen"
+                     th:if="${necesidad.bienesPedidos == null or #lists.isEmpty(necesidad.bienesPedidos)}">
+
+              <div class="necesidad">
+
+                                <span class="necesidad_cuerpo">
+
+                                    <span class="necesidad_subcategoria"
+                                          th:text="${necesidad.descripcion}">
+                                        Necesidad
+                                    </span>
+
+                                    <span class="necesidad_cantidad">
+                                        Sin bienes detallados
+                                    </span>
+
+                                </span>
+
+                <span class="necesidad_tipo"
+                      th:text="${necesidad.esExtraordinaria ? 'extraordinaria' : 'recurrente'}">
+                                    recurrente
+                                </span>
+
+              </div>
+
+            </article>
+
+          </th:block>
+
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- PANEL LATERAL -->
+
+    <div class="entidad_tablero_lateral">
+
+
+        <section class="panel_seccion entidad_tablero_seccion"
+                 aria-labelledby="titulo_donaciones">
+
+            <div class="entidad_seccion_encabezado">
+
+                <h2 class="panel_seccion_titulo"
+                    id="titulo_donaciones">
+                    Donaciones asignadas
+                </h2>
+
+            </div>
+
+            <!-- ERROR AL CONSULTAR DONACIONES -->
+
+            <div class="banner banner_error"
+                 th:if="${mensajeDonacionesError != null}"
+                 role="alert">
+
+                <div class="banner_contenido">
+
+                    <p class="banner_titulo">
+                        No pudimos cargar las donaciones
+                    </p>
+
+                    <p class="banner_texto"
+                       th:text="${mensajeDonacionesError}">
+                        Error al consultar las donaciones.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SIN DONACIONES ASIGNADAS -->
+
+            <div class="estado_vacio estado_vacio_compacto"
+                 th:if="${mensajeDonacionesError == null
+                  and (donacionesAsignadasResumen == null
+                  or #lists.isEmpty(donacionesAsignadasResumen))}">
+
+                <p class="estado_vacio_titulo">
+                    Todavía no tenés donaciones asignadas
+                </p>
+
+                <p class="estado_vacio_texto">
+                    Cuando se confirme una asignación
+                    para tu organización,
+                    aparecerá en esta sección.
+                </p>
+
+            </div>
+
+            <!-- DONACIONES REALES -->
+
+            <div class="entidad_donaciones_resumen"
+                 th:if="${donacionesAsignadasResumen != null
+                  and !#lists.isEmpty(donacionesAsignadasResumen)}">
+
+                <article class="card_donacion"
+                         th:each="donacion : ${donacionesAsignadasResumen}">
+
+                    <div class="card_donacion_encabezado">
+
+                        <div>
+
+                            <p class="card_donacion_categoria">
+                                Donación asignada
+                            </p>
+
+                            <h3 class="card_donacion_titulo"
+                                th:text="${donacion.descripcionBien != null
+                                  ? donacion.descripcionBien
+                                  : 'Bien sin descripción'}">
+                                Bien donado
+                            </h3>
+
+                        </div>
+
+                        <p class="badge_estado"
+                           th:if="${donacion.estadoVista() != null}"
+                           th:classappend="${donacion.estadoVista().claseCss}"
+                           th:text="${donacion.estadoVista().texto}">
+                            Estado
+                        </p>
+
+                    </div>
+
+                    <dl class="card_donacion_datos">
+
+                        <!-- CANTIDAD -->
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Cantidad
+                            </dt>
+
+                            <dd class="card_donacion_valor"
+                                th:text="${donacion.cantidad != null
+                                  ? donacion.cantidad
+                                  : 'No informada'}">
+                                0
+                            </dd>
+
+                        </div>
+
+                        <!-- PESO TOTAL -->
+
+                        <div>
+
+                            <dt class="card_donacion_rotulo">
+                                Peso total
+                            </dt>
+
+                            <dd class="card_donacion_valor">
+
+                                <th:block th:if="${donacion.pesoTotalKg != null}">
+
+                            <span th:text="${@medidas.numero(donacion.pesoTotalKg)}">
+                                0
+                            </span>
+                                    kg
+
+                                </th:block>
+
+                                <th:block th:if="${donacion.pesoTotalKg == null}">
+                                    No informado
+                                </th:block>
+
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                    <div class="card_donacion_pie">
+                        <a class="card_donacion_enlace"
+                           th:href="@{/entidad/donaciones/{id}(id=${donacion.idDonacion})}">
+                            Ver detalle
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+  </div>
+
+</th:block>
+
+</body>
+</html>

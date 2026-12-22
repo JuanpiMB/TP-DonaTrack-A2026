@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Mesa de trabajo · DonaTrack', rol='admin', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Panel general</h1>
+
+    <div class="panel_accesos">
+        <a class="panel_acceso" th:href="@{/admin/donantes/nuevo}">
+            <svg class="panel_acceso_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/>
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+                <path d="M18 8v6M15 11h6"/>
+            </svg>
+            <span class="panel_acceso_texto">Registrar donante</span>
+        </a>
+
+        <a class="panel_acceso" th:href="@{/admin/donaciones/nueva}">
+            <svg class="panel_acceso_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+                <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+            </svg>
+            <span class="panel_acceso_texto">Registrar donación</span>
+        </a>
+
+        <a class="panel_acceso" th:href="@{/admin/donantes/importar}">
+            <svg class="panel_acceso_icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5"/>
+                <path d="M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+            </svg>
+            <span class="panel_acceso_texto">Importar donantes (CSV)</span>
+        </a>
+    </div>
+
+    <div class="tablero">
+        <div class="tablero_principal">
+            <section class="panel_seccion" aria-labelledby="titulo_metricas">
+                <h2 class="panel_seccion_titulo" id="titulo_metricas">Métricas de la jornada</h2>
+
+                <ul class="metrica_lista" th:if="${metricas != null}">
+                    <li class="metrica" th:each="metrica : ${metricas}">
+                        <p class="metrica_valor" th:text="${metrica.cantidad}">24</p>
+                        <p class="metrica_rotulo" th:text="${metrica.texto}">Donaciones en depósito</p>
+                        <p class="metrica_comparacion" th:classappend="${metrica.claseComparativa}"
+                           th:text="${metrica.comparativa}">5 más que ayer</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="tablero_lateral">
+            <section class="tablero_bloque" aria-labelledby="titulo_ranking">
+                <div class="tablero_seccion_encabezado">
+                    <h2 class="tablero_bloque_titulo" id="titulo_ranking">Donantes del mes</h2>
+                    <a class="tablero_enlace" th:href="@{/admin/ranking}">Ver historial</a>
+                </div>
+
+                <div class="admin_ranking_lista_contenedor"
+                     th:if="${topDonantes != null and !topDonantes.isEmpty()}">
+                    <ol class="admin_ranking_lista">
+                        <li class="admin_ranking_fila" th:each="donante : ${topDonantes}">
+                            <span class="insignia_medalla" aria-hidden="true"></span>
+                            <span class="admin_ranking_datos">
+                                <strong th:text="${donante.nombre}">Arcos Plateados S.A.</strong>
+                                <span class="admin_ranking_misiones" th:text="${donante.misiones}">5 misiones cumplidas</span>
+                            </span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="estado_vacio estado_vacio_compacto"
+                     th:if="${topDonantes != null and topDonantes.isEmpty()}">
+                    <p class="estado_vacio_titulo">Todavía no hay ranking</p>
+                    <p class="estado_vacio_texto">El ranking se genera al cerrar cada mes con las misiones cumplidas.</p>
+                </div>
+
+                <div class="estado_vacio estado_vacio_compacto" th:if="${rankingNoDisponible}">
+                    <p class="estado_vacio_titulo">No pudimos cargar el ranking</p>
+                    <p class="estado_vacio_texto">Algún servicio no está respondiendo. Probá de nuevo en unos minutos.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</th:block>
+
+</body>
+</html>

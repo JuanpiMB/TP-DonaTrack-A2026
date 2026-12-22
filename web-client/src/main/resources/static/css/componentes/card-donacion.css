@@ -1,0 +1,116 @@
+.card_donacion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-lg);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.card_donacion:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-tarjeta-hover);
+}
+
+.card_donacion_encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+}
+
+.card_donacion_categoria {
+    display: inline-block;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-acento);
+}
+
+.card_donacion_titulo {
+    margin: var(--espaciado-xs) 0 0;
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.card_donacion_datos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-sm);
+    margin: 0;
+}
+
+.card_donacion_rotulo {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-medio);
+    color: var(--color-texto-terciario);
+}
+
+.card_donacion_valor {
+    margin: 0.125rem 0 0;
+    max-width: none;
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-primario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.card_donacion_pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+    margin: 0 calc(var(--espaciado-lg) * -1) calc(var(--espaciado-lg) * -1);
+    padding: 0.5rem var(--espaciado-lg);
+    border-top: var(--grosor-borde) solid var(--color-borde-suave);
+    border-radius: 0 0 var(--radio-lg) var(--radio-lg);
+    background-color: var(--color-superficie-suave);
+}
+
+.card_donacion_fecha {
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.card_donacion_enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--area-tactil-minima);
+    gap: 0.25rem;
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+    transition: color var(--transicion-rapida), gap var(--transicion-rapida);
+}
+
+.card_donacion_enlace::after {
+    content: "\2192";
+}
+
+.card_donacion_enlace:hover {
+    gap: 0.5rem;
+    color: var(--verde-800);
+}
+
+@media (min-width: 48em) {
+    .card_donacion_datos {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--espaciado-md);
+    }
+}
+
+/* Foto que el donante adjuntó a un bien, en las tarjetas de donaciones pendientes */
+.donacion_foto_miniatura {
+    display: block;
+    width: 96px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: var(--espaciado-xs);
+    border: 1px solid var(--color-borde-header);
+    margin-top: var(--espaciado-xs);
+}

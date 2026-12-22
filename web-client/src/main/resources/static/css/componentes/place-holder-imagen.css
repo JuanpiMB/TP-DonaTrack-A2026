@@ -1,0 +1,27 @@
+.placeholder-imagen {
+    margin-top: clamp(36px, 5vw, 64px);
+    aspect-ratio: 3/2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-lg);
+    border: 2px dashed var(--gris-900);
+    border-radius: var(--radio-md);
+    background-color: var(--gris-100);
+    text-align: center;
+}
+
+.placeholder-imagen__icono {
+    color: var(--color-texto-secundario);
+    opacity: 0.6;
+}
+
+.placeholder-imagen__texto {
+    font-family: var(--fuente-texto);
+    font-size: var(--texto-base);
+    font-weight: 500;
+    color: var(--color-texto-secundario);
+    max-width: 22ch;
+}

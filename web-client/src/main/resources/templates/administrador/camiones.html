@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Administrar camiones · DonaTrack', rol='admin', activo='camiones', contenido=~{::contenido}, modales=~{::modales})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Administrar camiones</h1>
+
+    <ul class="camion_lista" th:if="${camiones != null and !camiones.isEmpty()}">
+        <li class="camion_tarjeta" th:each="camion : ${camiones}">
+            <div class="camion_tarjeta_encabezado">
+                <p class="camion_patente" th:text="${camion.patente}">AF 321 HZ</p>
+                <span class="badge_estado"
+                      th:classappend="${camion.activo} ? 'badge_estado_activo' : 'badge_estado_inactivo'"
+                      th:text="${camion.activo} ? 'Activo' : 'Inactivo'">Activo</span>
+            </div>
+
+            <dl class="camion_datos">
+                <div class="camion_dato">
+                    <dt>Altura</dt>
+                    <dd th:text="|${#numbers.formatDecimal(camion.alturaM, 1, 'POINT', 2, 'COMMA')} m|">2,40 m</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Volumen</dt>
+                    <dd th:text="|${#numbers.formatDecimal(camion.capacidadVolumenM3, 1, 'POINT', 1, 'COMMA')} m³|">12,5 m³</dd>
+                </div>
+                <div class="camion_dato">
+                    <dt>Carga máxima</dt>
+                    <dd th:text="|${#numbers.formatInteger(camion.capacidadCargaKG, 1, 'POINT')} kg|">3.500 kg</dd>
+                </div>
+            </dl>
+
+            <p class="camion_chofer" th:with="chofer=${choferes != null ? choferes[camion.idCamion.toString()] : null}">
+                <th:block th:if="${chofer != null}">
+                    <strong>Chofer:</strong> <span th:text="|${chofer.nombre} · ${chofer.correo}|">Ana · ana@mail.com</span>
+                </th:block>
+                <a th:unless="${chofer != null}" th:href="|#modal-chofer-${camion.idCamion}|">Dar de alta chofer</a>
+            </p>
+
+            <div class="camion_acciones">
+                <a th:href="|#modal-editar-${camion.idCamion}|" class="boton boton_secundario boton_compacto">Editar</a>
+                <a th:href="|#modal-baja-${camion.idCamion}|" class="boton boton_secundario boton_compacto admin_boton_peligro">Eliminar</a>
+            </div>
+        </li>
+    </ul>
+
+    <a href="#modal-alta-camion" class="camion_agregar">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Añadir nuevo camión</span>
+    </a>
+
+</th:block>
+
+<th:block th:fragment="modales">
+
+<div id="modal-alta-camion" class="modal_fondo">
+    <div class="modal" role="dialog" aria-labelledby="titulo_modal_alta">
+        <h2 id="titulo_modal_alta">Añadir nuevo camión</h2>
+
+        <form class="modal_formulario" method="post" th:action="@{/admin/camiones/crear}"
+              th:with="conErrores=${modalConErrores == 'modal-alta-camion'}">
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="alta_patente">
+                    Patente <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="text" id="alta_patente" name="patente" placeholder="AA 123 BB" required aria-required="true"
+                       th:value="${conErrores} ? ${camionConErrores.patente}"
+                       th:aria-invalid="${conErrores and errores['patente'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['patente'] != null} ? 'alta_patente_error'">
+                <p class="mensaje_error" id="alta_patente_error" th:if="${conErrores and errores['patente'] != null}" th:text="${errores['patente']}">Ingresá la patente</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="alta_altura">
+                    Altura (m) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control campo_texto_documento" type="number" id="alta_altura" name="alturaM" step="0.01" placeholder="2.40" required aria-required="true"
+                       th:value="${conErrores} ? ${#numbers.formatDecimal(camionConErrores.alturaM, 1, 'NONE', 2, 'POINT')}"
+                       th:aria-invalid="${conErrores and errores['alturaM'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['alturaM'] != null} ? 'alta_altura_error'">
+                <p class="mensaje_error" id="alta_altura_error" th:if="${conErrores and errores['alturaM'] != null}" th:text="${errores['alturaM']}">Ingresá la altura</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="alta_volumen">
+                    Volumen (m³) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control campo_texto_documento" type="number" id="alta_volumen" name="capacidadVolumenM3" step="0.1" placeholder="12.5" required aria-required="true"
+                       th:value="${conErrores} ? ${#numbers.formatDecimal(camionConErrores.capacidadVolumenM3, 1, 'NONE', 1, 'POINT')}"
+                       th:aria-invalid="${conErrores and errores['capacidadVolumenM3'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['capacidadVolumenM3'] != null} ? 'alta_volumen_error'">
+                <p class="mensaje_error" id="alta_volumen_error" th:if="${conErrores and errores['capacidadVolumenM3'] != null}" th:text="${errores['capacidadVolumenM3']}">Ingresá el volumen</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="alta_carga">
+                    Carga máxima (kg) <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control campo_texto_documento" type="number" id="alta_carga" name="capacidadCargaKG" placeholder="3500" required aria-required="true"
+                       th:value="${conErrores} ? ${#numbers.formatInteger(camionConErrores.capacidadCargaKG, 1, 'NONE')}"
+                       th:aria-invalid="${conErrores and errores['capacidadCargaKG'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['capacidadCargaKG'] != null} ? 'alta_carga_error'">
+                <p class="mensaje_error" id="alta_carga_error" th:if="${conErrores and errores['capacidadCargaKG'] != null}" th:text="${errores['capacidadCargaKG']}">Ingresá la carga máxima</p>
+            </div>
+
+            <div class="modal_acciones">
+                <a th:href="@{/admin/camiones}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario">Guardar camión</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:each="camion : ${camiones}" th:id="|modal-editar-${camion.idCamion}|" class="modal_fondo"
+     th:with="conErrores=${modalConErrores == 'modal-editar-' + camion.idCamion}, valores=${conErrores ? camionConErrores : camion}, id=${camion.idCamion}">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_editar_${id}|">
+        <h2 th:id="|titulo_editar_${id}|" th:text="|Editar camión ${camion.patente}|">Editar camión AF 321 HZ</h2>
+
+        <form class="modal_formulario" method="post" th:action="@{/admin/camiones/{id}/actualizar(id=${id})}">
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|editar_patente_${id}|">Patente</label>
+                <input class="campo_texto_control" type="text" th:id="|editar_patente_${id}|" name="patente" required aria-required="true"
+                       th:value="${valores.patente}"
+                       th:aria-invalid="${conErrores and errores['patente'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['patente'] != null} ? |editar_patente_error_${id}|">
+                <p class="mensaje_error" th:id="|editar_patente_error_${id}|" th:if="${conErrores and errores['patente'] != null}" th:text="${errores['patente']}">Ingresá la patente</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|editar_altura_${id}|">Altura (m)</label>
+                <input class="campo_texto_control campo_texto_documento" type="number" th:id="|editar_altura_${id}|" name="alturaM" step="0.01" required aria-required="true"
+                       th:value="${#numbers.formatDecimal(valores.alturaM, 1, 'NONE', 2, 'POINT')}"
+                       th:aria-invalid="${conErrores and errores['alturaM'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['alturaM'] != null} ? |editar_altura_error_${id}|">
+                <p class="mensaje_error" th:id="|editar_altura_error_${id}|" th:if="${conErrores and errores['alturaM'] != null}" th:text="${errores['alturaM']}">Ingresá la altura</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|editar_volumen_${id}|">Volumen (m³)</label>
+                <input class="campo_texto_control campo_texto_documento" type="number" th:id="|editar_volumen_${id}|" name="capacidadVolumenM3" step="0.1" required aria-required="true"
+                       th:value="${#numbers.formatDecimal(valores.capacidadVolumenM3, 1, 'NONE', 1, 'POINT')}"
+                       th:aria-invalid="${conErrores and errores['capacidadVolumenM3'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['capacidadVolumenM3'] != null} ? |editar_volumen_error_${id}|">
+                <p class="mensaje_error" th:id="|editar_volumen_error_${id}|" th:if="${conErrores and errores['capacidadVolumenM3'] != null}" th:text="${errores['capacidadVolumenM3']}">Ingresá el volumen</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|editar_carga_${id}|">Carga máxima (kg)</label>
+                <input class="campo_texto_control campo_texto_documento" type="number" th:id="|editar_carga_${id}|" name="capacidadCargaKG" required aria-required="true"
+                       th:value="${#numbers.formatInteger(valores.capacidadCargaKG, 1, 'NONE')}"
+                       th:aria-invalid="${conErrores and errores['capacidadCargaKG'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['capacidadCargaKG'] != null} ? |editar_carga_error_${id}|">
+                <p class="mensaje_error" th:id="|editar_carga_error_${id}|" th:if="${conErrores and errores['capacidadCargaKG'] != null}" th:text="${errores['capacidadCargaKG']}">Ingresá la carga máxima</p>
+            </div>
+
+            <label class="campo_opcion" th:for="|editar_activo_${id}|">
+                <input class="campo_opcion_control" type="checkbox" th:id="|editar_activo_${id}|" name="activo" value="true"
+                       th:checked="${valores.activo}">
+                <span class="campo_opcion_texto">Activo</span>
+            </label>
+            <input type="hidden" name="_activo" value="on">
+
+            <div class="modal_acciones">
+                <a th:href="@{/admin/camiones}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:each="camion : ${camiones}" th:id="|modal-chofer-${camion.idCamion}|" class="modal_fondo"
+     th:with="conErrores=${modalConErrores == 'modal-chofer-' + camion.idCamion}, id=${camion.idCamion}">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_chofer_${id}|">
+        <h2 th:id="|titulo_chofer_${id}|" th:text="|Chofer del camión ${camion.patente}|">Chofer del camión AF 321 HZ</h2>
+        <p>Le creamos una cuenta con una clave temporal, que vas a ver una sola vez al guardar.</p>
+
+        <form class="modal_formulario" method="post" th:action="@{/admin/camiones/{id}/chofer(id=${id})}">
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|chofer_nombre_${id}|">
+                    Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="text" th:id="|chofer_nombre_${id}|" name="nombre" required aria-required="true"
+                       th:value="${conErrores} ? ${choferConErrores.nombre}"
+                       th:aria-invalid="${conErrores and errores['nombre'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['nombre'] != null} ? |chofer_nombre_${id}_error|">
+                <p class="mensaje_error" th:id="|chofer_nombre_${id}_error|" th:if="${conErrores and errores['nombre'] != null}" th:text="${errores['nombre']}">Ingresá el nombre</p>
+            </div>
+
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|chofer_correo_${id}|">
+                    Correo <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="email" th:id="|chofer_correo_${id}|" name="correo" required aria-required="true"
+                       th:value="${conErrores} ? ${choferConErrores.correo}"
+                       th:aria-invalid="${conErrores and errores['correo'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['correo'] != null} ? |chofer_correo_${id}_error|">
+                <p class="mensaje_error" th:id="|chofer_correo_${id}_error|" th:if="${conErrores and errores['correo'] != null}" th:text="${errores['correo']}">Ingresá un correo válido</p>
+            </div>
+
+            <div class="modal_acciones">
+                <a th:href="@{/admin/camiones}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario">Dar de alta</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:each="camion : ${camiones}" th:id="|modal-baja-${camion.idCamion}|" class="modal_fondo">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_baja_${camion.idCamion}|">
+        <h2 th:id="|titulo_baja_${camion.idCamion}|" th:text="|Confirmar baja del camión ${camion.patente}|">Confirmar baja del camión AF 321 HZ</h2>
+        <p>¿Estás seguro de que querés dar de baja este camión? No podrá asignarse a futuras rutas.</p>
+        <form class="modal_formulario" method="post" th:action="@{/admin/camiones/{id}/eliminar(id=${camion.idCamion})}">
+            <div class="modal_acciones">
+                <a th:href="@{/admin/camiones}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario admin_boton_peligro_solido">Sí, dar de baja</button>
+            </div>
+        </form>
+    </div>
+</div>
+</th:block>
+
+</body>
+</html>

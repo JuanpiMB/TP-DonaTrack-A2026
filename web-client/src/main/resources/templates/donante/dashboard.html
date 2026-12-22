@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/panel :: layout(titulo='Inicio · DonaTrack', rol='donante', activo='inicio', contenido=~{::contenido}, modales=~{::modales}, scripts=~{::scripts})}">
+<body>
+
+<div th:fragment="contenido" class="espacio-donante inicio-donante"
+     th:with="primera=${tipoMensaje != 'error' and #lists.isEmpty(ultimasDonaciones) and (metricas == null or metricas.totalHistorico == 0)}">
+  <h1 class="panel_titulo" th:text="|Hola, ${session.nombre}|">Hola</h1>
+  <p class="panel_bajada">Desde acá podés preparar una donación y seguir el destino de tus bienes.</p>
+
+  <div class="banner banner_info tablero_aviso" role="status" th:if="${enCurso > 0}">
+    <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+      <path d="M13 10h4l3 3v3h-7z"/>
+      <circle cx="7.5" cy="17.5" r="1.8"/>
+      <circle cx="17" cy="17.5" r="1.8"/>
+    </svg>
+    <div class="banner_contenido">
+      <p class="banner_titulo"
+         th:text="${enCurso == 1
+                   ? 'Tenés 1 entrega en curso'
+                   : 'Tenés ' + enCurso + ' entregas en curso'}">Entregas en curso</p>
+      <p class="banner_texto">
+        Ya están asignadas a una entidad beneficiaria.
+        <a class="tablero_enlace" th:href="@{/donante/seguimiento}">Seguilas en el mapa</a>
+      </p>
+    </div>
+  </div>
+
+  <section class="donar-portada" aria-labelledby="accion-donar">
+    <div>
+      <h2 id="accion-donar" th:text="${primera ? 'Prepará tu primera donación' : 'Prepará una donación'}">Prepará una donación</h2>
+      <p>Cargá los bienes que querés donar y acercalos al depósito de Av. Medrano 951.</p>
+      <div class="donar-acciones">
+        <a class="boton boton_primario" th:href="@{/donante/donaciones/nueva}">Cargar mi donación</a>
+        <a class="guia-donar" th:href="@{/donante/como-donar}">Cómo donar</a>
+      </div>
+    </div>
+    <svg class="dibujo-paquete" viewBox="0 0 180 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path fill="#205d49" d="m22 50 66-32 68 30-66 35z"/><path fill="#174c3c" d="m22 50 68 33v59l-68-34z"/>
+      <path fill="#123e33" d="m90 83 66-35v59l-66 35z"/><path fill="#a9c9a6" d="m46 38 18-9 67 32-18 10z"/>
+      <path fill="#87ac89" d="M113 71l18-10v19l-18 9z"/><path d="m35 91 17 8m-17-3 11 5"/>
+    </svg>
+  </section>
+
+  <section class="panel_seccion" aria-labelledby="titulo_impacto" th:if="${metricas != null}">
+    <h2 class="panel_seccion_titulo" id="titulo_impacto">Tu impacto</h2>
+
+    <ul class="metrica_lista">
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.totalHistorico}">0</p>
+        <p class="metrica_rotulo">Donaciones registradas</p>
+      </li>
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${enCurso}">0</p>
+        <p class="metrica_rotulo">En curso hacia una entidad</p>
+      </li>
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.totalPeriodoActual}">0</p>
+        <p class="metrica_rotulo">Donaciones este período</p>
+      </li>
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${metricas.organizacionesAyudadas}">0</p>
+        <p class="metrica_rotulo">Entidades beneficiarias ayudadas</p>
+      </li>
+    </ul>
+  </section>
+
+
+  <div class="tablero">
+
+    <div class="tablero_principal">
+
+      <section aria-labelledby="titulo_ultimas">
+        <div class="tablero_seccion_encabezado">
+          <h2 class="tablero_seccion_titulo" id="titulo_ultimas" th:text="${primera ? 'Qué pasa después de donar' : 'Tus últimas donaciones'}">Tus últimas donaciones</h2>
+          <a class="tablero_enlace" th:unless="${#lists.isEmpty(ultimasDonaciones)}" th:href="@{/donante/donaciones}">Ver todas</a>
+        </div>
+
+        <div class="tablero_donaciones">
+
+          <!--/*@thymesVar id="d" type="ar.edu.utn.frba.dds.webclient.dto.donaciones.DonacionDonanteDTO"*/-->
+          <article class="card_donacion" th:each="d : ${ultimasDonaciones}">
+            <div class="card_donacion_encabezado">
+              <div>
+                <p class="card_donacion_categoria" th:text="${d.categoria}">Categoría</p>
+                <h3 class="card_donacion_titulo"
+                    th:text="${d.descripcion != null ? d.descripcion : d.subcategoria}">Bien</h3>
+              </div>
+              <p class="badge_estado"
+                 th:classappend="${estadosCss[d.estado]}"
+                 th:text="${estadosTexto[d.estado]}">Estado</p>
+            </div>
+
+            <dl class="card_donacion_datos">
+              <div>
+                <dt class="card_donacion_rotulo">Cantidad</dt>
+                <dd class="card_donacion_valor"
+                    th:text="${d.cantidad + ' ' + d.unidad + (d.esUsado ? ' usadas' : '')}">0</dd>
+              </div>
+              <div>
+                <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+                <dd class="card_donacion_valor"
+                    th:text="${d.entidad != null ? d.entidad : 'Todavía sin asignar'}">Sin asignar</dd>
+              </div>
+            </dl>
+
+            <div class="card_donacion_pie">
+              <p class="card_donacion_fecha">
+                Registrada el
+                <time th:datetime="${d.fechaDonacion}"
+                      th:text="${#temporals.format(d.fechaDonacion, 'dd/MM/yyyy')}">00/00/0000</time>
+              </p>
+              <a class="card_donacion_enlace"
+                 th:href="@{/donante/donaciones/{idResultante}(idResultante=${d.idResultante})}">Ver detalle</a>
+            </div>
+          </article>
+
+          <ol class="pasos-deposito" th:if="${primera}">
+            <li><strong>Recepción en depósito</strong><p>Cuando el equipo recibe los bienes, la donación queda registrada a tu nombre.</p></li>
+            <li><strong>Seguimiento de la entrega</strong><p>Desde el detalle podés consultar el estado y la entidad asignada cuando esté disponible.</p></li>
+          </ol>
+          <p class="texto-panel" th:if="${!primera and tipoMensaje != 'error' and #lists.isEmpty(ultimasDonaciones)}">No hay donaciones recientes para mostrar.</p>
+        </div>
+      </section>
+
+
+    </div>
+
+    <aside class="tablero_lateral panel-logros" sec:authorize="hasAuthority('DONANTE_HUMANO')" aria-labelledby="titulo_progreso">
+      <div class="logros-cabecera"><svg th:replace="~{fragments/progreso-donante :: medalla}"></svg>
+        <h2 id="titulo_progreso">Misiones e insignias</h2></div>
+      <div th:if="${misionActiva != null}"><div th:replace="~{fragments/progreso-donante :: mision(${misionActiva})}"></div></div>
+      <p class="texto-panel" th:if="${misionActiva == null}">Consultá tu categoría y el progreso de tus misiones cuando estén disponibles.</p>
+      <p class="logro-cuenta" th:unless="${#lists.isEmpty(insignias)}" th:text="|Insignias obtenidas: ${#lists.size(insignias)}|"></p>
+      <a class="tablero_enlace" th:href="@{/donante/incentivos}">Ver mi progreso</a>
+    </aside>
+  </div>
+
+</div>
+
+
+<th:block th:fragment="modales">
+  <div class="modal_fondo"
+       id="modal-incentivo"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-incentivo-titulo"
+       aria-describedby="modal-incentivo-texto"
+       sec:authorize="hasAuthority('DONANTE_HUMANO')"
+       th:with="primera=${tipoMensaje != 'error' and #lists.isEmpty(ultimasDonaciones) and (metricas == null or metricas.totalHistorico == 0)}">
+    <div class="modal modal_incentivo">
+
+      <!-- Contenido principal por encima del fondo -->
+      <div class="modal_incentivo_contenido">
+        <div class="modal_encabezado">
+          <div class="modal_incentivo_cabecera">
+            <span class="modal_incentivo_etiqueta"
+                  th:text="${primera
+                    ? 'Primer paso solidario'
+                    : (categoriaDonante != null ? 'Categoría ' + categoriaDonante : 'Programa de incentivos')}">
+              Programa de incentivos
+            </span>
+            <h2 class="modal_titulo modal_incentivo_titulo" id="modal-incentivo-titulo"
+                th:text="${primera
+                  ? '¡Te damos la bienvenida a DonaTrack!'
+                  : (misionActiva != null
+                      ? 'Tenés una misión en curso'
+                      : 'Seguí sumando impacto con tus donaciones')}">
+              Seguí sumando impacto con tus donaciones
+            </h2>
+          </div>
+        </div>
+
+        <p class="modal_texto modal_incentivo_texto" id="modal-incentivo-texto"
+           th:text="${primera
+             ? 'Cargá tu primera donación para ayudar a entidades beneficiarias, subir de categoría y desbloquear insignias.'
+             : (misionActiva != null
+                 ? 'Cada entrega confirmada te acerca a completar tu desafío actual y ganar una nueva insignia.'
+                 : 'Cada donación entregada suma para subir de categoría y desbloquear nuevas insignias de reconocimiento.')}">
+          Cada donación entregada suma para subir de categoría.
+        </p>
+
+        <!-- Tarjeta con el avance de la misión activa (solo si existe) -->
+        <div class="modal_mision"
+             th:if="${!primera and misionActiva != null}"
+             th:with="porcentaje=${misionActiva.objetivoMision > 0 ? (misionActiva.objetivosActuales * 100 / misionActiva.objetivoMision) : 0}">
+          <div class="modal_mision_superior">
+            <strong class="modal_mision_titulo" th:text="${misionActiva.titulo}">Título de la misión</strong>
+            <span class="modal_mision_contador"
+                  th:text="|${misionActiva.objetivosActuales} / ${misionActiva.objetivoMision}|">0 / 3</span>
+          </div>
+
+          <p class="modal_mision_descripcion" th:text="${misionActiva.descripcion}">
+            Descripción de la misión activa.
+          </p>
+
+          <div class="modal_mision_barra"
+               role="progressbar"
+               th:aria-valuenow="${misionActiva.objetivosActuales}"
+               aria-valuemin="0"
+               th:aria-valuemax="${misionActiva.objetivoMision}">
+            <div class="modal_mision_barra_relleno" th:style="|width: ${porcentaje}%;|"></div>
+          </div>
+
+          <p class="modal_mision_restante"
+             th:text="${misionActiva.restante == 1
+               ? '¡Te falta solo 1 objetivo para completarla!'
+               : 'Te faltan ' + misionActiva.restante + ' objetivos para completarla'}">
+            Te faltan 2 objetivos para completarla
+          </p>
+        </div>
+
+        <div class="modal_acciones">
+          <a class="boton modal_incentivo_boton_secundario" href="#">Ahora no</a>
+          <a class="boton modal_incentivo_boton_primario"
+             th:href="@{${primera ? '/donante/donaciones/nueva' : '/donante/incentivos'}}"
+             th:text="${primera ? 'Cargar mi primera donación' : 'Ver mis misiones e insignias'}">
+            Ver mis misiones e insignias
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="scripts">
+  <script th:src="@{/js/incentivo-popup.js}" defer></script>
+</th:block>
+
+</body>
+</html>

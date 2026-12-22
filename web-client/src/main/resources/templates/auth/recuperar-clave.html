@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
+  <script th:src="@{/js/interfaz.js}" defer></script>
+</head>
+<body class="auth">
+
+<aside class="auth_panel">
+  <a class="auth_panel_marca" th:href="@{/}">
+    <img class="auth_panel_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="Logo DonaTrack">
+    <span class="auth_panel_nombre">DonaTrack</span>
+  </a>
+
+  <div class="auth_panel_texto">
+    <p class="auth_panel_claim">Seguí el rastro de lo que donaste.</p>
+    <p class="auth_panel_bajada">
+      Entrá para ver en qué estado está cada donación, qué camión la lleva y la foto
+      con la que la entidad beneficiaria confirmó que la recibió.
+    </p>
+  </div>
+
+  <p class="auth_panel_pie">© 2026 DonaTrack</p>
+</aside>
+
+<main class="auth_contenido">
+  <div class="auth_tarjeta auth_tarjeta_angosta">
+
+    <div class="auth_encabezado">
+      <span class="auth_insignia">
+        <img class="auth_insignia_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="DonaTrack">
+      </span>
+      <h1 class="auth_titulo">Recuperá tu contraseña</h1>
+      <p class="auth_bajada" th:if="${correoEnviado == null}">
+        Escribí el correo con el que te registraste y te mandamos un enlace para elegir una
+        contraseña nueva.
+      </p>
+    </div>
+
+    <th:block th:if="${correoEnviado != null}">
+      <div class="banner banner_exito auth_aviso" id="aviso-enlace-enviado" role="status">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5"/>
+        </svg>
+        <div class="banner_contenido">
+          <p class="banner_titulo">Revisá tu correo</p>
+          <p class="banner_texto">
+            Si <strong th:text="${correoEnviado}">ana@mail.com</strong> tiene una cuenta en
+            DonaTrack, te mandamos un enlace para elegir una contraseña nueva. Sirve una sola
+            vez y vence en unos minutos.
+          </p>
+        </div>
+      </div>
+
+      <p class="auth_pie">
+        ¿No te llegó? Revisá la carpeta de spam o
+        <a class="auth_enlace" th:href="@{/recuperar-clave}">pedí otro enlace</a>.
+      </p>
+    </th:block>
+
+    <th:block th:unless="${correoEnviado != null}">
+      <div class="banner banner_advertencia auth_aviso" id="aviso-enlace-vencido" role="status"
+           th:if="${param.vencido}">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+          <p class="banner_titulo">El enlace no es válido o ya venció</p>
+          <p class="banner_texto">Pedí uno nuevo: cada enlace sirve una sola vez.</p>
+        </div>
+      </div>
+
+      <div class="banner banner_error auth_aviso" role="alert" th:if="${errores['servicio'] != null}">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+          <p class="banner_titulo" th:text="${errores['servicio']}">No pudimos procesar el pedido.</p>
+        </div>
+      </div>
+
+      <form class="login_form" th:action="@{/recuperar-clave}" method="post" novalidate>
+
+        <div class="campo_texto">
+          <label class="campo_texto_etiqueta" for="correo">
+            Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+          </label>
+          <input class="campo_texto_control" type="email" id="correo" name="correo"
+                 autocomplete="email" placeholder="correo@ejemplo.com" required aria-required="true"
+                 aria-describedby="correo_error" th:value="${correo}"
+                 th:aria-invalid="${errores['correo'] != null} ? 'true'">
+          <p class="mensaje_error" id="correo_error" th:if="${errores['correo'] != null}"
+             th:text="${errores['correo']}">Ingresá un correo válido, con arroba y dominio.</p>
+        </div>
+
+        <div class="login_acciones">
+          <button type="submit" class="boton boton_primario boton_ancho_completo">Enviar enlace</button>
+        </div>
+      </form>
+    </th:block>
+
+    <p class="auth_pie">
+      ¿Te acordaste? <a class="auth_enlace" th:href="@{/login}">Iniciá sesión</a>
+    </p>
+
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+.mensaje_error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaciado-xs);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-medio);
+    color: var(--color-error);
+}
+
+.mensaje_error::before {
+    content: "\26A0";
+    font-size: var(--texto-sm);
+    line-height: 1;
+}
+
+.campo_texto .mensaje_error,
+.campo_select .mensaje_error,
+.campo_archivo .mensaje_error {
+    display: none;
+}
+
+@supports selector(:has(*)) {
+    .campo_texto:has(.campo_texto_control[aria-invalid="true"]) .mensaje_error,
+    .campo_select:has(.campo_select_control[aria-invalid="true"]) .mensaje_error,
+    .campo_archivo:has(.campo_archivo_control[aria-invalid="true"]) .mensaje_error,
+    .campo_archivo:has(.campo_archivo_dropzone_control[aria-invalid="true"]) .mensaje_error {
+        display: flex;
+    }
+
+    @supports selector(:user-invalid) {
+        .campo_texto:has(.campo_texto_control:user-invalid) .mensaje_error,
+        .campo_select:has(.campo_select_control:user-invalid) .mensaje_error,
+        .campo_archivo:has(.campo_archivo_control:user-invalid) .mensaje_error {
+            display: flex;
+        }
+    }
+}

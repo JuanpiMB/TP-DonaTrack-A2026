@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Rutas de reparto · DonaTrack', rol='admin', activo='rutas', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Rutas de reparto</h1>
+
+    <section class="panel_seccion" aria-labelledby="titulo_planificacion">
+        <h2 class="panel_seccion_titulo" id="titulo_planificacion">Planificación</h2>
+
+        <div class="camion_lista">
+            <div class="camion_tarjeta">
+                <p class="camion_patente">1. Planificar ahora</p>
+                <p class="perfil_nota">
+                    Envía al planificador las donaciones asignadas que todavía no tienen ruta,
+                    sin esperar al proceso de la noche.
+                </p>
+                <form class="camion_acciones" method="post" th:action="@{/admin/rutas/planificar}">
+                    <button type="submit" class="boton boton_primario boton_compacto">Planificar ahora</button>
+                </form>
+            </div>
+
+            <div class="camion_tarjeta">
+                <p class="camion_patente">2. Traer resultados</p>
+                <p class="perfil_nota">
+                    Consulta al planificador por los pedidos enviados y arma las rutas. Las
+                    donaciones incluidas pasan a Lista para entregar.
+                </p>
+                <form class="camion_acciones" method="post" th:action="@{/admin/rutas/resultados}">
+                    <button type="submit" class="boton boton_secundario boton_compacto">Traer resultados</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donaciones asignadas que el planificador no pudo poner en una ruta, con el motivo -->
+    <section class="panel_seccion" aria-labelledby="titulo_sin_ruta"
+             th:if="${sinRuta != null and !#lists.isEmpty(sinRuta)}">
+        <h2 class="panel_seccion_titulo" id="titulo_sin_ruta">Donaciones sin ruta</h2>
+
+        <div class="banner banner_advertencia" role="status">
+            <div class="banner_contenido">
+                <p class="banner_titulo"
+                   th:text="|${#lists.size(sinRuta)} donación(es) asignada(s) todavía sin ruta|">
+                    1 donación asignada todavía sin ruta
+                </p>
+                <p class="banner_texto">
+                    Siguen pendientes y se vuelven a enviar en la próxima planificación.
+                </p>
+            </div>
+        </div>
+
+        <ul class="camion_lista">
+            <li class="camion_tarjeta" th:each="donacion : ${sinRuta}">
+                <p class="camion_patente"
+                   th:text="|${donacion.descripcion} · ${donacion.cantidad}|">Sillas · 100</p>
+                <p class="perfil_nota"
+                   th:text="|${donacion.entidad != null ? donacion.entidad : 'Entidad'} · ${donacion.direccion}|">
+                    Entidad · Dirección
+                </p>
+                <p class="perfil_nota" th:text="${donacion.motivo}">Motivo</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="panel_seccion" aria-labelledby="titulo_rutas">
+        <h2 class="panel_seccion_titulo" id="titulo_rutas">Rutas</h2>
+
+        <p class="estado_vacio" role="status" th:if="${#lists.isEmpty(rutas)}">
+            Todavía no hay rutas planificadas.
+        </p>
+
+        <ul class="camion_lista" th:unless="${#lists.isEmpty(rutas)}">
+            <li class="camion_tarjeta" th:each="ruta : ${rutas}">
+                <div class="camion_tarjeta_encabezado">
+                    <p class="camion_patente" th:text="${ruta.camion}">Sin camión asignado</p>
+                    <span class="badge_estado" th:classappend="${ruta.estadoClase}"
+                          th:text="${ruta.estadoTexto}">Planificada</span>
+                </div>
+
+                <dl class="camion_datos">
+                    <div class="camion_dato" th:if="${ruta.fecha != null}">
+                        <dt>Jornada</dt>
+                        <dd><time th:attr="datetime=${ruta.fechaIso}" th:text="${ruta.fecha}">00/00/0000</time></dd>
+                    </div>
+                    <div class="camion_dato">
+                        <dt>Paradas</dt>
+                        <dd th:text="${#lists.size(ruta.destinos)}">0</dd>
+                    </div>
+                </dl>
+
+                <ol class="perfil_nota" th:unless="${#lists.isEmpty(ruta.destinos)}">
+                    <li th:each="destino : ${ruta.destinos}" th:text="${destino}">Dirección</li>
+                </ol>
+
+                <!-- Paso 1: Si está planificada y todavía no tiene camión, permite elegirlo -->
+                <form class="modal_formulario" method="post"
+                      th:if="${ruta.planificada and !ruta.tieneCamion}"
+                      th:action="@{/admin/rutas/{id}/asignar-camion(id=${ruta.id})}">
+                    <div class="campo_texto">
+                        <label class="campo_texto_etiqueta" th:for="|camion_${ruta.id}|">Asignar camión</label>
+                        <select class="campo_texto_control" name="idCamion" th:id="|camion_${ruta.id}|" required
+                                th:disabled="${#lists.isEmpty(camionesDisponibles)}">
+                            <option value="" disabled selected>Seleccioná un camión disponible…</option>
+                            <option th:each="camion : ${camionesDisponibles}"
+                                    th:with="chofer=${choferesPorCamion != null ? choferesPorCamion[camion.idCamion.toString()] : null}"
+                                    th:value="${camion.idCamion}"
+                                    th:text="|${camion.patente}${chofer != null ? ' · Chofer: ' + chofer : ' · Sin chofer'} (${#numbers.formatInteger(camion.capacidadCargaKG, 1, 'POINT')} kg · ${#numbers.formatDecimal(camion.capacidadVolumenM3, 1, 'POINT', 1, 'COMMA')} m³)|">
+                                AA 111 AAA
+                            </option>
+                        </select>
+                    </div>
+                    <p class="perfil_nota" th:if="${#lists.isEmpty(camionesDisponibles)}">
+                        No hay camiones activos cargados. Activá o agregá uno en Camiones.
+                    </p>
+                    <div class="camion_acciones">
+                        <button type="submit" class="boton boton_secundario boton_compacto"
+                                th:disabled="${#lists.isEmpty(camionesDisponibles)}">
+                            Asignar camión
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Paso 2: Una vez asignado el camión, habilita Iniciar ruta -->
+                <form class="camion_acciones" method="post" th:if="${ruta.iniciable}"
+                      th:action="@{/admin/rutas/{id}/iniciar(id=${ruta.id})}">
+                    <button type="submit" class="boton boton_primario boton_compacto">Iniciar ruta</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+
+</th:block>
+
+</body>
+</html>

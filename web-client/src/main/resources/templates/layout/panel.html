@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html th:fragment="layout" lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/comun :: head(${titulo})}"></head>
+<body class="panel">
+
+<a class="panel_salto" href="#contenido">Ir al contenido</a>
+
+<header th:replace="~{fragments/panel :: barra_sesion(${rol}, ${activo})}"></header>
+
+<th:block th:switch="${rol}">
+  <th:block th:case="'admin'">
+    <nav th:replace="~{fragments/panel :: sidebar_admin(${activo})}"></nav>
+  </th:block>
+  <th:block th:case="'donante'">
+    <nav th:replace="~{fragments/panel :: sidebar_donante(${activo})}"></nav>
+  </th:block>
+  <th:block th:case="'entidad'">
+    <nav th:replace="~{fragments/panel :: sidebar_entidad(${activo})}"></nav>
+  </th:block>
+  <th:block th:case="'chofer'">
+    <nav th:replace="~{fragments/panel :: sidebar_chofer(${activo})}"></nav>
+  </th:block>
+</th:block>
+
+<main class="panel_principal" id="contenido">
+  <th:block th:if="${rol == 'admin'}">
+    <div th:replace="~{fragments/panel :: importacion_progreso}"></div>
+  </th:block>
+  <div th:replace="~{fragments/panel :: mensaje}"></div>
+  <th:block th:replace="${contenido}"></th:block>
+</main>
+
+<th:block th:if="${modales != null}">
+  <th:block th:replace="${modales}"></th:block>
+</th:block>
+
+<script th:if="${rol == 'admin'}" th:src="@{/js/importacion-progreso.js}" defer></script>
+
+<th:block th:if="${scripts != null}">
+  <th:block th:replace="${scripts}"></th:block>
+</th:block>
+
+</body>
+</html>

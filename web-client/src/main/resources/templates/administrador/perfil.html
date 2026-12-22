@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Tu perfil · DonaTrack', rol='admin', activo='perfil', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <h1 class="panel_titulo">Tu perfil</h1>
+
+    <div class="perfil">
+
+        <div class="perfil_principal">
+
+            <form class="perfil_form" method="post" th:action="@{/admin/perfil}" novalidate
+                  th:with="e=${erroresPerfil}, nombre=${nombreEnviado != null ? nombreEnviado : session.nombre}">
+
+                <section class="perfil_bloque" aria-labelledby="titulo_datos">
+                    <h2 class="perfil_bloque_titulo" id="titulo_datos">Tus datos</h2>
+
+                    <div class="perfil_grilla">
+                        <div class="campo_texto perfil_grilla_completa">
+                            <label class="campo_texto_etiqueta" for="perfil_nombre">
+                                Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input class="campo_texto_control" type="text" id="perfil_nombre"
+                                   name="nombre" th:value="${nombre}" maxlength="150" autocomplete="name"
+                                   required aria-required="true" aria-describedby="ayuda_nombre"
+                                   th:aria-invalid="${e['nombre'] != null} ? 'true'"
+                                   th:attrappend="aria-describedby=${e['nombre'] != null} ? ' perfil_nombre_error'">
+                            <p class="campo_texto_ayuda" id="ayuda_nombre">Es el nombre que se ve arriba, en la barra.</p>
+                            <p class="mensaje_error" id="perfil_nombre_error" th:if="${e['nombre'] != null}"
+                               th:text="${e['nombre']}">Ingresá tu nombre.</p>
+                        </div>
+
+                        <div class="campo_texto perfil_grilla_completa">
+                            <label class="campo_texto_etiqueta" for="perfil_correo">Correo electrónico</label>
+                            <input class="campo_texto_control" type="email" id="perfil_correo"
+                                   th:value="${session.correo}" readonly aria-describedby="ayuda_correo">
+                            <p class="campo_texto_ayuda" id="ayuda_correo">
+                                Es el correo con el que entrás, por eso no se puede cambiar desde acá.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="perfil_acciones">
+                        <button class="boton boton_primario" type="submit">Guardar cambios</button>
+                    </div>
+                </section>
+
+            </form>
+
+            <form class="perfil_form" method="post" th:action="@{/cuenta/clave}" novalidate
+                  th:with="conErrores=${errores != null}">
+
+                <section class="perfil_bloque" aria-labelledby="titulo_clave">
+                    <h2 class="perfil_bloque_titulo" id="titulo_clave">Contraseña</h2>
+
+                    <div class="perfil_grilla">
+                        <div class="campo_texto perfil_grilla_completa">
+                            <label class="campo_texto_etiqueta" for="perfil_clave_actual">
+                                Contraseña actual <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input class="campo_texto_control" type="password" id="perfil_clave_actual"
+                                   name="claveActual" autocomplete="current-password"
+                                   required aria-required="true" aria-describedby="perfil_clave_actual_error"
+                                   th:aria-invalid="${conErrores and errores['claveActual'] != null} ? 'true'">
+                            <p class="mensaje_error" id="perfil_clave_actual_error"
+                               th:if="${conErrores and errores['claveActual'] != null}"
+                               th:text="${errores['claveActual']}">Ingresá tu contraseña actual.</p>
+                        </div>
+
+                        <div class="campo_texto">
+                            <label class="campo_texto_etiqueta" for="perfil_clave_nueva">
+                                Contraseña nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input class="campo_texto_control" type="password" id="perfil_clave_nueva"
+                                   name="claveNueva" autocomplete="new-password" required aria-required="true"
+                                   aria-describedby="ayuda_clave_nueva perfil_clave_nueva_error"
+                                   th:aria-invalid="${conErrores and errores['claveNueva'] != null} ? 'true'">
+                            <p class="campo_texto_ayuda" id="ayuda_clave_nueva">Mínimo 8 caracteres.</p>
+                            <p class="mensaje_error" id="perfil_clave_nueva_error"
+                               th:if="${conErrores and errores['claveNueva'] != null}"
+                               th:text="${errores['claveNueva']}">Ingresá una contraseña de al menos 8 caracteres.</p>
+                        </div>
+
+                        <div class="campo_texto">
+                            <label class="campo_texto_etiqueta" for="perfil_clave_repetida">
+                                Repetir la nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                            </label>
+                            <input class="campo_texto_control" type="password" id="perfil_clave_repetida"
+                                   name="claveRepetida" autocomplete="new-password"
+                                   required aria-required="true" aria-describedby="perfil_clave_repetida_error"
+                                   th:aria-invalid="${conErrores and errores['claveRepetida'] != null} ? 'true'">
+                            <p class="mensaje_error" id="perfil_clave_repetida_error"
+                               th:if="${conErrores and errores['claveRepetida'] != null}"
+                               th:text="${errores['claveRepetida']}">Repetí exactamente la misma contraseña.</p>
+                        </div>
+                    </div>
+
+                    <div class="perfil_acciones">
+                        <button class="boton boton_secundario" type="submit">Cambiar contraseña</button>
+                    </div>
+                </section>
+
+            </form>
+
+        </div>
+
+        <div class="perfil_lateral">
+
+            <section class="perfil_bloque" aria-labelledby="titulo_cuenta">
+                <h2 class="perfil_bloque_titulo" id="titulo_cuenta">Tu cuenta</h2>
+
+                <dl class="ficha_datos">
+                    <div>
+                        <dt class="ficha_datos_rotulo">Tipo de cuenta</dt>
+                        <dd class="ficha_datos_valor">Persona administradora</dd>
+                    </div>
+                    <div>
+                        <dt class="ficha_datos_rotulo">Correo</dt>
+                        <dd class="ficha_datos_valor" th:text="${session.correo}">admin@donatrack.com</dd>
+                    </div>
+                </dl>
+
+            </section>
+
+        </div>
+    </div>
+
+</th:block>
+
+</body>
+</html>

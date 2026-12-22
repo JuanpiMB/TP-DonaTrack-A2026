@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header th:fragment="barra_sesion(rol, activo)" class="barra_sesion">
+  <a class="barra_sesion_marca" th:href="@{/}">
+    <img class="barra_sesion_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="Logo DonaTrack">
+    <span class="barra_sesion_nombre">DonaTrack</span>
+  </a>
+
+  <div class="barra_sesion_cuenta">
+    <a class="entidad_notificaciones_acceso barra_sesion_ayuda" th:href="@{/ayuda(rol=${rol})}"
+       aria-label="Ayuda y preguntas frecuentes" title="Ayuda">
+      <svg class="entidad_notificaciones_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/>
+        <path d="M12 17.2v.3"/>
+      </svg>
+    </a>
+
+    <th:block th:switch="${rol}">
+
+      <th:block th:case="'admin'">
+        <a class="barra_sesion_perfil" th:href="@{/admin/perfil}"
+           th:aria-current="${activo == 'perfil'} ? 'page'">
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">F</span>
+          <span class="barra_sesion_datos">
+            <span class="barra_sesion_persona" th:text="${session.nombre}">Fernando</span>
+            <span class="barra_sesion_rol">Administrador</span>
+          </span>
+        </a>
+      </th:block>
+
+      <th:block th:case="'donante'">
+        <a class="entidad_notificaciones_acceso" th:href="@{/donante/notificaciones}"
+           aria-label="Notificaciones">
+          <svg class="entidad_notificaciones_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
+        </a>
+
+        <a class="barra_sesion_perfil" th:href="@{/donante/perfil}"
+           th:aria-current="${activo == 'perfil'} ? 'page'">
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">ME</span>
+          <span class="barra_sesion_datos">
+            <span class="barra_sesion_persona" th:text="${session.nombre}">María Elena García</span>
+            <span class="barra_sesion_rol">Persona donante<th:block th:if="${categoriaDonante != null}"
+                th:text="| · ${categoriaDonante}|"> · Colaborador</th:block></span>
+          </span>
+        </a>
+      </th:block>
+
+      <th:block th:case="'entidad'">
+        <a class="entidad_notificaciones_acceso" th:href="@{/entidad/notificaciones}"
+           aria-label="Notificaciones">
+          <svg class="entidad_notificaciones_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
+        </a>
+
+        <a class="barra_sesion_perfil" th:href="@{/entidad/perfil}"
+           th:aria-current="${activo == 'perfil'} ? 'page'">
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">ES</span>
+          <span class="barra_sesion_datos">
+            <span class="barra_sesion_persona" th:text="${session.nombre}">Escobar Sonrisas</span>
+            <span class="barra_sesion_rol">Entidad beneficiaria</span>
+          </span>
+        </a>
+      </th:block>
+
+      <th:block th:case="'chofer'">
+        <span class="barra_sesion_perfil">
+          <span class="barra_sesion_avatar" aria-hidden="true" th:text="${session.iniciales}">CH</span>
+          <span class="barra_sesion_datos">
+            <span class="barra_sesion_persona" th:text="${session.nombre}">Chofer</span>
+            <span class="barra_sesion_rol">Chofer</span>
+          </span>
+        </span>
+      </th:block>
+
+    </th:block>
+
+    <form class="barra_sesion_salir_formulario" th:action="@{/logout}" method="post">
+      <button type="submit" class="boton boton_secundario barra_sesion_salir" aria-label="Salir de la sesión">
+        <svg class="barra_sesion_salir_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+          <path d="M10 8l-4 4 4 4M6 12h9"/>
+        </svg>
+        <span class="barra_sesion_salir_texto">Salir</span>
+      </button>
+    </form>
+  </div>
+</header>
+
+<a th:fragment="sidebar_marca(descripcion)" class="sidebar_marca" th:href="@{/}">
+  <img class="sidebar_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
+  <span class="sidebar_marca_texto">
+    <span class="sidebar_marca_nombre">DonaTrack</span>
+    <span class="sidebar_marca_rol" th:text="${descripcion}">Panel</span>
+  </span>
+</a>
+
+<div th:fragment="sidebar_destacado(titulo, texto, ruta, accion)" class="sidebar_destacado">
+  <p class="sidebar_destacado_titulo" th:text="${titulo}">Título</p>
+  <p class="sidebar_destacado_texto" th:text="${texto}">Texto</p>
+  <a class="sidebar_destacado_boton" th:href="${ruta}">
+    <span th:text="${accion}">Acción</span>
+  </a>
+</div>
+
+<nav th:fragment="sidebar_admin(activo)" class="sidebar" aria-label="Secciones">
+  <a th:replace="~{fragments/panel :: sidebar_marca('Panel de administración')}"></a>
+
+  <p class="sidebar_grupo">Menú</p>
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin}"
+         th:classappend="${activo == 'inicio'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'inicio'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+            <path d="M9.5 21v-5h5v5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Inicio<span class="sidebar_detalle">Mesa de trabajo</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin/donaciones}"
+         th:classappend="${activo == 'donaciones'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'donaciones'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+            <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Donaciones<span class="sidebar_detalle">Stock y asignación</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin/categorias}"
+         th:classappend="${activo == 'categorias'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'categorias'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Categorías<span class="sidebar_detalle">Catálogo de bienes</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin/camiones}"
+         th:classappend="${activo == 'camiones'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'camiones'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Camiones<span class="sidebar_detalle">Flota y choferes</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin/rutas}"
+         th:classappend="${activo == 'rutas'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'rutas'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="6" cy="18" r="2.5"/>
+            <circle cx="18" cy="6" r="2.5"/>
+            <path d="M6 15.5V10a4 4 0 0 1 4-4h5.5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Rutas<span class="sidebar_detalle">Recorridos de reparto</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/admin/ranking}"
+         th:classappend="${activo == 'ranking'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'ranking'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20V10M12 20V4M20 20v-7"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Ranking<span class="sidebar_detalle">Donantes destacados</span></span>
+      </a>
+    </li>
+  </ul>
+
+  <div th:replace="~{fragments/panel :: sidebar_destacado('Registrar una donación', 'Cargá los bienes que entraron al depósito.', @{/admin/donaciones/nueva}, 'Nueva donación')}"></div>
+
+  <div th:replace="~{fragments/panel :: sidebar_salir}"></div>
+</nav>
+
+<nav th:fragment="sidebar_donante(activo)" class="sidebar" aria-label="Secciones">
+  <a th:replace="~{fragments/panel :: sidebar_marca('Panel de donante')}"></a>
+
+  <p class="sidebar_grupo">Menú</p>
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante}"
+         th:classappend="${activo == 'inicio'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'inicio'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+            <path d="M9.5 21v-5h5v5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Inicio<span class="sidebar_detalle">Tu resumen</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/donaciones}"
+         th:classappend="${activo == 'donaciones'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'donaciones'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+            <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Donaciones<span class="sidebar_detalle">Historial y estado</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/seguimiento}"
+         th:classappend="${activo == 'seguimiento'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'seguimiento'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+            <path d="M13 10h4l3 3v3h-7z"/>
+            <circle cx="7.5" cy="17.5" r="1.8"/>
+            <circle cx="17" cy="17.5" r="1.8"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Seguimiento<span class="sidebar_detalle">Entregas en camino</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/donante/entidades}"
+         th:classappend="${activo == 'entidades'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'entidades'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 21h18"/>
+            <path d="M6 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17"/>
+            <path d="M15 10h3a1 1 0 0 1 1 1v10"/>
+            <path d="M9 7h3M9 11h3M9 15h3"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Entidades<span class="sidebar_detalle">A quién ayudás</span></span>
+      </a>
+    </li>
+
+    <li sec:authorize="hasAuthority('DONANTE_HUMANO')">
+      <a class="sidebar_enlace" th:href="@{/donante/incentivos}"
+         th:classappend="${activo == 'incentivos'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'incentivos'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="9" r="5"/>
+            <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Incentivos<span class="sidebar_detalle">Misiones e insignias</span></span>
+      </a>
+    </li>
+  </ul>
+
+  <a class="sidebar_categoria" th:if="${categoriaDonante != null}" th:href="@{/donante/incentivos}">
+    <span class="sidebar_categoria_medalla" aria-hidden="true">
+      <svg class="sidebar_icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="5"/>
+        <path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>
+      </svg>
+    </span>
+    <span class="sidebar_categoria_texto">
+      <span class="sidebar_categoria_rotulo">Tu categoría</span>
+      <span class="sidebar_categoria_valor" th:text="${categoriaDonante}">Colaborador</span>
+    </span>
+  </a>
+
+  <div th:replace="~{fragments/panel :: sidebar_salir}"></div>
+</nav>
+
+<nav th:fragment="sidebar_entidad(activo)" class="sidebar" aria-label="Secciones">
+  <a th:replace="~{fragments/panel :: sidebar_marca('Panel de entidad')}"></a>
+
+  <p class="sidebar_grupo">Menú</p>
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" th:href="@{/entidad}"
+         th:classappend="${activo == 'inicio'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'inicio'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>
+            <path d="M9.5 21v-5h5v5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Inicio<span class="sidebar_detalle">Tu resumen</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/entidad/necesidades}"
+         th:classappend="${activo == 'necesidades'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'necesidades'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h12a1 1 0 0 1 1 1v16H5V5a1 1 0 0 1 1-1z"/>
+            <path d="M9 8h6"/>
+            <path d="M9 12h6"/>
+            <path d="M9 16h4"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Necesidades<span class="sidebar_detalle">Lo que estás pidiendo</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/entidad/donaciones}"
+         th:classappend="${activo == 'donaciones'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'donaciones'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+            <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Donaciones<span class="sidebar_detalle">Lo que te asignaron</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/entidad/seguimiento}"
+         th:classappend="${activo == 'seguimiento'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'seguimiento'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+            <path d="M13 10h4l3 3v3h-7z"/>
+            <circle cx="7.5" cy="17.5" r="1.8"/>
+            <circle cx="17" cy="17.5" r="1.8"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Seguimiento<span class="sidebar_detalle">Entregas en camino</span></span>
+      </a>
+    </li>
+
+    <li>
+      <a class="sidebar_enlace" th:href="@{/entidad/organizacion}"
+         th:classappend="${activo == 'organizacion'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'organizacion'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Organización<span class="sidebar_detalle">Datos y responsables</span></span>
+      </a>
+    </li>
+  </ul>
+
+  <div th:replace="~{fragments/panel :: sidebar_destacado('¿Necesitás algo?', 'Publicá una necesidad para que los donantes la vean.', @{/entidad/necesidades/nueva}, 'Nueva necesidad')}"></div>
+
+  <div th:replace="~{fragments/panel :: sidebar_salir}"></div>
+</nav>
+
+<nav th:fragment="sidebar_chofer(activo)" class="sidebar" aria-label="Secciones">
+  <a th:replace="~{fragments/panel :: sidebar_marca('Panel de chofer')}"></a>
+
+  <p class="sidebar_grupo">Menú</p>
+  <ul class="sidebar_lista">
+    <li>
+      <a class="sidebar_enlace" th:href="@{/chofer}"
+         th:classappend="${activo == 'recorrido'} ? 'sidebar_enlace_activo'"
+         th:aria-current="${activo == 'recorrido'} ? 'page'">
+        <span class="sidebar_icono_caja">
+          <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h11v9H3z"/>
+            <path d="M14 10h4l3 3v3h-7"/>
+            <circle cx="7" cy="18" r="1.5"/>
+            <circle cx="17" cy="18" r="1.5"/>
+          </svg>
+        </span>
+        <span class="sidebar_texto">Mi recorrido<span class="sidebar_detalle">Paradas del viaje</span></span>
+      </a>
+    </li>
+  </ul>
+
+  <div th:replace="~{fragments/panel :: sidebar_salir}"></div>
+</nav>
+
+<div th:fragment="sidebar_salir" class="sidebar_pie">
+  <form class="sidebar_salir_formulario" th:action="@{/logout}" method="post">
+    <button type="submit" class="sidebar_enlace sidebar_salir">
+      <span class="sidebar_icono_caja">
+        <svg class="sidebar_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3"/>
+          <path d="M10 8l-4 4 4 4M6 12h9"/>
+        </svg>
+      </span>
+      <span class="sidebar_texto">Salir</span>
+    </button>
+  </form>
+</div>
+
+<div th:fragment="importacion_progreso" id="importacion_progreso"
+     class="banner banner_info panel_mensaje importacion_progreso" role="status" hidden
+     th:attr="data-estado=@{/admin/donantes/importacion/estado},data-detalle=@{/admin/donantes/importar}">
+  <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/>
+    <path d="M5 19h14"/>
+  </svg>
+  <div class="banner_contenido importacion_progreso_contenido">
+    <p class="banner_titulo" data-importacion-titulo>Importando donantes</p>
+    <div class="barra_progreso" data-importacion-avance>
+      <div class="barra_progreso_encabezado">
+        <span class="barra_progreso_rotulo" data-importacion-archivo>donantes.csv</span>
+        <span class="barra_progreso_valor" data-importacion-valor>0 de 0 filas · 0%</span>
+      </div>
+      <progress class="barra_progreso_control" data-importacion-barra max="100" value="0"
+                aria-label="Avance de la importación de donantes"></progress>
+    </div>
+    <p class="banner_texto" data-importacion-texto></p>
+    <a class="banner_texto" data-importacion-enlace th:href="@{/admin/donantes/importar}" hidden>Ver el detalle</a>
+  </div>
+</div>
+
+<div th:fragment="mensaje" th:if="${mensaje != null}"
+     th:with="tipo=${tipoMensaje != null ? tipoMensaje : 'info'}"
+     class="banner panel_mensaje" th:classappend="${'banner_' + tipo}"
+     th:attr="role=${tipo == 'error' ? 'alert' : 'status'}">
+  <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true" th:switch="${tipo}">
+    <th:block th:case="'exito'">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12.5 2.5 2.5 5-5"/>
+    </th:block>
+    <th:block th:case="'error'">
+      <path d="M12 4 2.5 20h19z"/>
+      <path d="M12 10v4M12 17.5v.5"/>
+    </th:block>
+    <th:block th:case="*">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5M12 7.5v.5"/>
+    </th:block>
+  </svg>
+  <div class="banner_contenido">
+    <p class="banner_titulo" th:text="${mensaje}">Datos guardados</p>
+    <p class="banner_texto" th:if="${detalleMensaje != null}" th:text="${detalleMensaje}">Detalle</p>
+  </div>
+</div>
+
+</body>
+</html>

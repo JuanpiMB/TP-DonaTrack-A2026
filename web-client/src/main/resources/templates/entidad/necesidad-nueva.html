@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Publicar necesidad · DonaTrack', rol='entidad', activo='necesidades', contenido=~{::contenido})}">
+
+<body>
+
+<th:block th:fragment="contenido">
+
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad}">Inicio</a></li>
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad/necesidades}">Necesidades</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Publicar una necesidad</span></li>
+    </ol>
+  </nav>
+
+  <div class="entidad_pagina_presentacion">
+
+    <h1 class="panel_titulo">
+      Publicar una necesidad
+    </h1>
+
+  </div>
+
+  <!-- SIN CATEGORÍAS DISPONIBLES -->
+
+  <div class="banner banner_advertencia"
+       th:if="${categorias == null or #lists.isEmpty(categorias)}"
+       role="alert">
+
+    <div class="banner_contenido">
+
+      <p class="banner_titulo">
+        Subcategorías no disponibles
+      </p>
+
+      <p class="banner_texto">
+        No pudimos obtener las categorías del sistema.
+        Todavía no es posible publicar una necesidad.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- FORMULARIO -->
+
+  <form class="entidad_form"
+        th:action="@{/entidad/necesidades}"
+        method="post">
+
+    <!-- CSRF -->
+
+    <input type="hidden"
+           th:if="${_csrf != null}"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}">
+
+    <!-- DATOS PRINCIPALES -->
+
+    <section class="entidad_form_bloque"
+             aria-labelledby="titulo_bien">
+
+      <div class="entidad_form_encabezado">
+
+        <h2 class="entidad_form_titulo"
+            id="titulo_bien">
+          ¿Qué necesita tu organización?
+        </h2>
+
+        <p class="entidad_form_ayuda">
+          Indicá el bien, su subcategoría y la cantidad
+          que necesita tu organización.
+        </p>
+
+      </div>
+
+      <div class="entidad_form_grilla">
+
+        <!-- SUBCATEGORÍA -->
+
+        <div class="campo_select entidad_form_grilla_completa">
+
+          <label class="campo_select_etiqueta"
+                 for="necesidad_subcategoria">
+
+            Subcategoría
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <select class="campo_select_control"
+                  id="necesidad_subcategoria"
+                  name="subcategoriaId"
+                  required
+                  aria-describedby="necesidad_subcategoria_error"
+                  th:aria-invalid="${errores['subcategoriaId'] != null} ? 'true'">
+
+            <option value="">
+              Elegí una subcategoría
+            </option>
+
+            <optgroup th:each="categoria : ${categorias}"
+                      th:label="${categoria.nombre}">
+
+              <option th:each="subcategoria : ${categoria.subcategorias}"
+                      th:value="${subcategoria.idSubcategoria}"
+                      th:selected="${#strings.toString(subcategoria.idSubcategoria) == form.subcategoriaId}"
+                      th:text="${subcategoria.nombre}">
+              </option>
+
+            </optgroup>
+
+          </select>
+
+          <p class="mensaje_error" id="necesidad_subcategoria_error"
+             th:if="${errores['subcategoriaId'] != null}"
+             th:text="${errores['subcategoriaId']}">Elegí una subcategoría de la lista.</p>
+
+          <p class="campo_select_ayuda">
+            Seleccioná la subcategoría que mejor represente
+            el bien solicitado.
+          </p>
+
+        </div>
+
+        <!-- DESCRIPCIÓN DEL BIEN -->
+
+        <div class="campo_texto entidad_form_grilla_completa">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_bien_descripcion">
+
+            Descripción del bien
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <input class="campo_texto_control"
+                 type="text"
+                 id="necesidad_bien_descripcion"
+                 name="bienDescripcion"
+                 maxlength="255"
+                 placeholder="Ej.: Sillas de madera para el comedor"
+                 required
+                 th:value="${form.bienDescripcion}"
+                 aria-describedby="necesidad_bien_descripcion_error"
+                 th:aria-invalid="${errores['bienDescripcion'] != null} ? 'true'">
+
+          <p class="mensaje_error" id="necesidad_bien_descripcion_error"
+             th:if="${errores['bienDescripcion'] != null}"
+             th:text="${errores['bienDescripcion']}">Describí el bien que necesitan.</p>
+
+          <p class="campo_texto_ayuda">
+            Describí específicamente el bien solicitado.
+          </p>
+
+        </div>
+
+        <!-- CANTIDAD -->
+
+        <div class="campo_texto">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_cantidad">
+
+            Cantidad objetivo
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <input class="campo_texto_control"
+                 type="number"
+                 id="necesidad_cantidad"
+                 name="cantidad"
+                 min="1"
+                 step="1"
+                 placeholder="Ej.: 30"
+                 required
+                 th:value="${form.cantidad}"
+                 aria-describedby="necesidad_cantidad_error"
+                 th:aria-invalid="${errores['cantidad'] != null} ? 'true'">
+
+          <p class="mensaje_error" id="necesidad_cantidad_error"
+             th:if="${errores['cantidad'] != null}"
+             th:text="${errores['cantidad']}">Ingresá una cantidad entera mayor a cero.</p>
+
+          <p class="campo_texto_ayuda">
+            Indicá cuánto necesita la organización.
+          </p>
+
+        </div>
+
+        <!-- UNIDAD -->
+
+        <div class="campo_select">
+
+          <label class="campo_select_etiqueta"
+                 for="necesidad_unidad">
+
+            Unidad
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <select class="campo_select_control"
+                  id="necesidad_unidad"
+                  name="unidad"
+                  required
+                  aria-describedby="necesidad_unidad_error"
+                  th:aria-invalid="${errores['unidad'] != null} ? 'true'">
+
+            <option value="">
+              Elegí una unidad
+            </option>
+
+            <option value="unidades" th:selected="${form.unidad == 'unidades'}">
+              Unidades
+            </option>
+
+            <option value="paquetes" th:selected="${form.unidad == 'paquetes'}">
+              Paquetes
+            </option>
+
+            <option value="kilogramos" th:selected="${form.unidad == 'kilogramos'}">
+              Kilogramos
+            </option>
+
+            <option value="litros" th:selected="${form.unidad == 'litros'}">
+              Litros
+            </option>
+
+          </select>
+
+          <p class="mensaje_error" id="necesidad_unidad_error"
+             th:if="${errores['unidad'] != null}"
+             th:text="${errores['unidad']}">Elegí una unidad.</p>
+
+        </div>
+
+        <!-- DESCRIPCIÓN GENERAL -->
+
+        <div class="campo_texto entidad_form_grilla_completa">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_descripcion">
+
+            Descripción de la necesidad
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <textarea class="campo_texto_control entidad_form_textarea"
+                    id="necesidad_descripcion"
+                    name="descripcion"
+                    rows="4"
+                    maxlength="255"
+                    placeholder="Explicá para qué necesita tu organización estos bienes."
+                    required
+                    th:text="${form.descripcion}"
+                    aria-describedby="necesidad_descripcion_error"
+                    th:aria-invalid="${errores['descripcion'] != null} ? 'true'"></textarea>
+
+          <p class="mensaje_error" id="necesidad_descripcion_error"
+             th:if="${errores['descripcion'] != null}"
+             th:text="${errores['descripcion']}">Contá para qué necesita estos bienes tu organización.</p>
+
+          <p class="campo_texto_ayuda">
+            Explicá brevemente para qué se necesitan
+            estos bienes.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CARACTERÍSTICAS DEL BIEN -->
+
+    <section class="entidad_form_bloque"
+             aria-labelledby="titulo_caracteristicas">
+
+      <div class="entidad_form_encabezado">
+
+        <h2 class="entidad_form_titulo"
+            id="titulo_caracteristicas">
+          Características del bien
+        </h2>
+
+        <p class="entidad_form_ayuda">
+          Esta información ayuda a identificar y gestionar
+          correctamente los bienes solicitados.
+          El peso y el volumen pueden dejarse vacíos
+          si no los conocés.
+        </p>
+
+      </div>
+
+      <div class="entidad_form_grilla">
+
+        <!-- PERECIBILIDAD -->
+
+        <div class="campo_select entidad_form_grilla_completa">
+
+          <label class="campo_select_etiqueta"
+                 for="necesidad_perecedero">
+
+            ¿El bien es perecedero?
+            <span class="campo_texto_obligatorio">*</span>
+
+          </label>
+
+          <select class="campo_select_control"
+                  id="necesidad_perecedero"
+                  name="esPerecedero"
+                  required
+                  aria-describedby="necesidad_perecedero_error"
+                  th:aria-invalid="${errores['esPerecedero'] != null} ? 'true'">
+
+            <option value="">
+              Elegí una opción
+            </option>
+
+            <option value="true" th:selected="${form.esPerecedero == 'true'}">
+              Sí
+            </option>
+
+            <option value="false" th:selected="${form.esPerecedero == 'false'}">
+              No
+            </option>
+
+          </select>
+
+          <p class="mensaje_error" id="necesidad_perecedero_error"
+             th:if="${errores['esPerecedero'] != null}"
+             th:text="${errores['esPerecedero']}">Indicá si el bien es perecedero.</p>
+
+          <p class="campo_select_ayuda">
+            Indicá si el bien requiere una consideración
+            especial por su vida útil o vencimiento.
+          </p>
+
+        </div>
+
+        <!-- PESO -->
+
+        <div class="campo_texto">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_peso">
+
+            Peso por unidad (kg)
+          </label>
+
+          <input class="campo_texto_control"
+                 type="number"
+                 id="necesidad_peso"
+                 name="pesoKg"
+                 min="0"
+                 step="any"
+                 placeholder="Ej.: 1.5"
+                 th:value="${form.pesoKg}"
+                 aria-describedby="necesidad_peso_error"
+                 th:aria-invalid="${errores['pesoKg'] != null} ? 'true'">
+
+          <p class="mensaje_error" id="necesidad_peso_error"
+             th:if="${errores['pesoKg'] != null}"
+             th:text="${errores['pesoKg']}">Ingresá el peso como número mayor o igual a cero.</p>
+
+          <p class="campo_texto_ayuda">
+            Opcional. Dejalo vacío si lo desconocés.
+          </p>
+
+        </div>
+
+        <!-- VOLUMEN -->
+
+        <div class="campo_texto">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_volumen">
+
+            Volumen por unidad (m³)
+          </label>
+
+          <input class="campo_texto_control"
+                 type="number"
+                 id="necesidad_volumen"
+                 name="volumenM3"
+                 min="0"
+                 step="any"
+                 placeholder="Ej.: 0.02"
+                 th:value="${form.volumenM3}"
+                 aria-describedby="necesidad_volumen_error"
+                 th:aria-invalid="${errores['volumenM3'] != null} ? 'true'">
+
+          <p class="mensaje_error" id="necesidad_volumen_error"
+             th:if="${errores['volumenM3'] != null}"
+             th:text="${errores['volumenM3']}">Ingresá el volumen como número mayor o igual a cero.</p>
+
+          <p class="campo_texto_ayuda">
+            Opcional. Dejalo vacío si lo desconocés.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TIPO DE NECESIDAD -->
+
+    <fieldset class="entidad_form_bloque">
+
+      <legend class="entidad_form_titulo">
+        Tipo de necesidad
+      </legend>
+
+      <p class="entidad_form_ayuda">
+        Elegí si se trata de un consumo habitual
+        o de una situación puntual.
+      </p>
+
+      <!-- RADIOS -->
+
+      <input class="entidad_form_radio"
+             type="radio"
+             id="tipo_recurrente"
+             name="tipoNecesidad"
+             value="RECURRENTE"
+             th:checked="${form.tipoNecesidad != 'EXTRAORDINARIA'}">
+
+      <input class="entidad_form_radio"
+             type="radio"
+             id="tipo_extraordinaria"
+             name="tipoNecesidad"
+             value="EXTRAORDINARIA"
+             th:checked="${form.tipoNecesidad == 'EXTRAORDINARIA'}">
+
+      <div class="selector_tipo">
+
+        <label class="selector_tipo_opcion"
+               for="tipo_recurrente">
+          Recurrente
+        </label>
+
+        <label class="selector_tipo_opcion"
+               for="tipo_extraordinaria">
+          Extraordinaria
+        </label>
+
+      </div>
+
+      <p class="mensaje_error" id="necesidad_tipo_error"
+         th:if="${errores['tipoNecesidad'] != null}"
+         th:text="${errores['tipoNecesidad']}">Elegí si la necesidad es recurrente o extraordinaria.</p>
+
+      <!-- RECURRENTE -->
+
+      <div class="entidad_tipo_info entidad_tipo_info_recurrente">
+
+        <div class="campo_select entidad_tipo_campo">
+
+          <label class="campo_select_etiqueta"
+                 for="necesidad_periodo">
+            Periodicidad
+          </label>
+
+          <select class="campo_select_control"
+                  id="necesidad_periodo"
+                  name="periodo"
+                  required
+                  aria-describedby="necesidad_periodo_error"
+                  th:aria-invalid="${errores['periodo'] != null} ? 'true'">
+
+            <option value="">
+              Elegí un período
+            </option>
+
+            <option value="DIARIO" th:selected="${form.periodo == 'DIARIO'}">
+              Diario
+            </option>
+
+            <option value="SEMANAL" th:selected="${form.periodo == 'SEMANAL'}">
+              Semanal
+            </option>
+
+            <option value="MENSUAL" th:selected="${form.periodo == 'MENSUAL'}">
+              Mensual
+            </option>
+
+            <option value="ANUAL" th:selected="${form.periodo == 'ANUAL'}">
+              Anual
+            </option>
+
+          </select>
+
+          <p class="mensaje_error" id="necesidad_periodo_error"
+             th:if="${errores['periodo'] != null}"
+             th:text="${errores['periodo']}">Elegí cada cuánto se renueva la necesidad.</p>
+
+          <p class="campo_select_ayuda">
+            Ejemplo: 30 paquetes de arroz por semana.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="entidad_tipo_info entidad_tipo_info_extraordinaria">
+
+        <div class="campo_texto">
+
+          <label class="campo_texto_etiqueta"
+                 for="necesidad_motivo">
+            Motivo
+            <span class="campo_texto_obligatorio">*</span>
+          </label>
+
+          <textarea class="campo_texto_control entidad_form_textarea"
+                    id="necesidad_motivo"
+                    name="motivo"
+                    rows="3"
+                    maxlength="255"
+                    placeholder="Ej.: Se inundó el comedor y perdimos las sillas."
+                    th:text="${form.motivo}"
+                    aria-describedby="necesidad_motivo_error"
+                    th:aria-invalid="${errores['motivo'] != null} ? 'true'"></textarea>
+
+          <p class="mensaje_error" id="necesidad_motivo_error"
+             th:if="${errores['motivo'] != null}"
+             th:text="${errores['motivo']}">Contá qué pasó para que necesiten estos bienes.</p>
+
+          <p class="campo_texto_ayuda">
+            Contá qué pasó. La necesidad se cierra cuando se recibe la cantidad total.
+          </p>
+
+        </div>
+
+      </div>
+
+    </fieldset>
+
+    <!-- BOTONES -->
+
+    <div class="entidad_form_acciones">
+
+      <a class="boton boton_secundario boton_compacto"
+         th:href="@{/entidad/necesidades}">
+        Cancelar
+      </a>
+
+      <button class="boton boton_primario boton_compacto"
+              type="submit"
+              th:disabled="${categorias == null or #lists.isEmpty(categorias)}">
+        Publicar necesidad
+      </button>
+
+    </div>
+
+  </form>
+
+  <!-- COMPORTAMIENTO DEL PERÍODO -->
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const radioRecurrente =
+              document.getElementById("tipo_recurrente");
+
+      const radioExtraordinaria =
+              document.getElementById("tipo_extraordinaria");
+
+      const selectPeriodo =
+              document.getElementById("necesidad_periodo");
+
+      if (!radioRecurrente ||
+              !radioExtraordinaria ||
+              !selectPeriodo) {
+        return;
+      }
+
+      const campoMotivo =
+              document.getElementById("necesidad_motivo");
+
+      function actualizarPeriodo() {
+
+        if (radioExtraordinaria.checked) {
+          selectPeriodo.value = "";
+          selectPeriodo.required = false;
+          selectPeriodo.disabled = true;
+        } else {
+          selectPeriodo.disabled = false;
+          selectPeriodo.required = true;
+        }
+
+        if (campoMotivo) {
+          campoMotivo.disabled = !radioExtraordinaria.checked;
+          campoMotivo.required = radioExtraordinaria.checked;
+        }
+      }
+
+      radioRecurrente.addEventListener(
+              "change",
+              actualizarPeriodo
+      );
+
+      radioExtraordinaria.addEventListener(
+              "change",
+              actualizarPeriodo
+      );
+
+      actualizarPeriodo();
+    });
+  </script>
+
+</th:block>
+
+</body>
+</html>

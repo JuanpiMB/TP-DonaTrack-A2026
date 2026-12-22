@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Importar donantes · DonaTrack', rol='admin', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/admin}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Importar donantes</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="panel_titulo">Importar personas donantes</h1>
+    <p class="panel_bajada">Migrá el histórico de donantes desde un archivo CSV para otorgarles usuario en la plataforma.</p>
+
+    <!-- El avance de una importación en curso lo muestra el aviso del layout; acá solo el resultado final -->
+    <div class="banner" role="status" th:if="${importacion != null and !importacion.enCurso}"
+         th:classappend="${importacion.fallida} ? 'banner_error' : (${importacion.errores.isEmpty()} ? 'banner_exito' : 'banner_advertencia')">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo" th:if="${!importacion.fallida}"
+               th:text="|Última importación (${importacion.nombreArchivo}): ${importacion.creados} creados y ${importacion.actualizados} actualizados|">
+                Última importación (donantes.csv): 12 creados y 3 actualizados</p>
+            <p class="banner_titulo" th:if="${importacion.fallida}"
+               th:text="|La importación de ${importacion.nombreArchivo} no terminó: llegó a ${importacion.procesados} de ${importacion.totalFilas} filas|">
+                La importación de donantes.csv no terminó: llegó a 400 de 1000 filas</p>
+            <p class="banner_texto" th:if="${importacion.fin != null}"
+               th:text="|Terminó el ${#temporals.format(importacion.fin, 'dd/MM/yyyy')} a las ${#temporals.format(importacion.fin, 'HH:mm')}.|">
+                Terminó el 05/11/2026 a las 14:32.</p>
+            <th:block th:unless="${importacion.errores.isEmpty()}">
+                <p class="banner_texto" th:text="|${importacion.errores.size()} filas no se pudieron importar:|">2 filas no se pudieron importar:</p>
+                <ul class="banner_texto">
+                    <li th:each="error : ${importacion.errores}" th:text="${error}">Línea 4: El email es obligatorio</li>
+                </ul>
+            </th:block>
+        </div>
+    </div>
+
+    <div class="banner" role="status" th:if="${resultadoCuentas != null}"
+         th:classappend="${resultadoCuentas.errores.isEmpty()} ? 'banner_exito' : 'banner_advertencia'">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo"
+               th:text="|Creamos ${resultadoCuentas.creados} cuentas y les mandamos su contraseña temporal|">
+                Creamos 5 cuentas y les mandamos su contraseña temporal</p>
+            <th:block th:unless="${resultadoCuentas.errores.isEmpty()}">
+                <p class="banner_texto" th:text="|${resultadoCuentas.errores.size()} no se pudieron crear:|">1 no se pudo crear:</p>
+                <ul class="banner_texto">
+                    <li th:each="error : ${resultadoCuentas.errores}" th:text="${error}">ana@mail.com: Ya existe una cuenta con ese correo</li>
+                </ul>
+            </th:block>
+        </div>
+    </div>
+
+    <div class="banner banner_advertencia" role="status" th:if="${cuentasPendientes != null and cuentasPendientes > 0}">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo"
+               th:text="${cuentasPendientes == 1} ? 'Hay 1 donante importado antes que todavía no puede ingresar' : |Hay ${cuentasPendientes} donantes importados antes que todavía no pueden ingresar|">
+                Hay 4 donantes importados antes que todavía no pueden ingresar</p>
+            <p class="banner_texto">Se les crea la cuenta y les llega por correo una contraseña temporal nueva.</p>
+            <form th:action="@{/admin/donantes/importar/cuentas-pendientes}" method="post">
+                <button type="submit" class="boton boton_secundario">Crear sus cuentas</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="banner banner_info" role="status">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 7.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_texto">
+                Si el correo electrónico ya está registrado, se actualizarán sus datos.
+                Si no existe, se creará el usuario y se le enviarán sus credenciales de acceso.
+            </p>
+        </div>
+    </div>
+
+    <!-- enctype multipart: sin esto el navegador manda solo el nombre del archivo, no el contenido -->
+    <form class="formulario" th:action="@{/admin/donantes/importar}" method="post" enctype="multipart/form-data" novalidate
+          data-recargar-al-terminar-importacion>
+
+        <fieldset class="formulario_grupo">
+            <legend class="formulario_leyenda">Archivo a importar</legend>
+
+            <div class="campo_archivo">
+                <label class="campo_archivo_etiqueta" for="archivo_csv">Seleccioná el archivo CSV</label>
+                <input class="campo_archivo_control" type="file" id="archivo_csv" name="archivo" accept=".csv"
+                       required aria-required="true" aria-describedby="archivo_csv_error"
+                       th:aria-invalid="${errores['archivo'] != null} ? 'true'">
+                <p class="mensaje_error" id="archivo_csv_error" th:if="${errores['archivo'] != null}"
+                   th:text="${errores['archivo']}">Elegí un archivo CSV.</p>
+            </div>
+        </fieldset>
+
+        <section class="panel_seccion" aria-labelledby="titulo_formato">
+            <h2 class="panel_seccion_titulo" id="titulo_formato">Formato esperado del archivo</h2>
+            <p class="campo_texto_ayuda">La primera fila es el encabezado y no se importa. Separado por comas, en UTF-8.</p>
+
+            <div class="tabla_contenedor">
+                <table class="tabla">
+                    <caption class = "oculto_visual">Columnas requeridas, en este orden</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">TipoPersona</th>
+                        <th scope="col">TipoDoc</th>
+                        <th scope="col">Documento</th>
+                        <th scope="col">Nombre/Razón Social</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Teléfono</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>HUMANA</td>
+                        <td>DNI</td>
+                        <td>12345678</td>
+                        <td>Ana Pérez</td>
+                        <td>ana@mail.com</td>
+                        <td>+54 11 5555-5555</td>
+                    </tr>
+                    <tr>
+                        <td>JURIDICA</td>
+                        <td>CUIT</td>
+                        <td>30-12345678-9</td>
+                        <td>Arcos Plateados S.A.</td>
+                        <td>contacto@empresa.com</td>
+                        <td>+54 11 4444-4444</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="formulario_acciones">
+            <a th:href="@{/admin}" class="boton boton_secundario">Cancelar</a>
+            <button type="submit" class="boton boton_primario"
+                    th:disabled="${importacion != null and importacion.enCurso}"
+                    th:text="${importacion != null and importacion.enCurso} ? 'Hay una importación en curso' : 'Importar archivo'">Importar archivo</button>
+        </div>
+
+    </form>
+
+</th:block>
+
+</body>
+</html>

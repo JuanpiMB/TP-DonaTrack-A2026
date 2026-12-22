@@ -1,0 +1,174 @@
+.panel {
+    --margen-barra: 12px;
+    --alto-barra: 56px;
+    --fin-barra: calc(var(--margen-barra) + var(--alto-barra) + var(--margen-barra));
+}
+
+.barra_sesion {
+    position: sticky;
+    top: var(--margen-barra);
+    z-index: var(--z-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-md);
+    height: var(--alto-barra);
+    margin: var(--margen-barra) var(--margen-barra) 0;
+    padding: 0 6px 0 14px;
+    border-radius: var(--radio-completo);
+    background-color: rgba(var(--arena-rgb), 0.86);
+    backdrop-filter: saturate(1.4) blur(16px);
+    -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    box-shadow:
+        0 0 0 1px rgba(var(--tinta-rgb), 0.07),
+        0 10px 30px -12px rgba(var(--tinta-rgb), 0.28);
+}
+
+.barra_sesion_marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--area-tactil-minima);
+    color: var(--color-marca);
+}
+
+.barra_sesion_logo {
+    height: 30px;
+    width: auto;
+    border-radius: var(--radio-sm);
+}
+
+.barra_sesion_nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.0625rem;
+    font-weight: var(--peso-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-titulo-header);
+}
+
+.barra_sesion_salir_texto {
+    display: none;
+}
+
+.barra_sesion .barra_sesion_salir {
+    padding: 0 var(--espaciado-md);
+}
+
+.barra_sesion_salir_formulario {
+    display: contents;
+}
+
+.barra_sesion_cuenta {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+}
+
+.barra_sesion_perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    min-height: var(--area-tactil-minima);
+    padding: var(--espaciado-xs);
+    border: var(--grosor-borde) solid transparent;
+    border-radius: var(--radio-completo);
+    color: var(--color-texto-primario);
+    transition: background-color var(--transicion-rapida), border-color var(--transicion-rapida);
+}
+
+.barra_sesion_perfil:hover {
+    background-color: rgba(var(--tinta-rgb), 0.06);
+}
+
+.barra_sesion_avatar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radio-completo);
+    background-image: var(--degradado-destacado);
+    box-shadow: 0 0 0 2px var(--color-superficie), 0 0 0 3px var(--verde-200);
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-bold);
+    letter-spacing: 0.02em;
+    color: var(--color-accion-primaria-texto);
+}
+
+.barra_sesion_datos {
+    display: none;
+    flex-direction: column;
+    padding-right: var(--espaciado-sm);
+}
+
+.barra_sesion_persona {
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.barra_sesion_rol {
+    font-size: var(--texto-xs);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-secundario);
+}
+
+.barra_sesion_salir_icono {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (min-width: 48em) {
+    .panel {
+        --margen-barra: 16px;
+        --alto-barra: 60px;
+    }
+
+    .barra_sesion {
+        padding: 0 8px 0 18px;
+    }
+
+    .barra_sesion_salir_texto {
+        display: inline;
+    }
+
+    .barra_sesion_datos {
+        display: flex;
+    }
+
+    .barra_sesion .barra_sesion_salir {
+        padding: 0 var(--espaciado-lg);
+    }
+}
+
+@media (min-width: 64em) {
+    .barra_sesion {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        padding-left: 8px;
+    }
+
+    .barra_sesion_marca {
+        display: none;
+    }
+
+    .barra_sesion .barra_sesion_salir {
+        display: none;
+    }
+}
+
+@media (max-width: 26em) {
+    .barra_sesion_nombre {
+        display: none;
+    }
+}

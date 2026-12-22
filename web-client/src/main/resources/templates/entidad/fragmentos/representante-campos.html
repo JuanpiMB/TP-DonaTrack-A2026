@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- prefijo: hace únicos los id de cada modal. valores: un RepresentanteForm. -->
+<th:block th:fragment="campos(prefijo, valores, conErrores)">
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_nombre|">
+      Nombre y apellido <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+    </label>
+    <input class="campo_texto_control" type="text" th:id="|${prefijo}_nombre|" name="nombre"
+           th:value="${valores.nombre}" placeholder="Ej.: María Elena García"
+           required aria-required="true" autocomplete="off"
+           th:aria-invalid="${conErrores and errores['nombre'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['nombre'] != null} ? |${prefijo}_nombre_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_nombre_error|"
+       th:if="${conErrores and errores['nombre'] != null}" th:text="${errores['nombre']}">Este campo es obligatorio.</p>
+  </div>
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_fecha|">
+      Fecha de nacimiento <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+    </label>
+    <input class="campo_texto_control campo_texto_documento" type="date" th:id="|${prefijo}_fecha|"
+           name="fechaNacimiento" th:value="${valores.fechaNacimiento}" required aria-required="true"
+           th:aria-invalid="${conErrores and errores['fechaNacimiento'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['fechaNacimiento'] != null} ? |${prefijo}_fecha_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_fecha_error|"
+       th:if="${conErrores and errores['fechaNacimiento'] != null}" th:text="${errores['fechaNacimiento']}">Ingresá la fecha de nacimiento.</p>
+  </div>
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_documento|">
+      Número de DNI <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+    </label>
+    <input class="campo_texto_control campo_texto_documento" type="text" th:id="|${prefijo}_documento|"
+           name="documento" th:value="${valores.documento}" inputmode="numeric" placeholder="30123456"
+           required aria-required="true"
+           th:aria-invalid="${conErrores and errores['documento'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['documento'] != null} ? |${prefijo}_documento_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_documento_error|"
+       th:if="${conErrores and errores['documento'] != null}" th:text="${errores['documento']}">Ingresá el número sin puntos ni espacios.</p>
+  </div>
+
+  <div class="campo_select">
+    <label class="campo_select_etiqueta" th:for="|${prefijo}_genero|">
+      Género <span class="campo_texto_opcional">(opcional)</span>
+    </label>
+    <select class="campo_select_control" th:id="|${prefijo}_genero|" name="genero">
+      <option value="">Elegí una opción</option>
+      <option value="femenino" th:selected="${valores.genero == 'femenino'}">Femenino</option>
+      <option value="masculino" th:selected="${valores.genero == 'masculino'}">Masculino</option>
+      <option value="no-binario" th:selected="${valores.genero == 'no-binario'}">No binario</option>
+      <option value="otro" th:selected="${valores.genero == 'otro'}">Otro</option>
+      <option value="sin-especificar" th:selected="${valores.genero == 'sin-especificar'}">Prefiero no especificar</option>
+    </select>
+  </div>
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_direccion|">
+      Dirección <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+    </label>
+    <input class="campo_texto_control" type="text" th:id="|${prefijo}_direccion|" name="direccion"
+           th:value="${valores.direccion}" placeholder="Av. Medrano 951, CABA" required aria-required="true"
+           th:aria-invalid="${conErrores and errores['direccion'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['direccion'] != null} ? |${prefijo}_direccion_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_direccion_error|"
+       th:if="${conErrores and errores['direccion'] != null}" th:text="${errores['direccion']}">Ingresá la dirección completa.</p>
+  </div>
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_correo|">
+      Correo electrónico <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+    </label>
+    <input class="campo_texto_control" type="email" th:id="|${prefijo}_correo|" name="correo"
+           th:value="${valores.correo}" placeholder="correo@ejemplo.com" required aria-required="true"
+           autocomplete="off"
+           th:aria-invalid="${conErrores and errores['correo'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['correo'] != null} ? |${prefijo}_correo_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_correo_error|"
+       th:if="${conErrores and errores['correo'] != null}" th:text="${errores['correo']}">Ingresá un correo válido.</p>
+  </div>
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_telefono|">
+      Teléfono <span class="campo_texto_opcional">(opcional)</span>
+    </label>
+    <input class="campo_texto_control campo_texto_documento" type="tel" th:id="|${prefijo}_telefono|"
+           name="telefono" th:value="${valores.telefono}" placeholder="+54 11 5555-5555"
+           th:aria-invalid="${conErrores and errores['telefono'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['telefono'] != null} ? |${prefijo}_telefono_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_telefono_error|"
+       th:if="${conErrores and errores['telefono'] != null}" th:text="${errores['telefono']}">Cargá un teléfono.</p>
+  </div>
+
+  <div class="campo_texto">
+    <label class="campo_texto_etiqueta" th:for="|${prefijo}_whatsapp|">
+      WhatsApp <span class="campo_texto_opcional">(opcional)</span>
+    </label>
+    <input class="campo_texto_control campo_texto_documento" type="tel" th:id="|${prefijo}_whatsapp|"
+           name="whatsapp" th:value="${valores.whatsapp}" placeholder="+54 9 11 5555-5555"
+           th:aria-invalid="${conErrores and errores['whatsapp'] != null} ? 'true'"
+           th:aria-describedby="${conErrores and errores['whatsapp'] != null} ? |${prefijo}_whatsapp_error|">
+    <p class="mensaje_error" th:id="|${prefijo}_whatsapp_error|"
+       th:if="${conErrores and errores['whatsapp'] != null}" th:text="${errores['whatsapp']}">Cargá un WhatsApp.</p>
+  </div>
+
+  <fieldset class="campo_opcion_grupo campo_opcion_grupo_horizontal">
+    <legend class="campo_opcion_titulo">Medio predeterminado para notificaciones</legend>
+    <label class="campo_opcion" th:for="|${prefijo}_medio_correo|">
+      <input class="campo_opcion_control" type="radio" th:id="|${prefijo}_medio_correo|" name="medio" value="EMAIL"
+             th:checked="${valores.medio != 'SMS' and valores.medio != 'WHATSAPP'}">
+      <span class="campo_opcion_texto">Correo electrónico</span>
+    </label>
+    <label class="campo_opcion" th:for="|${prefijo}_medio_sms|">
+      <input class="campo_opcion_control" type="radio" th:id="|${prefijo}_medio_sms|" name="medio" value="SMS"
+             th:checked="${valores.medio == 'SMS'}">
+      <span class="campo_opcion_texto">SMS</span>
+    </label>
+    <label class="campo_opcion" th:for="|${prefijo}_medio_whatsapp|">
+      <input class="campo_opcion_control" type="radio" th:id="|${prefijo}_medio_whatsapp|" name="medio" value="WHATSAPP"
+             th:checked="${valores.medio == 'WHATSAPP'}">
+      <span class="campo_opcion_texto">WhatsApp</span>
+    </label>
+  </fieldset>
+
+</th:block>
+
+</body>
+</html>

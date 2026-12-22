@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegí tu contraseña · DonaTrack</title>
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
+  <script th:src="@{/js/interfaz.js}" defer></script>
+</head>
+<body class="auth">
+
+<aside class="auth_panel">
+  <a class="auth_panel_marca" th:href="@{/}">
+    <img class="auth_panel_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="Logo DonaTrack">
+    <span class="auth_panel_nombre">DonaTrack</span>
+  </a>
+
+  <div class="auth_panel_texto">
+    <p class="auth_panel_claim">Seguí el rastro de lo que donaste.</p>
+    <p class="auth_panel_bajada">
+      Entrá para ver en qué estado está cada donación, qué camión la lleva y la foto
+      con la que la entidad beneficiaria confirmó que la recibió.
+    </p>
+  </div>
+
+  <p class="auth_panel_pie">© 2026 DonaTrack</p>
+</aside>
+
+<main class="auth_contenido">
+  <div class="auth_tarjeta auth_tarjeta_angosta">
+
+    <div class="auth_encabezado">
+      <span class="auth_insignia">
+        <img class="auth_insignia_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="DonaTrack">
+      </span>
+      <h1 class="auth_titulo">Elegí tu contraseña</h1>
+      <p class="auth_bajada">
+        Ingresaste con la contraseña temporal que te mandamos por correo. Antes de seguir,
+        elegí una propia.
+      </p>
+    </div>
+
+    <div class="banner banner_error" role="alert" th:if="${errores['servicio'] != null}">
+      <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+      </svg>
+      <div class="banner_contenido">
+        <p class="banner_titulo" th:text="${errores['servicio']}">No pudimos cambiar la contraseña.</p>
+      </div>
+    </div>
+
+    <form class="login_form" th:action="@{/cuenta/clave-temporal}" method="post" novalidate>
+
+      <div class="campo_texto">
+        <label class="campo_texto_etiqueta" for="clave_actual">
+          Contraseña temporal <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+        </label>
+        <input class="campo_texto_control" type="password" id="clave_actual" name="claveActual"
+               autocomplete="current-password" required aria-required="true"
+               aria-describedby="ayuda_clave_actual clave_actual_error"
+               th:aria-invalid="${errores['claveActual'] != null} ? 'true'">
+        <p class="campo_texto_ayuda" id="ayuda_clave_actual">La que te llegó por correo.</p>
+        <p class="mensaje_error" id="clave_actual_error" th:if="${errores['claveActual'] != null}"
+           th:text="${errores['claveActual']}">Ingresá tu contraseña actual.</p>
+      </div>
+
+      <div class="campo_texto">
+        <label class="campo_texto_etiqueta" for="clave_nueva">
+          Contraseña nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+        </label>
+        <input class="campo_texto_control" type="password" id="clave_nueva" name="claveNueva"
+               autocomplete="new-password" required aria-required="true"
+               aria-describedby="ayuda_clave_nueva clave_nueva_error"
+               th:aria-invalid="${errores['claveNueva'] != null} ? 'true'">
+        <p class="campo_texto_ayuda" id="ayuda_clave_nueva">Mínimo 8 caracteres.</p>
+        <p class="mensaje_error" id="clave_nueva_error" th:if="${errores['claveNueva'] != null}"
+           th:text="${errores['claveNueva']}">Ingresá una contraseña de al menos 8 caracteres.</p>
+      </div>
+
+      <div class="campo_texto">
+        <label class="campo_texto_etiqueta" for="clave_repetida">
+          Repetir la nueva <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+        </label>
+        <input class="campo_texto_control" type="password" id="clave_repetida" name="claveRepetida"
+               autocomplete="new-password" required aria-required="true"
+               aria-describedby="clave_repetida_error"
+               th:aria-invalid="${errores['claveRepetida'] != null} ? 'true'">
+        <p class="mensaje_error" id="clave_repetida_error" th:if="${errores['claveRepetida'] != null}"
+           th:text="${errores['claveRepetida']}">Repetí exactamente la misma contraseña.</p>
+      </div>
+
+      <div class="login_acciones">
+        <button type="submit" class="boton boton_primario boton_ancho_completo">Guardar y entrar</button>
+      </div>
+    </form>
+
+    <form th:action="@{/logout}" method="post">
+      <p class="auth_pie">
+        ¿No sos vos? <button type="submit" class="auth_enlace">Cerrar sesión</button>
+      </p>
+    </form>
+
+  </div>
+</main>
+
+</body>
+</html>

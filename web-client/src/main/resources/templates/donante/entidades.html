@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Entidades beneficiarias · DonaTrack', rol='donante', activo='entidades', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <h1 class="panel_titulo">Entidades beneficiarias</h1>
+  <p class="panel_bajada"
+     th:text="|${#lists.size(entidades)} entidades registradas|">0 entidades registradas</p>
+
+  <div class="banner banner_error" role="alert" th:if="${mensaje != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensaje}">No pudimos cargar las entidades</p>
+    </div>
+  </div>
+
+  <section class="panel_seccion" aria-labelledby="titulo_entidades">
+    <h2 class="panel_seccion_titulo" id="titulo_entidades">Todas las entidades</h2>
+
+    <ul class="entidades_lista">
+
+      <li th:each="entidad : ${entidades}"
+          th:with="necesidades=${necesidadesPorEntidad[entidad.id]}">
+        <article class="card_entidad">
+          <div class="card_entidad_imagen"></div>
+
+          <div class="card_entidad_cuerpo">
+            <h3 class="card_entidad_nombre" th:text="${entidad.razonSocial}">Entidad</h3>
+
+            <ul class="card_entidad_contacto" th:if="${entidad.direccion != null}">
+              <li class="card_entidad_dato">
+                <svg class="card_entidad_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                <span th:text="${entidad.direccion}">Dirección</span>
+              </li>
+            </ul>
+
+            <div class="card_entidad_bloque">
+              <p class="card_entidad_rotulo">Necesidades publicadas</p>
+
+              <ul class="necesidad_lista" th:unless="${#lists.isEmpty(necesidades)}">
+                <li class="necesidad" th:each="necesidad : ${necesidades}">
+                  <span class="necesidad_cuerpo">
+                    <span class="necesidad_subcategoria"
+                          th:text="${necesidad.subcategoria != null
+                                     ? necesidad.subcategoria.nombre
+                                     : necesidad.descripcion}">Fideos secos</span>
+
+                    <span class="necesidad_cantidad"
+                          th:if="${not #lists.isEmpty(necesidad.bienesPedidos)}"
+                          th:with="bien=${necesidad.bienesPedidos[0]}"
+                          th:text="|${bien.cantidadSolicitada} ${bien.bienSolicitado?.unidad ?: 'unidades'} ${necesidad.periodo != null ? periodos[necesidad.periodo] : ''}|">
+                      100 paquetes por semana
+                    </span>
+                  </span>
+
+                  <span class="necesidad_tipo"
+                        th:text="${necesidad.esExtraordinaria ? 'extraordinaria' : 'recurrente'}">recurrente</span>
+                </li>
+              </ul>
+
+              <p class="estado_vacio" th:if="${#lists.isEmpty(necesidades)}">
+                Todavía no publicó necesidades.
+              </p>
+            </div>
+          </div>
+        </article>
+      </li>
+
+    </ul>
+
+    </ul>
+
+  </section>
+
+</th:block>
+
+</body>
+</html>

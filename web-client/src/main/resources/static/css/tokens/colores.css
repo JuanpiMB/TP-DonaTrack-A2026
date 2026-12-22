@@ -1,0 +1,119 @@
+:root {
+  /* Paleta de marca: el verde de la mano y el violeta del corazón del logo */
+  --verde-50:  #EEF7F1;
+  --verde-100: #D9EFE1;
+  --verde-200: #B3DEC4;
+  --verde-300: #7FC6A0;
+  --verde-500: #23935C;
+  --verde-600: #17784A;
+  --verde-700: #0F6340;
+  --verde-800: #0B4A31;
+  --verde-900: #073222;
+
+  --violeta-50:  #F7F0F9;
+  --violeta-100: #EEDFF3;
+  --violeta-200: #DCC0E6;
+  --violeta-500: #8E4CA3;
+  --violeta-600: #743A88;
+  --violeta-700: #5C2B6D;
+  --violeta-900: #3A1846;
+
+  --neutro-0:   #FFFCF6;
+  --neutro-25:  #FAF6EE;
+  --neutro-50:  #F4EEE3;
+  --neutro-100: #EBE3D4;
+  --neutro-200: #DFD5C3;
+  --neutro-300: #CABFAB;
+  --neutro-400: #8C8475;
+  --neutro-500: #655E52;
+  --neutro-600: #575045;
+  --neutro-700: #3E3930;
+  --neutro-900: #221E18;
+
+  --arena-rgb: 255, 252, 246;
+
+  --rojo-600: #B4232A;
+  --rojo-50:  #FDEDEE;
+  --ambar-700: #8A5300;
+  --ambar-50:  #FFF5E1;
+  --azul-600: #1F6FA8;
+  --azul-50:  #EAF3FA;
+
+  /* Nombres anteriores: se mantienen para no romper los CSS que los usan directo */
+  --verde-oscuro-total: var(--verde-900);
+  --verde-oscuro-bajo: var(--verde-700);
+  --verde-oscuro-alto: var(--verde-700);
+  --verde-agua-oscuro-alto: var(--verde-800);
+  --verde-agua-oscuro-medio: var(--verde-600);
+  --gris-clarito: var(--neutro-500);
+  --gris-400: var(--neutro-300);
+  --violeta-claro: var(--violeta-600);
+  --violeta-muy-claro: var(--violeta-100);
+  --sepia: var(--neutro-50);
+  --gris-900: var(--neutro-900);
+  --gris-600: var(--neutro-600);
+  --gris-500: var(--neutro-500);
+  --gris-100: var(--neutro-100);
+  --rojo-error: var(--rojo-600);
+  --rojo-fondo: var(--rojo-50);
+  --verde-fondo: var(--verde-50);
+  --ambar-oscuro: var(--ambar-700);
+  --ambar-fondo: var(--ambar-50);
+  --blanco: var(--neutro-0);
+
+  --violeta-oscuro-rgb: 92, 43, 109;
+  --verde-agua-oscuro-alto-rgb: 11, 74, 49;
+  --verde-oscuro-total-rgb: 7, 50, 34;
+  --verde-rgb: 23, 120, 74;
+  --tinta-rgb: 52, 40, 24;
+
+  /* Roles */
+  --color-fondo: #F6F2E9;
+  --color-superficie: var(--neutro-0);
+  --color-superficie-suave: var(--neutro-25);
+  --color-superficie-hundida: var(--neutro-100);
+  --color-titulo-principal: var(--verde-900);
+  --color-titulo-header: var(--verde-700);
+  --color-borde-header: var(--neutro-200);
+  --color-borde-suave: var(--neutro-200);
+  --color-borde-fuerte: var(--neutro-300);
+
+  --color-texto-primario: var(--neutro-900);
+  --color-texto-secundario: var(--neutro-600);
+  --color-texto-terciario: var(--neutro-500);
+  --color-marca: var(--verde-700);
+  --color-marca-suave: var(--verde-50);
+  --color-acento: var(--violeta-600);
+  --color-acento-suave: var(--violeta-50);
+
+  --color-etiqueta: var(--neutro-700);
+
+  --color-campo-fondo: var(--neutro-0);
+  --color-borde-campo: var(--neutro-400);
+  --color-borde-campo-hover: var(--neutro-500);
+  --color-borde-campo-foco: var(--verde-600);
+  --color-anillo-foco: rgba(var(--verde-rgb), 0.22);
+  --color-texto-placeholder: var(--neutro-500);
+
+  --color-error: var(--rojo-600);
+  --color-foco: var(--violeta-500);
+
+  --color-error-fondo: var(--rojo-50);
+  --color-exito: var(--verde-700);
+  --color-exito-fondo: var(--verde-50);
+  --color-info: var(--azul-600);
+  --color-info-fondo: var(--azul-50);
+  --color-advertencia: var(--ambar-700);
+  --color-advertencia-fondo: var(--ambar-50);
+
+  --color-accion-primaria: var(--verde-600);
+  --color-accion-primaria-hover: var(--verde-700);
+  --color-accion-primaria-texto: var(--neutro-0);
+
+  --degradado-marca: linear-gradient(135deg, var(--verde-600) 0%, var(--verde-800) 100%);
+  --degradado-destacado: linear-gradient(120deg, var(--verde-800) 0%, var(--verde-600) 55%, var(--violeta-600) 130%);
+  --degradado-acento: linear-gradient(135deg, var(--violeta-500) 0%, var(--violeta-700) 100%);
+
+  --color-velo-panel-desde: rgba(var(--verde-agua-oscuro-alto-rgb), 0.82);
+  --color-velo-panel-hasta: rgba(var(--violeta-oscuro-rgb), 0.70);
+}

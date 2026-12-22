@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Categorías · DonaTrack', rol='admin', activo='categorias', contenido=~{::contenido}, modales=~{::modales})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+    <header class="panel_encabezado">
+        <div class="panel_encabezado_texto">
+            <h1 class="panel_titulo">Categorías</h1>
+            <p class="panel_bajada">
+                Son los tipos de bienes que se pueden donar. Las usan los donantes al cargar una donación y las entidades al publicar sus necesidades.
+            </p>
+        </div>
+
+        <div class="panel_encabezado_accion" th:unless="${catalogo.conError}">
+            <a class="boton boton_primario" href="#modal-nueva-categoria">
+                <svg class="panel_encabezado_icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Agregar categoría
+            </a>
+        </div>
+    </header>
+
+    <div class="banner banner_error" role="alert" th:if="${catalogo.conError}">
+        <svg class="banner_icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>
+        </svg>
+        <div class="banner_contenido">
+            <p class="banner_titulo">No pudimos cargar las categorías</p>
+            <p class="banner_texto">El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.</p>
+        </div>
+    </div>
+
+    <div class="estado_vacio" th:if="${!catalogo.conError and #lists.isEmpty(catalogo.categorias)}">
+        <p class="estado_vacio_titulo">Todavía no hay categorías</p>
+        <p class="estado_vacio_texto">Agregá la primera con el botón de arriba.</p>
+    </div>
+
+    <ul class="catalogo_grilla" th:unless="${#lists.isEmpty(catalogo.categorias)}">
+        <li class="catalogo_item" th:each="categoria : ${catalogo.categorias}"
+            th:with="tituloId=|categoria_${categoria.id}|">
+            <article class="catalogo_tarjeta" th:attr="aria-labelledby=${tituloId}">
+                <span class="catalogo_icono" aria-hidden="true"><th:block th:replace="~{fragments/iconos-categoria :: icono(${categoria.icono})}"></th:block></span>
+
+                <h2 class="catalogo_nombre" th:id="${tituloId}" th:text="${categoria.nombre}">Alimentos</h2>
+                <p class="catalogo_cantidad"
+                   th:text="${categoria.subcategorias.size() == 1} ? '1 subcategoría' : |${categoria.subcategorias.size()} subcategorías|">5 subcategorías</p>
+
+                <ul class="catalogo_subcategorias" th:unless="${#lists.isEmpty(categoria.subcategorias)}">
+                    <li class="catalogo_subcategoria" th:each="subcategoria : ${categoria.subcategorias}"
+                        th:text="${subcategoria}">Arroz</li>
+                </ul>
+                <p class="catalogo_sin_subcategorias" th:if="${#lists.isEmpty(categoria.subcategorias)}">
+                    Todavía no tiene subcategorías.
+                </p>
+
+                <div class="catalogo_tarjeta_acciones">
+                    <a class="boton boton_secundario boton_compacto"
+                       th:href="|#modal-subcategoria-${categoria.id}|"
+                       th:attr="aria-label=|Agregar subcategoría a ${categoria.nombre}|">
+                        <svg class="boton_icono" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Agregar subcategoría
+                    </a>
+                </div>
+            </article>
+        </li>
+    </ul>
+
+    <p class="catalogo_publico_enlace" th:unless="${#lists.isEmpty(catalogo.categorias)}">
+        Así lo ve cualquier persona en el <a class="ayuda_enlace" th:href="@{/catalogo}" target="_blank" rel="noopener">catálogo público</a>.
+    </p>
+
+</th:block>
+
+<th:block th:fragment="modales">
+
+<div id="modal-nueva-categoria" class="modal_fondo"
+     th:with="conErrores=${modalConErrores == 'modal-nueva-categoria'}">
+    <div class="modal" role="dialog" aria-labelledby="titulo_nueva_categoria">
+        <h2 id="titulo_nueva_categoria">Agregar categoría</h2>
+        <p>Por ejemplo: Higiene, Juguetes o Útiles escolares. Después le sumás las subcategorías.</p>
+
+        <form class="modal_formulario" method="post" th:action="@{/admin/categorias}" novalidate>
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" for="categoria_nombre">
+                    Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="text" id="categoria_nombre" name="nombre"
+                       maxlength="100" required aria-required="true" autocomplete="off"
+                       th:value="${conErrores} ? ${nombreConErrores}"
+                       th:aria-invalid="${conErrores and errores['nombre'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['nombre'] != null} ? 'categoria_nombre_error'">
+                <p class="mensaje_error" id="categoria_nombre_error"
+                   th:if="${conErrores and errores['nombre'] != null}"
+                   th:text="${errores['nombre']}">Escribí el nombre de la categoría.</p>
+            </div>
+
+            <div class="modal_acciones">
+                <a th:href="@{/admin/categorias}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario">Agregar categoría</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:each="categoria : ${catalogo.categorias}" th:id="|modal-subcategoria-${categoria.id}|" class="modal_fondo"
+     th:with="conErrores=${modalConErrores == 'modal-subcategoria-' + categoria.id}, id=${categoria.id}">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_subcategoria_${id}|">
+        <h2 th:id="|titulo_subcategoria_${id}|" th:text="|Agregar subcategoría a ${categoria.nombre}|">Agregar subcategoría a Alimentos</h2>
+        <p>El nombre no se puede repetir, ni siquiera en otra categoría.</p>
+
+        <form class="modal_formulario" method="post" novalidate
+              th:action="@{/admin/categorias/{id}/subcategorias(id=${id})}">
+            <div class="campo_texto">
+                <label class="campo_texto_etiqueta" th:for="|subcategoria_nombre_${id}|">
+                    Nombre <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                </label>
+                <input class="campo_texto_control" type="text" th:id="|subcategoria_nombre_${id}|" name="nombre"
+                       maxlength="100" required aria-required="true" autocomplete="off"
+                       th:value="${conErrores} ? ${nombreConErrores}"
+                       th:aria-invalid="${conErrores and errores['nombre'] != null} ? 'true'"
+                       th:aria-describedby="${conErrores and errores['nombre'] != null} ? |subcategoria_nombre_${id}_error|">
+                <p class="mensaje_error" th:id="|subcategoria_nombre_${id}_error|"
+                   th:if="${conErrores and errores['nombre'] != null}"
+                   th:text="${errores['nombre']}">Escribí el nombre de la subcategoría.</p>
+            </div>
+
+            <div class="modal_acciones">
+                <a th:href="@{/admin/categorias}" class="boton boton_secundario">Cancelar</a>
+                <button type="submit" class="boton boton_primario">Agregar subcategoría</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</th:block>
+
+</body>
+</html>

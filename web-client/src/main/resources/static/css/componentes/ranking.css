@@ -1,0 +1,168 @@
+.ranking {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-lg);
+}
+
+.ranking_podio {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ranking_puesto {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-md);
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-lg);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.ranking_puesto:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-tarjeta-hover);
+}
+
+.ranking_medalla {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radio-completo);
+    background-color: var(--color-superficie-hundida);
+    font-family: var(--fuente-titulos);
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-bold);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.ranking_persona {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ranking_nombre {
+    font-size: var(--texto-base);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.ranking_categoria {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+}
+
+.ranking_misiones {
+    margin-top: var(--espaciado-xs);
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.ranking_puesto_primero {
+    background-image: linear-gradient(160deg, var(--verde-50) 0%, var(--color-superficie) 55%, var(--violeta-50) 100%);
+    box-shadow: 0 0 0 1px var(--verde-200), 0 12px 32px -12px rgba(var(--verde-rgb), 0.35);
+}
+
+.ranking_puesto_primero .ranking_medalla {
+    border: 3px solid var(--neutro-0);
+    background-image:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 45%),
+        conic-gradient(from 210deg, #E3B341, #B8860B, #F2D27A, #E3B341);
+    box-shadow: 0 0 0 2px #F2D27A, 0 8px 18px -6px rgba(184, 134, 11, 0.6);
+    color: var(--neutro-0);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.ranking_tabla_contenedor {
+    overflow-x: auto;
+}
+
+.ranking_tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-sm);
+}
+
+.ranking_tabla caption {
+    margin-bottom: var(--espaciado-sm);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    text-align: left;
+    color: var(--color-texto-secundario);
+}
+
+.ranking_tabla th,
+.ranking_tabla td {
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border-bottom: var(--grosor-borde) solid var(--color-borde-header);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ranking_tabla th {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+}
+
+.ranking_tabla .ranking_tabla_puesto {
+    width: 1%;
+    white-space: nowrap;
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.ranking_tabla .ranking_tabla_numero {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.ranking_fila_propia {
+    background-color: var(--color-info-fondo);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+}
+
+@media (min-width: 48em) {
+    .ranking_podio {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: start;
+    }
+
+    .ranking_puesto {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .ranking_persona {
+        align-items: center;
+    }
+
+    .ranking_puesto_primero {
+        padding-top: var(--espaciado-xl);
+        padding-bottom: var(--espaciado-xl);
+    }
+
+    .ranking_puesto_primero .ranking_medalla {
+        width: 56px;
+        height: 56px;
+        font-size: var(--texto-xl);
+    }
+}

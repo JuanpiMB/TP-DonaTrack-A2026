@@ -1,0 +1,34 @@
+.oculto_visual {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.oculto_visual_enfocable:focus,
+.oculto_visual_enfocable:focus-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    white-space: normal;
+    clip-path: none;
+}
+
+.oculto {
+    display: none;
+}
+
+.revelable {
+    display: none;
+}
+
+.revelable:target {
+    display: flex;
+}

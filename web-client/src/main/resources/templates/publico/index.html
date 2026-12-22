@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad beneficiaria confirma que lo recibió. Transparencia radical para un impacto real.">
+  <title>DonaTrack · Transparencia radical para un impacto real</title>
+  <link rel="stylesheet" th:unless="${#lists.isEmpty(entidadesEnMapa)}" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <th:block th:replace="~{fragments/comun :: iconos}"></th:block>
+  <script th:src="@{/js/interfaz.js}" defer></script>
+  <script th:src="@{/js/inicio.js}" defer></script>
+  <script th:src="@{/js/menu-header.js}" defer></script>
+</head>
+
+<body class="landing">
+<a class="publico_salto" href="#contenido">Ir al contenido</a>
+<header class="header" id="header">
+  <div class="header_contenido">
+    <div class="header_marca">
+      <img class="header_logo" th:src="@{/img/logoDonaTrack.jpg}" alt="">
+      <div class="header_marca-texto">
+        <span class="header_titulo">DonaTrack</span>
+      </div>
+    </div>
+
+    <nav class="header_nav" id="nav-principal" aria-label="Secciones de la página">
+      <a href="#como-funciona" class="header_nav-link">Cómo funciona</a>
+      <a href="#impacto" class="header_nav-link">Impacto</a>
+      <a href="#donaciones" class="header_nav-link">Entregas</a>
+      <a th:href="@{/catalogo}" class="header_nav-link">Qué donar</a>
+    </nav>
+
+    <nav class="header_acciones" aria-label="Acceso">
+      <th:block sec:authorize="isAnonymous()">
+        <a class="login_button" th:href="@{/login}">Ingresar</a>
+        <a class="registry_button" th:href="@{/registro}">Registrarse</a>
+      </th:block>
+      <th:block sec:authorize="isAuthenticated()">
+        <form class="header_salir" th:action="@{/logout}" method="post">
+          <button class="login_button" type="submit">Salir</button>
+        </form>
+        <a class="registry_button" th:href="@{/panel}">Ir a mi panel</a>
+      </th:block>
+    </nav>
+
+    <button class="header_menu" type="button" aria-expanded="false" aria-controls="nav-principal"
+            aria-label="Abrir el menú de secciones" hidden>
+      <span class="header_menu-linea"></span>
+      <span class="header_menu-linea"></span>
+      <span class="header_menu-linea"></span>
+    </button>
+
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<section class="heroe" id="hero" aria-labelledby="titulo-home">
+  <img class="heroe_fondo"
+       th:src="@{/img/heroe-campo.webp}"
+       th:srcset="|@{/img/heroe-campo-1200.webp} 1200w, @{/img/heroe-campo.webp} 2400w|"
+       sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high">
+  <div class="heroe_texto">
+    <p class="heroe_etiqueta">Trazabilidad de punta a punta</p>
+    <h1 class="heroe_titulo" id="titulo-home"><span><b>Transformá</b></span> <span><b>realidades</b></span></h1>
+    <p class="heroe_bajada">DonaTrack registra cada bien donado desde que entra al depósito hasta que la entidad beneficiaria confirma que lo recibió.</p>
+  </div>
+  <div class="heroe_acciones">
+    <a class="heroe_accion" th:href="${#authorization.expression('isAuthenticated()')} ? @{/panel} : @{/registro}">
+      <span sec:authorize="isAnonymous()">Doná ahora</span>
+      <span sec:authorize="isAuthenticated()">Ir a mi panel</span>
+    </a>
+    <a class="heroe_secundaria" href="#como-funciona">Ver cómo funciona</a>
+  </div>
+  <a class="heroe_bajar" href="#como-funciona">
+    Recorrido
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
+</section>
+
+<section class="viaje" id="como-funciona" aria-labelledby="viaje-titulo">
+  <div class="viaje-interior">
+    <div class="viaje-intro">
+      <h2 id="viaje-titulo">El recorrido de <em>una donación.</em></h2>
+      <p>Cinco etapas conectan el depósito con la entidad que recibe la ayuda. Seguí la caja para conocer cada paso.</p>
+    </div>
+    <div class="viaje-historia">
+      <figure class="viaje-escena">
+        <svg th:replace="~{publico/escena-recorrido :: escena}"></svg>
+        <figcaption><span>Recorrido ilustrativo</span><span class="viaje-lectura" hidden aria-hidden="true"></span></figcaption>
+      </figure>
+      <ol class="viaje-etapas">
+        <li><span class="viaje-numero" aria-hidden="true">01</span><div><h3>Recepción en depósito</h3><p>Se registra qué bien llegó al depósito y en qué cantidad. Ahí empieza su historia.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">02</span><div><h3>Asignación a una entidad</h3><p>La ONG define qué entidad beneficiaria va a recibir el bien.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">03</span><div><h3>Planificación del traslado</h3><p>El bien se incorpora a un lote de carga para organizar el viaje hasta su destino.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">04</span><div><h3>Transporte</h3><p>El bien sale del depósito y viaja hacia la entidad asignada.</p></div></li>
+        <li><span class="viaje-numero" aria-hidden="true">05</span><div><h3>Entrega confirmada</h3><p>La entidad confirma la recepción. La constancia permite consultar cómo terminó el recorrido.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="impacto" aria-labelledby="impacto">
+  <img class="impacto-fondo" th:src="@{/img/impacto-bosque.webp}" width="1600" height="1067"
+       alt="" loading="lazy">
+
+  <div class="impacto-interior">
+    <div class="impacto-titulo">
+      <h2 class="impacto-h2" id="impacto">El impacto del último mes</h2>
+      <div class="impacto-texto">
+        <p class="impacto-bajada">
+          Cada número sale de entregas que las entidades confirmaron en los últimos 30 días.
+          Nada se cuenta hasta que la ayuda llega.
+        </p>
+        <a th:href="@{/galeria}" class="impacto-galeria">Ver galería de entregas</a>
+      </div>
+    </div>
+
+      <dl class="impacto-cifras" th:unless="${impacto.conError}">
+        <div class="impacto-cifra">
+          <dt>entregas confirmadas</dt>
+          <dd th:text="${#numbers.formatInteger(impacto.cantidadEntregas, 1, 'POINT')}">—</dd>
+        </div>
+        <div class="impacto-cifra">
+          <dt>bienes entregados</dt>
+          <dd th:text="${#numbers.formatInteger(impacto.bienesEntregados, 1, 'POINT')}">—</dd>
+        </div>
+        <div class="impacto-cifra">
+          <dt>entidades alcanzadas</dt>
+          <dd th:text="${#numbers.formatInteger(impacto.entidadesAlcanzadas, 1, 'POINT')}">—</dd>
+        </div>
+      </dl>
+
+      <p class="impacto-aviso" role="status" th:if="${impacto.conError}">
+        No pudimos cargar las entregas. Probá de nuevo en unos minutos.
+      </p>
+  </div>
+</section>
+
+<section class="entregas" id="donaciones" aria-labelledby="donaciones-titulo">
+  <img class="entregas__hoja entregas__hoja--izquierda" th:src="@{/img/planta-hojas.webp}"
+       width="600" height="600" alt="" loading="lazy">
+  <img class="entregas__hoja entregas__hoja--derecha" th:src="@{/img/planta-hojas.webp}"
+       width="600" height="600" alt="" loading="lazy">
+  <div class="donaciones">
+  <div class="entregas__intro">
+    <figure class="entregas__foto">
+      <img th:src="@{/img/voluntarios-cajas.webp}" width="1400" height="933" loading="lazy"
+           alt="Voluntarias cargando cajas con donaciones en un camión">
+      <figcaption class="entregas__sello">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        Entregas verificadas
+      </figcaption>
+    </figure>
+
+    <div class="donaciones__encabezado">
+      <p class="donaciones__etiqueta">Área Metropolitana de Buenos Aires</p>
+      <h2 class="donaciones__titulo" id="donaciones-titulo">Donaciones que <em>llegaron a destino</em></h2>
+      <p class="donaciones__descripcion">
+        Cada entrega confirmada queda registrada con su fecha, los bienes que llevó y la constancia
+        de recepción.<th:block th:unless="${#lists.isEmpty(entidadesEnMapa)}"> Tocá una entidad en el
+        mapa para ver el detalle.</th:block>
+      </p>
+      <ul class="entregas__garantias">
+        <li>
+          <span class="entregas__garantia-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </span>
+          <span><strong>Destino real</strong>Cada punto es una entidad que recibió ayuda.</span>
+        </li>
+        <li>
+          <span class="entregas__garantia-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          </span>
+          <span><strong>Constancia con foto</strong>La recepción queda documentada.</span>
+        </li>
+        <li>
+          <span class="entregas__garantia-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
+          </span>
+          <span><strong>Confirmada por la entidad</strong>Nadie más puede cerrar la entrega.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+    <div class="entregas__vacio" role="status" th:if="${mapaConError}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+      <p>No pudimos cargar las entregas. Probá de nuevo en unos minutos.</p>
+    </div>
+    <div class="entregas__vacio" role="status"
+         th:if="${mapaConError == null and #lists.isEmpty(entidadesEnMapa)}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+      <p>Todavía no hay entregas confirmadas para mostrar en el mapa. Cuando una entidad confirme la primera, va a aparecer acá.</p>
+    </div>
+
+  <div class="donaciones__explorador" th:unless="${#lists.isEmpty(entidadesEnMapa)}">
+  <div class="donaciones__mapa">
+    <div class="donaciones__lienzo"
+         id="mapa"
+         role="region"
+         aria-label="Mapa de las entidades que recibieron donaciones"></div>
+    <div class="mapa-leyenda" th:unless="${#lists.isEmpty(entidadesEnMapa)}">
+      <span class="mapa-leyenda__item">
+        <span class="mapa-leyenda__dot mapa-leyenda__dot--verde"></span> Entrega confirmada
+      </span>
+    </div>
+  </div>
+
+  <div class="donaciones__lista">
+    <ul class="entidades"
+        aria-label="Entidades que recibieron donaciones"
+        th:unless="${#lists.isEmpty(entidadesEnMapa)}">
+      <li class="entidad" th:each="item : ${entidadesEnMapa}">
+        <details name="entidades-del-mapa">
+        <summary class="entidad__boton"
+                th:aria-controls="|entregas-${item.entidad.idEntidad}|"
+                th:data-latitud="${item.entidad.latitud}"
+                th:data-longitud="${item.entidad.longitud}">
+          <span class="entidad__inicial" aria-hidden="true"
+                th:text="${#strings.isEmpty(item.entidad.razonSocial)} ? '·' : ${#strings.toUpperCase(#strings.substring(item.entidad.razonSocial, 0, 1))}">C</span>
+          <span class="entidad__nombre" th:text="${item.entidad.razonSocial}">Comedor Escolar Centro</span>
+          <span class="entidad__direccion" th:text="${item.entidad.direccion}">Av. Mitre 1300, Avellaneda</span>
+          <span class="entidad__resumen"
+                th:with="cantidad=${#lists.size(item.entregas)}, ultima=${item.entregas[0].fechaRecepcion}"
+                th:text="|${cantidad} ${cantidad == 1 ? 'entrega' : 'entregas'}${ultima != null ? (cantidad == 1 ? ' · el ' : ' · última el ') + #temporals.format(ultima, 'dd/MM/yyyy') : ''}|">3 entregas · última el 03/10/2026</span>
+          <svg class="entidad__flecha" width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 6 6 6-6 6"></path>
+          </svg>
+        </summary>
+
+        <ol class="entidad__entregas" th:id="|entregas-${item.entidad.idEntidad}|">
+          <li class="entrega" th:each="entrega : ${item.entregas}">
+            <img class="entrega__miniatura"
+                 th:if="${not #lists.isEmpty(entrega.fotos)}"
+                 th:src="@{${entrega.fotos[0]}}"
+                 alt="Foto de la constancia de entrega">
+            <span class="entrega__miniatura entrega__miniatura--vacia"
+                  role="img"
+                  aria-label="Sin foto de la constancia de entrega"
+                  th:if="${#lists.isEmpty(entrega.fotos)}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+            </span>
+            <div class="entrega__datos">
+              <p class="entrega__fecha">
+                <span class="oculto_visual">Recepción confirmada el </span>
+                <span th:text="${entrega.fechaRecepcion != null} ? ${#temporals.format(entrega.fechaRecepcion, 'dd/MM/yyyy HH:mm')} : 'Sin fecha'">03/10/2026 11:35</span>
+              </p>
+              <ul class="entrega__bienes">
+                <li class="entrega__bien" th:each="bien : ${entrega.bienes}">
+                  <span class="entrega__descripcion" th:text="${bien.descripcion}">Alimentos no perecederos</span>
+                  <span class="entrega__cantidad"
+                        th:text="${bien.pesoKg != null} ? |${bien.cantidad} · ${#numbers.formatDecimal(bien.pesoKg, 1, 'POINT', 1, 'COMMA')} kg| : ${bien.cantidad}">240 · 240,0 kg</span>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        </details>
+      </li>
+    </ul>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section class="cta-final" id="cta" aria-labelledby="titulo_cta">
+  <div class="cta-final__contenido">
+    <div class="cta-final__texto">
+      <p class="cta-final__etiqueta">Sumate a DonaTrack</p>
+      <h2 class="cta-final__titulo" id="titulo_cta">Transparencia radical para un impacto real</h2>
+      <p class="cta-final__descripcion" sec:authorize="isAnonymous()">
+        Creá tu cuenta como donante o registrá tu entidad
+        beneficiaria.
+      </p>
+    </div>
+    <div class="cta-final__botones">
+      <a th:href="@{/registro}" class="cta-btn cta-btn--solid" sec:authorize="isAnonymous()">Registrarse</a>
+      <a th:href="@{/panel}" class="cta-btn cta-btn--solid" sec:authorize="isAuthenticated()">Ir a mi panel</a>
+      <a href="#donaciones" class="cta-btn cta-btn--outline">Ver las entregas</a>
+    </div>
+  </div>
+  <div class="cta-final__escena" aria-hidden="true">
+    <img class="cta-final__mano cta-final__mano--da" th:src="@{/img/manos-izq.webp}"
+         width="1256" height="456" alt="" loading="lazy">
+    <img class="cta-final__mano cta-final__mano--recibe" th:src="@{/img/manos-der.webp}"
+         width="1260" height="456" alt="" loading="lazy">  </div>
+</section>
+
+
+</main>
+
+<footer class="pie" id="footer">
+  <div class="pie__contenido">
+    <p class="pie__copyright">© 2026 DonaTrack · UTN Solidaria</p>
+    <nav class="pie__links" aria-label="Información legal">
+      <a th:href="@{/catalogo}" class="pie__link">Catálogo</a>
+      <a th:href="@{/ayuda}" class="pie__link">Ayuda</a>
+      <a th:href="@{/legal/privacidad}" class="pie__link">Política de privacidad</a>
+      <a th:href="@{/legal/terminos}" class="pie__link">Términos de uso</a>
+    </nav>
+  </div>
+</footer>
+
+<script th:unless="${#lists.isEmpty(entidadesEnMapa)}" th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+<script th:unless="${#lists.isEmpty(entidadesEnMapa)}" th:src="@{/js/mapa-entregas.js}"></script>
+</body>
+</html>

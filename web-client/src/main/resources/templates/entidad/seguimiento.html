@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Seguimiento de entregas · DonaTrack', rol='entidad', activo='seguimiento', contenido=~{::contenido}, scripts=~{::scripts})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <h1 class="panel_titulo">
+    Seguimiento de entregas
+  </h1>
+
+  <div class="banner banner_exito" role="status" th:if="${mensajeExito != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensajeExito}">Listo</p>
+    </div>
+  </div>
+
+  <div class="banner banner_error" role="alert" th:if="${mensajeError != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo" th:text="${mensajeError}">No pudimos registrarlo</p>
+    </div>
+  </div>
+
+  <p
+          class="panel_bajada"
+          th:if="${seguimiento != null}"
+  >
+    <span th:text="${seguimiento.cantidadEntregas == 1 ? '1 entrega en traslado' : seguimiento.cantidadEntregas + ' entregas en traslado'}">2 entregas en traslado</span>
+    · Última actualización a las
+    <time id="seguimiento_consulta" th:text="${seguimiento.mapa.consultadoA}">13:40</time>
+  </p>
+
+
+  <figure class="mapa entidad_seguimiento_mapa">
+
+    <div
+            class="mapa_lienzo"
+            id="seguimiento_mapa"
+            role="region"
+            th:aria-label="|Mapa de seguimiento de los camiones con entregas para ${session.nombre}|"
+            th:data-posiciones="@{/entidad/seguimiento/posiciones}"
+            th:data-iconos="@{/icons}"
+            th:data-intervalo="${@environment.getProperty('seguimiento.intervalo-ms', '5000')}"
+    ></div>
+
+  </figure>
+
+
+  <script
+          type="application/json"
+          id="seguimiento_datos"
+          th:if="${seguimiento != null}"
+          th:inline="javascript"
+  >/*[[${seguimiento.mapa}]]*/ null</script>
+
+
+  <section
+          class="entidad_seguimiento_seccion"
+          aria-labelledby="titulo_entregas_activas"
+          th:if="${seguimiento != null}"
+  >
+
+    <h2
+            class="entidad_seguimiento_titulo"
+            id="titulo_entregas_activas"
+    >
+      Entregas activas
+    </h2>
+
+
+    <ul
+            class="entidad_seguimiento_lista"
+            th:unless="${seguimiento.tarjetas.isEmpty()}"
+    >
+
+      <li th:each="tarjeta : ${seguimiento.tarjetas}">
+
+        <article class="card_donacion">
+
+          <div class="card_donacion_encabezado">
+
+            <div>
+
+              <h3
+                      class="card_donacion_titulo"
+                      th:text="${tarjeta.patente != null ? 'Camión ' + tarjeta.patente : 'Sin datos del camión'}"
+              >
+                Camión AB 123 CD
+              </h3>
+
+            </div>
+
+            <p class="badge_estado badge_estado_traslado">
+              En traslado
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <p class="card_donacion_rotulo">
+              Te lleva
+            </p>
+
+            <ul class="entidad_seguimiento_bienes">
+
+              <li
+                      class="card_donacion_valor"
+                      th:each="bien : ${tarjeta.bienes}"
+                      th:text="|${bien.descripcion} · ${bien.cantidad}|"
+              >
+                Fideos secos · 30
+              </li>
+
+            </ul>
+
+          </div>
+
+
+          <div class="card_donacion_pie">
+
+            <p
+                    class="card_donacion_fecha"
+                    th:data-camion="${tarjeta.idCamion}"
+                    th:text="${tarjeta.actualizadaA != null ? 'Actualizada a las ' + tarjeta.actualizadaA : 'Sin posición todavía'}"
+            >
+              Actualizada a las 13:35
+            </p>
+
+          </div>
+
+        </article>
+
+      </li>
+
+    </ul>
+
+
+    <div
+            class="estado_vacio entidad_seguimiento_vacio"
+            th:if="${seguimiento.tarjetas.isEmpty()}"
+    >
+
+      <p class="estado_vacio_titulo">
+        No tenés entregas en traslado.
+      </p>
+
+      <p class="estado_vacio_texto">
+        Cuando un camión salga hacia tu entidad, lo vas a ver acá.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="entidad_seguimiento_seccion"
+           aria-labelledby="titulo_confirmar"
+           th:if="${seguimiento != null and !seguimiento.confirmables.isEmpty()}">
+
+    <h2 class="entidad_seguimiento_titulo" id="titulo_confirmar">Confirmá lo que recibiste</h2>
+
+    <p class="panel_bajada">
+      Cuando llegue una entrega, abrila, subí fotos de lo que descargó el camión y confirmá la recepción. Avisamos al donante.
+    </p>
+
+    <ul class="entidad_entregas">
+      <li th:each="entrega : ${seguimiento.confirmables}">
+        <details class="entidad_entrega"
+                 th:with="sinFotos=${entregaSinFotos != null and entregaSinFotos == entrega.idEntrega}"
+                 th:open="${sinFotos}">
+
+          <summary class="entidad_entrega_resumen">
+            <div class="entidad_entrega_info">
+              <p class="entidad_entrega_titulo" th:text="${entrega.bienes}">Bienes</p>
+              <p class="entidad_entrega_detalle"
+                 th:text="${(entrega.patente != null ? 'Camión ' + entrega.patente : 'Sin datos del camión')
+                            + (entrega.direccion != null ? ' · ' + entrega.direccion : '')}">Camión · Dirección</p>
+            </div>
+
+            <p class="badge_estado badge_estado_traslado">En traslado</p>
+
+            <svg class="entidad_entrega_flecha" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+
+          <div class="entidad_entrega_panel">
+
+            <form class="entidad_entrega_formulario" method="post" enctype="multipart/form-data"
+                  th:action="@{/entidad/seguimiento/{idEntrega}/confirmar(idEntrega=${entrega.idEntrega})}">
+
+              <div class="campo_archivo">
+                <label class="campo_archivo_etiqueta"
+                       th:for="|fotos_${entrega.idEntrega}|">Fotos de la recepción</label>
+
+                <div class="campo_archivo_dropzone"
+                     th:classappend="${sinFotos} ? 'campo_archivo_dropzone_invalida'">
+                  <input class="campo_archivo_dropzone_control" type="file" multiple
+                         accept="image/jpeg,image/png,image/webp"
+                         th:id="|fotos_${entrega.idEntrega}|" name="fotos"
+                         th:attr="aria-describedby=|fotos_${entrega.idEntrega}_error|"
+                         th:aria-invalid="${sinFotos} ? 'true'">
+
+                  <svg class="campo_archivo_dropzone_icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/>
+                    <path d="M12 12v9"/>
+                    <path d="m8 16 4-4 4 4"/>
+                  </svg>
+
+                  <p class="campo_archivo_dropzone_texto">
+                    Arrastrá tus fotos acá o
+                    <span class="campo_archivo_dropzone_enlace">hacé clic para seleccionar</span>
+                  </p>
+                  <p class="campo_archivo_dropzone_ayuda">Hasta 5 fotos JPG, PNG o WEBP de 10 MB cada una. Se ven en la galería pública.</p>
+                </div>
+
+                <p class="mensaje_error" th:if="${sinFotos}"
+                   th:id="|fotos_${entrega.idEntrega}_error|">Subí al menos una foto de lo que recibiste.</p>
+
+                <div class="campo_archivo_previsualizaciones"></div>
+              </div>
+
+              <div class="perfil_acciones">
+                <button class="boton boton_primario boton_compacto" type="submit">Confirmar recepción</button>
+              </div>
+            </form>
+
+            <details class="entidad_entrega_problema">
+              <summary class="entidad_entrega_problema_resumen">No la recibí</summary>
+
+              <form class="entidad_entrega_formulario" method="post"
+                    th:action="@{/entidad/seguimiento/{idEntrega}/no-recibida(idEntrega=${entrega.idEntrega})}">
+
+                <div class="campo_texto">
+                  <label class="campo_texto_etiqueta"
+                         th:for="|motivo_${entrega.idEntrega}|">Contanos qué pasó</label>
+                  <textarea class="campo_texto_control" rows="2"
+                            th:id="|motivo_${entrega.idEntrega}|" name="motivo"></textarea>
+                </div>
+
+                <label class="campo_opcion" th:for="|replan_${entrega.idEntrega}|">
+                  <input class="campo_opcion_control" type="checkbox"
+                         th:id="|replan_${entrega.idEntrega}|"
+                         name="replanificable" value="true">
+                  <span class="campo_opcion_texto">Se puede volver a intentar</span>
+                </label>
+
+                <div class="perfil_acciones">
+                  <button class="boton boton_secundario boton_compacto" type="submit">Informar que no llegó</button>
+                </div>
+              </form>
+            </details>
+
+          </div>
+        </details>
+      </li>
+    </ul>
+
+  </section>
+
+</th:block>
+
+
+<th:block th:fragment="scripts">
+  <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+  <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+  <script th:src="@{/js/seguimiento-entregas.js}"></script>
+  <script th:src="@{/js/dropzone-fotos.js}"></script>
+</th:block>
+
+</body>
+</html>

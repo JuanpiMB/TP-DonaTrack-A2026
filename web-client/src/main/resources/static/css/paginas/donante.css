@@ -1,0 +1,877 @@
+.tablero_categoria {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    margin-top: var(--espaciado-sm);
+    padding: var(--espaciado-xs) var(--espaciado-md);
+    border-radius: var(--radio-completo);
+    background-color: var(--color-info-fondo);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-bold);
+    color: var(--color-marca);
+}
+
+.tablero_categoria_icono {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tablero_aviso {
+    margin-top: var(--espaciado-lg);
+}
+
+.tablero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xl);
+    margin-top: var(--espaciado-xl);
+}
+
+.tablero_principal,
+.tablero_lateral {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xl);
+    min-width: 0;
+}
+
+.tablero_seccion_encabezado {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+    margin-bottom: var(--espaciado-md);
+}
+
+.tablero_seccion_titulo {
+    font-size: var(--texto-xl);
+    color: var(--color-texto-primario);
+}
+
+.tablero_enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: var(--area-tactil-minima);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+    white-space: nowrap;
+    transition: gap var(--transicion-rapida), color var(--transicion-rapida);
+}
+
+.tablero_enlace::after {
+    content: "\2192";
+}
+
+.tablero_enlace:hover {
+    gap: 0.5rem;
+    color: var(--verde-800);
+}
+
+.tablero_donaciones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+}
+
+.tablero_bloque {
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-lg);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.tablero_bloque_titulo {
+    margin-bottom: var(--espaciado-md);
+    font-size: var(--texto-lg);
+    color: var(--color-texto-primario);
+}
+
+.tablero_progreso {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-lg);
+}
+
+.tablero_progreso_nota {
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+@media (min-width: 64em) {
+    .tablero {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .tablero_principal {
+        flex: 2 1 0;
+    }
+
+    .tablero_lateral {
+        flex: 1 1 0;
+    }
+}
+
+.incentivos_categorias {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+    margin: 0 0 var(--espaciado-lg);
+    padding: 0;
+    list-style: none;
+}
+
+.incentivos_categoria {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border: var(--grosor-borde) solid var(--color-borde-header);
+    border-radius: var(--radio-completo);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+}
+
+.incentivos_categoria_icono {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.incentivos_categoria_lograda {
+    border-color: var(--color-marca);
+    color: var(--color-marca);
+}
+
+.incentivos_categoria_actual {
+    border-color: var(--color-marca);
+    background-color: var(--color-accion-primaria);
+    color: var(--color-accion-primaria-texto);
+}
+
+.incentivos_nota {
+    margin-top: var(--espaciado-md);
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.incentivos_mision {
+    position: relative;
+    margin-top: var(--espaciado-lg);
+    padding: var(--espaciado-xl);
+    border-radius: var(--radio-xl);
+    background-image:
+        radial-gradient(420px 240px at 100% 0%, rgba(255, 255, 255, 0.16), transparent 70%),
+        linear-gradient(125deg, var(--violeta-700) 0%, var(--violeta-600) 45%, var(--verde-700) 120%);
+    box-shadow: var(--sombra-elevada);
+    color: var(--neutro-0);
+    overflow: hidden;
+}
+
+.incentivos_mision::after {
+    content: "\2605";
+    position: absolute;
+    top: -1.5rem;
+    right: 1.5rem;
+    font-size: 9rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+}
+
+.incentivos_mision_rotulo {
+    display: inline-block;
+    padding: 0.1875rem 0.625rem;
+    border-radius: var(--radio-completo);
+    background-color: rgba(255, 255, 255, 0.16);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-bold);
+    color: var(--neutro-0);
+}
+
+.incentivos_mision_titulo {
+    margin-top: var(--espaciado-sm);
+    font-size: var(--texto-2xl);
+    color: var(--neutro-0);
+}
+
+.incentivos_mision_texto {
+    margin-top: var(--espaciado-xs);
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.incentivos_mision_barra {
+    margin-top: var(--espaciado-lg);
+}
+
+.incentivos_mision .barra_progreso_rotulo,
+.incentivos_mision .barra_progreso_valor {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.incentivos_mision .barra_progreso_control,
+.incentivos_mision .barra_progreso_control::-webkit-progress-bar {
+    background-color: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+}
+
+.incentivos_mision .barra_progreso_control::-webkit-progress-value {
+    background-image: linear-gradient(90deg, #FFFFFF, var(--verde-100));
+}
+
+.incentivos_mision .barra_progreso_control::-moz-progress-bar {
+    background-image: linear-gradient(90deg, #FFFFFF, var(--verde-100));
+}
+
+.incentivos_mision_falta {
+    margin-top: var(--espaciado-sm);
+    max-width: none;
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--neutro-0);
+}
+
+.incentivos_mision_aviso {
+    margin-top: var(--espaciado-lg);
+}
+
+.incentivos_grupo {
+    margin-bottom: var(--espaciado-md);
+    border: 0;
+    box-shadow: var(--sombra-tarjeta);
+    border-radius: var(--radio-lg);
+    background-color: var(--color-superficie);
+}
+
+.incentivos_grupo:last-child {
+    margin-bottom: 0;
+}
+
+.incentivos_grupo_titulo {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-sm);
+    min-height: var(--area-tactil-minima);
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border-radius: var(--radio-md);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-primario);
+    cursor: pointer;
+}
+
+.incentivos_grupo_titulo::-webkit-details-marker {
+    display: none;
+}
+
+.incentivos_grupo_nombre {
+    flex: 1 1 auto;
+}
+
+.incentivos_grupo_icono {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--color-texto-secundario);
+}
+
+.incentivos_grupo[open] .incentivos_grupo_icono {
+    transform: rotate(180deg);
+}
+
+.incentivos_grupo_estado {
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+}
+
+.incentivos_grupo_cuerpo {
+    padding: var(--espaciado-md) var(--espaciado-lg) var(--espaciado-lg);
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+}
+
+.incentivos_visibilidad {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-md);
+    margin-top: var(--espaciado-lg);
+    padding-top: var(--espaciado-lg);
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+}
+
+.incentivos_visibilidad_titulo {
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-primario);
+}
+
+.incentivos_guardado {
+    margin-bottom: var(--espaciado-md);
+}
+
+
+.donaciones_filtros {
+    margin-top: var(--espaciado-lg);
+}
+
+.donaciones_resultados {
+    margin-top: var(--espaciado-xl);
+}
+
+.donaciones_titulo {
+    font-size: var(--texto-xl);
+    color: var(--color-texto-primario);
+}
+
+.donaciones_conteo {
+    margin-top: var(--espaciado-xs);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.donaciones_lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: var(--espaciado-lg) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.donaciones_vacio {
+    display: none;
+    margin-top: var(--espaciado-lg);
+}
+
+.panel:has(#sin_resultados:target) .donaciones_conteo,
+.panel:has(#sin_resultados:target) .donaciones_lista {
+    display: none;
+}
+
+.panel:has(#sin_resultados:target) .donaciones_vacio {
+    display: flex;
+}
+
+.panel:has(#sin_resultados:target) .filtros_rapido_activo {
+    border-color: var(--color-borde-header);
+    background-color: var(--color-superficie);
+    color: var(--color-texto-secundario);
+}
+
+@media (min-width: 64em) {
+    .donaciones_lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.detalle_encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaciado-sm) var(--espaciado-md);
+}
+
+.detalle_bajada {
+    margin-top: var(--espaciado-xs);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.detalle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xl);
+    margin-top: var(--espaciado-xl);
+}
+
+.detalle_principal,
+.detalle_lateral {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-xl);
+    min-width: 0;
+}
+
+.detalle_bloque {
+    padding: var(--espaciado-lg);
+    border-radius: var(--radio-md);
+    background-color: var(--color-superficie);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.detalle_bloque_titulo {
+    margin-bottom: var(--espaciado-md);
+    font-size: var(--texto-lg);
+    color: var(--color-texto-primario);
+}
+
+.detalle_grupo {
+    margin-top: var(--espaciado-lg);
+}
+
+.detalle_grupo:first-of-type {
+    margin-top: 0;
+}
+
+.detalle_grupo_titulo {
+    margin-bottom: var(--espaciado-sm);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-texto-secundario);
+}
+
+.detalle_nota {
+    margin-top: var(--espaciado-md);
+    padding-top: var(--espaciado-md);
+    border-top: var(--grosor-borde) solid var(--color-borde-header);
+    max-width: none;
+    font-size: var(--texto-sm);
+    line-height: var(--interlineado-normal);
+    color: var(--color-texto-secundario);
+}
+
+.detalle_enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--area-tactil-minima);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+    text-decoration: underline;
+}
+
+.detalle_cobertura {
+    margin-top: var(--espaciado-md);
+}
+
+@media (min-width: 64em) {
+    .detalle {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .detalle_principal {
+        flex: 2 1 0;
+    }
+
+    .detalle_lateral {
+        flex: 1 1 0;
+    }
+}
+
+.seguimiento_mapa {
+    margin-top: var(--espaciado-lg);
+}
+
+.seguimiento_seccion {
+    margin-top: var(--espaciado-xl);
+}
+
+.seguimiento_titulo {
+    font-size: var(--texto-xl);
+    color: var(--color-texto-primario);
+}
+
+.seguimiento_lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: var(--espaciado-lg) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.seguimiento_vacio {
+    margin-top: var(--espaciado-lg);
+}
+
+@media (min-width: 64em) {
+    .seguimiento_lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.entidades_lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaciado-md);
+    margin: var(--espaciado-lg) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entidades_lista > li {
+    display: flex;
+}
+
+.entidades_lista .card_entidad {
+    flex: 1 1 auto;
+}
+
+@media (min-width: 64em) {
+    .entidades_lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.como_donar_contacto {
+    margin-top: var(--espaciado-md);
+    max-width: none;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.como_donar_contacto_enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--area-tactil-minima);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+    text-decoration: underline;
+}
+
+.incentivos_nota + .tablero_bloque {
+    margin-top: var(--espaciado-md);
+}
+
+.recorrido_donacion {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-sm);
+    padding: var(--espaciado-xl);
+    border-radius: var(--radio-xl);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.recorrido_donacion::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 9rem;
+    background-image: radial-gradient(30rem 9rem at 0% 0%, rgba(var(--verde-rgb), 0.1), transparent 70%);
+}
+
+.recorrido_donacion_etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radio-completo);
+    background-color: var(--verde-50);
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    color: var(--color-marca);
+}
+
+.recorrido_donacion_etiqueta::before {
+    content: "\2713";
+}
+
+.recorrido_donacion_titulo {
+    margin: 0;
+    font-size: var(--texto-2xl);
+    line-height: var(--interlineado-titulo);
+    letter-spacing: -0.02em;
+    color: var(--color-texto-primario);
+    text-wrap: balance;
+}
+
+.recorrido_donacion_titulo span {
+    background-image: var(--degradado-destacado);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.recorrido_donacion_bajada {
+    margin: 0;
+    max-width: 60ch;
+    line-height: var(--interlineado-normal);
+    color: var(--color-texto-secundario);
+}
+
+.recorrido_donacion_mapa {
+    margin: var(--espaciado-md) 0 0;
+}
+
+.recorrido_donacion_mapa .mapa_lienzo {
+    aspect-ratio: 16 / 9;
+    min-height: 16rem;
+}
+
+.recorrido_donacion_leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaciado-xs) 0;
+    margin-top: var(--espaciado-sm);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-secundario);
+}
+
+.recorrido_donacion_punto {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: var(--radio-completo);
+}
+
+.recorrido_donacion_referencia {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    margin-right: var(--espaciado-md);
+}
+
+.recorrido_donacion_punto_deposito {
+    background-color: #616161;
+}
+
+.recorrido_donacion_punto_entidad {
+    background-color: #005133;
+}
+
+.recorrido_donacion_fotos_bloque {
+    margin-top: var(--espaciado-lg);
+}
+
+.recorrido_donacion_subtitulo {
+    margin: 0 0 var(--espaciado-sm);
+    font-size: var(--texto-lg);
+    color: var(--color-texto-primario);
+}
+
+.recorrido_donacion_fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--espaciado-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recorrido_donacion_foto {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.recorrido_donacion_foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transicion);
+}
+
+.recorrido_donacion_foto:hover img {
+    transform: scale(1.05);
+}
+
+.recorrido_donacion_espera {
+    border-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .recorrido_donacion_trazo {
+        animation: recorrido_donacion_avance 1.6s linear 3;
+    }
+}
+
+@keyframes recorrido_donacion_avance {
+    to { stroke-dashoffset: -48; }
+}
+
+@media (max-width: 47.99em) {
+    .recorrido_donacion {
+        padding: var(--espaciado-lg);
+    }
+
+    .recorrido_donacion_titulo {
+        font-size: var(--texto-xl);
+    }
+
+    .recorrido_donacion_mapa .mapa_lienzo {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Panel de inicio y colección privada de la persona donante. */
+.espacio-donante {
+    --borde-panel: #d6dfd7;
+    --tinta-logro: #583c69;
+    max-width: 76rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+}
+
+.espacio-donante h2 { letter-spacing: -.025em; }
+.espacio-donante .panel_bajada { max-width: 64ch; }
+.espacio-donante .texto-panel { color: var(--color-texto-secundario); line-height: 1.6; }
+.espacio-donante :is(a, button, summary):focus-visible { outline: 3px solid #764c90; outline-offset: 3px; }
+
+.donar-portada, .categoria-panel, .panel-logros, .coleccion-panel {
+    border-radius: var(--radio-lg);
+    padding: clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.donar-portada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 1.6rem;
+    color: white;
+    background: linear-gradient(108deg, #123f32, #195c44);
+}
+.donar-portada h2 { color: white; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.18; }
+.donar-portada p { color: #e1efe6; max-width: 52ch; margin-top: .6rem; }
+.dibujo-paquete { width: clamp(6rem, 13vw, 10rem); flex: none; color: #a4c5af; }
+.donar-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.3rem; margin-top: 1.3rem; }
+.donar-acciones .boton { background: #f2f8ed; color: #174633; border-color: transparent; box-shadow: none; }
+.donar-acciones .boton:hover { background: white; color: #123f32; }
+.donar-acciones .guia-donar { display: inline-flex; align-items: center; min-height: 44px; color: white; text-decoration: underline; text-underline-offset: .25em; }
+.donar-portada a:focus-visible { outline-color: #f6da84; }
+
+.espacio-donante .tablero { gap: clamp(1rem, 2.5vw, 2.4rem); }
+.espacio-donante .tablero_principal { flex-grow: 1.65; }
+.espacio-donante .tablero_seccion_encabezado { flex-wrap: wrap; }
+.pasos-deposito { list-style: none; padding: 0; margin: 0; counter-reset: paso; }
+.pasos-deposito li {
+    position: relative;
+    padding: .85rem 0 .95rem 3.1rem;
+    border-top: 1px solid var(--borde-panel);
+    counter-increment: paso;
+}
+.pasos-deposito li::before {
+    content: counter(paso, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    color: #2e634b;
+    font: 600 1rem/1.4 var(--fuente-titulos);
+    font-variant-numeric: tabular-nums;
+}
+.pasos-deposito li p { color: var(--color-texto-secundario); font-size: var(--texto-sm); margin-top: .25rem; }
+.panel-logros { background: #f1edf4; border: 1px solid #e2d9e7; }
+.espacio-donante .panel-logros { gap: .8rem; }
+.panel-logros .tablero_enlace { align-self: flex-start; color: var(--tinta-logro); }
+.logros-cabecera, .categoria-encabezado { display: flex; align-items: center; gap: .85rem; }
+.logros-cabecera h2, .coleccion-panel h2 { font-size: var(--texto-xl); }
+.simbolo-logro { width: 2.6rem; height: 2.6rem; min-width: 2.6rem; color: var(--tinta-logro); }
+.logro-cuenta, .avance-restante { font-size: var(--texto-sm); font-weight: 600; color: var(--tinta-logro); }
+
+.espacio-donante .metrica_lista { gap: 1px; background: var(--borde-panel); border: 1px solid var(--borde-panel); border-radius: var(--radio-lg); overflow: hidden; }
+.espacio-donante .metrica { border-radius: 0; box-shadow: none; transform: none; }
+.espacio-donante .metrica::before { display: none; }
+.espacio-donante .metrica_valor { color: #185c42; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.espacio-donante .card_donacion:hover { transform: none; box-shadow: var(--sombra-tarjeta); }
+.categoria-panel, .mision-destacada, .coleccion-panel { margin-top: 1.5rem; }
+.categoria-panel {
+    background: linear-gradient(115deg, #ede8f2, #f7f5f8);
+    border: 1px solid #ddd4e4;
+}
+.categoria-encabezado .simbolo-logro { width: 3.65rem; height: 3.65rem; }
+.categoria-encabezado h2 { color: #382642; font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
+.categoria-encabezado p { margin-top: .2rem; color: #56495c; }
+.niveles-donante {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.35rem 0 0;
+}
+.niveles-donante li { display: flex; gap: .6rem; align-items: center; border-top: 2px solid #cec4d4; padding: .65rem .2rem 0; font-weight: 600; color: #655b69; }
+.niveles-donante .nivel-actual { border-color: var(--tinta-logro); color: #472c55; }
+.nivel-marca { font-size: .9rem; }
+.coleccion-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; border: 1px solid var(--borde-panel); background: var(--color-superficie); }
+.coleccion-panel section + section { border-left: 1px solid var(--borde-panel); padding-left: 2rem; }
+.coleccion-panel h2 { margin-bottom: .6rem; }
+.mision-destacada { background: #eff5ef; border-color: var(--borde-panel); }
+.rotulo-mision { color: #286044; font-size: var(--texto-sm); }
+.avance-mision { display: grid; gap: .7rem; }
+.avance-titulo { font: 650 1.25rem/1.25 var(--fuente-titulos); }
+.mision-destacada .avance-titulo { font-size: clamp(1.4rem, 2.4vw, 2rem); margin-top: .5rem; }
+.avance-cantidad { display: flex; max-width: none; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; font-size: var(--texto-sm); font-variant-numeric: tabular-nums; }
+.avance-pista {
+    position: relative;
+    background: var(--neutro-100);
+    border-radius: 1rem;
+}
+.avance-pista::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #78867c;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.ficha-insignia { margin-top: .75rem; border: 1px solid #dfd5e5; border-radius: .8rem; background: #fcfafd; }
+.ficha-insignia summary { display: flex; align-items: center; gap: .65rem; padding: .9rem; cursor: pointer; border-radius: inherit; transition: background-color 160ms ease; }
+.ficha-insignia summary::-webkit-details-marker { display: none; }
+.ficha-insignia summary::after { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); flex: none; margin-left: auto; }
+.ficha-insignia[open] summary::after { transform: rotate(225deg); }
+.ficha-insignia[open] summary, .ficha-insignia summary:hover { background: #efe8f3; }
+.ficha-insignia small { display: block; color: var(--tinta-logro); }
+.insignia-detalle { padding: .9rem; display: grid; gap: .7rem; }
+.insignia-detalle p { font-size: var(--texto-sm); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .avance-pista progress { transform-origin: left; animation: progreso-donante 480ms cubic-bezier(.2,.7,.3,1) both; }
+    .espacio-donante > :is(.tablero, .coleccion-panel) { animation: entrada-donante 280ms 75ms ease-out both; }
+    @keyframes progreso-donante { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes entrada-donante { from { opacity: .75; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 47.99em) {
+    .coleccion-panel { grid-template-columns: 1fr; gap: 1rem; }
+    .coleccion-panel section + section { border-left: 0; padding-left: 0; border-top: 1px solid var(--borde-panel); padding-top: 1rem; }
+    .dibujo-paquete { display: none; }
+    .niveles-donante { grid-template-columns: 1fr; gap: 0; }
+    .niveles-donante li { border-top-width: 1px; padding: .45rem 0; }
+}
+
+@media (max-width: 24.5em) {
+    .panel:has(.espacio-donante) .sidebar_lista {
+        flex-wrap: wrap;
+    }
+    .panel:has(.espacio-donante) .sidebar_lista > li {
+        flex: 1 0 auto;
+    }
+    .panel:has(.espacio-donante) .sidebar_enlace {
+        min-width: 44px;
+        padding-inline: 1px;
+        font-size: .6875rem;
+    }
+}

@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Necesidades · DonaTrack', rol='entidad', activo='necesidades', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <div class="entidad_pagina_encabezado">
+
+    <div class="entidad_pagina_presentacion">
+
+      <h1 class="panel_titulo">
+        Necesidades
+      </h1>
+
+      <p class="panel_bajada">
+        Consultá el avance de las necesidades materiales
+        de tu organización.
+      </p>
+
+    </div>
+
+    <a class="boton boton_primario boton_compacto entidad_pagina_accion"
+       th:if="${!#lists.isEmpty(necesidades)}"
+       th:href="@{/entidad/necesidades/nueva}">
+      Publicar necesidad
+    </a>
+
+  </div>
+
+
+  <section class="panel_seccion"
+           aria-labelledby="titulo_vacio"
+           th:if="${#lists.isEmpty(necesidades) and mensaje == null}">
+
+    <div class="estado_vacio entidad_necesidades_vacio">
+
+      <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+        <path d="M9 3h6v4H9z"/>
+        <path d="M9 12h6"/>
+        <path d="M9 16h4"/>
+      </svg>
+
+      <h2 class="estado_vacio_titulo" id="titulo_vacio">
+        Todavía no publicaste necesidades
+      </h2>
+
+      <div class="entidad_necesidades_tipos">
+
+        <article class="entidad_necesidades_tipo">
+          <h3 class="entidad_necesidades_tipo_titulo">Recurrente</h3>
+          <p class="entidad_necesidades_tipo_texto">
+            Consumo habitual de tu organización, por ejemplo 100 paquetes de fideos por semana.
+          </p>
+          <a class="boton boton_primario boton_compacto"
+             th:href="@{/entidad/necesidades/nueva(tipo='recurrente')}">
+            Publicar recurrente
+          </a>
+        </article>
+
+        <article class="entidad_necesidades_tipo">
+          <h3 class="entidad_necesidades_tipo_titulo">Extraordinaria</h3>
+          <p class="entidad_necesidades_tipo_texto">
+            Situación puntual o de emergencia, por ejemplo reponer 30 sillas tras una inundación.
+          </p>
+          <a class="boton boton_primario boton_compacto"
+             th:href="@{/entidad/necesidades/nueva(tipo='extraordinaria')}">
+            Publicar extraordinaria
+          </a>
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="panel_seccion entidad_necesidades_panel"
+           aria-labelledby="titulo_necesidades"
+           th:if="${!#lists.isEmpty(necesidades)}">
+
+    <h2 class="panel_seccion_titulo" id="titulo_necesidades">
+      Necesidades registradas
+    </h2>
+
+    <ul class="metrica_lista entidad_necesidades_metricas">
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${totalActivas}">0</p>
+        <p class="metrica_rotulo">Activas</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${totalRecurrentes}">0</p>
+        <p class="metrica_rotulo">Recurrentes</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="${totalExtraordinarias}">0</p>
+        <p class="metrica_rotulo">Extraordinarias</p>
+      </li>
+
+      <li class="metrica">
+        <p class="metrica_valor" th:text="|${porcentajeCubierto}%|">0%</p>
+        <p class="metrica_rotulo">Cubierto</p>
+      </li>
+
+    </ul>
+
+    <div class="entidad_necesidades_filtros" role="radiogroup" aria-label="Filtrar por tipo">
+
+      <input class="entidad_necesidades_filtro_radio" type="radio"
+             name="filtro_tipo" id="filtro_todas" checked>
+      <label class="filtros_rapido" for="filtro_todas">Todas</label>
+
+      <input class="entidad_necesidades_filtro_radio" type="radio"
+             name="filtro_tipo" id="filtro_recurrente">
+      <label class="filtros_rapido" for="filtro_recurrente">Recurrentes</label>
+
+      <input class="entidad_necesidades_filtro_radio" type="radio"
+             name="filtro_tipo" id="filtro_extraordinaria">
+      <label class="filtros_rapido" for="filtro_extraordinaria">Extraordinarias</label>
+
+    </div>
+
+    <ul class="entidad_necesidades_lista">
+
+      <li th:each="necesidad : ${necesidades}"
+          th:attr="data-tipo=${necesidad.esExtraordinaria ? 'extraordinaria' : 'recurrente'}">
+
+        <article class="entidad_necesidad_card">
+
+          <!-- INFORMACIÓN PRINCIPAL -->
+
+          <div class="necesidad">
+
+            <span class="necesidad_cuerpo">
+
+              <span class="necesidad_subcategoria"
+                    th:text="${necesidad.subcategoria != null
+                        ? necesidad.subcategoria.nombre
+                        : 'Sin subcategoría'}">
+
+                Subcategoría
+
+              </span>
+
+                            <span class="necesidad_cantidad"
+                                  th:if="${!necesidad.esExtraordinaria}">
+                <span th:text="${necesidad.periodo == 'DIARIO' ? 'Se renueva cada día'
+                    : necesidad.periodo == 'SEMANAL' ? 'Se renueva cada semana'
+                    : necesidad.periodo == 'MENSUAL' ? 'Se renueva cada mes'
+                    : necesidad.periodo == 'ANUAL' ? 'Se renueva cada año'
+                    : 'Sin periodicidad'}">Se renueva cada semana</span>
+                <th:block th:if="${necesidad.inicioPeriodoActual != null and necesidad.proximaRenovacion != null}">
+                  · Período actual desde
+                  <span th:text="${#temporals.format(necesidad.inicioPeriodoActual, 'dd/MM')}">19/10</span>
+                  · Próxima renovación
+                  <span th:text="${#temporals.format(necesidad.proximaRenovacion, 'dd/MM')}">26/10</span>
+                </th:block>
+              </span>
+
+              <span class="necesidad_cantidad"
+                    th:if="${necesidad.esExtraordinaria}"
+                    th:text="${necesidad.satisfecha
+                        ? 'Satisfecha: se recibió la cantidad total. No vuelve a pedir.'
+                        : 'Abierta hasta cubrir la cantidad total. No se renueva.'}">
+                Abierta hasta cubrir la cantidad total. No se renueva.
+              </span>
+
+            </span>
+
+
+            <!-- TIPO DE NECESIDAD -->
+
+            <span class="necesidad_tipo"
+                  th:text="${necesidad.esExtraordinaria
+                      ? 'extraordinaria'
+                      : 'recurrente'}">
+
+              Tipo
+
+            </span>
+
+          </div>
+
+
+          <!-- DESCRIPCIÓN -->
+
+          <p class="entidad_necesidad_descripcion"
+             th:text="${necesidad.descripcion}">
+
+            Descripción de la necesidad.
+
+          </p>
+
+          <p class="entidad_necesidad_descripcion"
+             th:if="${necesidad.esExtraordinaria and !#strings.isEmpty(necesidad.motivo)}"
+             th:text="|Motivo: ${necesidad.motivo}|">
+
+            Motivo: inundación en el comedor.
+
+          </p>
+
+
+          <!-- BIENES SOLICITADOS -->
+
+          <div th:if="${necesidad.bienesPedidos != null
+                       and !#lists.isEmpty(necesidad.bienesPedidos)}">
+
+            <div class="barra_progreso entidad_necesidad_progreso"
+                 th:each="bien : ${necesidad.bienesPedidos}">
+
+              <div class="barra_progreso_encabezado">
+
+                <!-- NOMBRE DEL BIEN -->
+
+                <span class="barra_progreso_rotulo"
+                      th:text="${bien.bienSolicitado != null
+                          ? bien.bienSolicitado.descripcion
+                          : 'Bien solicitado'}">
+
+                  Bien solicitado
+
+                </span>
+
+
+                <!-- CANTIDADES REALES -->
+
+                <span class="barra_progreso_valor"
+                      th:text="|${bien.cantidadCubierta != null ? bien.cantidadCubierta : 0}
+                      de ${bien.cantidadSolicitada != null ? bien.cantidadSolicitada : 0}
+                      ${bien.bienSolicitado != null and
+                      bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'}·
+                      ${bien.porcentajeCobertura} %|">
+                  0 de 0 unidades · 0 %
+                </span>
+
+              </div>
+
+
+              <!-- BARRA DE PROGRESO -->
+
+              <progress class="barra_progreso_control"
+                        th:value="${bien.cantidadCubierta != null
+                            ? bien.cantidadCubierta : 0}"
+                        th:max="${bien.cantidadSolicitada != null
+                            and bien.cantidadSolicitada > 0
+                            ? bien.cantidadSolicitada : 1}"
+                        th:attr="aria-label=|Cobertura de ${bien.bienSolicitado != null ? bien.bienSolicitado.descripcion : 'bien solicitado'}: ${bien.cantidadCubierta != null ? bien.cantidadCubierta : 0} de ${bien.cantidadSolicitada != null ? bien.cantidadSolicitada : 0}|">
+
+              </progress>
+
+
+              <!-- CANTIDAD PENDIENTE -->
+
+              <p class="entidad_necesidad_nota"
+                 th:if="${bien.cantidadSolicitada != null
+                     and (bien.cantidadCubierta == null
+                     or bien.cantidadCubierta < bien.cantidadSolicitada)}"
+                 th:text="|Faltan ${bien.cantidadSolicitada - (bien.cantidadCubierta != null ? bien.cantidadCubierta : 0)} ${bien.bienSolicitado != null and bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'} para cubrir este bien.|">
+
+                Cantidad pendiente
+
+              </p>
+
+              <p class="entidad_necesidad_nota"
+                 th:if="${!necesidad.esExtraordinaria and necesidad.proximaRenovacion != null}"
+                 th:text="|El ${#temporals.format(necesidad.proximaRenovacion, 'dd/MM')} la cobertura vuelve a 0 y se piden nuevamente ${bien.cantidadSolicitada} ${bien.bienSolicitado != null and bien.bienSolicitado.unidad != null ? bien.bienSolicitado.unidad : 'unidades'}.|">
+              </p>
+
+
+              <!-- BIEN CUBIERTO -->
+
+              <p class="entidad_necesidad_nota entidad_necesidad_nota_cubierta"
+                 th:if="${bien.cantidadSolicitada != null
+                     and bien.cantidadCubierta != null
+                     and bien.cantidadCubierta >= bien.cantidadSolicitada}"
+                 th:text="${necesidad.esExtraordinaria
+                     ? '✓ Cantidad cubierta. La necesidad queda cerrada.'
+                     : '✓ Cubierta para este período.'}">
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- Solo en la demo: adelanta el tiempo para mostrar la renovación del período -->
+          <form class="entidad_necesidad_demo" method="post"
+                th:if="${!necesidad.esExtraordinaria and @environment.getProperty('demo.simular-periodos') == 'true'}"
+                th:action="@{/entidad/necesidades/{id}/fin-de-periodo(id=${necesidad.idNecesidad})}">
+            <button type="submit" class="boton boton_secundario boton_compacto">Simular fin de período (demo)</button>
+          </form>
+
+          <!-- NECESIDAD SIN BIENES -->
+
+          <p class="entidad_necesidad_nota"
+             th:if="${necesidad.bienesPedidos == null
+                     or #lists.isEmpty(necesidad.bienesPedidos)}">
+
+            Esta necesidad no tiene bienes solicitados registrados.
+
+          </p>
+
+        </article>
+
+      </li>
+
+    </ul>
+
+  </section>
+
+</th:block>
+
+</body>
+</html>

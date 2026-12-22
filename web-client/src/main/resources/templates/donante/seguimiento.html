@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Seguimiento de entregas · DonaTrack', rol='donante', activo='seguimiento', contenido=~{::contenido}, scripts=~{::scripts})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <h1 class="panel_titulo">Seguimiento de entregas</h1>
+  <p class="panel_bajada" th:if="${seguimiento != null}">
+    <span th:text="${seguimiento.cantidadDonaciones == 1 ? '1 donación en camino' : seguimiento.cantidadDonaciones + ' donaciones en camino'}">2 donaciones en camino</span>
+    · Actualizado a las
+    <time id="seguimiento_consulta" th:text="${seguimiento.mapa.consultadoA}">13:40</time>
+  </p>
+
+  <figure class="mapa seguimiento_mapa">
+    <div class="mapa_lienzo"
+         id="seguimiento_mapa"
+         role="region"
+         aria-label="Mapa de seguimiento de los camiones con tus donaciones"
+         th:data-posiciones="@{/donante/seguimiento/posiciones}"
+         th:data-iconos="@{/icons}"
+            th:data-intervalo="${@environment.getProperty('seguimiento.intervalo-ms', '5000')}"></div>
+  </figure>
+
+  <script type="application/json"
+          id="seguimiento_datos"
+          th:if="${seguimiento != null}"
+          th:inline="javascript">/*[[${seguimiento.mapa}]]*/ null</script>
+
+  <section class="seguimiento_seccion"
+           aria-labelledby="titulo_activas"
+           th:if="${seguimiento != null}">
+
+    <h2 class="seguimiento_titulo" id="titulo_activas">Entregas activas</h2>
+
+    <ul class="seguimiento_lista" th:unless="${seguimiento.tarjetas.isEmpty()}">
+
+      <li th:each="tarjeta : ${seguimiento.tarjetas}">
+        <article class="card_donacion">
+          <div class="card_donacion_encabezado">
+            <div>
+              <h3 class="card_donacion_titulo" th:text="${tarjeta.bien}">Fideos secos</h3>
+            </div>
+            <p class="badge_estado badge_estado_traslado">En traslado</p>
+          </div>
+
+          <dl class="card_donacion_datos">
+            <div>
+              <dt class="card_donacion_rotulo">Entidad beneficiaria</dt>
+              <dd class="card_donacion_valor" th:text="${tarjeta.entidad}">Comedor Las Palmas</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Camión</dt>
+              <dd class="card_donacion_valor"
+                  th:text="${tarjeta.patente != null ? tarjeta.patente : 'Sin datos del camión'}">AB 123 CD</dd>
+            </div>
+          </dl>
+
+          <div class="card_donacion_pie">
+            <p class="card_donacion_fecha"
+               th:data-camion="${tarjeta.idCamion}"
+               th:text="${tarjeta.actualizadaA != null ? 'Actualizada a las ' + tarjeta.actualizadaA : 'Sin posición todavía'}">
+              Actualizada a las 13:40
+            </p>
+          </div>
+        </article>
+      </li>
+
+    </ul>
+
+    <div class="estado_vacio seguimiento_vacio" th:if="${seguimiento.tarjetas.isEmpty()}">
+      <p class="estado_vacio_titulo">No tenés donaciones en camino.</p>
+    </div>
+
+  </section>
+
+</th:block>
+
+<th:block th:fragment="scripts">
+  <link rel="stylesheet" th:href="@{/webjars/leaflet/1.9.4/dist/leaflet.css}">
+  <script th:src="@{/webjars/leaflet/1.9.4/dist/leaflet.js}"></script>
+  <script th:src="@{/js/seguimiento-entregas.js}"></script>
+</th:block>
+
+</body>
+</html>

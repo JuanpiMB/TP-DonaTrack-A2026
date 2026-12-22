@@ -1,0 +1,51 @@
+body {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-regular);
+  line-height: var(--interlineado-normal);
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-texto-primario);
+  background-color: var(--color-fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fuente-titulos);
+  font-weight: var(--peso-semibold);
+  line-height: var(--interlineado-titulo);
+  letter-spacing: var(--tracking-titulo);
+  color: var(--color-texto-primario);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--texto-4xl);
+  font-weight: var(--peso-bold);
+  letter-spacing: -0.03em;
+}
+
+h2 { font-size: var(--texto-3xl); }
+h3 { font-size: var(--texto-2xl); }
+h4 { font-size: var(--texto-xl); }
+h5 { font-size: var(--texto-lg); }
+h6 { font-size: var(--texto-base); }
+
+p {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+small {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
+}
+
+strong, b {
+  font-weight: var(--peso-semibold);
+}
+
+table, time {
+  font-feature-settings: var(--numeros-tabulares);
+}

@@ -1,0 +1,36 @@
+.paginacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "estado estado"
+        "anterior siguiente";
+    align-items: center;
+    gap: var(--espaciado-sm) var(--espaciado-md);
+    margin-top: var(--espaciado-lg);
+}
+
+.paginacion_estado {
+    grid-area: estado;
+    margin: 0;
+    font-size: var(--texto-sm);
+    text-align: center;
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.paginacion_anterior {
+    grid-area: anterior;
+    justify-self: start;
+}
+
+.paginacion_siguiente {
+    grid-area: siguiente;
+    justify-self: end;
+}
+
+@media (min-width: 48em) {
+    .paginacion {
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-areas: "anterior estado siguiente";
+    }
+}

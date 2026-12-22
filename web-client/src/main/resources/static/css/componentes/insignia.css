@@ -1,0 +1,87 @@
+.insignia_lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaciado-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.insignia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaciado-xs);
+    text-align: center;
+}
+
+.insignia_medalla {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--neutro-0);
+    border-radius: var(--radio-completo);
+    background-image:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 45%),
+        conic-gradient(from 210deg, var(--verde-500), var(--verde-700), var(--violeta-600), var(--verde-500));
+    box-shadow: 0 0 0 2px var(--verde-200), 0 8px 18px -6px rgba(var(--verde-rgb), 0.55);
+    color: var(--neutro-0);
+    transition: transform var(--transicion);
+}
+
+.insignia_medalla:empty::before {
+    content: "\2605";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--neutro-0);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.insignia:hover .insignia_medalla {
+    transform: translateY(-2px) rotate(-6deg);
+}
+
+.insignia_icono {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.insignia_nombre {
+    max-width: none;
+    font-size: var(--texto-xs);
+    font-weight: var(--peso-semibold);
+    line-height: var(--interlineado-ajustado);
+    color: var(--color-texto-primario);
+}
+
+.insignia_fecha {
+    max-width: none;
+    font-size: var(--texto-xs);
+    color: var(--color-texto-secundario);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.insignia_bloqueada .insignia_medalla {
+    border: 2px dashed var(--color-borde-campo);
+    background-image: none;
+    background-color: var(--color-superficie-hundida);
+    box-shadow: none;
+    color: var(--color-texto-terciario);
+}
+
+.insignia_bloqueada .insignia_medalla:empty::before {
+    color: var(--color-texto-terciario);
+    text-shadow: none;
+}
+
+.insignia_bloqueada .insignia_nombre {
+    color: var(--color-texto-secundario);
+}

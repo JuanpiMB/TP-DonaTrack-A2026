@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<svg th:fragment="caja_vacia" class="ilustracion" viewBox="0 0 240 180" aria-hidden="true">
+  <ellipse class="ilustracion_sombra" cx="120" cy="164" rx="74" ry="7"/>
+  <circle class="ilustracion_fondo" cx="120" cy="88" r="74"/>
+  <path class="ilustracion_trazo_suave" d="M30 130c14-8 26-6 36 2" stroke-dasharray="3 6"/>
+  <path class="ilustracion_caja_interior" d="M68 92 120 72l52 20-52 20z"/>
+  <path class="ilustracion_caja_lado" d="M68 92 120 112v48L68 140z"/>
+  <path class="ilustracion_caja_frente" d="M120 112 172 92v48l-52 20z"/>
+  <path class="ilustracion_caja_solapa" d="m68 92-20-20 52-20 20 20z"/>
+  <path class="ilustracion_caja_solapa" d="m172 92 20-20-52-20-20 20z"/>
+  <path class="ilustracion_trazo" d="M68 92 120 112l52-20M120 112v48"/>
+  <circle class="ilustracion_lupa_vidrio" cx="178" cy="44" r="17"/>
+  <circle class="ilustracion_lupa_aro" cx="178" cy="44" r="17"/>
+  <path class="ilustracion_lupa_mango" d="m191 57 14 14"/>
+  <path class="ilustracion_acento" d="M172 40.5a6 6 0 0 1 11.5 2.2c0 4-6 4.6-6 8.2M177.5 55v.4"/>
+  <path class="ilustracion_corazon" d="M46 48c-3-6-12-4-11 3 .8 5 11 11 11 11s10.2-6 11-11c1-7-8-9-11-3z"/>
+</svg>
+
+<svg th:fragment="caja_candado" class="ilustracion" viewBox="0 0 240 180" aria-hidden="true">
+  <ellipse class="ilustracion_sombra" cx="120" cy="164" rx="74" ry="7"/>
+  <circle class="ilustracion_fondo" cx="120" cy="88" r="74"/>
+  <path class="ilustracion_caja_solapa" d="M68 84 120 64l52 20-52 20z"/>
+  <path class="ilustracion_caja_lado" d="M68 84 120 104v56L68 140z"/>
+  <path class="ilustracion_caja_frente" d="M120 104 172 84v56l-52 20z"/>
+  <path class="ilustracion_trazo" d="M68 84 120 104l52-20M120 104v56M94 74l52 20"/>
+  <path class="ilustracion_lupa_aro" d="M134 112v-10a12 12 0 0 1 24 0v10"/>
+  <rect class="ilustracion_candado" x="128" y="111" width="36" height="28" rx="6"/>
+  <path class="ilustracion_trazo_blanco" d="M146 121v8"/>
+  <path class="ilustracion_corazon" d="M46 48c-3-6-12-4-11 3 .8 5 11 11 11 11s10.2-6 11-11c1-7-8-9-11-3z"/>
+</svg>
+
+<svg th:fragment="caja_alerta" class="ilustracion" viewBox="0 0 240 180" aria-hidden="true">
+  <ellipse class="ilustracion_sombra" cx="120" cy="164" rx="74" ry="7"/>
+  <circle class="ilustracion_fondo" cx="120" cy="88" r="74"/>
+  <path class="ilustracion_trazo_suave" d="M150 40c6-6 14-6 20 0M158 28c10-8 24-8 34 0" stroke-dasharray="3 6"/>
+  <path class="ilustracion_caja_solapa" d="M68 84 120 64l52 20-52 20z"/>
+  <path class="ilustracion_caja_lado" d="M68 84 120 104v56L68 140z"/>
+  <path class="ilustracion_caja_frente" d="M120 104 172 84v56l-52 20z"/>
+  <path class="ilustracion_trazo" d="M68 84 120 104l52-20M120 104v56M94 74l52 20"/>
+  <circle class="ilustracion_alerta" cx="172" cy="128" r="20"/>
+  <path class="ilustracion_trazo_blanco" d="M172 118v11M172 136v.5"/>
+  <path class="ilustracion_corazon" d="M46 48c-3-6-12-4-11 3 .8 5 11 11 11 11s10.2-6 11-11c1-7-8-9-11-3z"/>
+</svg>
+
+</body>
+</html>

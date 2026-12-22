@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Registrar donación · DonaTrack', rol='admin', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/admin}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Registrar donación</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="panel_titulo">Registrar donación recibida</h1>
+    <p class="panel_bajada">Paso 2 de 2 · Cargá todos los bienes en una sola vez. El sistema los segmentará automáticamente por subcategoría.</p>
+
+    <form class="registro_form" th:action="@{/admin/donaciones/nueva}" method="post"
+          enctype="multipart/form-data" novalidate>
+
+        <fieldset class="registro_bloque">
+            <legend class="registro_bloque_titulo">Datos generales</legend>
+
+            <div class="registro_grilla">
+                <div class="donante_elegido registro_grilla_completa">
+                    <div class="donante_elegido_datos">
+                        <p class="campo_texto_etiqueta">Persona donante</p>
+                        <p class="donante_elegido_nombre" th:text="${donante.nombre}">Ana Pérez</p>
+                        <p class="campo_texto_ayuda" th:text="${donante.detalle}">DNI 22367781 · Persona</p>
+                        <p class="mensaje_error" th:if="${errores['donanteId'] != null}"
+                           th:text="${errores['donanteId']}">Elegí una opción de la lista.</p>
+                    </div>
+                    <a class="boton boton_secundario boton_compacto" th:href="@{/admin/donaciones/nueva}">Cambiar donante</a>
+                    <input type="hidden" name="donanteId" th:value="${donante.id}">
+                </div>
+
+                <div class="campo_texto registro_grilla_completa">
+                    <label class="campo_texto_etiqueta" for="descripcion_general">
+                        Descripción general de la donación <span class="campo_texto_obligatorio" aria-hidden="true">*</span>
+                    </label>
+                    <input class="campo_texto_control" type="text" id="descripcion_general" name="descripcionGeneral"
+                           th:value="${form.descripcionGeneral}" placeholder="Ej.: Muebles de oficina en desuso por mudanza"
+                           required aria-required="true" aria-describedby="descripcion_general_error"
+                           th:aria-invalid="${errores['descripcionGeneral'] != null} ? 'true'">
+                    <p class="mensaje_error" id="descripcion_general_error" th:if="${errores['descripcionGeneral'] != null}"
+                       th:text="${errores['descripcionGeneral']}">Escribí una descripción, aunque sea breve.</p>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Un bloque por bien. Si volvemos con errores, se dibujan todos los que se habían cargado. -->
+        <div class="registro_form" data-bienes>
+            <th:block th:each="bien, iter : ${form.bienes}">
+                <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${bien}, ${iter.index}, true)}"></fieldset>
+            </th:block>
+        </div>
+
+        <!-- Lo que copia el JavaScript al agregar un bien. El navegador no muestra lo que está dentro de <template>. -->
+        <template id="bien_plantilla">
+            <fieldset th:replace="~{administrador/fragmentos/bien-donacion :: bien(${null}, 'X', true)}"></fieldset>
+        </template>
+
+        <button type="button" class="camion_agregar" data-agregar-bien hidden>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Añadir otro bien</span>
+        </button>
+
+        <div class="registro_acciones">
+            <p class="campo_texto_ayuda">Los campos con * son obligatorios.</p>
+            <div class="modal_acciones">
+                <a th:href="@{/admin}" class="boton boton_secundario boton_compacto">Cancelar</a>
+                <button class="boton boton_primario boton_compacto" type="submit">Registrar donación</button>
+            </div>
+        </div>
+
+    </form>
+
+    <script th:src="@{/js/donacion-nueva.js}" defer></script>
+
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+.estadisticas-card,
+.estadistica-destacada {
+    position: relative;
+    margin: 0;
+    padding: 28px;
+    border-radius: var(--radio-xl);
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.estadisticas-card {
+    background: var(--blanco);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.estadisticas-card::before {
+    content: "";
+    position: absolute;
+    top: -3rem;
+    right: -3rem;
+    z-index: -1;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    background: var(--verde-50);
+}
+
+.estadisticas-card:hover,
+.estadistica-destacada:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-tarjeta-hover);
+}
+
+.estadistica-destacada {
+    background-image:
+        radial-gradient(300px 200px at 100% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
+        var(--degradado-acento);
+    box-shadow: 0 16px 36px -14px rgba(var(--violeta-oscuro-rgb), 0.6);
+    color: var(--blanco);
+}
+
+.estadisticas-titulo {
+    font-size: var(--texto-xs);
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    color: var(--gris-600);
+}
+
+.estadistica-destacada .estadisticas-titulo {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.estadisticas-valor {
+    margin: 12px 0 0;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--verde-700);
+    font-feature-settings: var(--numeros-tabulares);
+}
+
+.estadistica-destacada .estadisticas-valor {
+    color: var(--blanco);
+}

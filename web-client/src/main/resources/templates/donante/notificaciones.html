@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Notificaciones · DonaTrack', rol='donante', activo='notificaciones', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/donante}">Inicio</a></li>
+      <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Notificaciones</span></li>
+    </ol>
+  </nav>
+
+  <div class="entidad_notificaciones_encabezado">
+    <div>
+      <h1 class="panel_titulo">Notificaciones</h1>
+      <p class="panel_bajada">Novedades sobre tus donaciones, sus entregas y tus incentivos.</p>
+    </div>
+
+    <p class="entidad_notificaciones_resumen" th:if="${!#lists.isEmpty(notificaciones)}"
+       th:text="${#lists.size(notificaciones) == 1} ? '1 notificación' : |${#lists.size(notificaciones)} notificaciones|">
+      0 notificaciones
+    </p>
+  </div>
+
+  <div class="banner banner_error" role="alert" th:if="${mensajeNotificacionesError != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo">No pudimos cargar las notificaciones</p>
+      <p class="banner_texto" th:text="${mensajeNotificacionesError}">No fue posible consultar el servicio.</p>
+    </div>
+  </div>
+
+  <div class="estado_vacio" role="status"
+       th:if="${mensajeNotificacionesError == null and #lists.isEmpty(notificaciones)}">
+    <svg class="estado_vacio_icono" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+      <path d="M10 21h4"/>
+    </svg>
+    <h2 class="estado_vacio_titulo">Todavía no tenés notificaciones</h2>
+    <p class="estado_vacio_texto">
+      Te vamos a avisar acá cuando asignen tu donación a una entidad, cuando salga el camión y
+      cuando llegue a destino.
+    </p>
+  </div>
+
+  <section class="entidad_notificaciones_seccion" aria-label="Notificaciones recibidas"
+           th:if="${!#lists.isEmpty(notificaciones)}">
+
+    <ul class="actividad entidad_notificaciones_lista">
+      <li class="actividad_item entidad_notificacion" th:each="notificacion : ${notificaciones}">
+
+        <span class="actividad_marca">
+          <svg class="actividad_icono" viewBox="0 0 24 24" aria-hidden="true" th:switch="${notificacion.icono}">
+            <th:block th:case="'caja'">
+              <path d="M3 8.5 12 4l9 4.5V17l-9 4-9-4z"/>
+              <path d="m3 8.5 9 4.5 9-4.5M12 13v8"/>
+            </th:block>
+            <th:block th:case="'camion'">
+              <path d="M3 16V7a1 1 0 0 1 1-1h9v10z"/>
+              <path d="M13 10h4l3 3v3h-7z"/>
+              <circle cx="7.5" cy="17.5" r="1.8"/>
+              <circle cx="17" cy="17.5" r="1.8"/>
+            </th:block>
+            <th:block th:case="'check'">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m8 12.5 2.5 2.5 5-5"/>
+            </th:block>
+            <th:block th:case="*">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 8v5"/>
+              <path d="M12 16.5v.5"/>
+            </th:block>
+          </svg>
+        </span>
+
+        <div class="actividad_cuerpo">
+          <div class="entidad_notificacion_encabezado">
+            <p class="entidad_notificacion_titulo" th:text="${notificacion.titulo}">Donación asignada</p>
+          </div>
+
+          <p class="actividad_texto" th:text="${notificacion.mensaje}">Mensaje de la notificación.</p>
+
+          <span class="actividad_fecha">
+            <time th:if="${notificacion.fecha != null}" th:attr="datetime=${notificacion.fechaIso}"
+                  th:text="${notificacion.fecha}">00/00/0000 · 00:00</time>
+            <th:block th:if="${notificacion.canal != null}"
+                      th:text="| · También te la enviamos por ${notificacion.canal}|"> · También te la enviamos por correo electrónico</th:block>
+          </span>
+
+          <p class="entidad_notificacion_accion" th:if="${notificacion.enlace != null}">
+            <a class="entidad_enlace" th:href="@{${notificacion.enlace}}"
+               th:text="${notificacion.textoEnlace}">Ver donaciones</a>
+          </p>
+        </div>
+
+      </li>
+    </ul>
+
+  </section>
+
+</th:block>
+
+</body>
+</html>

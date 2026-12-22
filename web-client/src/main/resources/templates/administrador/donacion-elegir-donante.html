@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Registrar donación · DonaTrack', rol='admin', activo='inicio', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+
+    <nav class="jerarquia" aria-label="Ubicación">
+      <ol class="jerarquia_lista">
+        <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/admin}">Inicio</a></li>
+        <li class="jerarquia_item"><span class="jerarquia_actual" aria-current="page">Registrar donación</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="panel_titulo">Registrar donación recibida</h1>
+    <p class="panel_bajada">Paso 1 de 2 · Elegí quién dona.</p>
+
+    <form class="donante_buscador" th:action="@{/admin/donaciones/nueva}" method="get" role="search">
+        <div class="campo_texto">
+            <label class="campo_texto_etiqueta" for="buscar_donante">Buscar donante</label>
+            <input class="campo_texto_control" type="search" id="buscar_donante" name="buscar"
+                   th:value="${param.buscar}" autocomplete="off" aria-describedby="buscar_donante_ayuda">
+            <p class="campo_texto_ayuda" id="buscar_donante_ayuda">Nombre, razón social, DNI o CUIT.</p>
+        </div>
+        <div class="filtros_acciones">
+            <button class="boton boton_primario filtros_accion" type="submit">Buscar</button>
+            <a class="boton boton_secundario filtros_accion" th:if="${busqueda != null and busqueda.buscando}"
+               th:href="@{/admin/donaciones/nueva}">Limpiar</a>
+        </div>
+    </form>
+
+    <th:block th:if="${busqueda != null}"
+              th:with="total=${#numbers.formatInteger(busqueda.totalElementos, 1, 'POINT')}">
+
+        <p class="donante_total" th:if="${!busqueda.opciones.isEmpty()}"
+           th:text="${busqueda.buscando}
+                    ? |${total} ${busqueda.totalElementos == 1 ? 'resultado' : 'resultados'} para «${busqueda.buscar}»|
+                    : |${total} ${busqueda.totalElementos == 1 ? 'donante' : 'donantes'}|">4.500 donantes</p>
+
+        <ul class="donante_resultados" th:if="${!busqueda.opciones.isEmpty()}">
+            <li class="donante_resultado" th:each="opcion : ${busqueda.opciones}">
+                <div class="donante_resultado_datos">
+                    <p class="donante_resultado_nombre" th:text="${opcion.nombre}">Ana Pérez</p>
+                    <p class="donante_resultado_detalle" th:text="${opcion.detalle}">DNI 22367781 · Persona</p>
+                </div>
+                <a class="boton boton_secundario boton_compacto donante_resultado_elegir"
+                   th:href="@{/admin/donaciones/nueva(donante=${opcion.id})}">Elegir<span
+                        class="oculto_visual" th:text="| a ${opcion.nombre}|"> a Ana Pérez</span></a>
+            </li>
+        </ul>
+
+        <div class="estado_vacio estado_vacio_compacto donante_vacio" th:if="${busqueda.opciones.isEmpty()}">
+            <th:block th:if="${busqueda.buscando}">
+                <p class="estado_vacio_titulo" th:text="|No encontramos donantes para «${busqueda.buscar}»|">
+                    No encontramos donantes para «perez»</p>
+                <p class="estado_vacio_texto">Probá con otra parte del nombre, la razón social o el número de documento.</p>
+            </th:block>
+            <th:block th:if="${!busqueda.buscando and busqueda.totalElementos == 0}">
+                <p class="estado_vacio_titulo">Todavía no hay donantes</p>
+                <p class="estado_vacio_texto">Registrá al primero para cargarle la donación.</p>
+            </th:block>
+            <th:block th:if="${!busqueda.buscando and busqueda.totalElementos > 0}">
+                <p class="estado_vacio_titulo">Esta página no tiene donantes</p>
+                <a class="estado_vacio_accion" th:href="@{/admin/donaciones/nueva}">Volver a la primera página</a>
+            </th:block>
+        </div>
+
+        <nav class="paginacion" aria-label="Páginas de donantes" th:if="${busqueda.totalPaginas > 1}">
+            <a class="boton boton_secundario boton_compacto paginacion_anterior" rel="prev"
+               th:if="${busqueda.pagina > 0}"
+               th:href="@{/admin/donaciones/nueva(buscar=${busqueda.buscar},pagina=${busqueda.pagina - 1})}">
+                <span aria-hidden="true">‹</span> Anterior</a>
+            <p class="paginacion_estado"
+               th:text="|Página ${busqueda.pagina + 1} de ${#numbers.formatInteger(busqueda.totalPaginas, 1, 'POINT')}|">
+                Página 1 de 225</p>
+            <a class="boton boton_secundario boton_compacto paginacion_siguiente" rel="next"
+               th:if="${busqueda.pagina + 1 < busqueda.totalPaginas}"
+               th:href="@{/admin/donaciones/nueva(buscar=${busqueda.buscar},pagina=${busqueda.pagina + 1})}">
+                Siguiente <span aria-hidden="true">›</span></a>
+        </nav>
+
+    </th:block>
+
+    <p class="campo_texto_ayuda donante_ayuda">
+        ¿No está? <a th:href="@{/admin/donantes/nuevo}">Registralo primero</a>.
+    </p>
+
+</th:block>
+
+</body>
+</html>

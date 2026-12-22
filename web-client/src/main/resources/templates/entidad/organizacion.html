@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Organización · DonaTrack', rol='entidad', activo='organizacion', contenido=~{::contenido}, modales=~{::modales})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <h1 class="panel_titulo">Organización</h1>
+
+  <div class="banner banner_info tablero_aviso" role="status"
+       th:if="${representantesConError == null and #lists.isEmpty(representantes)}">
+    <div class="banner_contenido">
+      <p class="banner_titulo">Todavía no cargaste representantes</p>
+      <p class="banner_texto">
+        Hasta que no haya al menos uno no se te pueden asignar donaciones: los avisos se envían
+        al medio de contacto del representante.
+      </p>
+    </div>
+  </div>
+
+  <section class="panel_seccion" aria-labelledby="titulo_datos">
+    <h2 class="panel_seccion_titulo" id="titulo_datos">Datos de tu organización</h2>
+
+    <div class="banner banner_error" role="alert" th:if="${organizacionConError != null}">
+      <div class="banner_contenido">
+        <p class="banner_titulo">No pudimos cargar los datos de tu organización</p>
+      </div>
+    </div>
+
+    <div class="perfil_bloque" th:if="${entidad != null}">
+      <dl class="ficha_datos ficha_datos_columnas">
+        <div>
+          <dt class="ficha_datos_rotulo">Razón social</dt>
+          <dd class="ficha_datos_valor" th:text="${entidad.razonSocial}">Razón social</dd>
+        </div>
+        <div>
+          <dt class="ficha_datos_rotulo">Dirección</dt>
+          <dd class="ficha_datos_valor" th:text="${entidad.direccion} ?: 'No informada'">Dirección</dd>
+        </div>
+        <div>
+          <dt class="ficha_datos_rotulo">Representantes</dt>
+          <dd class="ficha_datos_valor" th:text="${#lists.size(representantes)}">0</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel_seccion" aria-labelledby="titulo_representantes">
+    <h2 class="panel_seccion_titulo" id="titulo_representantes">Representantes</h2>
+
+    <div class="banner banner_error" role="alert" th:if="${representantesConError != null}">
+      <div class="banner_contenido">
+        <p class="banner_titulo">No pudimos cargar los representantes</p>
+        <p class="banner_texto">El servicio de donaciones no está respondiendo. Probá de nuevo en unos minutos.</p>
+      </div>
+    </div>
+
+    <ul class="entidad_seguimiento_lista" th:unless="${#lists.isEmpty(representantes)}">
+      <li th:each="representante : ${representantes}">
+        <article class="card_donacion">
+
+          <div class="card_donacion_encabezado">
+            <div>
+              <p class="card_donacion_categoria">Representante</p>
+              <h3 class="card_donacion_titulo" th:text="${representante.nombre}">Nombre</h3>
+            </div>
+          </div>
+
+          <dl class="card_donacion_datos">
+            <div>
+              <dt class="card_donacion_rotulo">DNI</dt>
+              <dd class="card_donacion_valor" th:text="${representante.documento} ?: '—'">—</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Correo</dt>
+              <dd class="card_donacion_valor" th:text="${representante.correo} ?: '—'">—</dd>
+            </div>
+            <div th:if="${representante.telefono != null}">
+              <dt class="card_donacion_rotulo">Teléfono</dt>
+              <dd class="card_donacion_valor" th:text="${representante.telefono}">—</dd>
+            </div>
+            <div th:if="${representante.whatsapp != null}">
+              <dt class="card_donacion_rotulo">WhatsApp</dt>
+              <dd class="card_donacion_valor" th:text="${representante.whatsapp}">—</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Recibe los avisos por</dt>
+              <dd class="card_donacion_valor" th:text="${representante.medio}">Correo electrónico</dd>
+            </div>
+            <div>
+              <dt class="card_donacion_rotulo">Dirección</dt>
+              <dd class="card_donacion_valor" th:text="${representante.direccion} ?: '—'">—</dd>
+            </div>
+          </dl>
+
+          <div class="card_donacion_pie">
+            <a class="boton boton_secundario boton_compacto" th:href="|#modal-editar-${representante.id}|">Editar</a>
+            <a class="boton boton_secundario boton_compacto admin_boton_peligro" th:href="|#modal-baja-${representante.id}|">Eliminar</a>
+          </div>
+
+        </article>
+      </li>
+    </ul>
+
+    <div class="perfil_acciones" th:if="${representantesConError == null}">
+      <a class="boton boton_primario boton_compacto" href="#modal-alta-representante">
+        <svg class="boton_icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Agregar representante
+      </a>
+    </div>
+  </section>
+
+</th:block>
+
+<th:block th:fragment="modales">
+
+  <div id="modal-alta-representante" class="modal_fondo"
+       th:with="conErrores=${modalConErrores == 'modal-alta-representante'}, valores=${conErrores ? formConErrores : formNuevo}">
+    <div class="modal" role="dialog" aria-labelledby="titulo_modal_alta">
+      <h2 id="titulo_modal_alta">Agregar representante</h2>
+
+      <form class="modal_formulario" method="post" th:action="@{/entidad/organizacion/representantes}" novalidate>
+        <th:block th:replace="~{entidad/fragmentos/representante-campos :: campos('alta', ${valores}, ${conErrores})}"></th:block>
+
+        <div class="modal_acciones">
+          <a th:href="@{/entidad/organizacion}" class="boton boton_secundario">Cancelar</a>
+          <button type="submit" class="boton boton_primario">Guardar representante</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div th:each="representante : ${representantes}" th:id="|modal-editar-${representante.id}|" class="modal_fondo"
+       th:with="id=${representante.id}, conErrores=${modalConErrores == 'modal-editar-' + representante.id}, valores=${conErrores ? formConErrores : representante.form}">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_editar_${id}|">
+      <h2 th:id="|titulo_editar_${id}|" th:text="|Editar a ${representante.nombre}|">Editar representante</h2>
+
+      <form class="modal_formulario" method="post" novalidate
+            th:action="@{/entidad/organizacion/representantes/{id}/actualizar(id=${id})}">
+        <th:block th:replace="~{entidad/fragmentos/representante-campos :: campos(|editar_${id}|, ${valores}, ${conErrores})}"></th:block>
+
+        <div class="modal_acciones">
+          <a th:href="@{/entidad/organizacion}" class="boton boton_secundario">Cancelar</a>
+          <button type="submit" class="boton boton_primario">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div th:each="representante : ${representantes}" th:id="|modal-baja-${representante.id}|" class="modal_fondo">
+    <div class="modal" role="dialog" th:aria-labelledby="|titulo_baja_${representante.id}|">
+      <h2 th:id="|titulo_baja_${representante.id}|" th:text="|Eliminar a ${representante.nombre}|">Eliminar representante</h2>
+      <p th:if="${#lists.size(representantes) == 1}">
+        Es el único representante de tu organización. Si lo eliminás, no se te van a poder asignar
+        donaciones hasta que cargues otro.
+      </p>
+      <p th:unless="${#lists.size(representantes) == 1}">
+        ¿Estás seguro de que querés eliminar a este representante? Deja de recibir los avisos de tu organización.
+      </p>
+      <form class="modal_formulario" method="post"
+            th:action="@{/entidad/organizacion/representantes/{id}/eliminar(id=${representante.id})}">
+        <div class="modal_acciones">
+          <a th:href="@{/entidad/organizacion}" class="boton boton_secundario">Cancelar</a>
+          <button type="submit" class="boton boton_primario admin_boton_peligro_solido">Sí, eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/panel :: layout(titulo='Detalle de la donación · DonaTrack', rol='entidad', activo='donaciones', contenido=~{::contenido})}">
+<body>
+
+<th:block th:fragment="contenido">
+
+  <nav class="jerarquia" aria-label="Ubicación">
+    <ol class="jerarquia_lista">
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad}">Inicio</a></li>
+      <li class="jerarquia_item"><a class="jerarquia_enlace" th:href="@{/entidad/donaciones}">Donaciones</a></li>
+      <li class="jerarquia_item">
+        <span class="jerarquia_actual" aria-current="page"
+              th:text="${detalle?.titulo} ?: 'Detalle'">Detalle</span>
+      </li>
+    </ol>
+  </nav>
+
+  <div class="banner banner_error" role="alert" th:if="${mensajeDonacionesError != null}">
+    <div class="banner_contenido">
+      <p class="banner_titulo">No pudimos cargar la donación</p>
+      <p class="banner_texto" th:text="${mensajeDonacionesError}">No fue posible consultar el servicio.</p>
+    </div>
+  </div>
+
+  <th:block th:if="${detalle != null}">
+
+    <div class="entidad_detalle_encabezado">
+      <h1 class="panel_titulo" th:text="${detalle.titulo}">Donación</h1>
+      <p class="badge_estado" th:classappend="${detalle.estadoClase}"
+         th:text="${detalle.estadoTexto}">Estado</p>
+    </div>
+
+    <p class="entidad_detalle_bajada">
+      <span th:if="${detalle.categoria != null}" th:text="|${detalle.categoria} · |">Categoría · </span>
+      <span th:text="|Cantidad: ${detalle.cantidad}|">Cantidad: 0</span>
+      <span th:if="${detalle.asignadaEl != null}">
+        · Asignada a tu organización el
+        <time th:attr="datetime=${detalle.asignadaElIso}" th:text="${detalle.asignadaEl}">00/00/0000</time>
+      </span>
+    </p>
+
+    <div class="entidad_detalle">
+
+      <div class="entidad_detalle_principal">
+
+        <section class="entidad_detalle_bloque" aria-labelledby="titulo_trazabilidad">
+          <h2 class="entidad_detalle_bloque_titulo" id="titulo_trazabilidad">Trazabilidad de la donación</h2>
+
+          <ol class="linea_tiempo">
+            <li class="linea_tiempo_item" th:each="paso : ${detalle.pasos}"
+                th:classappend="|linea_tiempo_item_${paso.modificador}|">
+
+              <span class="linea_tiempo_marca">
+                <svg class="linea_tiempo_icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" th:if="${paso.modificador == 'actual'}"/>
+                  <path d="m6 12.5 4 4 8-8" th:unless="${paso.modificador == 'actual'}"/>
+                </svg>
+              </span>
+
+              <div class="linea_tiempo_cuerpo">
+                <h3 class="linea_tiempo_titulo" th:text="${paso.titulo}">Estado</h3>
+                <p class="linea_tiempo_texto" th:text="${paso.texto}">Descripción del paso.</p>
+                <p class="linea_tiempo_texto" th:if="${paso.motivo != null}"
+                   th:text="|Motivo: ${paso.motivo}|">Motivo</p>
+                <p class="linea_tiempo_meta" th:if="${paso.fecha != null}">
+                  <time th:attr="datetime=${paso.fechaIso}" th:text="${paso.fecha}">00/00/0000 · 00:00</time>
+                </p>
+                <p class="linea_tiempo_progreso"
+                   th:if="${paso.modificador == 'actual' and detalle.enTraslado}">
+                  <a class="entidad_enlace" th:href="@{/entidad/seguimiento}">Seguir la entrega en el mapa</a>
+                </p>
+              </div>
+
+            </li>
+          </ol>
+        </section>
+
+        <section class="entidad_detalle_bloque" aria-labelledby="titulo_bienes">
+          <h2 class="entidad_detalle_bloque_titulo" id="titulo_bienes">Bienes de la donación</h2>
+
+          <dl class="ficha_datos ficha_datos_columnas">
+            <div>
+              <dt class="ficha_datos_rotulo">Descripción</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.descripcion} ?: '—'">—</dd>
+            </div>
+            <div>
+              <dt class="ficha_datos_rotulo">Categoría</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.categoria} ?: '—'">—</dd>
+            </div>
+            <div>
+              <dt class="ficha_datos_rotulo">Subcategoría</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.subcategoria} ?: '—'">—</dd>
+            </div>
+            <div>
+              <dt class="ficha_datos_rotulo">Cantidad</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.cantidad}">0</dd>
+            </div>
+            <div>
+              <dt class="ficha_datos_rotulo">Peso total</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.peso} ?: 'No informado'">No informado</dd>
+            </div>
+            <div>
+              <dt class="ficha_datos_rotulo">Volumen total</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.volumen} ?: 'No informado'">No informado</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="entidad_detalle_bloque" aria-labelledby="titulo_recepcion">
+          <h2 class="entidad_detalle_bloque_titulo" id="titulo_recepcion">Recepción de la entrega</h2>
+
+          <th:block th:if="${detalle.enTraslado}">
+            <p class="entidad_detalle_texto">
+              El camión está en camino. Cuando llegue, confirmá la recepción o avisanos si no la
+              recibiste desde la pantalla de seguimiento.
+            </p>
+            <p>
+              <a class="boton boton_primario" th:href="@{/entidad/seguimiento}">Ir a confirmar la recepción</a>
+            </p>
+          </th:block>
+
+          <p class="entidad_detalle_texto" th:if="${detalle.entregada}">
+            Ya confirmaste que recibiste esta donación.
+          </p>
+
+          <p class="entidad_detalle_texto" th:if="${!detalle.enTraslado and !detalle.entregada}">
+            Vas a poder confirmar la recepción cuando el camión salga hacia tu organización.
+          </p>
+        </section>
+
+      </div>
+
+      <aside class="entidad_detalle_lateral">
+
+        <section class="entidad_detalle_bloque" aria-labelledby="titulo_entrega">
+          <h2 class="entidad_detalle_bloque_titulo" id="titulo_entrega">Entrega</h2>
+
+          <dl class="ficha_datos">
+            <div>
+              <dt class="ficha_datos_rotulo">Estado</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.estadoTexto}">Estado</dd>
+            </div>
+            <div th:if="${detalle.asignadaEl != null}">
+              <dt class="ficha_datos_rotulo">Asignada el</dt>
+              <dd class="ficha_datos_valor">
+                <time th:attr="datetime=${detalle.asignadaElIso}" th:text="${detalle.asignadaEl}">00/00/0000</time>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="entidad_detalle_nota" th:if="${detalle.enTraslado}">
+            <a class="entidad_enlace" th:href="@{/entidad/seguimiento}">Ver ubicación del camión</a>
+          </p>
+        </section>
+
+        <section class="entidad_detalle_bloque" aria-labelledby="titulo_destino">
+          <h2 class="entidad_detalle_bloque_titulo" id="titulo_destino">Destino</h2>
+
+          <dl class="ficha_datos">
+            <div>
+              <dt class="ficha_datos_rotulo">Entidad beneficiaria</dt>
+              <dd class="ficha_datos_valor" th:text="${session.nombre} ?: 'Tu organización'">Tu organización</dd>
+            </div>
+            <div>
+              <dt class="ficha_datos_rotulo">Dirección de entrega</dt>
+              <dd class="ficha_datos_valor" th:text="${detalle.direccion} ?: 'No informada'">No informada</dd>
+            </div>
+          </dl>
+        </section>
+
+      </aside>
+
+    </div>
+
+  </th:block>
+
+</th:block>
+
+</body>
+</html>

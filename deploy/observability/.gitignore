@@ -1,0 +1,3 @@
+# Estas configuraciones se versionan junto con el despliegue.
+!/prometheus/*.yml
+!/grafana/provisioning/**/*.yml

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:th="http://www.thymeleaf.org"
+     th:fragment="escena" class="viaje-plano" viewBox="0 0 600 320" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="cuadricula" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="m0 0 64 32m0-32L0 32" fill="none" stroke="#c5d7ca" stroke-width=".8"/>
+    </pattern>
+    <g id="arbol">
+      <ellipse cx="4" cy="1" rx="13" ry="5" fill="#b5cbb7"/>
+      <path d="M0 0v-16" stroke="#516a50" stroke-width="3"/>
+      <path d="M0-47c-6 0-13 18-13 25a13 13 0 0 0 26 0c0-7-7-25-13-25" fill="#81ac8c"/>
+      <path d="M0-47c4 12 5 33-5 36 8 4 18-2 18-11 0-7-7-25-13-25" fill="#5e896d"/>
+    </g>
+    <g id="maison">
+      <path d="m0 0 38 19 29-15-38-19z" fill="#bdd0bf" transform="translate(6 4)"/>
+      <path d="m0-29 38 19v29L0 0z" fill="#dae4cf"/>
+      <path d="m38-10 29-15V4L38 19z" fill="#9eb9a5"/>
+      <path d="m-3-28 17-24 41 20-17 24z" fill="#809b85"/>
+      <path d="m14-52 17 7 39 20-15-7z" fill="#67856d"/>
+      <path d="m38-9 17-23 15 7z" fill="#afc4b2"/>
+      <path d="m8-19 7 4v8l-7-4zm14 7 7 4v8l-7-4z" fill="#637f70"/>
+    </g>
+    <g id="palet">
+      <path d="m0-12 12-6 13 6-13 7z" fill="#eed5a0"/>
+      <path d="m0-12 12 7V7L0 0z" fill="#cfa873"/>
+      <path d="m12-5 13-7V0L12 7z" fill="#a8895c"/>
+    </g>
+  </defs>
+  <rect width="600" height="320" fill="#ecf2e8"/>
+  <rect width="600" height="320" fill="url(#cuadricula)"/>
+  <!-- Manzanas, edificios y espacios verdes en proyección isométrica. -->
+  <g fill="#d6e5d2" stroke="#c6d9c6" stroke-linejoin="round">
+    <path d="m-38 98 117-59 125 62-118 60z"/>
+    <path d="m167 76 122-61 112 55-123 62z"/>
+    <path d="m408 88 113-56 126 62-112 57z"/>
+    <path d="m-41 247 103-51 116 57-104 53z"/>
+    <path d="m331 290 112-55 117 58-113 56z"/>
+  </g>
+  <g><use href="#maison" transform="translate(241 75) scale(.70)"/>
+     <use href="#maison" transform="translate(294 96) scale(.61)"/>
+     <use href="#arbol" transform="translate(326 60) scale(.60)"/>
+     <use href="#arbol" transform="translate(346 68) scale(.48)"/></g>
+  <!-- Depósito: techo nervado y portón sobre el frente. -->
+  <g transform="translate(34 110)">
+    <path d="m-3 2 84 42 65-32-85-42z" fill="#b2c8b5"/>
+    <path d="m0-39 77 38v40L0 1z" fill="#d1ddc9"/>
+    <path d="m77-1 56-28v40L77 39z" fill="#96b29f"/>
+    <path d="m-3-39 56-29 83 40L77 3z" fill="#738c78"/>
+    <path d="m9-41 51-25m-37 32 51-25m-37 32 51-25m-37 32 51-25m-37 32 51-25" fill="none" stroke="#a8bfab" stroke-width="2"/>
+    <path d="m13-25 39 19v33L13 7z" fill="#647d70"/>
+    <path d="m15-18 35 17m-35-10L50 6M15-4l35 17M15 3l35 17" fill="none" stroke="#a9bdad" stroke-width="2"/>
+    <path d="m87 2 9-4v10l-9 4zm17-8 9-4V0l-9 4z" fill="#48685b"/>
+  </g>
+  <use href="#palet" transform="translate(36 129) scale(.78)"/>
+  <use href="#palet" transform="translate(53 138) scale(.78)"/>
+  <!-- Entidad: galería y entrada violeta. -->
+  <g transform="translate(450 94)">
+    <path d="m-4 3 65 32 60-30-66-32z" fill="#b2c8b5"/>
+    <path d="m0-42 59 29v45L0 2z" fill="#e6dfd3"/>
+    <path d="m59-13 46-23V9L59 32z" fill="#b8b1b5"/>
+    <path d="m-4-43 45-23 68 32-50 25z" fill="#9c829e"/>
+    <path d="m2-43 39-19 56 27-38 19z" fill="#bea9bd"/>
+    <path d="m8-28 10 5v13L8-15zm18 9 10 5v13L26-6z" fill="#76948b"/>
+    <path d="m43-4 10 5v26l-10-5z" fill="#755c79"/>
+    <path d="m70-9 9-5v12l-9 5zm16-8 9-5v12l-9 5z" fill="#788d84"/>
+  </g>
+  <use href="#arbol" transform="translate(559 117) scale(.87)"/>
+  <use href="#arbol" transform="translate(578 126) scale(.62)"/>
+  <use href="#arbol" transform="translate(68 249) scale(.9)"/>
+  <use href="#arbol" transform="translate(44 259) scale(.66)"/>
+  <use href="#maison" transform="translate(412 282) scale(.72)"/>
+  <use href="#arbol" transform="translate(501 281) scale(.70)"/>
+  <!-- Vehículo estacionado junto a la etapa de transporte. -->
+  <g transform="translate(396 163) scale(.78)" stroke-linejoin="round">
+    <ellipse cx="16" cy="4" rx="34" ry="7" fill="#b7cab9"/>
+    <path d="m-19-16 18-9 36 17-19 10z" fill="#f6f4e8"/>
+    <path d="m-19-16 35 18v16l-35-17z" fill="#b9cdbd"/>
+    <path d="m16 2 19-10v16l-19 10z" fill="#809a89"/>
+    <path d="m-30-9 11-7v17l-12-6z" fill="#8eaca0"/>
+    <path d="m-30-9 11 6v12l-14-7v-7z" fill="#648878"/>
+    <path d="m-27-7 6 3v5l-8-4z" fill="#dce7de"/>
+    <g fill="#365546"><ellipse cx="-24" cy="6" rx="3" ry="5"/><ellipse cx="10" cy="17" rx="3" ry="5"/></g>
+  </g>
+  <!-- Un mismo trazado sirve de calzada, línea de progreso y guía del paquete. -->
+  <defs><path id="ruta-ilustrada" d="M89 161 L196 215 Q204 219 212 215 L307 167 Q315 163 323 167 L402 207 Q410 211 418 207 L524 154"/></defs>
+  <use href="#ruta-ilustrada" fill="none" stroke="#fcfdf7" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#ruta-ilustrada" fill="none" stroke="#91a99d" stroke-width="2.5" stroke-dasharray="4 6"/>
+  <path class="viaje-trazo" fill="none" stroke="#176443" stroke-width="4" stroke-linecap="round"/>
+  <g class="viaje-paradas" fill="#fff" stroke="#557969" stroke-width="2">
+    <circle cx="89" cy="161" r="5"/><circle cx="204" cy="217" r="5"/>
+    <circle cx="315" cy="165" r="5"/><circle cx="410" cy="209" r="5"/><circle cx="524" cy="154" r="5"/>
+  </g>
+  <g text-anchor="middle" fill="#375746" font-size="13" font-family="Inter, sans-serif" font-weight="600">
+    <text x="86" y="185">01</text><text x="204" y="243">02</text><text x="315" y="190">03</text>
+    <text x="410" y="235">04</text><text x="528" y="179">05</text>
+  </g>
+  <g class="viaje-paquete" transform="translate(89 161)">
+    <ellipse cx="3" cy="2" rx="24" ry="7" fill="#294737" opacity=".18"/>
+    <path d="m-19-28 19-10 20 10-20 10z" fill="#e4c8eb" stroke="#583163" stroke-linejoin="round"/>
+    <path d="m-19-28 19 10V2l-19-10z" fill="#b48ec1" stroke="#583163" stroke-linejoin="round"/>
+    <path d="m0-18 20-10v20L0 2z" fill="#865695" stroke="#583163" stroke-linejoin="round"/>
+    <path d="m-12-32 6-3 20 10-6 3z" fill="#fff0ce"/>
+    <path d="m8-22 6-3v8l-6 3z" fill="#f5d6a4"/>
+    <path d="m-15-19 8 4v5l-8-4z" fill="#f3e9e9"/>
+  </g>
+</svg>

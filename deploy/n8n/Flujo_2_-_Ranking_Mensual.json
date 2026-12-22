@@ -1,0 +1,220 @@
+{
+  "name": "Flujo 2 - Ranking Mensual",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2856f742-26b4-4151-beee-000e40f154df",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const ahora = new Date();\n  const mesAnterior = new Date(ahora.getFullYear(), ahora.getMonth() - 1, 1);\n  const mes = mesAnterior.toISOString().substring(0, 7);\n\n  return [{ json: { mes } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ace4ab9c-d103-4d25-95c9-ec3f8bd0b30f",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n    { json: { donanteId: \"1\",  donanteNombre: \"HOLA\",       cantidadMisiones: 5  } },\n    { json: { donanteId: \"2\",  donanteNombre: \"María Gómez\",      cantidadMisiones: 8  } },\n    { json: { donanteId: \"3\",  donanteNombre: \"Carlos López\",     cantidadMisiones: 3  } },\n    { json: { donanteId: \"4\",  donanteNombre: \"Ana Martínez\",     cantidadMisiones: 7  } },\n    { json: { donanteId: \"5\",  donanteNombre: \"Pedro Rodríguez\",  cantidadMisiones: 1  } },\n    { json: { donanteId: \"6\",  donanteNombre: \"Lucía Fernández\",  cantidadMisiones: 12 } },\n    { json: { donanteId: \"7\",  donanteNombre: \"Diego Sánchez\",    cantidadMisiones: 9  } },\n    { json: { donanteId: \"8\",  donanteNombre: \"Valentina Torres\", cantidadMisiones: 4  } },\n    { json: { donanteId: \"9\",  donanteNombre: \"Martín Álvarez\",   cantidadMisiones: 11 } },\n    { json: { donanteId: \"10\", donanteNombre: \"Sofía Ramírez\",    cantidadMisiones: 6  } },\n    { json: { donanteId: \"11\", donanteNombre: \"Facundo Herrera\",  cantidadMisiones: 15 } },\n    { json: { donanteId: \"12\", donanteNombre: \"Camila Díaz\",      cantidadMisiones: 2  } },\n    { json: { donanteId: \"13\", donanteNombre: \"Nicolás Castro\",   cantidadMisiones: 10 } },\n    { json: { donanteId: \"14\", donanteNombre: \"Florencia Ruiz\",   cantidadMisiones: 13 } },\n    { json: { donanteId: \"15\", donanteNombre: \"Tomás Moreno\",     cantidadMisiones: 8  } }\n  ];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "61dfd082-924a-4004-9877-94d5075f1121",
+      "name": "Obtener Misiones (Mock)"
+    },
+    {
+      "parameters": {
+        "jsCode": "const mes = $('Code in JavaScript').first().json.mes;\n  const misiones = $input.all();\n\n  const ordenadas = misiones\n    .map(item => item.json)\n    .sort((a, b) => b.cantidadMisiones - a.cantidadMisiones);\n\n  return ordenadas.map((donante, index) => ({\n    json: {\n      mes: mes,\n      posicion: index + 1,\n      donanteId: donante.donanteId,\n      donanteNombre: donante.donanteNombre,\n      cantidadMisiones: donante.cantidadMisiones,\n      destacado: index < 3\n    }\n  }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "3b5fd5b1-6a52-4ddf-9fdf-44f66398a144",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1MI04ffnhx3fH6H5IUUKljpv24eXqBQVSXKUKiRk6ozk",
+          "mode": "list",
+          "cachedResultName": "DonaTack - Ranking Mensual",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MI04ffnhx3fH6H5IUUKljpv24eXqBQVSXKUKiRk6ozk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MI04ffnhx3fH6H5IUUKljpv24eXqBQVSXKUKiRk6ozk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Mes": "={{ $json.mes }}",
+            "Posicion": "={{ $json.posicion }}",
+            "Donante": "={{ $json.donanteNombre }}",
+            "Misiones": "={{ $json.cantidadMisiones }}",
+            "Destacado": "={{ $json.destacado }}"
+          },
+          "matchingColumns": [
+            "Posicion"
+          ],
+          "schema": [
+            {
+              "id": "Mes",
+              "displayName": "Mes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posicion",
+              "displayName": "Posicion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Donante",
+              "displayName": "Donante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Misiones",
+              "displayName": "Misiones",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Destacado",
+              "displayName": "Destacado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        832,
+        0
+      ],
+      "id": "f244014a-a1ca-4c24-a5ec-80147592c71b",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "AZJsrpLHLOKE7TMk",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Obtener Misiones (Mock)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Misiones (Mock)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "32ce32fe-06ac-4b5f-ab15-296c943bed86",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1af0bd98d7d7830a1fdffb71445b58dd5a94750b6ed3357abb0959ab17c505d0"
+  },
+  "id": "qNw1XCt0Zx0yAOSd",
+  "tags": []
+}
